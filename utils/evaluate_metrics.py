@@ -6,8 +6,8 @@ from glob import glob
 import numpy as np
 import networkx as nx
 from easydict import EasyDict as edict
-from utils.GGM_metrics.gin_evaluator import nn_based_eval
 from utils.eval_helper import *
+from utils.wandb_logging import track_run
 
 
 def evaluate(graph_gt, graph_pred, stats, kernel="gaussian_tv", to_correct_edges=False):
@@ -52,7 +52,7 @@ def evaluate(graph_gt, graph_pred, stats, kernel="gaussian_tv", to_correct_edges
     # GGM metric based
     # device = torch.device('cuda') if torch.cuda.is_available() else torch.device('cpu')
     if 'ggm_mmd' in stats or 'ggm_pr' in stats or 'ggm_dc' in stats:
-
+        from utils.GGM_metrics.gin_evaluator import nn_based_eval
         res_ = nn_based_eval(graph_gt, graph_pred, N_gin=10)
         out.ggm_mmd, out.ggm_mmd_std = res_['MMD_RBF']
         out.ggm_pr, out.ggm_pr_std = -res_['F1_PR'][0], res_['F1_PR'][1]
@@ -76,7 +76,7 @@ def compute_emmd(graphs_gt, graphs_gen, out, to_correct_edges=False, kernel="gau
         graphs_gen,
         stats=stats,
         kernel=kernel,
-        to_correct_edges=False
+        to_correct_edges=to_correct_edges
     )
     out.update(out_)
     return out
@@ -94,6 +94,51 @@ metric_map={
     'emd_spectral': 19,
     'emd_4orbits': 21,
 }
+def select_checkpoints(out_dict, stats):
+    """Summarise checkpoint selection under two protocols.
+
+    'released': the released evaluator's rule - for EACH metric separately take the epoch with the smallest
+                validation value and report the test value at that epoch (optimistic: a different
+                checkpoint per metric).
+    'single':   ONE checkpoint for all metrics, the smallest sum of per-metric validation ranks
+                (ties -> earliest epoch); report all of its test values.
+    'final':    the last evaluated epoch.
+    Only epochs that have every requested stat in both validation and test are considered.
+    """
+    from scipy.stats import rankdata
+    out_dev, out_test = out_dict.get('out_dev', {}), out_dict.get('out_test', {})
+    stats = list(stats)
+
+    def _has_all(d):
+        return all(s_ in d for s_ in stats)
+
+    epochs = sorted(e_ for e_ in out_dev
+                    if e_ in out_test and _has_all(out_dev[e_]) and _has_all(out_test[e_]))
+    if not epochs:
+        return {'epochs': [], 'released': {}, 'single': None, 'final': None}
+
+    dev = {s_: [float(out_dev[e_][s_]) for e_ in epochs] for s_ in stats}
+    released = {}
+    for s_ in stats:
+        i_ = int(np.argmin(dev[s_]))  # first minimum -> earliest epoch
+        released[s_] = {'epoch': epochs[i_], 'dev': dev[s_][i_], 'test': float(out_test[epochs[i_]][s_])}
+
+    rank_sum = np.zeros(len(epochs))
+    for s_ in stats:
+        rank_sum += rankdata(dev[s_], method='min')
+    i_ = int(np.argmin(rank_sum))
+    e_ = epochs[i_]
+    single = {'epoch': e_, 'rank_sum': float(rank_sum[i_]),
+              'dev': {s_: dev[s_][i_] for s_ in stats},
+              'test': {s_: float(out_test[e_][s_]) for s_ in stats}}
+
+    e_ = epochs[-1]
+    final = {'epoch': e_,
+             'dev': {s_: float(out_dev[e_][s_]) for s_ in stats},
+             'test': {s_: float(out_test[e_][s_]) for s_ in stats}}
+    return {'epochs': epochs, 'released': released, 'single': single, 'final': final}
+
+
 def compute_metric(dataset_name, exp_dir, stats, log_file_name, to_correct_edges,
                    start_epoch, end_epoch, step, gen_file_type, dev_graphs, test_graphs, tag=''):
     metrics_log_file= os.path.join(exp_dir, log_file_name+tag+'.txt')
@@ -150,8 +195,8 @@ def compute_metric(dataset_name, exp_dir, stats, log_file_name, to_correct_edges
         level_ = -1
         gen_graphs = [HG_nx_[level_] for HG_nx_ in gen_HGs if not HG_nx_[level_] is None]
 
-        out_dev_ = evaluate(dev_graphs, gen_graphs, stats=stats_dev, to_correct_edges=False) # kernel=kernel,
-        out_test_ = evaluate(test_graphs, gen_graphs, stats=stats_test, to_correct_edges=False) # kernel=kernel,
+        out_dev_ = evaluate(dev_graphs, gen_graphs, stats=stats_dev, to_correct_edges=to_correct_edges)
+        out_test_ = evaluate(test_graphs, gen_graphs, stats=stats_test, to_correct_edges=to_correct_edges)
         out_dev.update(out_dev_)
         out_test.update(out_test_)
         out_dev.epoch = epoch
@@ -194,6 +239,8 @@ def compute_metric(dataset_name, exp_dir, stats, log_file_name, to_correct_edges
 
     # to compute the best again
 
+    if len(out_array) == 0:
+        raise FileNotFoundError(f'No generated graph files found in {exp_dir} for the requested epochs')
     min_ind = np.argmin(out_array, axis=0)
     out_best_ = np.zeros([1, out_array.shape[1]])+ np.inf
     for stat_ in stats:
@@ -217,15 +264,34 @@ def compute_metric(dataset_name, exp_dir, stats, log_file_name, to_correct_edges
     with open(metrics_log_file, 'a+') as f:
         f.write(str_out)
 
+    selection = select_checkpoints(out_dict, stats)
+    sel_lines = []
+    if selection['single'] is not None:
+        sel_lines.append("SELECT released (per-metric best dev epoch; optimistic): " + " ; ".join(
+            "{} ep{} test={:.4e}".format(s_, v_['epoch'], v_['test']) for s_, v_ in selection['released'].items()))
+        sel_lines.append("SELECT single (one ckpt, min dev rank-sum): ep{} rank_sum={:.1f} test: {}".format(
+            selection['single']['epoch'], selection['single']['rank_sum'],
+            " ".join("{}={:.4e}".format(s_, v_) for s_, v_ in selection['single']['test'].items())))
+        sel_lines.append("SELECT final (last epoch): ep{} test: {}".format(
+            selection['final']['epoch'],
+            " ".join("{}={:.4e}".format(s_, v_) for s_, v_ in selection['final']['test'].items())))
+    else:
+        sel_lines.append("SELECT: no epoch has all requested stats in both dev and test")
+    with open(metrics_log_file, 'a+') as f:
+        f.write("\n".join(sel_lines) + "\n")
+    print("\n".join(sel_lines))
+
     with open(out_fname, "wb") as f:
         pickle.dump({'out_dict': out_dict,
                      'out_array': out_array,
                      'dev_best': dev_best,
                      'test_best': test_best,
                      'epoch_best': epoch_best,
+                     'selection': selection,
                      'exp_dir': exp_dir,
                      'metric_map': metric_map},
                     f)
+    return out_dict
 
 
 if __name__ == '__main__':
@@ -240,6 +306,10 @@ if __name__ == '__main__':
     parser.add_argument('--end_epoch', type=int, default=100)
     parser.add_argument('--step', type=int, default=100)
     parser.add_argument('--num_gen', type=int, default=-1)
+    parser.add_argument('--stats', nargs='+', choices=list(metric_map), default=None,
+                        help='Metric names; defaults to Table 1 metrics for the selected dataset')
+    parser.add_argument('--data-dir', default='data', help='Root containing DEV_TEST')
+    parser.add_argument('--base-dir', default='exp', help='Root containing dataset experiment directories')
     args = parser.parse_args()
 
     dataset_name = args.dataset_name
@@ -252,11 +322,14 @@ if __name__ == '__main__':
     tag = args.tag
     num_gen = None if args.num_gen == -1 else args.num_gen
 
-    base_dir = os.path.join(os.getcwd(), "exp/{}/".format(dataset_name))
-    dev_test_dir = os.path.join(os.getcwd(), "data/DEV_TEST/{}/".format(dataset_name))
+    base_dir = os.path.join(args.base_dir, dataset_name)
+    dev_test_dir = os.path.join(args.data_dir, "DEV_TEST", dataset_name)
     print(base_dir)
 
-    stats = ['degree', 'clustering', 'spectral']  # '4orbits'
+    prefix = 'emd' if dataset_name.lower() == 'enzyme' else 'mmd'
+    stats = args.stats or [f'{prefix}_{name}' for name in ('degree', 'clustering', '4orbits')]
+    if dataset_name.lower() != 'enzyme' and args.stats is None:
+        stats.append('mmd_spectral')
     log_file_name = 'emmd_log'
     to_correct_edges = False
 
@@ -275,7 +348,17 @@ if __name__ == '__main__':
     for exp_subdir_ in exp_subdir_ls:
         exp_dir = os.path.join(base_dir, exp_dir, exp_subdir_)
 
-        compute_metric(dataset_name=dataset_name, exp_dir=exp_dir, stats=stats, log_file_name=log_file_name,
+        scores = compute_metric(dataset_name=dataset_name, exp_dir=exp_dir, stats=stats, log_file_name=log_file_name,
                        to_correct_edges=to_correct_edges,
-                       start_epoch=start_epoch, end_epoch=end_epoch, step=step, gen_file_type=gen_file_type, tag=tag)
+                       start_epoch=start_epoch, end_epoch=end_epoch, step=step, gen_file_type=gen_file_type,
+                       dev_graphs=dev_graphs, test_graphs=test_graphs, tag=tag)
+        with track_run('evaluation', exp_dir, {'dataset': dataset_name, 'metrics': stats}) as tracking:
+            if tracking is not None:
+                for epoch in range(start_epoch, end_epoch + 1, step):
+                    metrics = {'epoch': epoch}
+                    for split, key in [('validation', 'out_dev'), ('test', 'out_test')]:
+                        row = scores[key].get(epoch, {})
+                        metrics.update({f'{split}/{name}': float(row[name]) for name in stats if name in row})
+                    if len(metrics) > 1:
+                        tracking.log(metrics)
     sys.exit(0)

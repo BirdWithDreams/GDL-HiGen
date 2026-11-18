@@ -92,7 +92,8 @@ def compute_posenc_stats(data, pe_types, is_undirected, cfg, is_weighted=False):
         data.eigvals_sn, data.eigvecs_sn = get_lap_decomp_stats(
             evals=evals_sn, evects=evects_sn,
             max_freqs=cfg.posenc_SignNet.eigen.max_freqs,
-            eigvec_norm=cfg.posenc_SignNet.eigen.eigvec_norm)
+            eigvec_norm=cfg.posenc_SignNet.eigen.eigvec_norm,
+            exclude_zero=cfg.posenc_SignNet.eigen.get('exclude_zero', False))
         data.node_feat_PESE_names.append('eigvals_sn')
         data.node_feat_PESE_names.append('eigvecs_sn')
 
@@ -191,7 +192,7 @@ def compute_posenc_stats(data, pe_types, is_undirected, cfg, is_weighted=False):
     return data
 
 
-def get_lap_decomp_stats(evals, evects, max_freqs, eigvec_norm='L2'):
+def get_lap_decomp_stats(evals, evects, max_freqs, eigvec_norm='L2', exclude_zero=False):
     """Compute Laplacian eigen-decomposition-based PE stats of the given graph.
 
     Args:
@@ -205,21 +206,26 @@ def get_lap_decomp_stats(evals, evects, max_freqs, eigvec_norm='L2'):
     N = len(evals)  # Number of nodes, including disconnected nodes.
 
     # Keep up to the maximum desired number of frequencies.
-    idx = evals.argsort()[:max_freqs]
+    idx = evals.argsort()
+    if exclude_zero:
+        tolerance = max(1e-8, np.max(np.abs(evals), initial=0.0) * 1e-10)
+        idx = idx[evals[idx] > tolerance]
+    idx = idx[:max_freqs]
     evals, evects = evals[idx], np.real(evects[:, idx])
     evals = torch.from_numpy(np.real(evals)).clamp_min(0)
 
     # Normalize and pad eigen vectors.
     evects = torch.from_numpy(evects).float()
     evects = eigvec_normalizer(evects, evals, normalization=eigvec_norm)
-    if N < max_freqs:
-        EigVecs = F.pad(evects, (0, max_freqs - N), value=float('nan'))
+    num_freqs = len(idx)
+    if num_freqs < max_freqs:
+        EigVecs = F.pad(evects, (0, max_freqs - num_freqs), value=float('nan'))
     else:
         EigVecs = evects
 
     # Pad and save eigenvalues.
-    if N < max_freqs:
-        EigVals = F.pad(evals, (0, max_freqs - N), value=float('nan')).unsqueeze(0)
+    if num_freqs < max_freqs:
+        EigVals = F.pad(evals, (0, max_freqs - num_freqs), value=float('nan')).unsqueeze(0)
     else:
         EigVals = evals.unsqueeze(0)
     EigVals = EigVals.repeat(N, 1).unsqueeze(2)
@@ -254,7 +260,7 @@ def get_rw_landing_probs(ksteps, edge_index, edge_weight=None,
     deg_inv.masked_fill_(deg_inv == float('inf'), 0)
 
     if edge_index.numel() == 0:
-        P = edge_index.new_zeros((1, num_nodes, num_nodes))
+        P = deg_inv.new_zeros((1, num_nodes, num_nodes))
     else:
         # P = D^-1 * A
         P = torch.diag(deg_inv) @ to_dense_adj(edge_index, max_num_nodes=num_nodes)  # 1 x (Num nodes) x (Num nodes)

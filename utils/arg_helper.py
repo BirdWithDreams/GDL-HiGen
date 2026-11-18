@@ -52,6 +52,7 @@ def parse_arguments(command_str=None):
     parser.add_argument("--gpu", type=int, default=0, help="gpu id")
     parser.add_argument('--model_name', type=str, default="")
     parser.add_argument('--draw_training', help="draw training data at test time", action='store_true')
+    parser.add_argument('--prepare_data', help="precompute and save dataset splits without training", action='store_true')
     parser.add_argument('--amp', help="To train/test with automatic mixed precision", action='store_true')
 
     if command_str:

@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>USI Slurm GPU Cluster — User Guide</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ background-color: #f8f8f8; }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ef2929; } 
+code span.an { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.at { color: #204a87; } 
+code span.bn { color: #0000cf; } 
+code span.cf { color: #204a87; font-weight: bold; } 
+code span.ch { color: #4e9a06; } 
+code span.cn { color: #8f5902; } 
+code span.co { color: #8f5902; font-style: italic; } 
+code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.do { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.dt { color: #204a87; } 
+code span.dv { color: #0000cf; } 
+code span.er { color: #a40000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #0000cf; } 
+code span.fu { color: #204a87; font-weight: bold; } 
+code span.im { } 
+code span.in { color: #8f5902; font-weight: bold; font-style: italic; } 
+code span.kw { color: #204a87; font-weight: bold; } 
+code span.op { color: #ce5c00; font-weight: bold; } 
+code span.ot { color: #8f5902; } 
+code span.pp { color: #8f5902; font-style: italic; } 
+code span.sc { color: #ce5c00; font-weight: bold; } 
+code span.ss { color: #4e9a06; } 
+code span.st { color: #4e9a06; } 
+code span.va { color: #000000; } 
+code span.vs { color: #4e9a06; } 
+code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">
+
+body {
+background-color: #fdf6e3; 
+color: #657b83; 
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+line-height: 1.6;
+margin: 0;
+padding: 0;
+}
+
+.markdown-body {
+box-sizing: border-box;
+min-width: 200px;
+max-width: 980px;
+margin: 0 auto;
+padding: 45px;
+}
+@media (max-width: 767px) {
+.markdown-body { padding: 15px; }
+}
+
+h1, h2, h3, h4, h5, h6 {
+color: #586e75; 
+margin-top: 24px;
+margin-bottom: 16px;
+font-weight: 600;
+line-height: 1.25;
+}
+h1 { border-bottom: 1px solid #eee8d5; padding-bottom: 0.3em; }
+h2 { border-bottom: 1px solid #eee8d5; padding-bottom: 0.3em; }
+
+a { color: #268bd2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code, pre {
+background-color: #eee8d5; 
+border-radius: 6px;
+font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+font-size: 85%;
+}
+code { padding: 0.2em 0.4em; }
+pre { padding: 16px; overflow: auto; }
+pre code { padding: 0; background-color: transparent; }
+
+blockquote {
+padding: 0 1em;
+color: #93a1a1; 
+border-left: 0.25em solid #eee8d5;
+margin: 0 0 16px 0;
+}
+
+table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+table th, table td { padding: 6px 13px; border: 1px solid #eee8d5; }
+table tr:nth-child(2n) { background-color: #f6f0de; }
+</style>
+</head>
+<body>
+<div class="markdown-body">
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#user-guide-gpu-cluster--slurm-scheduler" id="toc-user-guide-gpu-cluster--slurm-scheduler">User Guide: GPU Cluster
+&amp; Slurm Scheduler</a>
+<ul>
+<li><a href="#before-you-start" id="toc-before-you-start">Before You
+Start</a>
+<ul>
+<li><a href="#process-reaper-watchdog" id="toc-process-reaper-watchdog">Process Reaper (Watchdog)</a></li>
+</ul></li>
+<li><a href="#cluster-overview" id="toc-cluster-overview">Cluster
+Overview</a></li>
+<li><a href="#1-connecting-to-the-cluster" id="toc-1-connecting-to-the-cluster">1. Connecting to the Cluster</a>
+<ul>
+<li><a href="#vpn-required-for-off-campus" id="toc-vpn-required-for-off-campus">VPN (Required for
+Off-Campus)</a></li>
+<li><a href="#credentials" id="toc-credentials">Credentials</a></li>
+<li><a href="#ssh-connection" id="toc-ssh-connection">SSH
+Connection</a></li>
+<li><a href="#passwordless-login-recommended" id="toc-passwordless-login-recommended">Passwordless Login
+(Recommended)</a></li>
+<li><a href="#vs-code-ssh-fs" id="toc-vs-code-ssh-fs">VS Code (SSH
+FS)</a></li>
+</ul></li>
+<li><a href="#2-setting-up-your-environment" id="toc-2-setting-up-your-environment">2. Setting Up Your
+Environment</a>
+<ul>
+<li><a href="#slurm-helper-commands" id="toc-slurm-helper-commands">Slurm Helper Commands</a></li>
+<li><a href="#python--mamba-environment-recommended" id="toc-python--mamba-environment-recommended">Python &amp; Mamba
+Environment (Recommended)</a></li>
+<li><a href="#legacy-python-venv" id="toc-legacy-python-venv">Legacy:
+Python venv</a></li>
+<li><a href="#environment-best-practices" id="toc-environment-best-practices">Environment Best Practices</a></li>
+<li><a href="#common-pitfalls" id="toc-common-pitfalls">Common
+Pitfalls</a></li>
+<li><a href="#jupyter-notebooks" id="toc-jupyter-notebooks">Jupyter
+Notebooks</a></li>
+</ul></li>
+<li><a href="#3-using-the-slurm-scheduler" id="toc-3-using-the-slurm-scheduler">3. Using the Slurm Scheduler</a>
+<ul>
+<li><a href="#interactive-vs-batch-jobs" id="toc-interactive-vs-batch-jobs">Interactive vs. Batch Jobs</a></li>
+<li><a href="#requesting-an-interactive-gpu-session" id="toc-requesting-an-interactive-gpu-session">Requesting an Interactive
+GPU Session</a></li>
+<li><a href="#gpu-resources" id="toc-gpu-resources">GPU
+Resources</a></li>
+<li><a href="#submitting-a-batch-job" id="toc-submitting-a-batch-job">Submitting a Batch Job</a></li>
+<li><a href="#important-slurm-flags" id="toc-important-slurm-flags">Important Slurm Flags</a></li>
+<li><a href="#slurm-environment-variables" id="toc-slurm-environment-variables">Slurm Environment
+Variables</a></li>
+<li><a href="#container-jobs" id="toc-container-jobs">Container
+Jobs</a></li>
+<li><a href="#teams-notifications" id="toc-teams-notifications">Teams
+Notifications</a></li>
+<li><a href="#priority-qos--resource-limits" id="toc-priority-qos--resource-limits">Priority, QOS &amp; Resource
+Limits</a></li>
+<li><a href="#workflow-managers-snakemake--nextflow" id="toc-workflow-managers-snakemake--nextflow">Workflow Managers
+(Snakemake / Nextflow)</a></li>
+</ul></li>
+<li><a href="#4-storage--etiquette" id="toc-4-storage--etiquette">4.
+Storage &amp; Etiquette</a>
+<ul>
+<li><a href="#storage-layout" id="toc-storage-layout">Storage
+Layout</a></li>
+<li><a href="#synology-file-station" id="toc-synology-file-station">Synology File Station</a></li>
+<li><a href="#best-practices" id="toc-best-practices">Best
+Practices</a></li>
+</ul></li>
+<li><a href="#5-monitoring--dashboards" id="toc-5-monitoring--dashboards">5. Monitoring &amp;
+Dashboards</a></li>
+<li><a href="#6-troubleshooting" id="toc-6-troubleshooting">6.
+Troubleshooting</a></li>
+<li><a href="#7-useful-resources--external-links" id="toc-7-useful-resources--external-links">7. Useful Resources &amp;
+External Links</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="user-guide-gpu-cluster--slurm-scheduler">User Guide: GPU Cluster
+&amp; Slurm Scheduler</h1>
+<p>Welcome to the USI Deep Learning Cluster. This guide will help you
+get started with connecting to the cluster, setting up your environment,
+and running GPU-accelerated jobs using the Slurm scheduler.</p>
+<h2 id="before-you-start">Before You Start</h2>
+<p>This cluster is a <strong>shared resource</strong>. Unlike a local
+machine where you can run scripts directly in the terminal, this cluster
+uses the <strong>Slurm scheduler</strong> to manage resource access.</p>
+<p><strong>The Golden Rule:</strong> All heavy computation—especially
+anything involving GPUs—<strong>must</strong> be run through a Slurm
+job.</p>
+<p><strong>GPU jobs require a container image.</strong> When submitting
+a GPU job, you must specify which pre-built container to use via
+<code>--container-image</code> (e.g.,
+<code>--container-image=pip</code>). See Section 3 for available
+containers.</p>
+<p>Why Slurm?</p>
+<ul>
+<li><strong>Fairness</strong>: It ensures one user cannot monopolize all
+GPUs.</li>
+<li><strong>Accounting</strong>: It keeps a record of who used which
+resources.</li>
+<li><strong>Isolation</strong>: It ensures your job doesn&#39;t interfere
+with others (and vice versa).</li>
+</ul>
+<h3 id="process-reaper-watchdog">Process Reaper (Watchdog)</h3>
+<p>A background watchdog monitors the login node (<code>piz</code>) and
+<strong>automatically kills</strong> any process that exceeds resource
+limits outside of a Slurm job. This includes:</p>
+<ul>
+<li><strong>VS Code Remote Server</strong> (the official &quot;Remote - SSH&quot;
+extension spawns a heavy <code>node.js</code> process)</li>
+<li><strong>Jupyter kernels</strong> running interactively</li>
+<li><strong><code>pip install</code></strong> of heavy packages (e.g.,
+those with C extensions like <code>scipy</code>,
+<code>opencv</code>)</li>
+<li><strong>Large compilations</strong> or any CPU/memory-intensive
+process</li>
+</ul>
+<p>If your SSH session or VS Code suddenly dies, this is almost
+certainly why. The fix is simple: <strong>always use <code>srun</code>,
+<code>igpu</code>, or <code>sbatch</code></strong> for anything beyond
+light file editing and job submission.</p>
+<hr />
+<h2 id="cluster-overview">Cluster Overview</h2>
+<p>The cluster has two compute nodes with different GPU
+architectures:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>GPUs</th>
+<th>GPU Mode</th>
+<th>GRES Syntax</th>
+<th>VRAM per Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>blas</strong></td>
+<td>4x RTX PRO 6000 (96 GB each)</td>
+<td>MIG (hardware slices)</td>
+<td><code>--gres=gpu:1g:1</code> or <code>--gres=gpu:2g:1</code></td>
+<td>24 GB (1g) / 48 GB (2g)</td>
+</tr>
+<tr>
+<td><strong>adula</strong></td>
+<td>4x RTX A6000 (48 GB each)</td>
+<td>Shard (time-slicing)</td>
+<td><code>--gres=shard:4</code> or
+<code>--gres=gpu:rtx_a6000:1</code></td>
+<td>48 GB (shared)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How GPU routing works:</strong> Slurm does
+<strong>not</strong> auto-route across partitions — every job lands in
+exactly one partition. The cluster default partition is
+<strong>adula</strong>, so you <strong>must</strong> add
+<code>--partition=blas</code> whenever you request MIG GRES
+(<code>gpu:1g</code>, <code>gpu:2g</code>, …). Without it the job is
+queued against adula, which has no MIG slices, and pends forever. For
+<code>shard</code> / <code>gpu:rtx_a6000</code> requests the default
+(adula) is already correct; <code>--partition=adula</code> is optional
+but harmless. Use <code>-w blas</code> or <code>-w adula</code> only
+when you need a specific node within the chosen partition.</p>
+<table>
+<thead>
+<tr>
+<th>GRES type</th>
+<th>Lives on</th>
+<th>Required <code>--partition=</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpu:1g:*</code>, <code>gpu:2g:*</code>, … (MIG)</td>
+<td>blas</td>
+<td><code>blas</code> (mandatory — default is adula)</td>
+</tr>
+<tr>
+<td><code>shard:*</code></td>
+<td>adula</td>
+<td><code>adula</code> (optional, already the default)</td>
+</tr>
+<tr>
+<td><code>gpu:rtx_a6000:*</code></td>
+<td>adula</td>
+<td><code>adula</code> (optional, already the default)</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>igpu</code> helper (see Section 5) sets the right partition
+automatically based on the GRES you request, so interactive sessions
+Just Work.</p>
+<p><strong>MIG (blas):</strong> Each physical GPU is
+hardware-partitioned into smaller slices with dedicated VRAM and
+compute. Jobs on different slices are fully isolated.</p>
+<p><strong>Shard (adula):</strong> GPUs are software time-sliced.
+Multiple jobs share the same physical GPU and its full VRAM. There is no
+memory isolation — a misbehaving job can affect others on the same
+GPU.</p>
+<hr />
+<h2 id="1-connecting-to-the-cluster">1. Connecting to the Cluster</h2>
+<h3 id="vpn-required-for-off-campus">VPN (Required for Off-Campus)</h3>
+<p>If you are not connected to the USI campus network, you must first
+connect to the <strong>USI VPN</strong>.</p>
+<ul>
+<li><a href="https://usi.4me.com/self-service/requests/new/show_knowledge_article?from=search&amp;knowledge_article_id=48700">VPN
+Instructions for Linux, Windows, and Mac</a> (Requires USI login).</li>
+</ul>
+<h3 id="credentials">Credentials</h3>
+<p>All cluster services use your <strong>USI credentials</strong>:</p>
+<ul>
+<li><strong>Username:</strong> Your short USI username (e.g.,
+<code>bombafr</code> — the part before <code>@usi.ch</code>)</li>
+<li><strong>Password:</strong> Your USI password (the same one you use
+for USI email, WiFi, etc.)</li>
+</ul>
+<p>These same credentials work for:</p>
+<ul>
+<li><strong>SSH</strong> to the login node (<code>piz</code>)</li>
+<li><strong>Grafana</strong> monitoring dashboard
+(<code>http://piz.usilu.net/monitoring/</code>)</li>
+<li><strong>Salvatore</strong> NAS web interface</li>
+</ul>
+<p>There is no separate password to set or change — your access is
+managed through USI&#39;s Active Directory.</p>
+<h3 id="ssh-connection">SSH Connection</h3>
+<p>Once on the VPN (or on campus), connect via SSH to the <strong>login
+node</strong>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> your_username@piz.usilu.net</span></code></pre></div>
+<p>Jobs are dispatched to compute nodes (<code>blas</code>,
+<code>adula</code>) by Slurm. You normally do not SSH to compute nodes
+directly, except when creating an SSH tunnel to a service already
+running inside one of your Slurm jobs. See <a href="#connecting-to-services-inside-containers">Connecting to Services
+Inside Containers</a>.</p>
+<h3 id="passwordless-login-recommended">Passwordless Login
+(Recommended)</h3>
+<p>To avoid typing your password every time, set up an SSH key:</p>
+<ol type="1">
+<li><strong>On your local machine</strong>, generate a key (if you don&#39;t
+have one):
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519</span></code></pre></div></li>
+<li><strong>Copy the key to the login node</strong>:
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ssh-copy-id</span> your_username@piz.usilu.net</span></code></pre></div></li>
+<li><strong>Configure your SSH client</strong> by adding this to
+<code>~/.ssh/config</code> on your local machine:
+<pre class="text"><code>Host piz
+    HostName piz.usilu.net
+    User your_username
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519</code></pre>
+Now you can simply run <code>ssh piz</code>.</li>
+</ol>
+<h3 id="vs-code-ssh-fs">VS Code (SSH FS)</h3>
+<p>The official Microsoft &quot;Remote - SSH&quot; extension is
+<strong>blocked</strong> on this server. It attempts to install a heavy
+background <code>node.js</code> server on the login node, which violates
+resource limits and is instantly terminated by the process reaper.</p>
+<p>To edit your files in VS Code, you must use the <strong>SSH
+FS</strong> extension instead. This extension mounts your files locally
+over SFTP without running any background processes on the server.</p>
+<ol type="1">
+<li>In VS Code, go to Extensions and install <strong>SSH FS</strong> (by
+Kelvin).</li>
+<li>A new &quot;SSH FILE SYSTEM&quot; icon will appear in your left sidebar. Click
+it.</li>
+<li>Click the <strong>Create a SSH FS configuration</strong> button (or
+the gear icon).</li>
+<li>Fill in the following details:
+<ul>
+<li><strong>Name</strong>: <code>piz</code> (or whatever you
+prefer)</li>
+<li><strong>Host</strong>: <code>piz.usilu.net</code></li>
+<li><strong>Port</strong>: <code>22</code></li>
+<li><strong>Root</strong>: <code>~</code> (This starts the workspace in
+your home folder)</li>
+<li><strong>Username</strong>: <code>your_username</code></li>
+<li><strong>Password</strong> or <strong>Private Key</strong>: Enter
+your password, or ideally specify the path to your SSH key (e.g.,
+<code>~/.ssh/id_ed25519</code>).</li>
+</ul></li>
+<li>Click <strong>Save</strong> at the bottom.</li>
+<li>In the SSH FS sidebar, right-click your new configuration and select
+<strong>Connect as Workspace folder</strong>.</li>
+</ol>
+<p>Your files will now appear in your VS Code explorer.</p>
+<div class="tip">
+<div class="title">
+<p>Tip</p>
+</div>
+<p>To run commands like <code>sbatch</code> or <code>srun</code>, simply
+open a new terminal inside VS Code (Terminal -&gt; New Terminal) and run
+your standard SSH connection command: <code>ssh piz</code> (assuming you
+configured <code>~/.ssh/config</code> as described above).</p>
+</div>
+<hr />
+<h2 id="2-setting-up-your-environment">2. Setting Up Your
+Environment</h2>
+<h3 id="slurm-helper-commands">Slurm Helper Commands</h3>
+<p>The server is pre-configured with helpful Slurm shortcuts:</p>
+<ul>
+<li><code>sq</code>: Show the full Slurm queue (all users, all
+jobs).</li>
+<li><code>sqme</code>: Show only your active jobs.</li>
+<li><code>si</code>: Show available server resources.</li>
+<li><code>sgpu</code>: Show detailed GPU allocation in the queue.</li>
+<li><code>sj &lt;JOBID&gt;</code>: Show detailed information about a
+specific job.</li>
+<li><code>sjob &lt;JOBID&gt;</code>: Show detailed information about a
+job via <code>scontrol show job</code>.</li>
+<li><code>snode &lt;NODENAME&gt;</code>: Show detailed node information
+via <code>scontrol show node</code>.</li>
+<li><code>igpu</code>: Request an interactive GPU session (defaults to
+1x <code>gpu:1g:1</code> MIG slice on blas for 4 hours, <code>pip</code>
+container):
+<ul>
+<li><code>igpu</code> -- 1x 1g MIG slice on blas (default)</li>
+<li><code>igpu 2g</code> -- 1x 2g MIG slice on blas</li>
+<li><code>igpu shard</code> -- 1 GPU-equivalent on adula (shard
+mode)</li>
+<li><code>igpu a6000</code> -- 1 exclusive A6000 on adula</li>
+<li><code>igpu 2g 08:00:00 mamba</code> -- 2g slice, 8 hours, mamba
+container</li>
+</ul></li>
+</ul>
+<h3 id="python--mamba-environment-recommended">Python &amp; Mamba
+Environment (Recommended)</h3>
+<p>The <strong>mamba</strong> container variant comes with
+<strong>Mamba</strong> (micromamba/miniforge) and <strong>Conda</strong>
+pre-installed for environment management. Select it with
+<code>--container-image=mamba</code> or <code>igpu ... mamba</code>.
+<strong>Mamba is highly recommended</strong> over Conda because it is
+significantly faster, supports parallel downloads, and has a more robust
+dependency solver.</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p><strong>Shell Guardrails:</strong> Direct use of
+<code>python3</code>, <code>pip</code>, <code>conda</code>, and
+<code>mamba</code> is <strong>blocked</strong> on the login node to
+maintain system stability. You must start a Slurm session (interactive
+or batch) to use these tools.</p>
+</div>
+<p>To save space and time, the system automatically optimizes package
+downloads, but you should build your environments directly into your
+local project folders.</p>
+<ol type="1">
+<li><p><strong>Start an interactive GPU session</strong> with the mamba
+container (see Section 3 for <code>igpu</code>):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> 2g 04:00:00 mamba</span></code></pre></div>
+<p>You are now inside the mamba container with your home directory
+available.</p></li>
+<li><p><strong>Create your environment in your project folder</strong>
+(one-time, inside the container): It is best practice to use the
+<code>-p</code> (prefix) flag to store the environment inside your
+project directory rather than in your home folder.</p>
+<p><strong>Option A: From an <code>environment.yml</code> file (Best
+Practice)</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/my_project</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> env create <span class="at">-f</span> environment.yml <span class="at">-p</span> ./env</span></code></pre></div>
+<p><strong>Option B: Manually</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/my_project</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> create <span class="at">-p</span> ./env python=3.11 pytorch torchvision <span class="at">-c</span> pytorch <span class="at">-c</span> nvidia</span></code></pre></div></li>
+<li><p><strong>Using your environment in batch jobs</strong>: Instead of
+using <code>conda activate</code>, which requires complex shell
+initialization, simply use <code>mamba run</code> pointed at your
+project folder:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inside your sbatch script:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> run <span class="at">-p</span> /home/username/my_project/env python my_script.py</span></code></pre></div></li>
+</ol>
+<h3 id="legacy-python-venv">Legacy: Python venv</h3>
+<p>If you prefer standard Python virtual environments, they are still
+supported. Create the venv inside a Slurm session (see &quot;Environment Best
+Practices&quot; below), then install your dependencies:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div>
+<h3 id="environment-best-practices">Environment Best Practices</h3>
+<ul>
+<li>✅ <strong>Create venv inside a Slurm job</strong>: Heavy
+<code>pip install</code> operations (especially packages with C
+extensions) can trigger the Process Reaper if run on the login node.
+Always use <code>srun</code> or <code>igpu</code> for venv creation and
+package installation.</li>
+<li>✅ <strong>One venv per project</strong>: Keeps dependencies
+isolated and manageable.</li>
+<li>✅ <strong>Store venv in project directory</strong>: Makes it clear
+which venv belongs to which project (e.g.,
+<code>~/my_project/.venv</code>).</li>
+<li>💡 <strong>Alternative</strong>: You can create a single shared venv
+(e.g., <code>~/shared_venv</code>) if multiple projects use identical
+dependencies, but per-project venvs are recommended for better
+isolation.</li>
+</ul>
+<h3 id="common-pitfalls">Common Pitfalls</h3>
+<ul>
+<li>❌ <strong>Creating venv on the login node</strong>: Running
+<code>pip install</code> for heavy packages (e.g., <code>scipy</code>,
+<code>opencv</code>) on the login node can trigger the Process
+Reaper.</li>
+<li>❌ <strong>Container version mismatch</strong>: A venv created in
+<code>pytorch:24.01</code> (Python 3.10) won&#39;t work with
+<code>pytorch:25.02</code> (Python 3.11). If you switch container
+images, recreate the venv.</li>
+<li>❌ <strong>Not activating in batch scripts</strong>: Forgetting
+<code>source .venv/bin/activate</code> in your <code>#SBATCH</code>
+script will cause <code>ModuleNotFoundError</code> for your custom
+packages.</li>
+</ul>
+<h3 id="jupyter-notebooks">Jupyter Notebooks</h3>
+<p>Running interactive notebooks for training is discouraged. Instead,
+convert your notebook to a Python script:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> nbconvert <span class="at">--to</span> python my_notebook.ipynb</span></code></pre></div>
+<p>Then submit it as a <strong>Slurm Batch Job</strong>.</p>
+<hr />
+<h2 id="3-using-the-slurm-scheduler">3. Using the Slurm Scheduler</h2>
+<h3 id="interactive-vs-batch-jobs">Interactive vs. Batch Jobs</h3>
+<ul>
+<li><strong>Interactive (<code>srun</code>)</strong>: Blocks your
+terminal. Best for debugging or quick tests.</li>
+<li><strong>Batch (<code>sbatch</code>)</strong>: Runs in the
+background. Best for long training runs. The job continues even if you
+disconnect from SSH.</li>
+</ul>
+<h3 id="requesting-an-interactive-gpu-session">Requesting an Interactive
+GPU Session</h3>
+<p>Use the <code>igpu</code> command to get a shell with GPU access:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- blas (MIG slices) ---</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span>                        <span class="co"># 1x 1g slice (24 GB), 4h, pip (default)</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> 2g                     <span class="co"># 1x 2g slice (48 GB), 4h, pip</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> 2g 08:00:00 mamba      <span class="co"># 1x 2g slice, 8h, mamba container</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># --- adula (shard / exclusive) ---</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> shard                  <span class="co"># 1 GPU-equivalent (48 GB shared), 4h, pip</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> shard 8 08:00:00       <span class="co"># 2 GPU-equivalents, 8h, pip</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> a6000                  <span class="co"># 1 exclusive A6000 (48 GB), 4h, pip</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> a6000 2 08:00:00 uv    <span class="co"># 2 exclusive A6000s, 8h, uv container</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Override the partition explicitly ---</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> <span class="at">-p</span> blas 2g             <span class="co"># force blas (already the default for MIG)</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> <span class="at">-p</span> adula shard         <span class="co"># force adula (already the default for shard/a6000)</span></span></code></pre></div>
+<p><code>igpu</code> picks the correct partition for you automatically:
+MIG requests go to <strong>blas</strong>, and
+<code>shard</code>/<code>a6000</code> requests go to
+<strong>adula</strong>. Pass <code>-p PARTITION</code> (or
+<code>--partition=PARTITION</code>) as the very first argument only if
+you need to override that default. This matters because the cluster
+default partition is adula — a raw <code>srun --gres=gpu:1g:1</code>
+without <code>--partition=blas</code> would pend forever, but
+<code>igpu 1g</code> handles the pinning for you.</p>
+<p>When the session starts, you can run <code>nvidia-smi</code> to
+verify you have access. <strong>Note:</strong> Closing your terminal or
+losing connection will kill this job.</p>
+<h3 id="gpu-resources">GPU Resources</h3>
+<p>The cluster provides two types of GPU access across its compute
+nodes. You must request the right GRES type for the node you want to
+use.</p>
+<h4 id="blas-mig-slices-hardware-partitioning">blas: MIG Slices
+(Hardware Partitioning)</h4>
+<p>The <strong>blas</strong> node has 4x NVIDIA RTX PRO 6000 Blackwell
+Max-Q GPUs (96 GB VRAM each), partitioned using <strong>MIG
+(Multi-Instance GPU)</strong> into smaller, fully isolated hardware
+slices:</p>
+<table>
+<thead>
+<tr>
+<th>MIG Profile</th>
+<th>GRES Request</th>
+<th>VRAM</th>
+<th>Compute</th>
+<th>Recommended Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1g</strong></td>
+<td><code>--gres=gpu:1g:1</code></td>
+<td>24 GB</td>
+<td>~25% GPU</td>
+<td>Small models, debugging</td>
+</tr>
+<tr>
+<td><strong>2g</strong></td>
+<td><code>--gres=gpu:2g:1</code></td>
+<td>48 GB</td>
+<td>~50% GPU</td>
+<td>Medium models, fine-tuning</td>
+</tr>
+</tbody>
+</table>
+<p>The cluster provides <strong>4x 1g slices</strong> and <strong>6x 2g
+slices</strong> (10 slices total across all GPUs).</p>
+<p><strong>Important Notes on MIG Requests:</strong></p>
+<ul>
+<li>You can request multiple slices of the same type (e.g.,
+<code>--gres=gpu:1g:2</code> gives you two 24 GB slices).</li>
+<li><strong>Auto-RAM</strong>: System RAM is automatically assigned to
+match the VRAM of your requested GPU slice(s). You can override this
+with <code>--mem=&lt;value&gt;</code> to request more or less (up to
+1.2x VRAM).</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Request one 24 GB MIG slice on blas (RAM auto-assigned to ~24 GB)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>blas <span class="at">--gres</span><span class="op">=</span>gpu:1g:1 <span class="at">--container-image</span><span class="op">=</span>pip my_job.sh</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Request one 48 GB MIG slice on blas with explicit RAM override</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>blas <span class="at">--gres</span><span class="op">=</span>gpu:2g:1 <span class="at">--container-image</span><span class="op">=</span>pip <span class="at">--mem</span><span class="op">=</span>56G my_job.sh</span></code></pre></div>
+<h4 id="adula-shard-mode-software-time-slicing">adula: Shard Mode
+(Software Time-Slicing)</h4>
+<p>The <strong>adula</strong> node has 4x NVIDIA RTX A6000 GPUs (48 GB
+VRAM each), shared via <strong>shard mode</strong> (software
+time-slicing). Each GPU is divided into 4 shard units (16 total).</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>GRES Flag</th>
+<th>VRAM</th>
+<th>Isolation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 GPU-equivalent</td>
+<td><code>--gres=shard:4</code></td>
+<td>48 GB (shared)</td>
+<td>Time-sliced, no memory isolation</td>
+</tr>
+<tr>
+<td>2 GPU-equivalents</td>
+<td><code>--gres=shard:8</code></td>
+<td>2x 48 GB (shared)</td>
+<td>Time-sliced, no memory isolation</td>
+</tr>
+<tr>
+<td>1 exclusive GPU</td>
+<td><code>--gres=gpu:rtx_a6000:1</code></td>
+<td>48 GB (dedicated)</td>
+<td>Full isolation</td>
+</tr>
+</tbody>
+</table>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p>Shard mode has <strong>no memory isolation</strong>. Jobs sharing the
+same physical GPU see the full 48 GB VRAM. A job that allocates
+excessive GPU memory can cause out-of-memory errors for other jobs on
+the same GPU.</p>
+</div>
+<p><strong>Examples:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Request 1 GPU-equivalent on adula (time-sliced, shared VRAM)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--gres</span><span class="op">=</span>shard:4 <span class="at">--container-image</span><span class="op">=</span>pip my_job.sh</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Request 1 exclusive GPU on adula (no sharing)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--gres</span><span class="op">=</span>gpu:rtx_a6000:1 <span class="at">--container-image</span><span class="op">=</span>pip my_job.sh</span></code></pre></div>
+<p><strong>Auto-RAM:</strong> System RAM is automatically assigned based
+on your GPU request, the same as MIG mode. You can override with
+<code>--mem=&lt;value&gt;</code>.</p>
+<h4 id="choosing-a-partition">Choosing a Partition</h4>
+<p>Every job lands in exactly one partition. The cluster default is
+<strong>adula</strong>, so MIG jobs must set
+<code>--partition=blas</code> explicitly — otherwise they go to adula
+(which has no MIG GRES) and pend forever:</p>
+<ul>
+<li><code>--gres=gpu:1g:*</code> or <code>--gres=gpu:2g:*</code> (MIG) →
+<strong>must add</strong> <code>--partition=blas</code></li>
+<li><code>--gres=shard:N</code> or <code>--gres=gpu:rtx_a6000:N</code> →
+default partition (adula) is fine; <code>--partition=adula</code> is
+optional</li>
+</ul>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>blas  <span class="at">--gres</span><span class="op">=</span>gpu:2g:1 <span class="at">--container-image</span><span class="op">=</span>pip my_job.sh</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>adula <span class="at">--gres</span><span class="op">=</span>shard:4  <span class="at">--container-image</span><span class="op">=</span>pip my_job.sh   <span class="co"># --partition optional</span></span></code></pre></div>
+<p>To pin a specific node within the chosen partition, add
+<code>-w</code>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--partition</span><span class="op">=</span>blas <span class="at">-w</span> blas <span class="at">--gres</span><span class="op">=</span>gpu:2g:1 <span class="at">--container-image</span><span class="op">=</span>pip my_job.sh</span></code></pre></div>
+<h3 id="submitting-a-batch-job">Submitting a Batch Job</h3>
+<ol type="1">
+<li><p><strong>Copy a template</strong> from the global templates
+directory. Several ready-to-use templates are available:</p>
+<ul>
+<li><code>pytorch_single_gpu.sh</code> — Single-GPU PyTorch
+training</li>
+<li><code>pytorch_multi_gpu.sh</code> — Multi-GPU DDP training on one
+node</li>
+<li><code>container_job.sh</code> — Generic container job template</li>
+<li><code>interactive_gpu.sh</code> — Interactive GPU session
+script</li>
+</ul>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> my_project <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> my_project</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> /opt/slurm-jobs/templates/pytorch_single_gpu.sh run_training.sh</span></code></pre></div></li>
+<li><p><strong>Edit the script</strong>
+(<code>nano run_training.sh</code>). Pay attention to the
+<code>#SBATCH</code> lines:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=blas       # Required for MIG jobs</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --gres=gpu:2g:1        # 1x 48 GB MIG slice (or gpu:1g:1 for 24 GB)</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=24:00:00        # Time limit (HH:MM:SS); max 7 days (7-00:00:00)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8      # CPU threads (for data loaders)</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --container-image=pip  # Container: pip, mamba, uv, pixi</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: --mem is auto-assigned based on GPU VRAM. Override with --mem=&lt;value&gt; if needed.</span></span></code></pre></div></li>
+<li><p><strong>Submit it</strong>:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> run_training.sh</span></code></pre></div></li>
+<li><p><strong>Monitor it</strong>:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sqme</span>                          <span class="co"># Check queue status</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/<span class="op">&lt;</span>jobid<span class="op">&gt;</span>_pytorch.out  <span class="co"># View real-time output</span></span></code></pre></div></li>
+</ol>
+<h3 id="important-slurm-flags">Important Slurm Flags</h3>
+<p>When writing your script or running an interactive job, these flags
+give you more control:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--job-name=&lt;name&gt;</code></td>
+<td>Gives your job a recognizable name in the queue.</td>
+</tr>
+<tr>
+<td><code>--output=&lt;file&gt;</code></td>
+<td>Where to save standard output. Use <code>%j</code> for the job ID
+(e.g., <code>logs/out_%j.txt</code>).</td>
+</tr>
+<tr>
+<td><code>--error=&lt;file&gt;</code></td>
+<td>Where to save error output. Use <code>%j</code> for the job ID
+(e.g., <code>logs/err_%j.txt</code>).</td>
+</tr>
+<tr>
+<td><code>--cpus-per-task=&lt;n&gt;</code></td>
+<td>Number of CPU cores for your job (crucial for PyTorch
+dataloaders).</td>
+</tr>
+<tr>
+<td><code>--ntasks=&lt;n&gt;</code></td>
+<td>Number of tasks (usually 1 for standard single-node training).</td>
+</tr>
+<tr>
+<td><code>--array=1-10</code></td>
+<td>Submit a job array (runs the same script 10 times, passing
+<code>$SLURM_ARRAY_TASK_ID</code>). Good for hyperparameter sweeps.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slurm-environment-variables">Slurm Environment Variables</h3>
+<p>Inside your running job, Slurm automatically injects several useful
+environment variables you can use in your scripts:</p>
+<ul>
+<li><code>$SLURM_JOB_ID</code>: The unique ID of your current job.</li>
+<li><code>$SLURM_SUBMIT_DIR</code>: The directory from which you ran
+<code>sbatch</code>.</li>
+<li><code>$SLURM_JOB_NODELIST</code>: The node your job is running
+on.</li>
+<li><code>$CUDA_VISIBLE_DEVICES</code>: Slurm sets this automatically to
+restrict your job to the requested GPUs. <strong>Do not override this
+variable globally</strong> — but you can narrow it per-process to target
+individual MIG slices (see &quot;Running Multiple Scripts on Separate MIG
+Slices&quot; below).</li>
+</ul>
+<h3 id="container-jobs">Container Jobs</h3>
+<p>The cluster uses <strong>Pyxis and Enroot</strong> to natively run
+Docker and OCI containers without requiring root privileges.</p>
+<p><strong>GPU jobs require a container.</strong> Four pre-built
+containers are available:</p>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Flag</th>
+<th>Package Manager</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pip</strong></td>
+<td><code>--container-image=pip</code></td>
+<td>pip + venv</td>
+<td>Standard Python workflows</td>
+</tr>
+<tr>
+<td><strong>mamba</strong></td>
+<td><code>--container-image=mamba</code></td>
+<td>micromamba/miniforge</td>
+<td>Conda-compatible</td>
+</tr>
+<tr>
+<td><strong>uv</strong></td>
+<td><code>--container-image=uv</code></td>
+<td>astral uv</td>
+<td>Ultra-fast pip replacement</td>
+</tr>
+<tr>
+<td><strong>pixi</strong></td>
+<td><code>--container-image=pixi</code></td>
+<td>prefix.dev pixi</td>
+<td>Reproducible environments</td>
+</tr>
+</tbody>
+</table>
+<p>Your home directory is mounted inside the container and the working
+directory is set to your home folder. <code>/opt/slurm</code> is also
+available so Slurm commands work from inside containers. If
+<code>/scratch</code> exists on the compute node, the wrapper mounts it
+automatically as <code>/scratch</code>.</p>
+<p><strong>Examples:</strong></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--partition</span><span class="op">=</span>blas <span class="at">--container-image</span><span class="op">=</span>pip <span class="at">--gres</span><span class="op">=</span>gpu:2g:1 python my_script.py</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--partition</span><span class="op">=</span>blas <span class="at">--container-image</span><span class="op">=</span>uv <span class="at">--gres</span><span class="op">=</span>gpu:2g:1 uv run python my_script.py</span></code></pre></div>
+<p><strong>Batch scripts:</strong> Use <code>--container-image</code>
+with a shortname, just like <code>srun</code>:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --container-image=pip</span></span></code></pre></div>
+<p><strong>Docker/NGC images</strong> still work via full image
+paths:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--partition</span><span class="op">=</span>blas <span class="at">--gres</span><span class="op">=</span>gpu:2g:1 <span class="dt">\</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">--container-image</span><span class="op">=</span>nvcr.io/nvidia/tensorflow:26.02-tf2-py3 <span class="dt">\</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>     python my_script.py</span></code></pre></div>
+<p><strong>Additional <code>--container-*</code> flags</strong> (for
+advanced use):</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--container-image=NAME</code></td>
+<td><strong>Primary flag.</strong> Specify a shortname
+(<code>pip</code>, <code>mamba</code>, <code>uv</code>,
+<code>pixi</code>) or a full Docker/NGC image path</td>
+</tr>
+<tr>
+<td><code>--container-name=NAME</code></td>
+<td>Internal: reference a resolved sandbox by name (e.g.,
+<code>massif-pip</code>). Not needed for normal use — the wrapper
+resolves shortnames automatically</td>
+</tr>
+<tr>
+<td><code>--container-mounts=SRC:DST[,...]</code></td>
+<td>Mount additional host paths into the container. Home is already
+mounted automatically. If you specify this flag, include every extra
+path you need, such as <code>/data:/data</code>,
+<code>/share:/share</code>, or <code>/scratch:/scratch</code></td>
+</tr>
+<tr>
+<td><code>--container-workdir=PATH</code></td>
+<td>Override the working directory inside the container. Defaults to
+<code>$HOME</code> automatically</td>
+</tr>
+<tr>
+<td><code>--container-entrypoint</code></td>
+<td>Override the container entrypoint. Set automatically by the
+wrapper</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CPU-only jobs</strong> (no <code>--gres=gpu</code>) run
+directly on the host without any container.</p>
+<h4 id="connecting-to-services-inside-containers">Connecting to Services
+Inside Containers</h4>
+<p>For Jupyter, TensorBoard, MLflow, FastAPI, or any other web service
+running inside a container job, use SSH port forwarding through the
+compute node where the job is running.</p>
+<ol type="1">
+<li><p>Start an interactive container job and launch the service on a
+fixed port:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> 2g 04:00:00 mamba</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Inside the Slurm job/container:</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$SLURMD_NODENAME</span><span class="st">&quot;</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> lab <span class="at">--no-browser</span> <span class="at">--ip</span><span class="op">=</span>127.0.0.1 <span class="at">--port</span><span class="op">=</span>8888</span></code></pre></div></li>
+<li><p>In a second terminal on your local machine, forward a local port
+to that compute node through the login node. Replace <code>blas</code>
+with the hostname printed by the job (<code>blas</code> or
+<code>adula</code>):</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-J</span> your_username@piz.usilu.net <span class="at">-N</span> <span class="at">-L</span> 8888:127.0.0.1:8888 your_username@blas</span></code></pre></div></li>
+<li><p>Open the forwarded service locally:</p>
+<pre class="text"><code>http://127.0.0.1:8888</code></pre></li>
+</ol>
+<p>Regular users cannot open an interactive shell on compute nodes
+directly. Compute-node SSH is available for TCP tunnels only when you
+have an active Slurm job on that node. If the tunnel is rejected, check
+that the Slurm job is still running on that node and that you are using
+the same username.</p>
+<p>For a batch job, print the node name and service URL in the job
+output:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;Node: </span><span class="va">$SLURMD_NODENAME</span><span class="st">&quot;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">tensorboard</span> <span class="at">--host</span> 127.0.0.1 <span class="at">--port</span> 6006 <span class="at">--logdir</span> runs</span></code></pre></div>
+<p>Then forward to that node from your laptop:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-J</span> your_username@piz.usilu.net <span class="at">-N</span> <span class="at">-L</span> 6006:127.0.0.1:6006 your_username@blas</span></code></pre></div>
+<h4 id="running-multiple-scripts-on-separate-mig-slices">Running
+Multiple Scripts on Separate MIG Slices</h4>
+<p>Due to an NVIDIA driver limitation, a single process can only access
+<strong>one MIG slice</strong> at a time. If you request multiple slices
+(e.g., <code>--gres=gpu:1g:2</code>), you must launch <strong>separate
+processes</strong> — one per slice. Slurm provides the allocated devices
+in <code>$CUDA_VISIBLE_DEVICES</code> as a comma-separated list.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=blas</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --gres=gpu:1g:2</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=8</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --container-image=pip  # Container: pip, mamba, uv, pixi</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co"># RAM is auto-assigned based on GPU VRAM</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Split the allocated MIG slices into an array</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="va">IFS</span><span class="op">=</span><span class="st">&#39;,&#39;</span> <span class="bu">read</span> <span class="at">-r</span> <span class="at">-a</span> <span class="va">GPU_ARRAY</span> <span class="op">&lt;&lt;&lt;</span> <span class="st">&quot;</span><span class="va">$CUDA_VISIBLE_DEVICES</span><span class="st">&quot;</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Launch each script on its own MIG slice (in the background)</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="va">CUDA_VISIBLE_DEVICES</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${GPU_ARRAY</span><span class="op">[</span><span class="dv">0</span><span class="op">]</span><span class="va">}</span><span class="st">&quot;</span> <span class="ex">python</span> script1.py <span class="kw">&amp;</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="va">CUDA_VISIBLE_DEVICES</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${GPU_ARRAY</span><span class="op">[</span><span class="dv">1</span><span class="op">]</span><span class="va">}</span><span class="st">&quot;</span> <span class="ex">python</span> script2.py <span class="kw">&amp;</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Wait for both to finish before the job exits</span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="bu">wait</span></span></code></pre></div>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>The two processes are <strong>fully isolated</strong> — they cannot
+communicate via CUDA. This pattern is ideal for running independent
+experiments in parallel (e.g., hyperparameter sweeps), not for
+distributed training (DDP).</p>
+</div>
+<h4 id="distributed-training">Distributed Training</h4>
+<p>For multi-GPU training on one node, prefer exclusive A6000 GPUs on
+adula:</p>
+<p>A typical single-node DDP batch script follows the standard Slurm
+pattern:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=ddp-adula</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=adula</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --gres=gpu:rtx_a6000:2</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --ntasks=1</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=04:00:00</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --container-image=pip</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="va">NUM_GPUS</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$CUDA_VISIBLE_DEVICES</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="st">&#39;,&#39;</span> <span class="st">&#39;\n&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="ex">torchrun</span> <span class="dt">\</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--nproc_per_node</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$NUM_GPUS</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>    train.py</span></code></pre></div>
+<p>Multi-node training is possible only when the requested partitions,
+accounts, and GRES types line up across the nodes you need. Because
+<code>blas</code> and <code>adula</code> expose different GPU types, do
+not assume a generic <code>--nodes=2 --gpus-per-node=1</code> request
+will schedule correctly. Coordinate multi-node DDP jobs with an
+administrator before relying on them for a deadline.</p>
+<h3 id="teams-notifications">Teams Notifications</h3>
+<p>The cluster is integrated with Microsoft Teams to help you track your
+workloads. You will receive an automated notification from the
+<strong>Flow bot</strong> via Teams chat whenever:</p>
+<ul>
+<li>Your Slurm job <strong>starts</strong> running.</li>
+<li>Your Slurm job <strong>finishes</strong> (showing the final state
+and exit code).</li>
+</ul>
+<p>These notifications are sent to the USI email address registered with
+your account.</p>
+<hr />
+<h3 id="priority-qos--resource-limits">Priority, QOS &amp; Resource
+Limits</h3>
+<p>Slurm decides which job runs first based on your <strong>QOS
+tier</strong>, fairshare, and job age.</p>
+<table>
+<thead>
+<tr>
+<th>QOS</th>
+<th>Priority</th>
+<th>Max Running</th>
+<th>Max GPUs/User</th>
+<th>Max Shards/User</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filler</code></td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+<td>Best-effort idle capacity (all accounts)</td>
+</tr>
+<tr>
+<td><code>normal</code></td>
+<td>10</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>All users default (all accounts)</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td>15</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>Admin-grantable (admin, team)</td>
+</tr>
+<tr>
+<td><code>boost</code></td>
+<td>15</td>
+<td>No limit</td>
+<td>No limit</td>
+<td>No limit</td>
+<td>Admin-grantable (admin, team); bypasses ratio checks</td>
+</tr>
+<tr>
+<td><code>unlimited</code></td>
+<td>20</td>
+<td>No limit</td>
+<td>No limit</td>
+<td>No limit</td>
+<td>Admins only; bypasses ratio checks</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Max submitted jobs</strong>: 20 (across all QOS tiers
+combined).</li>
+<li><strong>Max wall time</strong>: 7 days
+(<code>--time=7-00:00:00</code>).</li>
+<li><strong>Fairshare</strong>: Heavy recent usage lowers your priority
+over a 30-day decay window, then it resets.</li>
+<li><strong>Job Age</strong>: The longer a job waits in the queue, the
+higher its priority becomes.</li>
+<li><strong>Preemption</strong>: If QOS preemption is enabled by the
+admins, jobs submitted under the <code>filler</code> QOS can be
+preempted (killed) by jobs in <code>normal</code>,
+<code>priority</code>, <code>boost</code>, or <code>unlimited</code>
+QOS.</li>
+<li><strong>Deadline boost</strong>: For urgent deadlines, ask your
+administrator to temporarily grant you <code>priority</code> or
+<code>boost</code> QOS.</li>
+</ul>
+<p><strong>Account types and available QOS:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Typical Users</th>
+<th>Available QOS</th>
+<th>Partitions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admin</code></td>
+<td>Server administrators</td>
+<td>normal, filler, priority, boost, unlimited</td>
+<td>blas, adula</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>Lab members (postdocs, PhD students)</td>
+<td>normal, filler</td>
+<td>blas, adula</td>
+</tr>
+<tr>
+<td><code>visitor</code></td>
+<td>Visiting scholars</td>
+<td>normal, filler</td>
+<td>blas, adula</td>
+</tr>
+<tr>
+<td><code>student</code></td>
+<td>MSc/BSc students and interns</td>
+<td>normal, filler</td>
+<td>adula only (shards)</td>
+</tr>
+</tbody>
+</table>
+<div class="note">
+<div class="title">
+<p>Note</p>
+</div>
+<p>The <code>student</code> account is restricted to the
+<strong>adula</strong> partition. Students must use shard
+(<code>--gres=shard:N</code>) requests, not MIG slices or exclusive
+A6000s.</p>
+</div>
+<h4 id="resource-limits-dynamic-validation">Resource Limits (Dynamic
+Validation)</h4>
+<p>Job resources are validated at submission by a Lua plugin. The plugin
+enforces two categories of rules:</p>
+<p><strong>1. Access control (always enforced, for all QOS
+tiers):</strong></p>
+<p>Each account has a whitelist of nodes and GRES types it is permitted
+to use, defined in <code>/opt/slurm/etc/account_access.json</code>. Jobs
+requesting a node or GRES type not in the account&#39;s whitelist are
+rejected immediately, regardless of QOS tier (including
+<code>boost</code> and <code>unlimited</code>). For example,
+<code>student</code> accounts are restricted to adula and shard/A6000
+GRES types.</p>
+<p><strong>2. Resource ratio checks (bypassed for <code>boost</code> and
+<code>unlimited</code> QOS):</strong></p>
+<p>If your request exceeds the allowed ratio, the job is
+<strong>rejected immediately</strong> with an explanatory message:</p>
+<pre><code>Rejected: Your RAM request (40960 MB / 40.0 GB) exceeds the limit of 28672 MB (28.0 GB)
+for 1 GPU(s). This is calculated as VRAM × 1.2. Request more GPUs or reduce RAM.</code></pre>
+<p>Rules for GPU jobs:</p>
+<ul>
+<li><strong>RAM</strong> ≤ sum of VRAM across all requested GPU slices ×
+1.2</li>
+<li><strong>CPUs</strong> ≤ the per-GPU CPU budget computed for the
+target partition</li>
+</ul>
+<p>Rules for CPU-only jobs (no <code>--gres</code>):</p>
+<ul>
+<li><strong>CPUs</strong> ≤ 25% of the server&#39;s total schedulable
+CPUs</li>
+<li><strong>RAM</strong> ≤ CPUs × 1 GB</li>
+</ul>
+<p>Users with <code>boost</code> or <code>unlimited</code> QOS are
+exempt from ratio checks, but <strong>access control is always
+enforced</strong>.</p>
+<h3 id="workflow-managers-snakemake--nextflow">Workflow Managers
+(Snakemake / Nextflow)</h3>
+<p>The server supports workflow orchestration tools like
+<strong>Snakemake</strong> or <strong>Nextflow</strong>. These tools
+typically run a &quot;leader&quot; process that submits individual steps as
+separate Slurm jobs.</p>
+<h4 id="how-to-run-snakemake">How to run Snakemake:</h4>
+<ol type="1">
+<li><p><strong>Install Snakemake</strong> in a virtual environment.
+Because the login node&#39;s process reaper blocks heavy installs, do this
+inside an interactive session:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Start an interactive session</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">igpu</span> 1g 1:00:00</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Install Snakemake in a virtual environment</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv ~/.snakemake_env</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.snakemake_env/bin/activate</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install snakemake</span></code></pre></div></li>
+<li><p><strong>Run Snakemake as a CPU-only job</strong>: Since CPU-only
+jobs run directly on the host, Snakemake will have access to the Slurm
+binaries (<code>sbatch</code>, <code>srun</code>) required to submit
+sub-jobs.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--cpus-per-task</span><span class="op">=</span>2 <span class="at">--mem</span><span class="op">=</span>8G <span class="at">--time</span><span class="op">=</span>24:00:00 snakemake <span class="at">--profile</span> slurm ...</span></code></pre></div></li>
+<li><p><strong>Configure your workflow</strong>:</p>
+<ul>
+<li>The <strong>Snakemake leader</strong> runs on the host (CPU-only
+job).</li>
+<li>The <strong>GPU-accelerated rules</strong> in your Snakefile should
+specify the correct partition/GRES pair and
+<code>--container-image=pip</code> (or another variant). For example,
+MIG rules need <code>--partition=blas --gres=gpu:1g:1</code>; shard
+rules can use <code>--partition=adula --gres=shard:4</code>.</li>
+</ul></li>
+</ol>
+<div class="tip">
+<div class="title">
+<p>Tip</p>
+</div>
+<p>Do NOT run Snakemake directly on the login node (it will be killed if
+it exceeds 8GB RAM or 200% CPU). Always submit it as a small CPU-only
+Slurm job.</p>
+</div>
+<hr />
+<h2 id="4-storage--etiquette">4. Storage &amp; Etiquette</h2>
+<h3 id="storage-layout">Storage Layout</h3>
+<p>All storage is served via NFS and is shared across the login node
+(<code>piz</code>) and compute nodes (<code>blas</code>,
+<code>adula</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Mount Point</th>
+<th>Type</th>
+<th>Quota</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home (<code>~</code>)</strong></td>
+<td>NFS read-write</td>
+<td>500 GB</td>
+<td>Personal workspace for code, configs, and outputs.</td>
+</tr>
+<tr>
+<td><strong>Share (<code>/share</code>)</strong></td>
+<td>NFS read-write</td>
+<td>100 GB</td>
+<td>Shared collaboration area for group assets and files.</td>
+</tr>
+<tr>
+<td><strong>Data (<code>/data</code>)</strong></td>
+<td>NFS read-only</td>
+<td>--</td>
+<td>Curated datasets provided by admins.</td>
+</tr>
+</tbody>
+</table>
+<p>Container jobs always have your home directory. If a containerized
+job needs <code>/data</code> or <code>/share</code>, mount those paths
+explicitly:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--partition</span><span class="op">=</span>adula <span class="at">--gres</span><span class="op">=</span>shard:4 <span class="at">--container-image</span><span class="op">=</span>pip <span class="dt">\</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">--container-mounts</span><span class="op">=</span>/data:/data,/share:/share <span class="dt">\</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>     python train.py</span></code></pre></div>
+<p>If you also need local scratch and <code>/scratch</code> exists on
+the node, include <code>/scratch:/scratch</code> in the same
+<code>--container-mounts</code> list.</p>
+<h3 id="synology-file-station">Synology File Station</h3>
+<p>As an alternative to <code>scp</code> or <code>sftp</code>, you can
+upload and download files through the Synology Web UI:</p>
+<ol type="1">
+<li>Connect to the USI VPN.</li>
+<li>Open <strong>https://salvatore:5001</strong> in your browser.</li>
+<li>Log in with <strong><a href="mailto:username@usi.ch">username@usi.ch</a></strong> and your
+Active Directory password.</li>
+<li>Navigate to <strong>cluster_home</strong> to access your home
+directory.</li>
+</ol>
+<p>This can be convenient for large file transfers or when you prefer a
+graphical interface over command-line tools.</p>
+<h3 id="best-practices">Best Practices</h3>
+<ul>
+<li><strong>Only request what you need</strong>: Don&#39;t request 4 MIG
+slices if your code only uses 1. It blocks others from working.</li>
+<li><strong>Set realistic time limits</strong>: Slurm prioritizes
+shorter jobs. If you set <code>--time=7-00:00:00</code> (7 days) for a
+1-hour job, you will wait longer in the queue.</li>
+<li><strong>Use Checkpoints</strong>: Always save model checkpoints
+periodically. The server may need to restart for maintenance, and you
+don&#39;t want to lose 20 hours of work.</li>
+<li><strong>Respect quotas</strong>: Your home directory has a 500 GB
+quota. Clean up old environments, checkpoints, and logs regularly.</li>
+</ul>
+<hr />
+<h2 id="5-monitoring--dashboards">5. Monitoring &amp; Dashboards</h2>
+<p>The cluster provides web-based monitoring dashboards accessible from
+your browser (while on VPN or campus network).</p>
+<p><strong>Monitoring dashboards:</strong>
+<code>http://piz.usilu.net/monitoring/</code> <strong>Admin
+portal:</strong> <code>http://piz.usilu.net/admin/</code></p>
+<p><strong>Login:</strong> Use your SSH credentials (via SSO). You will
+be automatically redirected to your personalized monitoring
+dashboard.</p>
+<p>Dashboards include:</p>
+<ul>
+<li><strong>GPU Utilization</strong>: See if your code is actually
+saturating the GPUs.</li>
+<li><strong>VRAM Usage</strong>: Monitor GPU memory (VRAM) consumption
+for your jobs.</li>
+<li><strong>Resource Usage</strong>: View CPU and RAM usage over
+time.</li>
+<li><strong>Job History</strong>: Check how long previous jobs took and
+why they failed.</li>
+</ul>
+<p>The <strong>Live Job Performance</strong> section displays metrics
+for all of your currently running jobs simultaneously. Each job appears
+as a separate line in the plots, labeled with its Job ID.</p>
+<hr />
+<h2 id="6-troubleshooting">6. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Error / Symptom</th>
+<th>Likely Cause &amp; Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Permission denied</code> when running
+<code>nvidia-smi</code></td>
+<td>You are not in a Slurm job. Use <code>igpu</code> or
+<code>srun</code>.</td>
+</tr>
+<tr>
+<td>Job stuck in <code>PENDING</code> (Reason:
+<code>Resources</code>)</td>
+<td>The cluster is full. Check <code>sgpu</code> to see when jobs might
+end.</td>
+</tr>
+<tr>
+<td>Job stuck in <code>PENDING</code> (Reason:
+<code>QOSMaxGRES</code>)</td>
+<td>You have reached your per-user GPU or shard limit for your active
+QOS (<code>normal</code>/<code>priority</code>: 2 GPUs or 4 shards;
+<code>filler</code>: 4 GPUs or 8 shards). Wait for other jobs to finish,
+use a different QOS with capacity, or ask an admin for
+<code>boost</code> QOS.</td>
+</tr>
+<tr>
+<td>Job rejected at submission
+(<code>Rejected: Your RAM request...</code>)</td>
+<td>RAM exceeds VRAM x 1.2 for your GPU slice. Reduce <code>--mem</code>
+or request more/larger GPU slices.</td>
+</tr>
+<tr>
+<td>Job rejected at submission
+(<code>Rejected: Your CPU request...</code>)</td>
+<td>CPUs exceed the GPU/partition ratio enforced by the submit plugin.
+Reduce <code>--cpus-per-task</code> or request more GPU units.</td>
+</tr>
+<tr>
+<td>Job rejected at submission
+(<code>Rejected: CPU-only jobs...</code>)</td>
+<td>CPU-only jobs are limited to 25% of schedulable CPUs or 1 GB/CPU
+RAM. Request a GPU for heavier workloads.</td>
+</tr>
+<tr>
+<td>Job failed with <code>OOM</code> or <code>Out of Memory</code></td>
+<td>Your model/batch size is too large for the requested
+<code>--mem</code>. Increase <code>--mem</code> (within the allowed
+ratio) or use a larger MIG slice.</td>
+</tr>
+<tr>
+<td>Job failed with <code>TIMEOUT</code></td>
+<td>Your job exceeded the <code>--time</code> limit. Increase it in your
+script (max 7 days).</td>
+</tr>
+<tr>
+<td>SSH process was killed unexpectedly</td>
+<td>The process reaper killed a heavy process on the login node
+(exceeded 8 GB RAM or CPU limit). Use Slurm for heavy tasks — see the
+Process Reaper section above.</td>
+</tr>
+<tr>
+<td>VS Code Remote crashed or disconnected</td>
+<td>The official &quot;Remote - SSH&quot; extension is blocked. Use the
+<strong>SSH FS</strong> extension instead (see Section 1).</td>
+</tr>
+<tr>
+<td>Cannot connect to <code>piz</code></td>
+<td>Ensure you are on the USI VPN and connecting to
+<code>piz.usilu.net</code> on port 22. Check that your SSH key is
+configured correctly.</td>
+</tr>
+</tbody>
+</table>
+<p>For further help, reach out to your server administrator or your
+research group&#39;s Teams channel.</p>
+<hr />
+<h2 id="7-useful-resources--external-links">7. Useful Resources &amp;
+External Links</h2>
+<ul>
+<li><strong><a href="https://catalog.ngc.nvidia.com/">NVIDIA NGC
+Catalog</a></strong>: Explore optimized Docker containers for AI and
+deep learning (PyTorch, TensorFlow, Triton, etc.).</li>
+<li><strong><a href="https://slurm.schedmd.com/quickstart.html">Slurm
+Quick Start User Guide</a></strong>: Official SchedMD overview.</li>
+<li><strong><a href="https://slurm.schedmd.com/sbatch.html">Slurm sbatch
+Documentation</a></strong>: Detailed manual for all <code>#SBATCH</code>
+flags.</li>
+<li><strong><a href="https://slurm.schedmd.com/srun.html">Slurm srun
+Documentation</a></strong>: Detailed manual for interactive jobs.</li>
+<li><strong><a href="https://slurm.schedmd.com/pdfs/summary.pdf">Slurm
+Command Cheat Sheet (PDF)</a></strong>: Handy reference for common
+commands.</li>
+</ul>
+</div>
+</body>
+</html>

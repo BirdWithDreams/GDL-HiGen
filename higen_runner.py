@@ -57,7 +57,7 @@ class HiGeN_Runner(object):
         self.vis_num_row = config.test.vis_num_row
         self.is_single_plot = config.test.is_single_plot
         self.num_gpus = len(self.gpus)
-        self.is_shuffle = False
+        self.is_shuffle = config.dataset.get('shuffle_before_split', False)
         self.verbose = config.get('verbose', 1)
 
         self.train_ratio = config.dataset.train_ratio
@@ -79,6 +79,7 @@ class HiGeN_Runner(object):
                 level_startFromRoot=config.dataset.level_startFromRoot,
                 load_afew=config.dataset.get('load_afew', np.inf),
                 coarsening_alg=config.dataset.get('coarsening_alg', 'Louvain'),
+                louvain_seed=config.dataset.get('louvain_seed', config.seed),
             )
 
             _graphs = []
@@ -99,9 +100,17 @@ class HiGeN_Runner(object):
                 self.npr = np.random.RandomState(self.seed)
                 self.npr.shuffle(_graphs)
 
-            self.graphs_train = _graphs[:self.num_train]
-            self.graphs_dev = _graphs[:self.num_dev]
-            self.graphs_test = _graphs[self.num_train:]
+            train_pool_size = self.num_train
+            if self.dataset_conf.get('holdout_validation', False):
+                if self.num_dev >= train_pool_size:
+                    raise ValueError('Validation size must be smaller than the training pool')
+                self.graphs_dev = _graphs[:self.num_dev]
+                self.graphs_train = _graphs[self.num_dev:train_pool_size]
+                self.num_train = len(self.graphs_train)
+            else:
+                self.graphs_train = _graphs[:self.num_train]
+                self.graphs_dev = _graphs[:self.num_dev]
+            self.graphs_test = _graphs[train_pool_size:]
 
             self.file_names_train, _ = save_load_graphs(self.graphs_train, 'train', config=config)
             self.file_names_dev, _ = save_load_graphs(self.graphs_dev, 'dev', config=config)
@@ -144,7 +153,7 @@ class HiGeN_Runner(object):
         self.config.model.stat_HG_pmf = self.stat_HG_pmf
 
 
-    def train(self):
+    def train(self, tracking=None):
         # to free up unused RAM
         del (self.graphs_train)
         del (self.graphs_dev)
@@ -210,6 +219,7 @@ class HiGeN_Runner(object):
         iter_count = 0
         results = defaultdict(list)
         for epoch in range(resume_epoch, self.train_conf.max_epoch):
+            epoch_start = time.monotonic()
             model.train()
             train_iterator = train_loader.__iter__()
 
@@ -226,8 +236,14 @@ class HiGeN_Runner(object):
                 time0_ = time.time()
                 with amp:
                     train_loss = model(data_batch)
+                if not torch.isfinite(train_loss):
+                    raise RuntimeError(f'Non-finite training loss at epoch {epoch + 1}, iteration {iter_count}')
                 if self.use_amp:
                     scaler.scale(train_loss).backward()
+                    scaler.unscale_(optimizer)
+                    for name, parameter in model.named_parameters():
+                        if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                            raise RuntimeError(f'Non-finite gradient for {name} at epoch {epoch + 1}, iteration {iter_count}')
                     scaler.step(optimizer)
                     scaler.update()
                     if scaler.get_scale() < 128.:
@@ -236,6 +252,9 @@ class HiGeN_Runner(object):
                         logger.info(f"grad-scale: {scaler.get_scale()}")
                 else:
                     train_loss.backward()
+                    for name, parameter in model.named_parameters():
+                        if parameter.grad is not None and not torch.isfinite(parameter.grad).all():
+                            raise RuntimeError(f'Non-finite gradient for {name} at epoch {epoch + 1}, iteration {iter_count}')
                     optimizer.step()
                 train_loss_ = train_loss.data.cpu().numpy()
 
@@ -265,6 +284,13 @@ class HiGeN_Runner(object):
                 results['train_loss'][-1 * min(len(train_loader) , len(results['train_loss'])) : ]
             ).mean()
             logger.info("{} NLL Loss @ epoch {:04d}= {:05f}".format('*'*20, epoch+1, train_loss_avg_))
+            if tracking is not None:
+                tracking.log({
+                    'epoch': epoch + 1,
+                    'train/nll': float(train_loss_avg_),
+                    'train/next_learning_rate': optimizer.param_groups[0]['lr'],
+                    'train/epoch_seconds': time.monotonic() - epoch_start,
+                })
 
         with open(os.path.join(self.config.save_dir, 'train_stats.p'), 'wb') as f_train_stat:
             pickle.dump(results, f_train_stat)
@@ -372,11 +398,13 @@ class HiGeN_Runner(object):
         self.stat_HG_pmf.compute_stat_of_degree(self.graphs_train)
 
         save_folder = os.path.join(self.config.dataset.data_path, f"DEV_TEST/{self.config.dataset.name}")
+        os.makedirs(save_folder, exist_ok=True)
         save_name = os.path.join(save_folder, 'train_graphs.png')
 
-        HG_tr_nx = [HG_[0].to_networkx(level=visualize_level, add_node_parts=False, add_child_cluster=True) for HG_ in self.graphs_dev]
-        draw_HG_list_separate(HG_tr_nx[: min(self.num_vis, len(self.graphs_train))],
-                              fname=save_name[:-4], is_single=True, layout='spring')
+        if self.is_vis:
+            HG_tr_nx = [HG_[0].to_networkx(level=visualize_level, add_node_parts=False, add_child_cluster=True) for HG_ in self.graphs_dev]
+            draw_HG_list_separate(HG_tr_nx[: min(self.num_vis, len(self.graphs_train))],
+                                  fname=save_name[:-4], is_single=True, layout='spring')
 
         HG_dev_nx = [HG_[0].to_networkx(level=visualize_level, add_node_parts=True, add_child_cluster=True) for HG_ in self.graphs_dev]
         HG_test_nx = [HG_[0].to_networkx(level=visualize_level, add_node_parts=True, add_child_cluster=True) for HG_ in self.graphs_test]

@@ -70,7 +70,7 @@ def get_multilevel_graph_dataset(
     Returns:
         List[List[HG]]: A list of (list of (hierarchical graphs) for all orders).
     """
-    kwargs.update({'graph_name': graph_type})
+    kwargs.update({'graph_name': graph_type, 'data_path': data_dir})
 
     if not isinstance(node_orders, list):
         node_orders = [node_orders]
@@ -82,7 +82,7 @@ def get_multilevel_graph_dataset(
         graphs_dataset = load_simple_example_graph()
 
     elif graph_type in ['enzyme', 'enzyme_1level']:
-        input_path = 'data/ENZYMES.pkl'
+        input_path = os.path.join(data_dir, 'ENZYMES.pkl')
         with open(input_path, 'rb') as f:
             graphs = pickle.load(f)
 
@@ -120,7 +120,7 @@ def get_multilevel_graph_dataset(
     # SBM 2 level
     elif graph_type.lower() in ['sbm']:
         if is_overwrite_precompute:
-            input_path = 'data/sbm_200.pt'
+            input_path = os.path.join(data_dir, 'sbm_200.pt')
             if os.path.isfile(input_path):
                 adjs_ls, eigvals_, eigvecs_, n_nodes_, max_eigval_, min_eigval_, same_sample_, n_max_ = torch.load(
                     input_path)

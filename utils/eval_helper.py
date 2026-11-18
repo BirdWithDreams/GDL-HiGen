@@ -8,6 +8,7 @@ import copy
 import numpy as np
 import networkx as nx
 import subprocess as sp
+import tempfile
 import concurrent.futures
 from random import shuffle
 from datetime import datetime
@@ -240,32 +241,43 @@ def edge_list_reindexed(G):
   return edges
 
 
+def simple_graph(graph):
+  """Structural metrics describe undirected simple graphs; leave input untouched."""
+  if graph.is_directed():
+    raise ValueError('ORCA structural metrics require an undirected graph')
+  result = nx.Graph(graph)
+  result.remove_edges_from(nx.selfloop_edges(result))
+  return result
+
+
 def orca(graph):
-  tmp_fname = 'utils/orca/tmp.txt'
-  f = open(tmp_fname, 'w')
-  f.write(
-      str(graph.number_of_nodes()) + ' ' + str(graph.number_of_edges()) + '\n')
-  for (u, v) in edge_list_reindexed(graph):
-    f.write(str(u) + ' ' + str(v) + '\n')
-  f.close()
-
-  output = sp.check_output(
-      ['./utils/orca/orca', 'node', '4', 'utils/orca/tmp.txt', 'std'])
-  output = output.decode('utf8').strip()
-  idx = output.find(COUNT_START_STR) + len(COUNT_START_STR) + 2
-  output = output[idx:]
-  node_orbit_counts = np.array([
-      list(map(int,
-               node_cnts.strip().split(' ')))
-      for node_cnts in output.strip('\n').split('\n')
-  ])
-
+  graph = simple_graph(graph)
+  n = graph.number_of_nodes()
+  if graph.number_of_edges() == 0:
+    return np.zeros((n, 15), dtype=np.int64)
+  executable = os.environ.get('HIGEN_ORCA', os.path.join(os.path.dirname(__file__), 'orca', 'orca.exe' if os.name == 'nt' else 'orca'))
+  if not os.path.isfile(executable):
+    raise FileNotFoundError(f'ORCA executable not found: {executable}')
+  with tempfile.TemporaryDirectory(prefix='higen_orca_') as tmp_dir:
+    tmp_fname = os.path.join(tmp_dir, 'graph.txt')
+    with open(tmp_fname, 'w') as f:
+      f.write(f'{n} {graph.number_of_edges()}\n')
+      for u, v in edge_list_reindexed(graph):
+        f.write(f'{u} {v}\n')
+    result = sp.run([executable, 'node', '4', tmp_fname, 'std'], capture_output=True, text=True)
+  if result.returncode != 0 or COUNT_START_STR not in result.stdout:
+    raise RuntimeError(f'ORCA failed for n={n}, m={graph.number_of_edges()}, exit={result.returncode}: '
+                       f'{result.stderr[-1500:]} {result.stdout[-1500:]}')
+  rows = [line.split() for line in result.stdout.split(COUNT_START_STR, 1)[1].splitlines() if line.strip()]
+  if len(rows) != n or any(len(row) != 15 for row in rows):
+    raise RuntimeError(f'ORCA returned malformed counts: expected {n}x15, got {len(rows)} rows')
   try:
-    os.remove(tmp_fname)
-  except OSError:
-    pass
-
-  return node_orbit_counts
+    counts = np.asarray([[int(v) for v in row] for row in rows], dtype=np.int64)
+  except (ValueError, OverflowError) as exc:
+    raise RuntimeError('ORCA returned invalid integer orbit counts') from exc
+  if (counts < 0).any():
+    raise RuntimeError('ORCA returned negative orbit counts')
+  return counts
 
 
 def motif_stats(graph_ref_list,
@@ -321,6 +333,8 @@ def motif_stats(graph_ref_list,
 
 
 def orbit_stats_all(graph_ref_list, graph_pred_list, kernel="gaussian_tv"):
+  graph_ref_list = [G.copy() for G in graph_ref_list if G is not None]
+  graph_pred_list = [G.copy() for G in graph_pred_list if G is not None]
   for G_ in graph_ref_list:
     G_.remove_edges_from(nx.selfloop_edges(G_))
   graph_ref_list = [G_ for G_ in graph_ref_list if not G_ is None]
@@ -337,18 +351,12 @@ def orbit_stats_all(graph_ref_list, graph_pred_list, kernel="gaussian_tv"):
   ]
 
   for G in graph_ref_list:
-    try:
-      orbit_counts = orca(G)
-    except:
-      continue
+    orbit_counts = orca(G)
     orbit_counts_graph = np.sum(orbit_counts, axis=0) / G.number_of_nodes()
     total_counts_ref.append(orbit_counts_graph)
 
-  for G in graph_pred_list:
-    try:
-      orbit_counts = orca(G)
-    except:
-      continue
+  for G in graph_pred_list_remove_empty:
+    orbit_counts = orca(G)
     orbit_counts_graph = np.sum(orbit_counts, axis=0) / G.number_of_nodes()
     total_counts_pred.append(orbit_counts_graph)
 

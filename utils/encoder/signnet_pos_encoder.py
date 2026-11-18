@@ -154,7 +154,7 @@ class MaskedGINDeepSigns(nn.Module):
         n_nodes = n_nodes.unsqueeze(1)
         return torch.cat([size * n_nodes.new_ones(size) for size in n_nodes])
 
-    def forward(self, x, edge_index, batch_index):
+    def forward(self, x, edge_index, batch_index, valid_mask=None):
         N = x.shape[0]  # Total number of nodes in the batch.
         K = x.shape[1]  # Max. number of eigen vectors / frequencies.
         x = x.transpose(0, 1)  # N x K x In -> K x N x In
@@ -164,6 +164,8 @@ class MaskedGINDeepSigns(nn.Module):
         batched_num_nodes = self.batched_n_nodes(batch_index)
         mask = torch.cat([torch.arange(K).unsqueeze(0) for _ in range(N)])
         mask = (mask.to(batch_index.device) < batched_num_nodes.unsqueeze(1)).bool()
+        if valid_mask is not None:
+            mask = mask & valid_mask
         # print(f"     - mask: {mask.shape} {mask}")
         # print(f"     - num_nodes: {num_nodes}")
         # print(f"     - batched_num_nodes: {batched_num_nodes.shape} {batched_num_nodes}")
@@ -204,6 +206,9 @@ class SignNetNodeEncoder(torch.nn.Module):
         if model_type not in ['MLP', 'DeepSet']:
             raise ValueError(f"Unexpected SignNet model {model_type}")
         self.model_type = model_type
+        self.exclude_zero = pecfg.eigen.get('exclude_zero', False)
+        if self.exclude_zero and model_type != 'DeepSet':
+            raise ValueError('exclude_zero currently requires SignNet DeepSet masking')
         sign_inv_layers = pecfg.layers  # Num. layers in \phi GNN part
         rho_layers = pecfg.post_layers  # Num. layers in \rho MLP/DeepSet
         if rho_layers < 1:
@@ -264,7 +269,10 @@ class SignNetNodeEncoder(torch.nn.Module):
         pos_enc[empty_mask] = 0  # (Num nodes) x (Num Eigenvectors) x 1
 
         # SignNet
-        pos_enc = self.sign_inv_net(pos_enc, batch.edge_index, batch.batch)  # (Num nodes) x (pos_enc_dim)
+        if self.exclude_zero:
+            pos_enc = self.sign_inv_net(pos_enc, batch.edge_index, batch.batch, valid_mask=~empty_mask.squeeze(-1))
+        else:
+            pos_enc = self.sign_inv_net(pos_enc, batch.edge_index, batch.batch)
 
         # Expand node features if needed
         if self.expand_x:

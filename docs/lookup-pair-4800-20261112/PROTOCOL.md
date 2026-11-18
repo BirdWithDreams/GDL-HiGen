@@ -1,0 +1,11 @@
+# Matched lookup continuation to 4,800 steps
+
+Authorized November 12, 2026. Continue both completed 1,280-step checkpoints to 4,800 total optimizer updates (3,520 additional; 75 epochs total), seed 1234, same W&B IDs original 8d7d589a and corrected b87fa696. Preserve old outputs and checkpoints in their original stage; copy verified checkpoints into this isolated stage.
+
+Paper equations 5-6, Appendix B.4, C.1 and D were reread and compared with the frozen original-pair protocol and implementation. All model/data/training/sampling settings in that protocol remain unchanged: width128, GPS8, mixtures20, Adam5e-4, batch2, no weight decay or scheduler or AMP, fixed sorted128/32/40 caches, caps[6,201], same attention mask and prefix50/bipart1 sampling. This is a controlled implementation comparison, not an exact paper reproduction. The original lookup and corrected batched parent lookup are the only treatment difference.
+
+Restore model, Adam moments and counters, Python/NumPy/TorchCPU/CUDA RNGs, dataset RNG and graph-stream position; assert exact restored payload agreement. At baseline additionally compare historical initial-model, data and RNG fingerprints. No reseeding after restoration. Every64 steps verify matched stochastic streams. Evaluation must preserve training RNG. Use a normal-QoS blas2g slice for both workers; original allocation was blas1g. Same GPU family but changed slice size may affect kernel scheduling, so do not claim bitwise identity with a hypothetical uninterrupted original allocation.
+
+No step1280 re-evaluation or duplicate scalar logging. Intermediate validation at1920,2560,3200,3840,4480; final validation and generation at4800, 32 graphs for each seed1234/2345/3456 using unchanged TV-kernel MMD definitions/references. Final checkpoint predeclared, no best-checkpoint selection. Keep compact existing nine curves and step; do not censor later large values. Step0 remains excluded as originally declared.
+
+Resume existing W&B runs with resume=must; update target_steps to4800 and completion status. Keep detailed evaluations as run files and local outputs, no new evaluation runs and no source artifact upload. Full deployment/configuration provenance remains on disk. One training seed gives conditional causal evidence, not a training-seed confidence interval.

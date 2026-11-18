@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Render this template with task-specific resources, image/runtime, mounts,
+# workdir, log paths, and workload before submission.
+set -euo pipefail
+
+if [[ -n "${SLURM_JOB_ID:-}" ]]; then
+  echo "job=${SLURM_JOB_ID} host=$(hostname) workdir=$PWD"
+else
+  echo "This script must run inside a Slurm allocation" >&2
+  exit 2
+fi
+
+cd "${WORKDIR:?set WORKDIR to the explicit project directory}"
+
+# Supply the workload command explicitly. Keep runtime/container invocation and
+# resource declarations in the rendered task script or its submission options.
+# Replace this array with the actual executable and arguments before submission.
+# Preserve argument boundaries; do not use eval or a command string.
+workload=()
+(( ${#workload[@]} > 0 )) || { echo 'Set the workload array before submitting' >&2; exit 2; }
+"${workload[@]}"

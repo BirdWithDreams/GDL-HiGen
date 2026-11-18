@@ -27,8 +27,7 @@ def get_nll_multinomial(logit, target, n_trials, reduction, mask, mode='logit'):
     elif mode == 'logitsigm':
         sigm = torch.clamp(torch.sigmoid(logit), min=torch.tensor(EPS, device=logit.device)) * mask.unsqueeze(1)
         sum_sigm = sigm.sum(dim=2, keepdim=True)
-        nll = -alpha.unsqueeze(1)
-        nll -= (target.unsqueeze(1) * (logit - torch.nn.Softplus()(logit) - torch.log(sum_sigm + EPS)) * mask.unsqueeze(1)).sum(dim=2)
+        nll = -alpha.unsqueeze(1) - (target.unsqueeze(1) * (logit - torch.nn.Softplus()(logit) - torch.log(sum_sigm + EPS)) * mask.unsqueeze(1)).sum(dim=2)
     else:
         raise NotImplementedError
 

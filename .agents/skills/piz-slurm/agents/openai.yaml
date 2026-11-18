@@ -1,0 +1,6 @@
+interface:
+  display_name: "piz Slurm"
+  short_description: "Operate project jobs on piz Slurm"
+  default_prompt: "Use $piz-slurm to preflight, submit, monitor, or retrieve a project job on piz."
+policy:
+  allow_implicit_invocation: true

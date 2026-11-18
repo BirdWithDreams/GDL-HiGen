@@ -582,6 +582,9 @@ def save_load_graphs(graphs, tag, config, to_load=False):
         f'{config.model.name}_{tag}_{config.dataset.node_order}_precompute'
     )
 
+    if to_load and not config.dataset.is_overwrite_precompute and not os.path.isdir(save_path):
+        raise FileNotFoundError(f'Missing {tag} split cache at {save_path}; prepare the dataset first')
+
     if not to_load or not os.path.isdir(save_path) or config.dataset.is_overwrite_precompute:
         file_names = []
         if not os.path.isdir(save_path):

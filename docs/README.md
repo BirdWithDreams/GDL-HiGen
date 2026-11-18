@@ -57,11 +57,11 @@ Datasets should be unzipped to directory: `data`
 
 | |  | |
 | :---: | :---: | :---: |
-|<img width="200" alt="HG_L2" src="_img/HG_L2.png">  | <img width="400" alt="Comm_gen" src="_img/Comm_gen.png">| <img width="400" alt="BP_gen" src="_img/BP_gen.png">|
+|<img width="200" alt="HG_L2" src="../_img/HG_L2.png">  | <img width="400" alt="Comm_gen" src="../_img/Comm_gen.png">| <img width="400" alt="BP_gen" src="../_img/BP_gen.png">|
 
 | |  |
 | :---: | :---: |
-|<img width="400" alt="Comm_AR" src="_img/Comm_AR.png">	| <img width="200" alt="mnbn" src="_img/mnbn.png"> |
+|<img width="400" alt="Comm_AR" src="../_img/Comm_AR.png">	| <img width="200" alt="mnbn" src="../_img/mnbn.png"> |
 
 ## Cite
 To cite this [paper](https://arxiv.org/abs/2305.19337):.

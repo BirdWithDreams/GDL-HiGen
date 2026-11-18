@@ -25,10 +25,41 @@ def get_coarsened_graphs(G: Graph, num_levels: int, **kwargs) -> List[Graph]:
     if kwargs['coarsening_alg'].lower()[0:2] == 'sc':
         # Apply spectral clustering based coarsening
         abs_graph_ls = apply_coarsening_spectral(G2, num_levels=num_levels, **kwargs)
+    elif kwargs['coarsening_alg'].lower() == 'louvain':
+        abs_graph_ls = apply_coarsening_louvain(G2, num_levels=num_levels, **kwargs)
     else:
         raise ValueError("not implemented")
 
     return abs_graph_ls
+
+
+def apply_coarsening_louvain(G: Graph, num_levels: int, **kwargs) -> List[Graph]:
+    """Collapse the final Louvain partition into a two-level weighted graph.
+
+    The released converter supports at most two levels. The paper does not
+    specify a Louvain seed or which intermediate dendrogram level to retain;
+    here we use python-louvain's final partition and expose a deterministic seed.
+    """
+    if num_levels != 2:
+        raise ValueError('Louvain preprocessing currently supports exactly two levels')
+    if G.number_of_nodes() == 0 or G.number_of_edges() == 0:
+        raise ValueError('Louvain preprocessing requires a nonempty graph with edges')
+    if nx.number_of_selfloops(G):
+        raise ValueError('Louvain preprocessing requires loop-free input graphs')
+    if any(not np.isfinite(d.get('weight', 1)) or d.get('weight', 1) <= 0 or
+           float(d.get('weight', 1)) != int(d.get('weight', 1))
+           for _, _, d in G.edges(data=True)):
+        raise ValueError('Louvain input edge weights must be positive integers')
+    raw = community.best_partition(G, weight='weight', random_state=kwargs.get('louvain_seed', 1234))
+    groups = sorted((sorted(nodes) for nodes in get_clusters(raw).values()), key=lambda nodes: nodes[0])
+    clusters = {i: nodes for i, nodes in enumerate(groups)}
+    partition = {node: i for i, nodes in clusters.items() for node in nodes}
+    nx.set_node_attributes(G, partition, 'parent_cluster')
+    nx.set_node_attributes(G, {node: None for node in G}, 'child_nodes')
+    parent = community.induced_graph(partition, G, weight='weight')
+    nx.set_node_attributes(parent, clusters, 'child_nodes')
+    nx.set_node_attributes(parent, {node: None for node in parent}, 'parent_cluster')
+    return [G, parent]
 
 
 def get_clusters(partition):

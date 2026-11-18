@@ -19,7 +19,9 @@ from utils.encoder.linear_node_encoder import LinearNodeEncoder
 from utils.encoder.equivstable_laplace_pos_encoder import EquivStableLapPENodeEncoder
 from utils.encoder.graphormer_encoder import GraphormerEncoder
 
+from utils.encoder.rrwp_encoder import batched_full_rrwp, edges_to_pairs
 from utils.layer.gps_layer import GPSLayer
+from utils.layer.grit_layer import GritTransformerLayer
 from utils.layer.ppgn_layer import Powerful
 
 
@@ -164,6 +166,138 @@ class GPSModel(torch.nn.Module):
         batch.x = self.pre_emb_layer(batch.x)
         return batch
 
+GRIT_DEFAULTS = edict(
+    # Reference ZINC/peptides settings (configs/GRIT/*-GRIT-RRWP.yaml, grit/config/gt_config.py).
+    ksteps=21, add_identity=True, rrwp_weighted=False,
+    attn_act='relu', clamp=5., edge_enhance=True, deg_scaler=True, use_bias=False,
+    O_e=True, norm_e=True, update_e=True, bn_momentum=0.1, bn_no_runner=False,
+)
+
+
+def grit_settings(config):
+    settings = edict(GRIT_DEFAULTS)
+    settings.update(config.get('grit', None) or {})
+    return settings
+
+
+class GRITModel(torch.nn.Module):
+    """Graph Inductive bias Transformer (GRIT) backbone.
+    https://arxiv.org/abs/2305.17589
+    Ma, L., Lin, C., Lim, D., Romero-Soriano, A., Dokania, P. K., Coates, M., Torr, P., & Lim, S.-N.
+    Graph Inductive Biases in Transformers without Message Passing. (ICML 2023)
+
+    Width, depth, heads, dropout and normalisation are read from ``config.gt`` so that
+    GRIT replaces the GraphGPS layers at the same size. GRIT-specific options are read
+    from ``config.grit`` (defaults in ``GRIT_DEFAULTS``).
+
+    The model writes only ``batch.x``. The full pair index used by attention is kept
+    local, so HiGen's ``edge_index``/``edge_attr`` are left untouched.
+    """
+
+    global_model_type = 'GRIT'
+
+    def __init__(self, config, pre_emb_layer, is_augmented=False):
+        super().__init__()
+        gt = config.gt
+        self.settings = grit_settings(config)
+        self.is_augmented = is_augmented
+        self.encoder = FeatureEncoder(config)
+
+        if pre_emb_layer:
+            self.pre_emb_layer = pre_emb_layer
+            self.dim_in = pre_emb_layer.embedding_dim
+        else:
+            self.dim_in = gt.dim_inner
+            self.pre_emb_layer = nn.LazyLinear(out_features=self.dim_in)
+        self.add_module("pre_emb_layer", self.pre_emb_layer)
+
+        if not gt.dim_hidden == gt.dim_inner == self.dim_in:
+            raise ValueError(
+                f"The inner and hidden dims must match: "
+                f"embed_dim={gt.dim_hidden} dim_inner={gt.dim_inner} dim_in={self.dim_in}")
+        dim = gt.dim_hidden
+        if dim % gt.n_heads:
+            raise ValueError(f'GRIT width {dim} is not divisible by {gt.n_heads} heads')
+
+        ksteps = self.settings.ksteps
+        # RRWPLinearNodeEncoder / RRWPLinearEdgeEncoder: bias-free, Xavier-uniform.
+        self.rrwp_abs_encoder = nn.Linear(ksteps, dim, bias=False)
+        self.rrwp_rel_encoder = nn.Linear(ksteps, dim, bias=False)
+        nn.init.xavier_uniform_(self.rrwp_abs_encoder.weight)
+        nn.init.xavier_uniform_(self.rrwp_rel_encoder.weight)
+        # HiGen edge inputs (edge weights) take the place of GRIT's TypeDictEdge encoder.
+        self.edge_encoder = nn.LazyLinear(dim)
+        # Candidate (augmented) edges are a separate edge type, as in HiGen's GatedGCN.
+        self.aug_edge_encoder = nn.LazyLinear(dim) if is_augmented else None
+
+        s = self.settings
+        self.layers = nn.ModuleList([
+            GritTransformerLayer(
+                in_dim=dim, out_dim=dim, num_heads=gt.n_heads,
+                dropout=gt.dropout, attn_dropout=gt.attn_dropout,
+                layer_norm=gt.layer_norm, batch_norm=gt.batch_norm, residual=True,
+                act=gt.act, norm_e=s.norm_e, O_e=s.O_e, update_e=s.update_e,
+                bn_momentum=s.bn_momentum, bn_no_runner=s.bn_no_runner,
+                attn_act=s.attn_act, clamp=s.clamp, edge_enhance=s.edge_enhance,
+                deg_scaler=s.deg_scaler, use_bias=s.use_bias)
+            for _ in range(gt.layers)])
+
+    @staticmethod
+    def _edge_inputs(batch, attr_key, weight_key):
+        attr = batch.get(attr_key, None)
+        if attr is None and batch.get(weight_key, None) is not None:
+            attr = torch.unsqueeze(batch[weight_key].float(), dim=-1)
+        return attr
+
+    def forward(self, batch):
+        x = batch.x
+        num_nodes = x.shape[0]
+        node_batch = batch.get('batch', None)
+        if node_batch is None:
+            node_batch = torch.zeros(num_nodes, dtype=torch.long, device=x.device)
+        edge_index = batch.edge_index
+        edge_attr = self._edge_inputs(batch, 'edge_attr', 'edge_weight')
+
+        rrwp = batched_full_rrwp(
+            edge_index, node_batch, num_nodes, self.settings.ksteps,
+            edge_weight=batch.get('edge_weight', None) if self.settings.rrwp_weighted else None,
+            add_identity=self.settings.add_identity,
+            attn_mask=batch.get('attn_bias', None))
+
+        x = x + self.rrwp_abs_encoder(rrwp['abs_pe'].to(x.dtype))
+        pair_attr = self.rrwp_rel_encoder(rrwp['pair_pe'].to(x.dtype))
+        if edge_attr is None:
+            edge_attr = x.new_ones(edge_index.shape[1], 1)
+        self._add_edges(pair_attr, self.edge_encoder(edge_attr.to(x.dtype)),
+                        edge_index, node_batch, rrwp)
+
+        edge_index_aug = batch.get('edge_index_aug', None)
+        if self.aug_edge_encoder is not None and edge_index_aug is not None:
+            aug_attr = self._edge_inputs(batch, 'edge_attr_aug', 'edge_weight_aug')
+            if aug_attr is None:
+                aug_attr = x.new_ones(edge_index_aug.shape[1], 1)
+            self._add_edges(pair_attr, self.aug_edge_encoder(aug_attr.to(x.dtype)),
+                            edge_index_aug, node_batch, rrwp)
+
+        for layer in self.layers:
+            x, pair_attr = layer(x, rrwp['pair_index'], pair_attr, rrwp['log_deg'].to(x.dtype))
+        batch.x = x
+        return batch
+
+    @staticmethod
+    def _add_edges(pair_attr, encoded, edge_index, node_batch, rrwp):
+        """Sum encoded edge features into their pairs, like GRIT's coalesce(op='add')."""
+        if edge_index.numel() == 0:
+            return
+        position = edges_to_pairs(edge_index, node_batch, rrwp['local'], rrwp['pair_id'])
+        kept = position >= 0
+        pair_attr.index_add_(0, position[kept], encoded[kept].to(pair_attr.dtype))
+
+    def pre_emb_forward(self, batch):
+        batch.x = self.pre_emb_layer(batch.x)
+        return batch
+
+
 @register_network('PPGNModel')
 class PPGNModel(torch.nn.Module):
     """
@@ -279,6 +413,12 @@ class GNN_Module(nn.Module):
         elif type == 'PPGN':
             gnn_ = PPGNModel(config, pre_emb_layer=pre_emb_layer, is_augmented=is_augmented)
 
+        elif type == 'GRIT':
+            gnn_ = GRITModel(config, pre_emb_layer=pre_emb_layer, is_augmented=is_augmented)
+
+        else:
+            raise ValueError(f'Unsupported GNN module type: {type}')
+
         self.GNN_model = gnn_
 
     def forward(self, batch: Batch, G_parent:Batch=None, parent_features=None, is_aug_part = False):
@@ -289,7 +429,7 @@ class GNN_Module(nn.Module):
             node_feat = self.pre_emb_layer(node_feat)
             batch.x = self.GNN_model(node_feat, edge_index, edge_feat)
 
-        elif self.type in ['GPSModel', 'PPGN']:
+        elif self.type in ['GPSModel', 'PPGN', 'GRIT']:
             # apply FeatureEncoders
             batch = self.GNN_model.encoder(batch, is_aug_part=is_aug_part)
 

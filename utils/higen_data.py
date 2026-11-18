@@ -25,6 +25,17 @@ def get_augmented_graph(adj_full_part, parent_graph, part_start, node_id_in_part
     is_connected_graph = int(hp.get('is_connected_graph', 1) )
     model_selfedge = False if no_self_edge else  hp['model_selfedge']
 
+    if (not to_train) and hp.get('fix_gen_prefix_block', False) and (
+            adj_full_part.dim() != 2 or adj_full_part.shape[0] < node_id_in_part
+            or adj_full_part.shape[1] < node_id_in_part):
+        # the already generated prefix must be a square (node_id_in_part x node_id_in_part) adjacency
+        _fixed = torch.zeros([node_id_in_part, node_id_in_part], dtype=torch.float, device=adj_full_part.device)
+        if adj_full_part.dim() == 2:
+            _r, _c = min(adj_full_part.shape[0], node_id_in_part), min(adj_full_part.shape[1], node_id_in_part)
+            if _r > 0 and _c > 0:
+                _fixed[:_r, :_c] = adj_full_part[:_r, :_c]
+        adj_full_part = _fixed
+
     if no_self_edge:
         adj_full_part -= torch.diag(torch.diag(adj_full_part)) if adj_full_part.numel() > 0 else adj_full_part
 
