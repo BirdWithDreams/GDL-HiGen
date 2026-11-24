@@ -1,0 +1,4315 @@
+{
+ "real_vs_real_test_floor_mean": {
+  "mmd_degree": 3.8584487958110265,
+  "mmd_clustering": 49.799298692307005,
+  "mmd_4orbits": 41.51674160895062,
+  "mmd_spectral": 6.284068260908916
+ },
+ "real_vs_real_test_floor_p2.5": {
+  "mmd_degree": 1.3205130053938585,
+  "mmd_clustering": 48.78843363709008,
+  "mmd_4orbits": 29.75861130547401,
+  "mmd_spectral": 4.86025132136092
+ },
+ "train_structure": {
+  "communities": 3.5078125,
+  "coarse_self": 480.0,
+  "coarse_cross": 29.078125,
+  "coarse_total": 509.078125,
+  "coarse_cross_fraction": 0.06116942901878675,
+  "linked_pair_fraction": 0.9755208333333334,
+  "cross_per_linked_pair": 6.2875,
+  "leaf_nodes": 104.5390625,
+  "leaf_within": 480.0,
+  "leaf_cross": 29.078125,
+  "leaf_cross_minus_coarse_cross": 0.0,
+  "leaf_within_minus_coarse_self": 0.0,
+  "between_density": 0.010862705362829201
+ },
+ "test_structure": {
+  "communities": 3.575,
+  "coarse_self": 452.025,
+  "coarse_cross": 29.35,
+  "coarse_total": 481.375,
+  "coarse_cross_fraction": 0.07167460547618412,
+  "linked_pair_fraction": 0.9691666666666666,
+  "cross_per_linked_pair": 7.098888888888888,
+  "leaf_nodes": 102.375,
+  "leaf_within": 452.025,
+  "leaf_cross": 29.35,
+  "leaf_cross_minus_coarse_cross": 0.0,
+  "leaf_within_minus_coarse_self": 0.0,
+  "between_density": 0.012588786741768268
+ },
+ "runs": {
+  "R1-original-lookup": {
+   "checkpoints": 21,
+   "candidates_many": 420,
+   "released_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 72000,
+     "test": 2.241296384513314
+    },
+    "mmd_clustering": {
+     "step": 67200,
+     "test": 49.38673450654398
+    },
+    "mmd_4orbits": {
+     "step": 81600,
+     "test": 65.51279822396532
+    },
+    "mmd_spectral": {
+     "step": 76800,
+     "test": 8.23836928963817
+    }
+   },
+   "released_appended_test_minimum": {
+    "mmd_degree": {
+     "step": 72000,
+     "test": 2.241296384513314
+    },
+    "mmd_clustering": {
+     "step": 67200,
+     "test": 49.38673450654398
+    },
+    "mmd_4orbits": {
+     "step": 48000,
+     "test": 42.44704567421838
+    },
+    "mmd_spectral": {
+     "step": 1280,
+     "test": 7.926932986258128
+    }
+   },
+   "many_candidates_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 72000,
+     "test": 5.328664645929404
+    },
+    "mmd_clustering": {
+     "step": 67200,
+     "test": 50.281685455210294
+    },
+    "mmd_4orbits": {
+     "step": 96000,
+     "test": 48.19611768581786
+    },
+    "mmd_spectral": {
+     "step": 96000,
+     "test": 6.746370080251474
+    }
+   },
+   "many_candidates_test_minimum": {
+    "mmd_degree": 1.6742464912729016,
+    "mmd_clustering": 49.238646854572444,
+    "mmd_4orbits": 38.43529694509948,
+    "mmd_spectral": 5.615179512139745
+   },
+   "single_checkpoint_ranksum_on_disjoint_validation": {
+    "step": 86400,
+    "test_independent_set": {
+     "mmd_degree": 4.8582701830528485,
+     "mmd_clustering": 50.77210450494693,
+     "mmd_4orbits": 57.127277034718645,
+     "mmd_spectral": 6.389584692034989
+    }
+   },
+   "final_checkpoint": {
+    "step": 96000,
+    "test_independent_set": {
+     "mmd_degree": 3.478167063151405,
+     "mmd_clustering": 51.720228508972916,
+     "mmd_4orbits": 40.884688762417284,
+     "mmd_spectral": 5.993291252917254
+    }
+   },
+   "final_structure": {
+    "communities": 3.6666666666666665,
+    "coarse_self": 494.1770833333333,
+    "coarse_cross": 26.09375,
+    "coarse_total": 520.2708333333334,
+    "coarse_cross_fraction": 0.05025031462680039,
+    "linked_pair_fraction": 0.9461805555555555,
+    "cross_per_linked_pair": 5.042708333333334,
+    "leaf_nodes": 110.86458333333333,
+    "leaf_within": 504.34375,
+    "leaf_cross": 26.09375,
+    "leaf_cross_minus_coarse_cross": 0.0,
+    "leaf_within_minus_coarse_self": 10.166666666666666,
+    "between_density": 0.007018266454063094
+   },
+   "selected_structure": {
+    "communities": 3.6875,
+    "coarse_self": 495.28125,
+    "coarse_cross": 24.989583333333332,
+    "coarse_total": 520.2708333333334,
+    "coarse_cross_fraction": 0.05253026979477866,
+    "linked_pair_fraction": 0.9229166666666666,
+    "cross_per_linked_pair": 5.182953042328042,
+    "leaf_nodes": 110.55208333333333,
+    "leaf_within": 505.7395833333333,
+    "leaf_cross": 24.96875,
+    "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+    "leaf_within_minus_coarse_self": 10.458333333333334,
+    "between_density": 0.009155280254192157
+   },
+   "per_step": {
+    "1280": {
+     "A_overlap": {
+      "mmd_degree": 14.84092261152159,
+      "mmd_clustering": 56.21833651318401,
+      "mmd_4orbits": 123.69392338440574,
+      "mmd_spectral": 8.641208953601431
+     },
+     "A_dev": {
+      "mmd_degree": 15.298422672316958,
+      "mmd_clustering": 63.87794641811999,
+      "mmd_4orbits": 128.23940057072113,
+      "mmd_spectral": 9.950625543308389
+     },
+     "A_test": {
+      "mmd_degree": 14.096534400768634,
+      "mmd_clustering": 56.59812632829902,
+      "mmd_4orbits": 130.6797666010172,
+      "mmd_spectral": 7.926932986258128
+     },
+     "B_test": {
+      "mmd_degree": 16.28903547764482,
+      "mmd_clustering": 56.82319706438462,
+      "mmd_4orbits": 118.70560809788138,
+      "mmd_spectral": 6.721275649415714
+     },
+     "structure": {
+      "communities": 4.03125,
+      "coarse_self": 489.5625,
+      "coarse_cross": 30.708333333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.06499061057196844,
+      "linked_pair_fraction": 0.9375,
+      "cross_per_linked_pair": 5.813370310245311,
+      "leaf_nodes": 106.92708333333333,
+      "leaf_within": 505.15625,
+      "leaf_cross": 30.708333333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 15.59375,
+      "between_density": 0.009225071357071563
+     }
+    },
+    "4800": {
+     "A_overlap": {
+      "mmd_degree": 33.689609372811844,
+      "mmd_clustering": 55.34311515296249,
+      "mmd_4orbits": 128.85566048149835,
+      "mmd_spectral": 13.011371373535585
+     },
+     "A_dev": {
+      "mmd_degree": 28.194997524354726,
+      "mmd_clustering": 61.23238385958881,
+      "mmd_4orbits": 106.22424851591275,
+      "mmd_spectral": 12.80172966359272
+     },
+     "A_test": {
+      "mmd_degree": 24.20431881969276,
+      "mmd_clustering": 54.510748576978685,
+      "mmd_4orbits": 100.48653334044944,
+      "mmd_spectral": 11.11963285177775
+     },
+     "B_test": {
+      "mmd_degree": 26.630696407592414,
+      "mmd_clustering": 54.85588032439382,
+      "mmd_4orbits": 91.5559680753289,
+      "mmd_spectral": 10.06275053379646
+     },
+     "structure": {
+      "communities": 3.96875,
+      "coarse_self": 485.4895833333333,
+      "coarse_cross": 34.78125,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.06184539482735507,
+      "linked_pair_fraction": 0.9545138888888888,
+      "cross_per_linked_pair": 5.86524996993747,
+      "leaf_nodes": 120.85416666666667,
+      "leaf_within": 496.65625,
+      "leaf_cross": 34.78125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 11.166666666666666,
+      "between_density": 0.0065951940799685235
+     }
+    },
+    "9600": {
+     "A_overlap": {
+      "mmd_degree": 45.50924405224488,
+      "mmd_clustering": 57.197174951469655,
+      "mmd_4orbits": 139.51113044928707,
+      "mmd_spectral": 14.734635114453054
+     },
+     "A_dev": {
+      "mmd_degree": 38.098825607808976,
+      "mmd_clustering": 63.40004706841299,
+      "mmd_4orbits": 128.85976460525205,
+      "mmd_spectral": 14.598362745900761
+     },
+     "A_test": {
+      "mmd_degree": 32.35233802501458,
+      "mmd_clustering": 55.8864231498886,
+      "mmd_4orbits": 93.68301397541737,
+      "mmd_spectral": 15.063708433114442
+     },
+     "B_test": {
+      "mmd_degree": 31.262360371278717,
+      "mmd_clustering": 57.389863918026286,
+      "mmd_4orbits": 86.92097116547069,
+      "mmd_spectral": 13.090569594374601
+     },
+     "structure": {
+      "communities": 3.8541666666666665,
+      "coarse_self": 491.2604166666667,
+      "coarse_cross": 29.010416666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.051162548480003844,
+      "linked_pair_fraction": 0.9489583333333332,
+      "cross_per_linked_pair": 5.228224206349206,
+      "leaf_nodes": 125.11458333333333,
+      "leaf_within": 500.9583333333333,
+      "leaf_cross": 29.010416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.697916666666666,
+      "between_density": 0.005088282189899256
+     }
+    },
+    "14400": {
+     "A_overlap": {
+      "mmd_degree": 17.397202908391527,
+      "mmd_clustering": 55.957553486158616,
+      "mmd_4orbits": 121.65411506762993,
+      "mmd_spectral": 8.6670993457032
+     },
+     "A_dev": {
+      "mmd_degree": 17.7981587668139,
+      "mmd_clustering": 63.029948067183625,
+      "mmd_4orbits": 118.45225695865403,
+      "mmd_spectral": 10.345287669308867
+     },
+     "A_test": {
+      "mmd_degree": 15.195958015707944,
+      "mmd_clustering": 56.21414449270361,
+      "mmd_4orbits": 112.01905062145512,
+      "mmd_spectral": 9.773456097645683
+     },
+     "B_test": {
+      "mmd_degree": 13.181389726814707,
+      "mmd_clustering": 55.85033921980214,
+      "mmd_4orbits": 111.25363708555558,
+      "mmd_spectral": 6.687750963625394
+     },
+     "structure": {
+      "communities": 3.59375,
+      "coarse_self": 497.8229166666667,
+      "coarse_cross": 22.447916666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.0368055229898889,
+      "linked_pair_fraction": 0.9100694444444444,
+      "cross_per_linked_pair": 4.305381944444444,
+      "leaf_nodes": 108.76041666666667,
+      "leaf_within": 510.0416666666667,
+      "leaf_cross": 22.447916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 12.21875,
+      "between_density": 0.004530343168889658
+     }
+    },
+    "19200": {
+     "A_overlap": {
+      "mmd_degree": 18.56806231708785,
+      "mmd_clustering": 55.220152584363056,
+      "mmd_4orbits": 122.21384086491756,
+      "mmd_spectral": 10.704282410559651
+     },
+     "A_dev": {
+      "mmd_degree": 15.920369457810724,
+      "mmd_clustering": 59.976151482939876,
+      "mmd_4orbits": 109.44815016283168,
+      "mmd_spectral": 9.95775479537464
+     },
+     "A_test": {
+      "mmd_degree": 14.110743483734645,
+      "mmd_clustering": 54.34776314529879,
+      "mmd_4orbits": 94.08090803369511,
+      "mmd_spectral": 10.174547426083702
+     },
+     "B_test": {
+      "mmd_degree": 15.045536349521438,
+      "mmd_clustering": 54.27207219871642,
+      "mmd_4orbits": 99.44945232693802,
+      "mmd_spectral": 9.208936749965035
+     },
+     "structure": {
+      "communities": 3.6979166666666665,
+      "coarse_self": 501.125,
+      "coarse_cross": 19.145833333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.041094323679356386,
+      "linked_pair_fraction": 0.8954861111111111,
+      "cross_per_linked_pair": 4.512260251322751,
+      "leaf_nodes": 115.22916666666667,
+      "leaf_within": 512.4479166666666,
+      "leaf_cross": 19.135416666666668,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 11.322916666666666,
+      "between_density": 0.005894314923663384
+     }
+    },
+    "24000": {
+     "A_overlap": {
+      "mmd_degree": 15.780623764271029,
+      "mmd_clustering": 53.61362432944915,
+      "mmd_4orbits": 87.24310567926125,
+      "mmd_spectral": 10.501880887817006
+     },
+     "A_dev": {
+      "mmd_degree": 12.616063714200099,
+      "mmd_clustering": 58.57026184513588,
+      "mmd_4orbits": 77.15607908071321,
+      "mmd_spectral": 11.553811375289103
+     },
+     "A_test": {
+      "mmd_degree": 11.078734790335387,
+      "mmd_clustering": 52.9779726901485,
+      "mmd_4orbits": 69.44444838910057,
+      "mmd_spectral": 10.923761051186753
+     },
+     "B_test": {
+      "mmd_degree": 8.419738323257153,
+      "mmd_clustering": 52.342379582030794,
+      "mmd_4orbits": 56.03073202269064,
+      "mmd_spectral": 8.015708046520409
+     },
+     "structure": {
+      "communities": 3.7291666666666665,
+      "coarse_self": 490.09375,
+      "coarse_cross": 30.177083333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.06043825825895532,
+      "linked_pair_fraction": 0.9249999999999998,
+      "cross_per_linked_pair": 6.41344246031746,
+      "leaf_nodes": 112.63541666666667,
+      "leaf_within": 501.46875,
+      "leaf_cross": 30.104166666666668,
+      "leaf_cross_minus_coarse_cross": -0.07291666666666667,
+      "leaf_within_minus_coarse_self": 11.375,
+      "between_density": 0.008327591815265925
+     }
+    },
+    "28800": {
+     "A_overlap": {
+      "mmd_degree": 13.62104622650051,
+      "mmd_clustering": 55.12132361522622,
+      "mmd_4orbits": 71.81588073320562,
+      "mmd_spectral": 10.429264097635782
+     },
+     "A_dev": {
+      "mmd_degree": 11.011536518854559,
+      "mmd_clustering": 59.4275711497846,
+      "mmd_4orbits": 73.02724576293431,
+      "mmd_spectral": 11.200959452677184
+     },
+     "A_test": {
+      "mmd_degree": 8.84387645085316,
+      "mmd_clustering": 52.970027992028086,
+      "mmd_4orbits": 61.0638663462959,
+      "mmd_spectral": 9.49362631210593
+     },
+     "B_test": {
+      "mmd_degree": 9.403185705655792,
+      "mmd_clustering": 53.33570023199074,
+      "mmd_4orbits": 65.5684722328412,
+      "mmd_spectral": 8.176024551560968
+     },
+     "structure": {
+      "communities": 3.7083333333333335,
+      "coarse_self": 495.7291666666667,
+      "coarse_cross": 24.541666666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.04672650446995033,
+      "linked_pair_fraction": 0.9034722222222222,
+      "cross_per_linked_pair": 5.173635912698413,
+      "leaf_nodes": 117.625,
+      "leaf_within": 509.53125,
+      "leaf_cross": 24.53125,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 13.802083333333334,
+      "between_density": 0.00618722152152094
+     }
+    },
+    "33600": {
+     "A_overlap": {
+      "mmd_degree": 20.087584739138407,
+      "mmd_clustering": 52.99125995144584,
+      "mmd_4orbits": 112.5471089140559,
+      "mmd_spectral": 11.872321993598112
+     },
+     "A_dev": {
+      "mmd_degree": 15.892833469602463,
+      "mmd_clustering": 58.268060381231486,
+      "mmd_4orbits": 92.766249699892,
+      "mmd_spectral": 11.276717581952811
+     },
+     "A_test": {
+      "mmd_degree": 12.19393360599108,
+      "mmd_clustering": 50.5271467258252,
+      "mmd_4orbits": 68.58892617883771,
+      "mmd_spectral": 12.927665361711638
+     },
+     "B_test": {
+      "mmd_degree": 12.36602304821055,
+      "mmd_clustering": 52.506697345845,
+      "mmd_4orbits": 58.05700593169079,
+      "mmd_spectral": 11.57032025776994
+     },
+     "structure": {
+      "communities": 3.8020833333333335,
+      "coarse_self": 490.90625,
+      "coarse_cross": 29.364583333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.05925214379379005,
+      "linked_pair_fraction": 0.9302083333333333,
+      "cross_per_linked_pair": 6.115451388888889,
+      "leaf_nodes": 120.91666666666667,
+      "leaf_within": 500.8229166666667,
+      "leaf_cross": 29.322916666666668,
+      "leaf_cross_minus_coarse_cross": -0.041666666666666664,
+      "leaf_within_minus_coarse_self": 9.916666666666666,
+      "between_density": 0.007048624918201678
+     }
+    },
+    "38400": {
+     "A_overlap": {
+      "mmd_degree": 27.15916148235431,
+      "mmd_clustering": 54.80235710264945,
+      "mmd_4orbits": 100.45270707573107,
+      "mmd_spectral": 12.977774653322838
+     },
+     "A_dev": {
+      "mmd_degree": 23.830429752663473,
+      "mmd_clustering": 60.81569404297999,
+      "mmd_4orbits": 91.99436580301173,
+      "mmd_spectral": 13.82219114648442
+     },
+     "A_test": {
+      "mmd_degree": 20.01994194300738,
+      "mmd_clustering": 53.89505914861192,
+      "mmd_4orbits": 81.52693818756829,
+      "mmd_spectral": 13.660955620622861
+     },
+     "B_test": {
+      "mmd_degree": 18.41474337529858,
+      "mmd_clustering": 52.5943776223153,
+      "mmd_4orbits": 72.64230308282504,
+      "mmd_spectral": 10.060038542131
+     },
+     "structure": {
+      "communities": 3.6354166666666665,
+      "coarse_self": 501.0833333333333,
+      "coarse_cross": 19.1875,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03585896450220449,
+      "linked_pair_fraction": 0.9343750000000001,
+      "cross_per_linked_pair": 3.9672123015873013,
+      "leaf_nodes": 119.0625,
+      "leaf_within": 512.0104166666666,
+      "leaf_cross": 19.166666666666668,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 10.927083333333334,
+      "between_density": 0.003821712563502718
+     }
+    },
+    "43200": {
+     "A_overlap": {
+      "mmd_degree": 7.347725141702011,
+      "mmd_clustering": 53.12621874029845,
+      "mmd_4orbits": 82.69525817671855,
+      "mmd_spectral": 8.51395362232199
+     },
+     "A_dev": {
+      "mmd_degree": 5.378915781922622,
+      "mmd_clustering": 57.86700979149871,
+      "mmd_4orbits": 69.81188570516079,
+      "mmd_spectral": 8.878497506475735
+     },
+     "A_test": {
+      "mmd_degree": 3.861177146715855,
+      "mmd_clustering": 51.080034344019126,
+      "mmd_4orbits": 54.877506630154784,
+      "mmd_spectral": 9.257204816051523
+     },
+     "B_test": {
+      "mmd_degree": 3.7843696354260548,
+      "mmd_clustering": 50.10223106622695,
+      "mmd_4orbits": 43.69663558397893,
+      "mmd_spectral": 6.82147275210121
+     },
+     "structure": {
+      "communities": 3.7083333333333335,
+      "coarse_self": 495.9479166666667,
+      "coarse_cross": 24.322916666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.04443890150579193,
+      "linked_pair_fraction": 0.9090277777777777,
+      "cross_per_linked_pair": 4.8028439153439155,
+      "leaf_nodes": 116.10416666666667,
+      "leaf_within": 508.8020833333333,
+      "leaf_cross": 24.291666666666668,
+      "leaf_cross_minus_coarse_cross": -0.03125,
+      "leaf_within_minus_coarse_self": 12.854166666666666,
+      "between_density": 0.005892685455511917
+     }
+    },
+    "48000": {
+     "A_overlap": {
+      "mmd_degree": 16.619787312562195,
+      "mmd_clustering": 52.74484144601206,
+      "mmd_4orbits": 78.50418438517355,
+      "mmd_spectral": 11.870656986672223
+     },
+     "A_dev": {
+      "mmd_degree": 11.608789250941332,
+      "mmd_clustering": 58.06497445308745,
+      "mmd_4orbits": 69.8239735508685,
+      "mmd_spectral": 11.665514934300347
+     },
+     "A_test": {
+      "mmd_degree": 8.02836792467887,
+      "mmd_clustering": 50.92281107270867,
+      "mmd_4orbits": 42.44704567421838,
+      "mmd_spectral": 11.081483399042025
+     },
+     "B_test": {
+      "mmd_degree": 6.942391569874973,
+      "mmd_clustering": 50.418711251273805,
+      "mmd_4orbits": 45.28854085533925,
+      "mmd_spectral": 8.983139629737735
+     },
+     "structure": {
+      "communities": 3.7916666666666665,
+      "coarse_self": 495.78125,
+      "coarse_cross": 24.489583333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.044333278388989684,
+      "linked_pair_fraction": 0.9211805555555556,
+      "cross_per_linked_pair": 4.511259920634921,
+      "leaf_nodes": 118.95833333333333,
+      "leaf_within": 506.1666666666667,
+      "leaf_cross": 24.447916666666668,
+      "leaf_cross_minus_coarse_cross": -0.041666666666666664,
+      "leaf_within_minus_coarse_self": 10.385416666666666,
+      "between_density": 0.0050256776568782325
+     }
+    },
+    "52800": {
+     "A_overlap": {
+      "mmd_degree": 9.116390768079796,
+      "mmd_clustering": 53.31363718734465,
+      "mmd_4orbits": 73.6525952657695,
+      "mmd_spectral": 8.791265389669567
+     },
+     "A_dev": {
+      "mmd_degree": 7.789609732959724,
+      "mmd_clustering": 58.27441818235403,
+      "mmd_4orbits": 80.10268332350881,
+      "mmd_spectral": 9.491159782321512
+     },
+     "A_test": {
+      "mmd_degree": 5.5245245716961655,
+      "mmd_clustering": 51.27768684058926,
+      "mmd_4orbits": 64.67199359945072,
+      "mmd_spectral": 8.264873625565272
+     },
+     "B_test": {
+      "mmd_degree": 7.595760490508585,
+      "mmd_clustering": 52.340397659620784,
+      "mmd_4orbits": 52.331958444102156,
+      "mmd_spectral": 5.9868052014862005
+     },
+     "structure": {
+      "communities": 3.8333333333333335,
+      "coarse_self": 489.3333333333333,
+      "coarse_cross": 30.9375,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.057048239310531136,
+      "linked_pair_fraction": 0.9670138888888888,
+      "cross_per_linked_pair": 5.4578125,
+      "leaf_nodes": 112.26041666666667,
+      "leaf_within": 500.0104166666667,
+      "leaf_cross": 30.90625,
+      "leaf_cross_minus_coarse_cross": -0.03125,
+      "leaf_within_minus_coarse_self": 10.677083333333334,
+      "between_density": 0.007278723666974644
+     }
+    },
+    "57600": {
+     "A_overlap": {
+      "mmd_degree": 12.591782865067902,
+      "mmd_clustering": 53.11097225719023,
+      "mmd_4orbits": 90.75577423545471,
+      "mmd_spectral": 10.967864396481675
+     },
+     "A_dev": {
+      "mmd_degree": 9.603632965616171,
+      "mmd_clustering": 58.8877132790042,
+      "mmd_4orbits": 73.5807572966398,
+      "mmd_spectral": 11.229646423618789
+     },
+     "A_test": {
+      "mmd_degree": 6.955736246776478,
+      "mmd_clustering": 51.714261411298565,
+      "mmd_4orbits": 57.6195433825073,
+      "mmd_spectral": 10.517559276145061
+     },
+     "B_test": {
+      "mmd_degree": 6.281312292513386,
+      "mmd_clustering": 50.71579090346968,
+      "mmd_4orbits": 48.07577785668764,
+      "mmd_spectral": 8.253718562172274
+     },
+     "structure": {
+      "communities": 3.71875,
+      "coarse_self": 496.2708333333333,
+      "coarse_cross": 24.0,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.04220938665646986,
+      "linked_pair_fraction": 0.9413194444444445,
+      "cross_per_linked_pair": 4.129282407407407,
+      "leaf_nodes": 117.01041666666667,
+      "leaf_within": 506.5625,
+      "leaf_cross": 23.958333333333332,
+      "leaf_cross_minus_coarse_cross": -0.041666666666666664,
+      "leaf_within_minus_coarse_self": 10.291666666666666,
+      "between_density": 0.004901386448143257
+     }
+    },
+    "62400": {
+     "A_overlap": {
+      "mmd_degree": 10.785991466924383,
+      "mmd_clustering": 51.75842664861838,
+      "mmd_4orbits": 74.05346950525463,
+      "mmd_spectral": 10.490539835469104
+     },
+     "A_dev": {
+      "mmd_degree": 7.897570439927115,
+      "mmd_clustering": 57.18744096809054,
+      "mmd_4orbits": 69.05224323134121,
+      "mmd_spectral": 10.235239590050904
+     },
+     "A_test": {
+      "mmd_degree": 5.9261539573891575,
+      "mmd_clustering": 49.670689045705814,
+      "mmd_4orbits": 48.30575103923644,
+      "mmd_spectral": 10.081020101650795
+     },
+     "B_test": {
+      "mmd_degree": 5.952370440941657,
+      "mmd_clustering": 51.28710945395216,
+      "mmd_4orbits": 56.3004088153531,
+      "mmd_spectral": 8.275439879543267
+     },
+     "structure": {
+      "communities": 3.78125,
+      "coarse_self": 490.96875,
+      "coarse_cross": 29.302083333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.060264630076702776,
+      "linked_pair_fraction": 0.9493055555555555,
+      "cross_per_linked_pair": 5.935863095238095,
+      "leaf_nodes": 115.90625,
+      "leaf_within": 502.4895833333333,
+      "leaf_cross": 29.28125,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 11.520833333333334,
+      "between_density": 0.008030447107254536
+     }
+    },
+    "67200": {
+     "A_overlap": {
+      "mmd_degree": 6.668388538983772,
+      "mmd_clustering": 51.10496839586548,
+      "mmd_4orbits": 78.01453259709017,
+      "mmd_spectral": 8.580466512965401
+     },
+     "A_dev": {
+      "mmd_degree": 5.391865355169889,
+      "mmd_clustering": 56.56532460164164,
+      "mmd_4orbits": 77.75016455343902,
+      "mmd_spectral": 8.909462945809743
+     },
+     "A_test": {
+      "mmd_degree": 3.657547860749455,
+      "mmd_clustering": 49.38673450654398,
+      "mmd_4orbits": 57.346324622266174,
+      "mmd_spectral": 8.420657614292448
+     },
+     "B_test": {
+      "mmd_degree": 4.070829144672272,
+      "mmd_clustering": 50.0610822924577,
+      "mmd_4orbits": 47.37753869529891,
+      "mmd_spectral": 7.058612242476059
+     },
+     "structure": {
+      "communities": 3.7604166666666665,
+      "coarse_self": 499.3020833333333,
+      "coarse_cross": 20.96875,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.039470517530154535,
+      "linked_pair_fraction": 0.9190972222222221,
+      "cross_per_linked_pair": 4.086458333333334,
+      "leaf_nodes": 115.1875,
+      "leaf_within": 510.28125,
+      "leaf_cross": 20.895833333333332,
+      "leaf_cross_minus_coarse_cross": -0.07291666666666667,
+      "leaf_within_minus_coarse_self": 10.979166666666666,
+      "between_density": 0.004986336393763213
+     }
+    },
+    "72000": {
+     "A_overlap": {
+      "mmd_degree": 3.0717392841190794,
+      "mmd_clustering": 51.45705700646139,
+      "mmd_4orbits": 62.608598370108986,
+      "mmd_spectral": 8.530101370284537
+     },
+     "A_dev": {
+      "mmd_degree": 2.475933242344741,
+      "mmd_clustering": 58.007027462930445,
+      "mmd_4orbits": 59.624783904673336,
+      "mmd_spectral": 10.016418812740291
+     },
+     "A_test": {
+      "mmd_degree": 2.241296384513314,
+      "mmd_clustering": 50.64353852511133,
+      "mmd_4orbits": 53.817141042434415,
+      "mmd_spectral": 8.771618724603192
+     },
+     "B_test": {
+      "mmd_degree": 2.7426736394033924,
+      "mmd_clustering": 49.97760433618266,
+      "mmd_4orbits": 43.7078322699931,
+      "mmd_spectral": 7.835699815914143
+     },
+     "structure": {
+      "communities": 3.71875,
+      "coarse_self": 495.1041666666667,
+      "coarse_cross": 25.166666666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.048596542280746106,
+      "linked_pair_fraction": 0.9163194444444445,
+      "cross_per_linked_pair": 4.780208333333333,
+      "leaf_nodes": 112.80208333333333,
+      "leaf_within": 506.9791666666667,
+      "leaf_cross": 25.145833333333332,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 11.875,
+      "between_density": 0.008268074197441598
+     }
+    },
+    "76800": {
+     "A_overlap": {
+      "mmd_degree": 5.925099137817247,
+      "mmd_clustering": 53.383886295289756,
+      "mmd_4orbits": 74.99704065113747,
+      "mmd_spectral": 8.152380007372617
+     },
+     "A_dev": {
+      "mmd_degree": 4.971320980680982,
+      "mmd_clustering": 58.202568802896984,
+      "mmd_4orbits": 90.92379919720389,
+      "mmd_spectral": 9.131451215429243
+     },
+     "A_test": {
+      "mmd_degree": 4.275839208904841,
+      "mmd_clustering": 51.06575454334502,
+      "mmd_4orbits": 72.61469278108297,
+      "mmd_spectral": 8.23836928963817
+     },
+     "B_test": {
+      "mmd_degree": 6.190256071286093,
+      "mmd_clustering": 50.896625101997095,
+      "mmd_4orbits": 39.39617356837931,
+      "mmd_spectral": 7.2889583059645435
+     },
+     "structure": {
+      "communities": 3.6666666666666665,
+      "coarse_self": 496.9375,
+      "coarse_cross": 23.333333333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.043381194550143186,
+      "linked_pair_fraction": 0.9333333333333332,
+      "cross_per_linked_pair": 4.494965277777777,
+      "leaf_nodes": 114.15625,
+      "leaf_within": 506.0104166666667,
+      "leaf_cross": 23.291666666666668,
+      "leaf_cross_minus_coarse_cross": -0.041666666666666664,
+      "leaf_within_minus_coarse_self": 9.072916666666666,
+      "between_density": 0.00547981884307783
+     }
+    },
+    "81600": {
+     "A_overlap": {
+      "mmd_degree": 4.730202223706126,
+      "mmd_clustering": 51.11253559768227,
+      "mmd_4orbits": 52.88849734194985,
+      "mmd_spectral": 8.320453471322153
+     },
+     "A_dev": {
+      "mmd_degree": 3.9824157005148297,
+      "mmd_clustering": 57.302966938465104,
+      "mmd_4orbits": 73.64985726674159,
+      "mmd_spectral": 11.104971251374884
+     },
+     "A_test": {
+      "mmd_degree": 3.26226896975923,
+      "mmd_clustering": 50.70644395712635,
+      "mmd_4orbits": 65.51279822396532,
+      "mmd_spectral": 9.780391821422318
+     },
+     "B_test": {
+      "mmd_degree": 4.5033437148473965,
+      "mmd_clustering": 50.95439780046358,
+      "mmd_4orbits": 56.75543273910799,
+      "mmd_spectral": 6.9703419924644905
+     },
+     "structure": {
+      "communities": 3.59375,
+      "coarse_self": 493.1875,
+      "coarse_cross": 27.083333333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.04929408232160959,
+      "linked_pair_fraction": 0.9479166666666666,
+      "cross_per_linked_pair": 5.003819444444444,
+      "leaf_nodes": 110.54166666666667,
+      "leaf_within": 503.84375,
+      "leaf_cross": 27.083333333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.65625,
+      "between_density": 0.007196565172727641
+     }
+    },
+    "86400": {
+     "A_overlap": {
+      "mmd_degree": 4.673895471836609,
+      "mmd_clustering": 52.12040962085567,
+      "mmd_4orbits": 58.3432105156652,
+      "mmd_spectral": 9.687398876714104
+     },
+     "A_dev": {
+      "mmd_degree": 4.038486043980161,
+      "mmd_clustering": 56.81475359227431,
+      "mmd_4orbits": 49.78551371037644,
+      "mmd_spectral": 9.963364483562831
+     },
+     "A_test": {
+      "mmd_degree": 3.3214932485734483,
+      "mmd_clustering": 50.80454422068998,
+      "mmd_4orbits": 51.31256557170054,
+      "mmd_spectral": 9.592396969037242
+     },
+     "B_test": {
+      "mmd_degree": 4.8582701830528485,
+      "mmd_clustering": 50.77210450494693,
+      "mmd_4orbits": 57.127277034718645,
+      "mmd_spectral": 6.389584692034989
+     },
+     "structure": {
+      "communities": 3.6875,
+      "coarse_self": 495.28125,
+      "coarse_cross": 24.989583333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.05253026979477866,
+      "linked_pair_fraction": 0.9229166666666666,
+      "cross_per_linked_pair": 5.182953042328042,
+      "leaf_nodes": 110.55208333333333,
+      "leaf_within": 505.7395833333333,
+      "leaf_cross": 24.96875,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 10.458333333333334,
+      "between_density": 0.009155280254192157
+     }
+    },
+    "91200": {
+     "A_overlap": {
+      "mmd_degree": 7.636858263996071,
+      "mmd_clustering": 53.97517699639226,
+      "mmd_4orbits": 67.9646549805283,
+      "mmd_spectral": 8.461604580380033
+     },
+     "A_dev": {
+      "mmd_degree": 7.575450188573862,
+      "mmd_clustering": 58.032585387384984,
+      "mmd_4orbits": 54.769198623656045,
+      "mmd_spectral": 11.842494440154283
+     },
+     "A_test": {
+      "mmd_degree": 7.413247398230016,
+      "mmd_clustering": 52.448742163969385,
+      "mmd_4orbits": 67.18045031633419,
+      "mmd_spectral": 9.093436720007952
+     },
+     "B_test": {
+      "mmd_degree": 6.918342980451797,
+      "mmd_clustering": 52.17933080624765,
+      "mmd_4orbits": 53.561664526726645,
+      "mmd_spectral": 8.932870200743181
+     },
+     "structure": {
+      "communities": 3.6770833333333335,
+      "coarse_self": 492.25,
+      "coarse_cross": 28.020833333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.054908307858964674,
+      "linked_pair_fraction": 0.9444444444444443,
+      "cross_per_linked_pair": 5.5413194444444445,
+      "leaf_nodes": 112.70833333333333,
+      "leaf_within": 504.53125,
+      "leaf_cross": 28.020833333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 12.28125,
+      "between_density": 0.008339135665437647
+     }
+    },
+    "96000": {
+     "A_overlap": {
+      "mmd_degree": 6.047754874853872,
+      "mmd_clustering": 52.78320872576743,
+      "mmd_4orbits": 61.39491652558029,
+      "mmd_spectral": 8.397446348994198
+     },
+     "A_dev": {
+      "mmd_degree": 4.250301282842761,
+      "mmd_clustering": 57.6288376606617,
+      "mmd_4orbits": 62.20475160400962,
+      "mmd_spectral": 9.937741715208448
+     },
+     "A_test": {
+      "mmd_degree": 3.3976426355317724,
+      "mmd_clustering": 51.62425124937511,
+      "mmd_4orbits": 59.16152276332753,
+      "mmd_spectral": 8.967830768086271
+     },
+     "B_test": {
+      "mmd_degree": 3.478167063151405,
+      "mmd_clustering": 51.720228508972916,
+      "mmd_4orbits": 40.884688762417284,
+      "mmd_spectral": 5.993291252917254
+     },
+     "structure": {
+      "communities": 3.6666666666666665,
+      "coarse_self": 494.1770833333333,
+      "coarse_cross": 26.09375,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.05025031462680039,
+      "linked_pair_fraction": 0.9461805555555555,
+      "cross_per_linked_pair": 5.042708333333334,
+      "leaf_nodes": 110.86458333333333,
+      "leaf_within": 504.34375,
+      "leaf_cross": 26.09375,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.166666666666666,
+      "between_density": 0.007018266454063094
+     }
+    }
+   }
+  },
+  "corrected-lookup": {
+   "checkpoints": 30,
+   "candidates_many": 600,
+   "released_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 44800,
+     "test": 4.419729863552879
+    },
+    "mmd_clustering": {
+     "step": 76800,
+     "test": 51.5980913200305
+    },
+    "mmd_4orbits": {
+     "step": 44800,
+     "test": 56.080688622368285
+    },
+    "mmd_spectral": {
+     "step": 9600,
+     "test": 6.535181261699385
+    }
+   },
+   "released_appended_test_minimum": {
+    "mmd_degree": {
+     "step": 35200,
+     "test": 3.9382927137614487
+    },
+    "mmd_clustering": {
+     "step": 28800,
+     "test": 50.669283588479324
+    },
+    "mmd_4orbits": {
+     "step": 76800,
+     "test": 46.48601583112763
+    },
+    "mmd_spectral": {
+     "step": 44800,
+     "test": 4.452730940668115
+    }
+   },
+   "many_candidates_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 35200,
+     "test": 4.323256777384987
+    },
+    "mmd_clustering": {
+     "step": 35200,
+     "test": 50.98436351934518
+    },
+    "mmd_4orbits": {
+     "step": 44800,
+     "test": 55.85003686863289
+    },
+    "mmd_spectral": {
+     "step": 9600,
+     "test": 5.704921938184171
+    }
+   },
+   "many_candidates_test_minimum": {
+    "mmd_degree": 1.9977234721952897,
+    "mmd_clustering": 50.08725575793233,
+    "mmd_4orbits": 36.44380245010434,
+    "mmd_spectral": 3.7886831896496442
+   },
+   "single_checkpoint_ranksum_on_disjoint_validation": {
+    "step": 32000,
+    "test_independent_set": {
+     "mmd_degree": 4.375598497804889,
+     "mmd_clustering": 50.46036408414996,
+     "mmd_4orbits": 50.09350962743282,
+     "mmd_spectral": 8.248015187335644
+    }
+   },
+   "final_checkpoint": {
+    "step": 96000,
+    "test_independent_set": {
+     "mmd_degree": 9.104731086850837,
+     "mmd_clustering": 52.51143684337081,
+     "mmd_4orbits": 74.7447963571325,
+     "mmd_spectral": 7.84436309226666
+    }
+   },
+   "final_structure": {
+    "communities": 3.4583333333333335,
+    "coarse_self": 485.0416666666667,
+    "coarse_cross": 22.90625,
+    "coarse_total": 507.9479166666667,
+    "coarse_cross_fraction": 0.03998353202149494,
+    "linked_pair_fraction": 0.96875,
+    "cross_per_linked_pair": 4.51087962962963,
+    "leaf_nodes": 113.39583333333333,
+    "leaf_within": 493.875,
+    "leaf_cross": 22.885416666666668,
+    "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+    "leaf_within_minus_coarse_self": 8.833333333333334,
+    "between_density": 0.006167370457974484
+   },
+   "selected_structure": {
+    "communities": 3.4583333333333335,
+    "coarse_self": 487.09375,
+    "coarse_cross": 20.854166666666668,
+    "coarse_total": 507.9479166666667,
+    "coarse_cross_fraction": 0.038083572822668575,
+    "linked_pair_fraction": 1.0,
+    "cross_per_linked_pair": 4.417708333333334,
+    "leaf_nodes": 113.11458333333333,
+    "leaf_within": 496.9895833333333,
+    "leaf_cross": 20.854166666666668,
+    "leaf_cross_minus_coarse_cross": 0.0,
+    "leaf_within_minus_coarse_self": 9.895833333333334,
+    "between_density": 0.004833723634019651
+   },
+   "per_step": {
+    "4800": {
+     "A_overlap": {
+      "mmd_degree": 22.886131573457646,
+      "mmd_clustering": 54.65708992199142,
+      "mmd_4orbits": 104.24920110896316,
+      "mmd_spectral": 5.451910003300808
+     },
+     "A_dev": {
+      "mmd_degree": 19.988239093239102,
+      "mmd_clustering": 61.02266367229374,
+      "mmd_4orbits": 110.20479833426135,
+      "mmd_spectral": 7.285113474748028
+     },
+     "A_test": {
+      "mmd_degree": 17.07568786118663,
+      "mmd_clustering": 53.91397345842681,
+      "mmd_4orbits": 101.17825852068998,
+      "mmd_spectral": 5.766614045682239
+     },
+     "B_test": {
+      "mmd_degree": 17.23279837785885,
+      "mmd_clustering": 55.426249851656365,
+      "mmd_4orbits": 107.09575961584288,
+      "mmd_spectral": 6.474205648654641
+     },
+     "structure": {
+      "communities": 3.6458333333333335,
+      "coarse_self": 485.4375,
+      "coarse_cross": 22.510416666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04083825807454851,
+      "linked_pair_fraction": 0.9416666666666668,
+      "cross_per_linked_pair": 5.026339285714285,
+      "leaf_nodes": 111.95833333333333,
+      "leaf_within": 496.2083333333333,
+      "leaf_cross": 22.510416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.770833333333334,
+      "between_density": 0.005551724871831254
+     }
+    },
+    "6400": {
+     "A_overlap": {
+      "mmd_degree": 14.679157832771184,
+      "mmd_clustering": 55.071424736881326,
+      "mmd_4orbits": 89.2927652903085,
+      "mmd_spectral": 5.440162463266507
+     },
+     "A_dev": {
+      "mmd_degree": 15.594528648504413,
+      "mmd_clustering": 61.84333208287142,
+      "mmd_4orbits": 90.50493611676373,
+      "mmd_spectral": 6.599633785802528
+     },
+     "A_test": {
+      "mmd_degree": 15.158963716525253,
+      "mmd_clustering": 55.128589383438815,
+      "mmd_4orbits": 91.75988906788268,
+      "mmd_spectral": 5.875266576545357
+     },
+     "B_test": {
+      "mmd_degree": 24.00316576083017,
+      "mmd_clustering": 55.715263987072234,
+      "mmd_4orbits": 91.58692461690404,
+      "mmd_spectral": 7.865933906083367
+     },
+     "structure": {
+      "communities": 3.6875,
+      "coarse_self": 481.4166666666667,
+      "coarse_cross": 26.53125,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04861043410900893,
+      "linked_pair_fraction": 0.9052083333333334,
+      "cross_per_linked_pair": 5.696412037037038,
+      "leaf_nodes": 105.84375,
+      "leaf_within": 493.1458333333333,
+      "leaf_cross": 26.53125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 11.729166666666666,
+      "between_density": 0.007372196547418532
+     }
+    },
+    "9600": {
+     "A_overlap": {
+      "mmd_degree": 25.217104974795348,
+      "mmd_clustering": 54.63304662230181,
+      "mmd_4orbits": 101.27582122666747,
+      "mmd_spectral": 4.499131382331711
+     },
+     "A_dev": {
+      "mmd_degree": 21.279712727637403,
+      "mmd_clustering": 60.944233640844786,
+      "mmd_4orbits": 108.67397296334174,
+      "mmd_spectral": 7.88001508818037
+     },
+     "A_test": {
+      "mmd_degree": 19.038049072547025,
+      "mmd_clustering": 54.14005435363591,
+      "mmd_4orbits": 96.1490013055549,
+      "mmd_spectral": 6.535181261699385
+     },
+     "B_test": {
+      "mmd_degree": 21.34142138400619,
+      "mmd_clustering": 56.55976651830646,
+      "mmd_4orbits": 111.55012295940118,
+      "mmd_spectral": 7.688559709023046
+     },
+     "structure": {
+      "communities": 3.4479166666666665,
+      "coarse_self": 484.8229166666667,
+      "coarse_cross": 23.125,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04082642026684162,
+      "linked_pair_fraction": 0.9965277777777777,
+      "cross_per_linked_pair": 4.845486111111112,
+      "leaf_nodes": 110.76041666666667,
+      "leaf_within": 493.2604166666667,
+      "leaf_cross": 23.125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 8.4375,
+      "between_density": 0.005401647066625225
+     }
+    },
+    "12800": {
+     "A_overlap": {
+      "mmd_degree": 10.75078075588265,
+      "mmd_clustering": 53.11138863840733,
+      "mmd_4orbits": 85.06461840426901,
+      "mmd_spectral": 5.521247460708256
+     },
+     "A_dev": {
+      "mmd_degree": 8.160201481511198,
+      "mmd_clustering": 58.22253840361623,
+      "mmd_4orbits": 89.89245036567253,
+      "mmd_spectral": 7.7193269531341535
+     },
+     "A_test": {
+      "mmd_degree": 6.933434749875733,
+      "mmd_clustering": 51.94662100624253,
+      "mmd_4orbits": 68.66602593146482,
+      "mmd_spectral": 5.4572189653272485
+     },
+     "B_test": {
+      "mmd_degree": 8.93306465194521,
+      "mmd_clustering": 52.86882249169113,
+      "mmd_4orbits": 76.82496183204402,
+      "mmd_spectral": 7.809058438083438
+     },
+     "structure": {
+      "communities": 3.5208333333333335,
+      "coarse_self": 484.1770833333333,
+      "coarse_cross": 23.770833333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04189286661318003,
+      "linked_pair_fraction": 0.9715277777777778,
+      "cross_per_linked_pair": 4.956770833333334,
+      "leaf_nodes": 111.8125,
+      "leaf_within": 493.7083333333333,
+      "leaf_cross": 23.770833333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.53125,
+      "between_density": 0.005225443437695568
+     }
+    },
+    "16000": {
+     "A_overlap": {
+      "mmd_degree": 29.481276802807876,
+      "mmd_clustering": 53.813332676507166,
+      "mmd_4orbits": 83.24451310798676,
+      "mmd_spectral": 12.429932458259074
+     },
+     "A_dev": {
+      "mmd_degree": 23.860851788795713,
+      "mmd_clustering": 59.28115272591324,
+      "mmd_4orbits": 86.87869443516121,
+      "mmd_spectral": 11.77577902486493
+     },
+     "A_test": {
+      "mmd_degree": 19.866682727504692,
+      "mmd_clustering": 52.543455672189104,
+      "mmd_4orbits": 68.96560254018813,
+      "mmd_spectral": 11.414866347226882
+     },
+     "B_test": {
+      "mmd_degree": 11.306097839234086,
+      "mmd_clustering": 51.494633156900946,
+      "mmd_4orbits": 65.96100780319907,
+      "mmd_spectral": 10.336668508677427
+     },
+     "structure": {
+      "communities": 3.65625,
+      "coarse_self": 483.7083333333333,
+      "coarse_cross": 24.239583333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04217194525985562,
+      "linked_pair_fraction": 0.9826388888888888,
+      "cross_per_linked_pair": 4.441666666666667,
+      "leaf_nodes": 116.59375,
+      "leaf_within": 493.0416666666667,
+      "leaf_cross": 24.239583333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.333333333333334,
+      "between_density": 0.004335322620074743
+     }
+    },
+    "19200": {
+     "A_overlap": {
+      "mmd_degree": 20.592342325956416,
+      "mmd_clustering": 54.91413294853583,
+      "mmd_4orbits": 77.83307084191974,
+      "mmd_spectral": 7.869492197402073
+     },
+     "A_dev": {
+      "mmd_degree": 18.123509565774576,
+      "mmd_clustering": 60.73645551054174,
+      "mmd_4orbits": 76.47328785100564,
+      "mmd_spectral": 8.682578999890556
+     },
+     "A_test": {
+      "mmd_degree": 15.609875416352503,
+      "mmd_clustering": 54.17493070811747,
+      "mmd_4orbits": 68.84395188239708,
+      "mmd_spectral": 7.59273567193941
+     },
+     "B_test": {
+      "mmd_degree": 11.835498120394528,
+      "mmd_clustering": 55.500298177218305,
+      "mmd_4orbits": 79.89299655478659,
+      "mmd_spectral": 6.69131369826137
+     },
+     "structure": {
+      "communities": 3.5833333333333335,
+      "coarse_self": 480.6770833333333,
+      "coarse_cross": 27.270833333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.06107104371292119,
+      "linked_pair_fraction": 0.9791666666666666,
+      "cross_per_linked_pair": 6.574305555555555,
+      "leaf_nodes": 111.53125,
+      "leaf_within": 489.1666666666667,
+      "leaf_cross": 27.25,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 8.489583333333334,
+      "between_density": 0.009904599319919884
+     }
+    },
+    "22400": {
+     "A_overlap": {
+      "mmd_degree": 20.091262537533126,
+      "mmd_clustering": 53.77628986073044,
+      "mmd_4orbits": 102.09694361927735,
+      "mmd_spectral": 9.09155205494705
+     },
+     "A_dev": {
+      "mmd_degree": 13.56303546009996,
+      "mmd_clustering": 59.25051029967845,
+      "mmd_4orbits": 103.84112897137057,
+      "mmd_spectral": 9.562097445184214
+     },
+     "A_test": {
+      "mmd_degree": 11.184626527146246,
+      "mmd_clustering": 51.22073972843096,
+      "mmd_4orbits": 65.64330045866318,
+      "mmd_spectral": 7.497493352281781
+     },
+     "B_test": {
+      "mmd_degree": 6.315732523370032,
+      "mmd_clustering": 53.71687358017287,
+      "mmd_4orbits": 74.17260125649295,
+      "mmd_spectral": 9.004422685610525
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 485.1770833333333,
+      "coarse_cross": 22.770833333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04046180189922212,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.681597222222222,
+      "leaf_nodes": 118.40625,
+      "leaf_within": 493.3645833333333,
+      "leaf_cross": 22.760416666666668,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 8.1875,
+      "between_density": 0.005092429678170367
+     }
+    },
+    "25600": {
+     "A_overlap": {
+      "mmd_degree": 14.136051056780063,
+      "mmd_clustering": 52.8059050509804,
+      "mmd_4orbits": 81.25962738364389,
+      "mmd_spectral": 9.746206286378234
+     },
+     "A_dev": {
+      "mmd_degree": 10.692683086039656,
+      "mmd_clustering": 58.89004493154934,
+      "mmd_4orbits": 83.98370395029318,
+      "mmd_spectral": 9.76676702815693
+     },
+     "A_test": {
+      "mmd_degree": 9.535007639747128,
+      "mmd_clustering": 52.1632000084713,
+      "mmd_4orbits": 69.61489571031537,
+      "mmd_spectral": 6.41614134207158
+     },
+     "B_test": {
+      "mmd_degree": 10.007783490603162,
+      "mmd_clustering": 53.046578294162835,
+      "mmd_4orbits": 66.08113297461576,
+      "mmd_spectral": 9.829132253429407
+     },
+     "structure": {
+      "communities": 3.65625,
+      "coarse_self": 479.3229166666667,
+      "coarse_cross": 28.625,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.05268012615031822,
+      "linked_pair_fraction": 0.99375,
+      "cross_per_linked_pair": 5.481894841269842,
+      "leaf_nodes": 114.95833333333333,
+      "leaf_within": 488.0833333333333,
+      "leaf_cross": 28.614583333333332,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 8.760416666666666,
+      "between_density": 0.006751229267143753
+     }
+    },
+    "28800": {
+     "A_overlap": {
+      "mmd_degree": 17.63359222547689,
+      "mmd_clustering": 52.994560213071296,
+      "mmd_4orbits": 86.00567616721243,
+      "mmd_spectral": 8.20379269993543
+     },
+     "A_dev": {
+      "mmd_degree": 11.945742424321892,
+      "mmd_clustering": 59.30752116404806,
+      "mmd_4orbits": 93.92524697096255,
+      "mmd_spectral": 9.79960342091335
+     },
+     "A_test": {
+      "mmd_degree": 10.399706205180381,
+      "mmd_clustering": 50.669283588479324,
+      "mmd_4orbits": 59.51952334575875,
+      "mmd_spectral": 7.719422341433191
+     },
+     "B_test": {
+      "mmd_degree": 5.742345686334582,
+      "mmd_clustering": 54.297007801246,
+      "mmd_4orbits": 58.02194185891535,
+      "mmd_spectral": 8.916683380773005
+     },
+     "structure": {
+      "communities": 3.5729166666666665,
+      "coarse_self": 485.0625,
+      "coarse_cross": 22.885416666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04168175082104816,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.5993055555555555,
+      "leaf_nodes": 116.57291666666667,
+      "leaf_within": 494.2395833333333,
+      "leaf_cross": 22.885416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.177083333333334,
+      "between_density": 0.005161879248528344
+     }
+    },
+    "32000": {
+     "A_overlap": {
+      "mmd_degree": 12.186360056261947,
+      "mmd_clustering": 53.6834047455191,
+      "mmd_4orbits": 60.01046147654204,
+      "mmd_spectral": 5.072673937058791
+     },
+     "A_dev": {
+      "mmd_degree": 9.122080164032598,
+      "mmd_clustering": 59.129522063086156,
+      "mmd_4orbits": 67.55268831078725,
+      "mmd_spectral": 6.620873490789991
+     },
+     "A_test": {
+      "mmd_degree": 7.727607621664134,
+      "mmd_clustering": 51.430757506018594,
+      "mmd_4orbits": 46.67433244196843,
+      "mmd_spectral": 6.006877962370316
+     },
+     "B_test": {
+      "mmd_degree": 4.375598497804889,
+      "mmd_clustering": 50.46036408414996,
+      "mmd_4orbits": 50.09350962743282,
+      "mmd_spectral": 8.248015187335644
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 487.09375,
+      "coarse_cross": 20.854166666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.038083572822668575,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.417708333333334,
+      "leaf_nodes": 113.11458333333333,
+      "leaf_within": 496.9895833333333,
+      "leaf_cross": 20.854166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.895833333333334,
+      "between_density": 0.004833723634019651
+     }
+    },
+    "35200": {
+     "A_overlap": {
+      "mmd_degree": 7.3732358971381196,
+      "mmd_clustering": 53.06650695796738,
+      "mmd_4orbits": 60.84893085982297,
+      "mmd_spectral": 6.197152371939962
+     },
+     "A_dev": {
+      "mmd_degree": 5.433060920197574,
+      "mmd_clustering": 57.667932692192664,
+      "mmd_4orbits": 84.07350876928604,
+      "mmd_spectral": 8.823817255738886
+     },
+     "A_test": {
+      "mmd_degree": 3.9382927137614487,
+      "mmd_clustering": 51.638715854175054,
+      "mmd_4orbits": 54.643496457993116,
+      "mmd_spectral": 6.824783252848743
+     },
+     "B_test": {
+      "mmd_degree": 2.9898732542466,
+      "mmd_clustering": 50.51484035478473,
+      "mmd_4orbits": 49.37425470781735,
+      "mmd_spectral": 7.171897611567557
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 485.46875,
+      "coarse_cross": 22.479166666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.040235370656873805,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.639930555555555,
+      "leaf_nodes": 111.22916666666667,
+      "leaf_within": 496.0729166666667,
+      "leaf_cross": 22.479166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.604166666666666,
+      "between_density": 0.005847652117818889
+     }
+    },
+    "38400": {
+     "A_overlap": {
+      "mmd_degree": 13.888454699466646,
+      "mmd_clustering": 53.354459300521654,
+      "mmd_4orbits": 85.64858248209786,
+      "mmd_spectral": 8.844488785950455
+     },
+     "A_dev": {
+      "mmd_degree": 9.047477850769203,
+      "mmd_clustering": 58.94243370562104,
+      "mmd_4orbits": 82.47736552741353,
+      "mmd_spectral": 7.648843265269045
+     },
+     "A_test": {
+      "mmd_degree": 6.720735812188572,
+      "mmd_clustering": 51.31904046512666,
+      "mmd_4orbits": 71.8663308384638,
+      "mmd_spectral": 8.046606459894523
+     },
+     "B_test": {
+      "mmd_degree": 3.6376192962730425,
+      "mmd_clustering": 50.69311700988466,
+      "mmd_4orbits": 54.59442515055089,
+      "mmd_spectral": 8.217688451992444
+     },
+     "structure": {
+      "communities": 3.5208333333333335,
+      "coarse_self": 486.0208333333333,
+      "coarse_cross": 21.927083333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.03944057573056345,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.324652777777778,
+      "leaf_nodes": 115.09375,
+      "leaf_within": 496.03125,
+      "leaf_cross": 21.927083333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.010416666666666,
+      "between_density": 0.005109259433326682
+     }
+    },
+    "41600": {
+     "A_overlap": {
+      "mmd_degree": 28.587092049191078,
+      "mmd_clustering": 55.68509189737874,
+      "mmd_4orbits": 95.80782906695809,
+      "mmd_spectral": 10.879716785203053
+     },
+     "A_dev": {
+      "mmd_degree": 21.99002771079117,
+      "mmd_clustering": 62.09101375608754,
+      "mmd_4orbits": 86.00592631997681,
+      "mmd_spectral": 12.519663524330982
+     },
+     "A_test": {
+      "mmd_degree": 17.759171257183848,
+      "mmd_clustering": 53.78206148352637,
+      "mmd_4orbits": 56.02199213851068,
+      "mmd_spectral": 10.011643861898012
+     },
+     "B_test": {
+      "mmd_degree": 14.253966202183443,
+      "mmd_clustering": 52.99109129794705,
+      "mmd_4orbits": 64.57036524217101,
+      "mmd_spectral": 9.031826470380144
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 483.6979166666667,
+      "coarse_cross": 24.25,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04486319130570563,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.519791666666666,
+      "leaf_nodes": 122.04166666666667,
+      "leaf_within": 492.90625,
+      "leaf_cross": 24.239583333333332,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 9.208333333333334,
+      "between_density": 0.005350848118036395
+     }
+    },
+    "44800": {
+     "A_overlap": {
+      "mmd_degree": 7.185113818483302,
+      "mmd_clustering": 53.40471911666882,
+      "mmd_4orbits": 56.23178577599508,
+      "mmd_spectral": 5.349801115479336
+     },
+     "A_dev": {
+      "mmd_degree": 6.067548784004728,
+      "mmd_clustering": 59.22667747898199,
+      "mmd_4orbits": 79.57717617267244,
+      "mmd_spectral": 5.434070994140727
+     },
+     "A_test": {
+      "mmd_degree": 4.419729863552879,
+      "mmd_clustering": 52.309021108475804,
+      "mmd_4orbits": 56.080688622368285,
+      "mmd_spectral": 4.452730940668115
+     },
+     "B_test": {
+      "mmd_degree": 6.466721520622887,
+      "mmd_clustering": 52.10421108866889,
+      "mmd_4orbits": 57.18014566888269,
+      "mmd_spectral": 7.046575284944234
+     },
+     "structure": {
+      "communities": 3.5,
+      "coarse_self": 482.4479166666667,
+      "coarse_cross": 25.5,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04913683047860221,
+      "linked_pair_fraction": 0.9895833333333334,
+      "cross_per_linked_pair": 5.727777777777777,
+      "leaf_nodes": 108.1875,
+      "leaf_within": 494.0625,
+      "leaf_cross": 25.5,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 11.614583333333334,
+      "between_density": 0.008066441903813244
+     }
+    },
+    "48000": {
+     "A_overlap": {
+      "mmd_degree": 9.12872596888592,
+      "mmd_clustering": 53.54930636464396,
+      "mmd_4orbits": 90.87796752935286,
+      "mmd_spectral": 6.44096639259617
+     },
+     "A_dev": {
+      "mmd_degree": 5.750758074987372,
+      "mmd_clustering": 59.34792452664852,
+      "mmd_4orbits": 86.64829117423537,
+      "mmd_spectral": 7.653153780513566
+     },
+     "A_test": {
+      "mmd_degree": 4.15872980440013,
+      "mmd_clustering": 52.25609857540894,
+      "mmd_4orbits": 55.31289045797728,
+      "mmd_spectral": 5.455958817649265
+     },
+     "B_test": {
+      "mmd_degree": 4.147172461612225,
+      "mmd_clustering": 51.04384308286991,
+      "mmd_4orbits": 61.1363385165849,
+      "mmd_spectral": 8.269767076012124
+     },
+     "structure": {
+      "communities": 3.46875,
+      "coarse_self": 486.3541666666667,
+      "coarse_cross": 21.59375,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.039521582796638054,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.636111111111111,
+      "leaf_nodes": 114.79166666666667,
+      "leaf_within": 495.75,
+      "leaf_cross": 21.583333333333332,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 9.395833333333334,
+      "between_density": 0.0060112168488035056
+     }
+    },
+    "51200": {
+     "A_overlap": {
+      "mmd_degree": 30.17282036374125,
+      "mmd_clustering": 57.69728442031824,
+      "mmd_4orbits": 101.59971372016645,
+      "mmd_spectral": 10.830368171606874
+     },
+     "A_dev": {
+      "mmd_degree": 23.93026632820794,
+      "mmd_clustering": 64.09321846638385,
+      "mmd_4orbits": 104.2065977259655,
+      "mmd_spectral": 10.864594615650258
+     },
+     "A_test": {
+      "mmd_degree": 19.289236895782437,
+      "mmd_clustering": 55.535193148415416,
+      "mmd_4orbits": 83.06769523543409,
+      "mmd_spectral": 9.757710189642887
+     },
+     "B_test": {
+      "mmd_degree": 14.460111373541418,
+      "mmd_clustering": 56.77351929977127,
+      "mmd_4orbits": 84.27631157421828,
+      "mmd_spectral": 9.639863868517784
+     },
+     "structure": {
+      "communities": 3.6041666666666665,
+      "coarse_self": 479.0625,
+      "coarse_cross": 28.885416666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.05932755187765667,
+      "linked_pair_fraction": 0.982638888888889,
+      "cross_per_linked_pair": 6.426562499999999,
+      "leaf_nodes": 120.6875,
+      "leaf_within": 489.4166666666667,
+      "leaf_cross": 28.833333333333332,
+      "leaf_cross_minus_coarse_cross": -0.052083333333333336,
+      "leaf_within_minus_coarse_self": 10.354166666666666,
+      "between_density": 0.008272644421377715
+     }
+    },
+    "54400": {
+     "A_overlap": {
+      "mmd_degree": 20.423816718670107,
+      "mmd_clustering": 54.06493593936324,
+      "mmd_4orbits": 102.22522384718039,
+      "mmd_spectral": 7.876910456322106
+     },
+     "A_dev": {
+      "mmd_degree": 16.186703840120444,
+      "mmd_clustering": 59.18770320898147,
+      "mmd_4orbits": 107.08739084958277,
+      "mmd_spectral": 9.2072702567636
+     },
+     "A_test": {
+      "mmd_degree": 12.053316529626823,
+      "mmd_clustering": 51.503032034225825,
+      "mmd_4orbits": 76.16809373228689,
+      "mmd_spectral": 7.439096131600431
+     },
+     "B_test": {
+      "mmd_degree": 7.84739578172533,
+      "mmd_clustering": 51.58340050194627,
+      "mmd_4orbits": 63.50440989639964,
+      "mmd_spectral": 8.22750503699865
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 486.3333333333333,
+      "coarse_cross": 21.614583333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.039935933330944036,
+      "linked_pair_fraction": 0.9965277777777777,
+      "cross_per_linked_pair": 4.785069444444444,
+      "leaf_nodes": 114.85416666666667,
+      "leaf_within": 495.5729166666667,
+      "leaf_cross": 21.604166666666668,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 9.239583333333334,
+      "between_density": 0.005981271493282603
+     }
+    },
+    "57600": {
+     "A_overlap": {
+      "mmd_degree": 21.146521793105943,
+      "mmd_clustering": 52.93917215411621,
+      "mmd_4orbits": 87.53974539210083,
+      "mmd_spectral": 9.516568366891853
+     },
+     "A_dev": {
+      "mmd_degree": 15.862171151442617,
+      "mmd_clustering": 58.777101748088064,
+      "mmd_4orbits": 91.77320798258785,
+      "mmd_spectral": 9.561276558710308
+     },
+     "A_test": {
+      "mmd_degree": 11.398998222930112,
+      "mmd_clustering": 50.866873391199206,
+      "mmd_4orbits": 57.894580561973164,
+      "mmd_spectral": 9.258106620312345
+     },
+     "B_test": {
+      "mmd_degree": 7.492535053981397,
+      "mmd_clustering": 52.58266289560514,
+      "mmd_4orbits": 54.866676342923945,
+      "mmd_spectral": 8.88185117537632
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 483.96875,
+      "coarse_cross": 23.979166666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.041566090002309326,
+      "linked_pair_fraction": 0.9979166666666667,
+      "cross_per_linked_pair": 4.601388888888889,
+      "leaf_nodes": 116.09375,
+      "leaf_within": 492.7604166666667,
+      "leaf_cross": 23.96875,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 8.791666666666666,
+      "between_density": 0.005694743390538673
+     }
+    },
+    "60800": {
+     "A_overlap": {
+      "mmd_degree": 27.155841483909924,
+      "mmd_clustering": 53.991781159079885,
+      "mmd_4orbits": 111.90722852638699,
+      "mmd_spectral": 8.987343761938549
+     },
+     "A_dev": {
+      "mmd_degree": 21.546275611860732,
+      "mmd_clustering": 59.92003288670224,
+      "mmd_4orbits": 106.90811659897915,
+      "mmd_spectral": 10.418877716462438
+     },
+     "A_test": {
+      "mmd_degree": 18.181737781734597,
+      "mmd_clustering": 52.554770677690044,
+      "mmd_4orbits": 91.22648119795063,
+      "mmd_spectral": 9.41865268632025
+     },
+     "B_test": {
+      "mmd_degree": 12.80283363524548,
+      "mmd_clustering": 53.10523488254126,
+      "mmd_4orbits": 58.6379268188653,
+      "mmd_spectral": 13.520213934369085
+     },
+     "structure": {
+      "communities": 3.875,
+      "coarse_self": 475.03125,
+      "coarse_cross": 32.916666666666664,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.07772068829409101,
+      "linked_pair_fraction": 0.9413194444444445,
+      "cross_per_linked_pair": 6.5204943783068785,
+      "leaf_nodes": 118.21875,
+      "leaf_within": 486.2916666666667,
+      "leaf_cross": 32.84375,
+      "leaf_cross_minus_coarse_cross": -0.07291666666666667,
+      "leaf_within_minus_coarse_self": 11.260416666666666,
+      "between_density": 0.009774142797083918
+     }
+    },
+    "64000": {
+     "A_overlap": {
+      "mmd_degree": 17.390695266397582,
+      "mmd_clustering": 54.82221622080896,
+      "mmd_4orbits": 91.58791010528627,
+      "mmd_spectral": 8.945757571022117
+     },
+     "A_dev": {
+      "mmd_degree": 12.696914434029427,
+      "mmd_clustering": 61.48579162395894,
+      "mmd_4orbits": 100.40261800283722,
+      "mmd_spectral": 7.461147711612437
+     },
+     "A_test": {
+      "mmd_degree": 10.067785257839468,
+      "mmd_clustering": 53.062610905368,
+      "mmd_4orbits": 66.25241704459489,
+      "mmd_spectral": 7.924091496606556
+     },
+     "B_test": {
+      "mmd_degree": 5.203380238276489,
+      "mmd_clustering": 54.29217528591088,
+      "mmd_4orbits": 77.86210816180768,
+      "mmd_spectral": 8.413222952943444
+     },
+     "structure": {
+      "communities": 3.4270833333333335,
+      "coarse_self": 482.125,
+      "coarse_cross": 25.822916666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04189882378617362,
+      "linked_pair_fraction": 0.9878472222222223,
+      "cross_per_linked_pair": 5.195023148148148,
+      "leaf_nodes": 115.19791666666667,
+      "leaf_within": 492.4375,
+      "leaf_cross": 25.822916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.3125,
+      "between_density": 0.004445274114776846
+     }
+    },
+    "67200": {
+     "A_overlap": {
+      "mmd_degree": 23.43035846584329,
+      "mmd_clustering": 53.11615200145212,
+      "mmd_4orbits": 63.86457210363766,
+      "mmd_spectral": 7.235901090055785
+     },
+     "A_dev": {
+      "mmd_degree": 19.931697759847378,
+      "mmd_clustering": 60.154524984657634,
+      "mmd_4orbits": 83.33084270540374,
+      "mmd_spectral": 7.715728548429723
+     },
+     "A_test": {
+      "mmd_degree": 16.235220518000748,
+      "mmd_clustering": 52.54372660920486,
+      "mmd_4orbits": 66.26417618478558,
+      "mmd_spectral": 7.049179363005864
+     },
+     "B_test": {
+      "mmd_degree": 8.5898016156285,
+      "mmd_clustering": 51.580760081660436,
+      "mmd_4orbits": 46.2154086168991,
+      "mmd_spectral": 8.649443706108428
+     },
+     "structure": {
+      "communities": 3.4479166666666665,
+      "coarse_self": 484.9270833333333,
+      "coarse_cross": 23.020833333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.03894617017399423,
+      "linked_pair_fraction": 0.9965277777777777,
+      "cross_per_linked_pair": 5.042013888888889,
+      "leaf_nodes": 114.07291666666667,
+      "leaf_within": 494.21875,
+      "leaf_cross": 23.020833333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.291666666666666,
+      "between_density": 0.00453139629528309
+     }
+    },
+    "70400": {
+     "A_overlap": {
+      "mmd_degree": 8.200597874283844,
+      "mmd_clustering": 54.057537140458265,
+      "mmd_4orbits": 79.24856080434834,
+      "mmd_spectral": 6.4684122877649575
+     },
+     "A_dev": {
+      "mmd_degree": 10.110215292741698,
+      "mmd_clustering": 60.068784674630834,
+      "mmd_4orbits": 68.71055104057805,
+      "mmd_spectral": 8.195154804692795
+     },
+     "A_test": {
+      "mmd_degree": 10.172958057727,
+      "mmd_clustering": 53.438844879905474,
+      "mmd_4orbits": 65.0508117602314,
+      "mmd_spectral": 6.254835952879345
+     },
+     "B_test": {
+      "mmd_degree": 15.262104300220125,
+      "mmd_clustering": 52.42312593887993,
+      "mmd_4orbits": 80.6305602334324,
+      "mmd_spectral": 6.5756293308532054
+     },
+     "structure": {
+      "communities": 3.0416666666666665,
+      "coarse_self": 485.0416666666667,
+      "coarse_cross": 22.90625,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.03790555966474489,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 6.677083333333333,
+      "leaf_nodes": 102.75,
+      "leaf_within": 493.75,
+      "leaf_cross": 22.90625,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 8.708333333333334,
+      "between_density": 0.005675088920371821
+     }
+    },
+    "73600": {
+     "A_overlap": {
+      "mmd_degree": 38.90899803835923,
+      "mmd_clustering": 54.81827292956267,
+      "mmd_4orbits": 80.1284920992812,
+      "mmd_spectral": 11.928548911999348
+     },
+     "A_dev": {
+      "mmd_degree": 34.02846690718042,
+      "mmd_clustering": 61.2924399320055,
+      "mmd_4orbits": 81.18484888827683,
+      "mmd_spectral": 12.441386217362682
+     },
+     "A_test": {
+      "mmd_degree": 29.775448767560107,
+      "mmd_clustering": 53.95801729488017,
+      "mmd_4orbits": 64.48140544633299,
+      "mmd_spectral": 12.117397830265775
+     },
+     "B_test": {
+      "mmd_degree": 18.023921698489875,
+      "mmd_clustering": 53.401373731809194,
+      "mmd_4orbits": 48.04503025995038,
+      "mmd_spectral": 12.173618620767934
+     },
+     "structure": {
+      "communities": 3.4375,
+      "coarse_self": 487.4895833333333,
+      "coarse_cross": 20.458333333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.033200672159744156,
+      "linked_pair_fraction": 0.9892361111111111,
+      "cross_per_linked_pair": 4.036458333333333,
+      "leaf_nodes": 121.0625,
+      "leaf_within": 497.9270833333333,
+      "leaf_cross": 20.458333333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.4375,
+      "between_density": 0.003240708586262662
+     }
+    },
+    "76800": {
+     "A_overlap": {
+      "mmd_degree": 9.853366890945292,
+      "mmd_clustering": 52.02228256886883,
+      "mmd_4orbits": 68.70040642938868,
+      "mmd_spectral": 7.657930704552118
+     },
+     "A_dev": {
+      "mmd_degree": 5.8719237837303595,
+      "mmd_clustering": 58.64720406830717,
+      "mmd_4orbits": 79.80730170771052,
+      "mmd_spectral": 7.968521251316973
+     },
+     "A_test": {
+      "mmd_degree": 4.342536962616217,
+      "mmd_clustering": 51.5980913200305,
+      "mmd_4orbits": 46.48601583112763,
+      "mmd_spectral": 5.4726841825245565
+     },
+     "B_test": {
+      "mmd_degree": 3.04705861034571,
+      "mmd_clustering": 51.6723346368179,
+      "mmd_4orbits": 44.849829373617965,
+      "mmd_spectral": 8.982893340073739
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 484.6770833333333,
+      "coarse_cross": 23.270833333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04058066232797668,
+      "linked_pair_fraction": 0.9885416666666668,
+      "cross_per_linked_pair": 4.512731481481482,
+      "leaf_nodes": 113.45833333333333,
+      "leaf_within": 495.4270833333333,
+      "leaf_cross": 23.239583333333332,
+      "leaf_cross_minus_coarse_cross": -0.03125,
+      "leaf_within_minus_coarse_self": 10.75,
+      "between_density": 0.00620297557057911
+     }
+    },
+    "80000": {
+     "A_overlap": {
+      "mmd_degree": 30.609685576792334,
+      "mmd_clustering": 53.67670996626513,
+      "mmd_4orbits": 92.89906081898368,
+      "mmd_spectral": 10.534703926395217
+     },
+     "A_dev": {
+      "mmd_degree": 26.40308613006792,
+      "mmd_clustering": 60.55469472249457,
+      "mmd_4orbits": 89.45749097861113,
+      "mmd_spectral": 10.892127049185962
+     },
+     "A_test": {
+      "mmd_degree": 22.854975190474747,
+      "mmd_clustering": 53.441000339789674,
+      "mmd_4orbits": 71.27050466456782,
+      "mmd_spectral": 9.837821760258603
+     },
+     "B_test": {
+      "mmd_degree": 13.387945894383524,
+      "mmd_clustering": 53.45087352179552,
+      "mmd_4orbits": 69.47195765207368,
+      "mmd_spectral": 8.734344009785788
+     },
+     "structure": {
+      "communities": 3.4479166666666665,
+      "coarse_self": 484.84375,
+      "coarse_cross": 23.104166666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.03828865760789634,
+      "linked_pair_fraction": 0.9944444444444445,
+      "cross_per_linked_pair": 4.466550925925926,
+      "leaf_nodes": 118.30208333333333,
+      "leaf_within": 493.9166666666667,
+      "leaf_cross": 23.104166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.072916666666666,
+      "between_density": 0.003836281346587291
+     }
+    },
+    "83200": {
+     "A_overlap": {
+      "mmd_degree": 22.53591536034194,
+      "mmd_clustering": 53.23050477409046,
+      "mmd_4orbits": 92.74210003343799,
+      "mmd_spectral": 8.243312808984271
+     },
+     "A_dev": {
+      "mmd_degree": 16.994088203273083,
+      "mmd_clustering": 58.75699781828682,
+      "mmd_4orbits": 97.32844103411011,
+      "mmd_spectral": 9.87603373206003
+     },
+     "A_test": {
+      "mmd_degree": 13.16316282830643,
+      "mmd_clustering": 51.43316956508348,
+      "mmd_4orbits": 77.98116871624042,
+      "mmd_spectral": 9.247595132928055
+     },
+     "B_test": {
+      "mmd_degree": 9.679607095176346,
+      "mmd_clustering": 52.75076628233047,
+      "mmd_4orbits": 58.04298989406577,
+      "mmd_spectral": 9.680083645477566
+     },
+     "structure": {
+      "communities": 3.4791666666666665,
+      "coarse_self": 483.3125,
+      "coarse_cross": 24.635416666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04295312687052205,
+      "linked_pair_fraction": 0.9923611111111111,
+      "cross_per_linked_pair": 4.658217592592593,
+      "leaf_nodes": 116.53125,
+      "leaf_within": 491.8854166666667,
+      "leaf_cross": 24.635416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 8.572916666666666,
+      "between_density": 0.004984661560047722
+     }
+    },
+    "86400": {
+     "A_overlap": {
+      "mmd_degree": 20.815286148697876,
+      "mmd_clustering": 53.06261430770134,
+      "mmd_4orbits": 86.53246161460318,
+      "mmd_spectral": 7.472361121486193
+     },
+     "A_dev": {
+      "mmd_degree": 16.79205392704897,
+      "mmd_clustering": 58.72556119414067,
+      "mmd_4orbits": 85.67135888520075,
+      "mmd_spectral": 7.442766195943307
+     },
+     "A_test": {
+      "mmd_degree": 13.459101552894426,
+      "mmd_clustering": 51.118336824897575,
+      "mmd_4orbits": 64.57423536784572,
+      "mmd_spectral": 5.7047390426085975
+     },
+     "B_test": {
+      "mmd_degree": 11.00388867159352,
+      "mmd_clustering": 53.11036860964915,
+      "mmd_4orbits": 65.97467182343212,
+      "mmd_spectral": 8.794002500760012
+     },
+     "structure": {
+      "communities": 3.4479166666666665,
+      "coarse_self": 485.1770833333333,
+      "coarse_cross": 22.770833333333332,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04084318356933773,
+      "linked_pair_fraction": 0.9899305555555555,
+      "cross_per_linked_pair": 4.6090277777777775,
+      "leaf_nodes": 114.88541666666667,
+      "leaf_within": 494.34375,
+      "leaf_cross": 22.770833333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.166666666666666,
+      "between_density": 0.005865085768605488
+     }
+    },
+    "89600": {
+     "A_overlap": {
+      "mmd_degree": 19.62379708892703,
+      "mmd_clustering": 53.1645687323869,
+      "mmd_4orbits": 78.57661134908949,
+      "mmd_spectral": 9.214727484043284
+     },
+     "A_dev": {
+      "mmd_degree": 14.821423777535703,
+      "mmd_clustering": 59.4001286290539,
+      "mmd_4orbits": 73.95989495206199,
+      "mmd_spectral": 9.480901003767972
+     },
+     "A_test": {
+      "mmd_degree": 11.116974701217197,
+      "mmd_clustering": 51.076765074751954,
+      "mmd_4orbits": 52.18685587778918,
+      "mmd_spectral": 7.693211308914094
+     },
+     "B_test": {
+      "mmd_degree": 6.745934952759214,
+      "mmd_clustering": 51.19456290688028,
+      "mmd_4orbits": 75.58765354456705,
+      "mmd_spectral": 6.920238697013303
+     },
+     "structure": {
+      "communities": 3.4166666666666665,
+      "coarse_self": 486.09375,
+      "coarse_cross": 21.854166666666668,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.038995366309418585,
+      "linked_pair_fraction": 0.978125,
+      "cross_per_linked_pair": 4.621296296296296,
+      "leaf_nodes": 115.20833333333333,
+      "leaf_within": 495.09375,
+      "leaf_cross": 21.822916666666668,
+      "leaf_cross_minus_coarse_cross": -0.03125,
+      "leaf_within_minus_coarse_self": 9.0,
+      "between_density": 0.0057728622053862975
+     }
+    },
+    "92800": {
+     "A_overlap": {
+      "mmd_degree": 25.906298674188033,
+      "mmd_clustering": 54.41888994587888,
+      "mmd_4orbits": 78.93726035527601,
+      "mmd_spectral": 9.93933498590338
+     },
+     "A_dev": {
+      "mmd_degree": 21.361088690822207,
+      "mmd_clustering": 60.921076733690754,
+      "mmd_4orbits": 91.8950366071154,
+      "mmd_spectral": 10.331080888159816
+     },
+     "A_test": {
+      "mmd_degree": 19.190725570570997,
+      "mmd_clustering": 52.75021938378017,
+      "mmd_4orbits": 61.70428799903066,
+      "mmd_spectral": 9.159441508741928
+     },
+     "B_test": {
+      "mmd_degree": 12.202918845579003,
+      "mmd_clustering": 51.786789107623754,
+      "mmd_4orbits": 71.35614911780408,
+      "mmd_spectral": 9.058401041186048
+     },
+     "structure": {
+      "communities": 3.4375,
+      "coarse_self": 485.1041666666667,
+      "coarse_cross": 22.84375,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.04226062767209466,
+      "linked_pair_fraction": 0.9739583333333334,
+      "cross_per_linked_pair": 5.090393518518518,
+      "leaf_nodes": 115.75,
+      "leaf_within": 492.8333333333333,
+      "leaf_cross": 22.833333333333332,
+      "leaf_cross_minus_coarse_cross": -0.010416666666666666,
+      "leaf_within_minus_coarse_self": 7.729166666666667,
+      "between_density": 0.0056845989557613675
+     }
+    },
+    "96000": {
+     "A_overlap": {
+      "mmd_degree": 17.49416329742992,
+      "mmd_clustering": 53.305190813557275,
+      "mmd_4orbits": 65.97655507315456,
+      "mmd_spectral": 8.27776038976169
+     },
+     "A_dev": {
+      "mmd_degree": 14.39622972788901,
+      "mmd_clustering": 59.12650577769034,
+      "mmd_4orbits": 72.26830085223452,
+      "mmd_spectral": 7.576766419485681
+     },
+     "A_test": {
+      "mmd_degree": 11.69588899626528,
+      "mmd_clustering": 51.776297166145945,
+      "mmd_4orbits": 55.341372065777705,
+      "mmd_spectral": 7.958021305737306
+     },
+     "B_test": {
+      "mmd_degree": 9.104731086850837,
+      "mmd_clustering": 52.51143684337081,
+      "mmd_4orbits": 74.7447963571325,
+      "mmd_spectral": 7.84436309226666
+     },
+     "structure": {
+      "communities": 3.4583333333333335,
+      "coarse_self": 485.0416666666667,
+      "coarse_cross": 22.90625,
+      "coarse_total": 507.9479166666667,
+      "coarse_cross_fraction": 0.03998353202149494,
+      "linked_pair_fraction": 0.96875,
+      "cross_per_linked_pair": 4.51087962962963,
+      "leaf_nodes": 113.39583333333333,
+      "leaf_within": 493.875,
+      "leaf_cross": 22.885416666666668,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 8.833333333333334,
+      "between_density": 0.006167370457974484
+     }
+    }
+   }
+  },
+  "R2-weight-decay": {
+   "checkpoints": 21,
+   "candidates_many": 420,
+   "released_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 91200,
+     "test": 7.841916419582873
+    },
+    "mmd_clustering": {
+     "step": 81600,
+     "test": 52.151596870594105
+    },
+    "mmd_4orbits": {
+     "step": 81600,
+     "test": 67.9804142326495
+    },
+    "mmd_spectral": {
+     "step": 24000,
+     "test": 7.345420765052735
+    }
+   },
+   "released_appended_test_minimum": {
+    "mmd_degree": {
+     "step": 81600,
+     "test": 5.001283874937812
+    },
+    "mmd_clustering": {
+     "step": 81600,
+     "test": 52.151596870594105
+    },
+    "mmd_4orbits": {
+     "step": 9600,
+     "test": 65.64264723746508
+    },
+    "mmd_spectral": {
+     "step": 14400,
+     "test": 5.003520680283424
+    }
+   },
+   "many_candidates_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 81600,
+     "test": 5.901112259728114
+    },
+    "mmd_clustering": {
+     "step": 81600,
+     "test": 51.68868040600271
+    },
+    "mmd_4orbits": {
+     "step": 81600,
+     "test": 56.70558922578703
+    },
+    "mmd_spectral": {
+     "step": 81600,
+     "test": 6.377017160309695
+    }
+   },
+   "many_candidates_test_minimum": {
+    "mmd_degree": 4.64991568523021,
+    "mmd_clustering": 51.41806580475853,
+    "mmd_4orbits": 42.81978930226327,
+    "mmd_spectral": 4.600001479591942
+   },
+   "single_checkpoint_ranksum_on_disjoint_validation": {
+    "step": 81600,
+    "test_independent_set": {
+     "mmd_degree": 6.502593742068852,
+     "mmd_clustering": 51.54070000989472,
+     "mmd_4orbits": 61.84862712155442,
+     "mmd_spectral": 6.321019639902614
+    }
+   },
+   "final_checkpoint": {
+    "step": 96000,
+    "test_independent_set": {
+     "mmd_degree": 14.222121040431857,
+     "mmd_clustering": 55.04005424288936,
+     "mmd_4orbits": 102.76091533993521,
+     "mmd_spectral": 7.105634281139528
+    }
+   },
+   "final_structure": {
+    "communities": 3.2708333333333335,
+    "coarse_self": 500.5416666666667,
+    "coarse_cross": 19.729166666666668,
+    "coarse_total": 520.2708333333334,
+    "coarse_cross_fraction": 0.030705796949424557,
+    "linked_pair_fraction": 1.0,
+    "cross_per_linked_pair": 4.213888888888889,
+    "leaf_nodes": 102.73958333333333,
+    "leaf_within": 508.40625,
+    "leaf_cross": 19.729166666666668,
+    "leaf_cross_minus_coarse_cross": 0.0,
+    "leaf_within_minus_coarse_self": 7.864583333333333,
+    "between_density": 0.004359064544867001
+   },
+   "selected_structure": {
+    "communities": 3.09375,
+    "coarse_self": 496.5625,
+    "coarse_cross": 23.708333333333332,
+    "coarse_total": 520.2708333333334,
+    "coarse_cross_fraction": 0.03622437848084228,
+    "linked_pair_fraction": 1.0,
+    "cross_per_linked_pair": 5.512847222222223,
+    "leaf_nodes": 109.63541666666667,
+    "leaf_within": 502.65625,
+    "leaf_cross": 23.708333333333332,
+    "leaf_cross_minus_coarse_cross": 0.0,
+    "leaf_within_minus_coarse_self": 6.09375,
+    "between_density": 0.004503114109284153
+   },
+   "per_step": {
+    "1280": {
+     "A_overlap": {
+      "mmd_degree": 13.970185318702644,
+      "mmd_clustering": 55.512515393923614,
+      "mmd_4orbits": 96.07385270244302,
+      "mmd_spectral": 8.433848691222545
+     },
+     "A_dev": {
+      "mmd_degree": 17.131001078001916,
+      "mmd_clustering": 62.8621710413135,
+      "mmd_4orbits": 108.03095441107283,
+      "mmd_spectral": 10.064124494375992
+     },
+     "A_test": {
+      "mmd_degree": 17.28928054244627,
+      "mmd_clustering": 55.56312976509772,
+      "mmd_4orbits": 97.182576647597,
+      "mmd_spectral": 9.9287000527577
+     },
+     "B_test": {
+      "mmd_degree": 26.762180512932332,
+      "mmd_clustering": 55.22061443785463,
+      "mmd_4orbits": 94.30080856186557,
+      "mmd_spectral": 8.175553416400305
+     },
+     "structure": {
+      "communities": 3.0104166666666665,
+      "coarse_self": 506.9583333333333,
+      "coarse_cross": 13.3125,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.028222070444254066,
+      "linked_pair_fraction": 0.9517361111111112,
+      "cross_per_linked_pair": 4.982638888888889,
+      "leaf_nodes": 97.70833333333333,
+      "leaf_within": 521.1041666666666,
+      "leaf_cross": 13.3125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 14.145833333333334,
+      "between_density": 0.005534537090540884
+     }
+    },
+    "4800": {
+     "A_overlap": {
+      "mmd_degree": 12.789634589862597,
+      "mmd_clustering": 55.28375728822801,
+      "mmd_4orbits": 144.68260389505699,
+      "mmd_spectral": 7.950358572268668
+     },
+     "A_dev": {
+      "mmd_degree": 13.51058623780177,
+      "mmd_clustering": 62.917900772001225,
+      "mmd_4orbits": 149.75229072673582,
+      "mmd_spectral": 8.941990044731174
+     },
+     "A_test": {
+      "mmd_degree": 11.383738188295744,
+      "mmd_clustering": 55.43726204194863,
+      "mmd_4orbits": 133.65898971755556,
+      "mmd_spectral": 7.680180735874842
+     },
+     "B_test": {
+      "mmd_degree": 13.604708679197053,
+      "mmd_clustering": 55.60404790404431,
+      "mmd_4orbits": 108.22436360764206,
+      "mmd_spectral": 6.674222985184386
+     },
+     "structure": {
+      "communities": 3.8541666666666665,
+      "coarse_self": 489.4895833333333,
+      "coarse_cross": 30.78125,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.05390607070103876,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.942013888888888,
+      "leaf_nodes": 111.65625,
+      "leaf_within": 501.3020833333333,
+      "leaf_cross": 30.78125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 11.8125,
+      "between_density": 0.006234033344829339
+     }
+    },
+    "9600": {
+     "A_overlap": {
+      "mmd_degree": 15.43196904528199,
+      "mmd_clustering": 54.30364740929727,
+      "mmd_4orbits": 97.77075075419259,
+      "mmd_spectral": 8.692583505936158
+     },
+     "A_dev": {
+      "mmd_degree": 12.138437417229309,
+      "mmd_clustering": 60.28950751576039,
+      "mmd_4orbits": 87.96140196311352,
+      "mmd_spectral": 8.295922939843825
+     },
+     "A_test": {
+      "mmd_degree": 9.909067077012557,
+      "mmd_clustering": 53.3810919179932,
+      "mmd_4orbits": 65.64264723746508,
+      "mmd_spectral": 8.598284474067741
+     },
+     "B_test": {
+      "mmd_degree": 13.926796845930678,
+      "mmd_clustering": 53.68713247581389,
+      "mmd_4orbits": 67.15770067540322,
+      "mmd_spectral": 9.466852090267874
+     },
+     "structure": {
+      "communities": 3.7291666666666665,
+      "coarse_self": 492.1666666666667,
+      "coarse_cross": 28.104166666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.04701547201301898,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.717708333333333,
+      "leaf_nodes": 118.14583333333333,
+      "leaf_within": 498.21875,
+      "leaf_cross": 28.104166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.052083333333333,
+      "between_density": 0.004921489597666917
+     }
+    },
+    "14400": {
+     "A_overlap": {
+      "mmd_degree": 14.557511871784667,
+      "mmd_clustering": 53.40650619594456,
+      "mmd_4orbits": 72.7540880153366,
+      "mmd_spectral": 6.117573615826766
+     },
+     "A_dev": {
+      "mmd_degree": 14.78634606874607,
+      "mmd_clustering": 60.03285352219257,
+      "mmd_4orbits": 81.7673008040621,
+      "mmd_spectral": 9.056968969438639
+     },
+     "A_test": {
+      "mmd_degree": 12.939324796912954,
+      "mmd_clustering": 53.220347794140665,
+      "mmd_4orbits": 73.96570246308029,
+      "mmd_spectral": 5.003520680283424
+     },
+     "B_test": {
+      "mmd_degree": 14.314243473945165,
+      "mmd_clustering": 53.10333039339248,
+      "mmd_4orbits": 67.32629096922311,
+      "mmd_spectral": 6.379709413933732
+     },
+     "structure": {
+      "communities": 3.375,
+      "coarse_self": 488.84375,
+      "coarse_cross": 31.427083333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.052022651516286496,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 6.633333333333334,
+      "leaf_nodes": 108.83333333333333,
+      "leaf_within": 495.4375,
+      "leaf_cross": 31.427083333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.59375,
+      "between_density": 0.006657917669842043
+     }
+    },
+    "19200": {
+     "A_overlap": {
+      "mmd_degree": 29.333155561800382,
+      "mmd_clustering": 54.622736563475335,
+      "mmd_4orbits": 111.36801110069305,
+      "mmd_spectral": 10.646868757577144
+     },
+     "A_dev": {
+      "mmd_degree": 25.06755633007507,
+      "mmd_clustering": 60.937802122975455,
+      "mmd_4orbits": 120.05139662678721,
+      "mmd_spectral": 10.55934638731637
+     },
+     "A_test": {
+      "mmd_degree": 20.72627894805357,
+      "mmd_clustering": 53.67580635377155,
+      "mmd_4orbits": 91.77142682133463,
+      "mmd_spectral": 8.931434155632356
+     },
+     "B_test": {
+      "mmd_degree": 20.052717982221413,
+      "mmd_clustering": 53.470213724814386,
+      "mmd_4orbits": 68.04583281632794,
+      "mmd_spectral": 9.659267417904793
+     },
+     "structure": {
+      "communities": 3.4479166666666665,
+      "coarse_self": 492.7291666666667,
+      "coarse_cross": 27.541666666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.045210133156771914,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.555902777777778,
+      "leaf_nodes": 121.28125,
+      "leaf_within": 494.0520833333333,
+      "leaf_cross": 27.541666666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 1.3229166666666667,
+      "between_density": 0.004666863477148314
+     }
+    },
+    "24000": {
+     "A_overlap": {
+      "mmd_degree": 17.968031981961285,
+      "mmd_clustering": 54.01753529521095,
+      "mmd_4orbits": 73.64719431385593,
+      "mmd_spectral": 5.664536810036536
+     },
+     "A_dev": {
+      "mmd_degree": 17.05202061736877,
+      "mmd_clustering": 59.602560351662596,
+      "mmd_4orbits": 87.38654469427877,
+      "mmd_spectral": 7.777288836091412
+     },
+     "A_test": {
+      "mmd_degree": 15.304606626993067,
+      "mmd_clustering": 53.3394768418773,
+      "mmd_4orbits": 85.43047739383925,
+      "mmd_spectral": 7.345420765052735
+     },
+     "B_test": {
+      "mmd_degree": 16.219175069838386,
+      "mmd_clustering": 53.67483788951487,
+      "mmd_4orbits": 84.41861311330922,
+      "mmd_spectral": 6.7553980974748296
+     },
+     "structure": {
+      "communities": 3.2083333333333335,
+      "coarse_self": 501.03125,
+      "coarse_cross": 19.239583333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03030295534817333,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.363541666666666,
+      "leaf_nodes": 109.40625,
+      "leaf_within": 507.1770833333333,
+      "leaf_cross": 19.239583333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.145833333333333,
+      "between_density": 0.0039000389477410317
+     }
+    },
+    "28800": {
+     "A_overlap": {
+      "mmd_degree": 14.590784065008355,
+      "mmd_clustering": 53.00792009669513,
+      "mmd_4orbits": 97.25935830300759,
+      "mmd_spectral": 7.2800652064051175
+     },
+     "A_dev": {
+      "mmd_degree": 14.521152573216067,
+      "mmd_clustering": 59.23559919077436,
+      "mmd_4orbits": 95.70236913310559,
+      "mmd_spectral": 10.381088940536909
+     },
+     "A_test": {
+      "mmd_degree": 13.64806582529976,
+      "mmd_clustering": 52.66524818978691,
+      "mmd_4orbits": 88.52692298327663,
+      "mmd_spectral": 7.697499557533183
+     },
+     "B_test": {
+      "mmd_degree": 11.312948149048374,
+      "mmd_clustering": 53.42112084538968,
+      "mmd_4orbits": 68.35244052491687,
+      "mmd_spectral": 8.077170420273339
+     },
+     "structure": {
+      "communities": 3.0,
+      "coarse_self": 502.9166666666667,
+      "coarse_cross": 17.354166666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.02814808075910157,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.795486111111111,
+      "leaf_nodes": 108.79166666666667,
+      "leaf_within": 509.6354166666667,
+      "leaf_cross": 17.354166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.71875,
+      "between_density": 0.003840513523303283
+     }
+    },
+    "33600": {
+     "A_overlap": {
+      "mmd_degree": 12.064720509289861,
+      "mmd_clustering": 55.12462677196109,
+      "mmd_4orbits": 70.19492911586673,
+      "mmd_spectral": 7.7549552247067055
+     },
+     "A_dev": {
+      "mmd_degree": 11.676629373444491,
+      "mmd_clustering": 60.88853872715223,
+      "mmd_4orbits": 77.51623740538683,
+      "mmd_spectral": 8.694576836026702
+     },
+     "A_test": {
+      "mmd_degree": 9.820168284871755,
+      "mmd_clustering": 54.32906398786343,
+      "mmd_4orbits": 79.67812198500792,
+      "mmd_spectral": 8.613342677752378
+     },
+     "B_test": {
+      "mmd_degree": 8.192667911301577,
+      "mmd_clustering": 53.1657696527684,
+      "mmd_4orbits": 75.8950438961077,
+      "mmd_spectral": 6.424092049449381
+     },
+     "structure": {
+      "communities": 3.3541666666666665,
+      "coarse_self": 499.5833333333333,
+      "coarse_cross": 20.6875,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03326743437052123,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.2600694444444445,
+      "leaf_nodes": 111.32291666666667,
+      "leaf_within": 505.71875,
+      "leaf_cross": 20.6875,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.135416666666667,
+      "between_density": 0.003988686884906597
+     }
+    },
+    "38400": {
+     "A_overlap": {
+      "mmd_degree": 11.90739181182976,
+      "mmd_clustering": 55.09966908122074,
+      "mmd_4orbits": 102.97598879807316,
+      "mmd_spectral": 7.461686216128083
+     },
+     "A_dev": {
+      "mmd_degree": 13.742602863565878,
+      "mmd_clustering": 62.2658496778476,
+      "mmd_4orbits": 101.23300115025332,
+      "mmd_spectral": 9.209697841800146
+     },
+     "A_test": {
+      "mmd_degree": 13.080398035515195,
+      "mmd_clustering": 55.18340352216084,
+      "mmd_4orbits": 106.82472383804057,
+      "mmd_spectral": 9.04222558963208
+     },
+     "B_test": {
+      "mmd_degree": 19.283547592030104,
+      "mmd_clustering": 54.842084863745036,
+      "mmd_4orbits": 89.76060955660223,
+      "mmd_spectral": 5.799864314063319
+     },
+     "structure": {
+      "communities": 3.2395833333333335,
+      "coarse_self": 501.8020833333333,
+      "coarse_cross": 18.46875,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.029809834175515627,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.283333333333333,
+      "leaf_nodes": 105.02083333333333,
+      "leaf_within": 509.75,
+      "leaf_cross": 18.46875,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 7.947916666666667,
+      "between_density": 0.004225113097596792
+     }
+    },
+    "43200": {
+     "A_overlap": {
+      "mmd_degree": 15.879678214368642,
+      "mmd_clustering": 54.94340347641885,
+      "mmd_4orbits": 81.7579814536815,
+      "mmd_spectral": 8.258689444806455
+     },
+     "A_dev": {
+      "mmd_degree": 14.484143468358024,
+      "mmd_clustering": 60.633939060750045,
+      "mmd_4orbits": 88.24408839932471,
+      "mmd_spectral": 7.380601758826266
+     },
+     "A_test": {
+      "mmd_degree": 11.65780637994085,
+      "mmd_clustering": 53.176907504733485,
+      "mmd_4orbits": 77.6572197194438,
+      "mmd_spectral": 7.7669860002651525
+     },
+     "B_test": {
+      "mmd_degree": 13.420359970311546,
+      "mmd_clustering": 53.31101985731307,
+      "mmd_4orbits": 65.47365059844614,
+      "mmd_spectral": 7.304450704320287
+     },
+     "structure": {
+      "communities": 3.375,
+      "coarse_self": 500.2395833333333,
+      "coarse_cross": 20.03125,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03246310410499784,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.221180555555556,
+      "leaf_nodes": 116.41666666666667,
+      "leaf_within": 505.9895833333333,
+      "leaf_cross": 20.03125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.75,
+      "between_density": 0.0037316284148144036
+     }
+    },
+    "48000": {
+     "A_overlap": {
+      "mmd_degree": 15.302659683162467,
+      "mmd_clustering": 53.996038882428856,
+      "mmd_4orbits": 96.78680644817098,
+      "mmd_spectral": 6.955738799053313
+     },
+     "A_dev": {
+      "mmd_degree": 14.667445466381324,
+      "mmd_clustering": 60.10626723093755,
+      "mmd_4orbits": 103.80920959735548,
+      "mmd_spectral": 9.797122542837489
+     },
+     "A_test": {
+      "mmd_degree": 11.209369641940636,
+      "mmd_clustering": 52.746982896887715,
+      "mmd_4orbits": 89.93821022477997,
+      "mmd_spectral": 6.595633328503103
+     },
+     "B_test": {
+      "mmd_degree": 14.754453273330803,
+      "mmd_clustering": 53.07190394387608,
+      "mmd_4orbits": 73.7214320149564,
+      "mmd_spectral": 6.148133889407825
+     },
+     "structure": {
+      "communities": 3.2291666666666665,
+      "coarse_self": 496.75,
+      "coarse_cross": 23.520833333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03678564373965445,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.088541666666667,
+      "leaf_nodes": 112.97916666666667,
+      "leaf_within": 502.5520833333333,
+      "leaf_cross": 23.520833333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.802083333333333,
+      "between_density": 0.004291763482632143
+     }
+    },
+    "52800": {
+     "A_overlap": {
+      "mmd_degree": 13.110645890948902,
+      "mmd_clustering": 54.27349939911676,
+      "mmd_4orbits": 91.22340486939324,
+      "mmd_spectral": 7.658608539416578
+     },
+     "A_dev": {
+      "mmd_degree": 16.673341689982912,
+      "mmd_clustering": 60.738424903696,
+      "mmd_4orbits": 98.86877850208289,
+      "mmd_spectral": 9.987911784622883
+     },
+     "A_test": {
+      "mmd_degree": 17.99132136259618,
+      "mmd_clustering": 53.8616337159941,
+      "mmd_4orbits": 93.70388619445885,
+      "mmd_spectral": 9.119659095162769
+     },
+     "B_test": {
+      "mmd_degree": 16.970886845135922,
+      "mmd_clustering": 54.204502516840314,
+      "mmd_4orbits": 100.67052189094052,
+      "mmd_spectral": 6.564855827567939
+     },
+     "structure": {
+      "communities": 3.09375,
+      "coarse_self": 502.0625,
+      "coarse_cross": 18.208333333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.02855227964047365,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.694444444444445,
+      "leaf_nodes": 104.52083333333333,
+      "leaf_within": 508.2395833333333,
+      "leaf_cross": 18.208333333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.177083333333333,
+      "between_density": 0.004132810438569269
+     }
+    },
+    "57600": {
+     "A_overlap": {
+      "mmd_degree": 37.56506914586488,
+      "mmd_clustering": 56.7843421499593,
+      "mmd_4orbits": 99.47829049126925,
+      "mmd_spectral": 12.033445271073973
+     },
+     "A_dev": {
+      "mmd_degree": 31.968446805964447,
+      "mmd_clustering": 63.72941413553616,
+      "mmd_4orbits": 97.50495874044753,
+      "mmd_spectral": 12.455935578594257
+     },
+     "A_test": {
+      "mmd_degree": 28.359477305286205,
+      "mmd_clustering": 55.51502471637092,
+      "mmd_4orbits": 78.6690800319509,
+      "mmd_spectral": 10.925860976534585
+     },
+     "B_test": {
+      "mmd_degree": 18.504183563939236,
+      "mmd_clustering": 55.413533654150854,
+      "mmd_4orbits": 88.39236440958094,
+      "mmd_spectral": 9.278250842420732
+     },
+     "structure": {
+      "communities": 3.375,
+      "coarse_self": 494.7604166666667,
+      "coarse_cross": 25.510416666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.040361673490062006,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.0621527777777775,
+      "leaf_nodes": 122.54166666666667,
+      "leaf_within": 497.78125,
+      "leaf_cross": 25.510416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 3.0208333333333335,
+      "between_density": 0.003999681447258978
+     }
+    },
+    "62400": {
+     "A_overlap": {
+      "mmd_degree": 46.349786772839074,
+      "mmd_clustering": 58.178570545609176,
+      "mmd_4orbits": 129.983739675962,
+      "mmd_spectral": 12.861869062664955
+     },
+     "A_dev": {
+      "mmd_degree": 40.789416800468544,
+      "mmd_clustering": 65.05175355607845,
+      "mmd_4orbits": 130.09960546313798,
+      "mmd_spectral": 12.90150670915624
+     },
+     "A_test": {
+      "mmd_degree": 35.94360276606845,
+      "mmd_clustering": 56.86573193198443,
+      "mmd_4orbits": 100.66051316968266,
+      "mmd_spectral": 12.390628938666826
+     },
+     "B_test": {
+      "mmd_degree": 43.82956754334933,
+      "mmd_clustering": 56.242584333565006,
+      "mmd_4orbits": 107.43084427922201,
+      "mmd_spectral": 13.435946959660772
+     },
+     "structure": {
+      "communities": 3.3958333333333335,
+      "coarse_self": 492.7083333333333,
+      "coarse_cross": 27.5625,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.04371013268958682,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.4125000000000005,
+      "leaf_nodes": 124.33333333333333,
+      "leaf_within": 498.21875,
+      "leaf_cross": 27.5625,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.510416666666667,
+      "between_density": 0.0041003125042157465
+     }
+    },
+    "67200": {
+     "A_overlap": {
+      "mmd_degree": 17.189223890389684,
+      "mmd_clustering": 53.99201691461275,
+      "mmd_4orbits": 107.67576252689895,
+      "mmd_spectral": 5.948858007190916
+     },
+     "A_dev": {
+      "mmd_degree": 15.079136703485485,
+      "mmd_clustering": 60.86401202329129,
+      "mmd_4orbits": 104.86341014082733,
+      "mmd_spectral": 7.076320038208461
+     },
+     "A_test": {
+      "mmd_degree": 13.391478982664573,
+      "mmd_clustering": 53.27746564262426,
+      "mmd_4orbits": 94.27261877085665,
+      "mmd_spectral": 7.183028952366
+     },
+     "B_test": {
+      "mmd_degree": 10.62850398110493,
+      "mmd_clustering": 53.497925964327194,
+      "mmd_4orbits": 70.96230175864655,
+      "mmd_spectral": 6.15631976659281
+     },
+     "structure": {
+      "communities": 3.53125,
+      "coarse_self": 497.15625,
+      "coarse_cross": 23.114583333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03636290167885222,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.075347222222223,
+      "leaf_nodes": 115.36458333333333,
+      "leaf_within": 503.0416666666667,
+      "leaf_cross": 23.114583333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.885416666666667,
+      "between_density": 0.003965637863014445
+     }
+    },
+    "72000": {
+     "A_overlap": {
+      "mmd_degree": 36.376118281507885,
+      "mmd_clustering": 55.89460152954451,
+      "mmd_4orbits": 119.7354245232062,
+      "mmd_spectral": 10.656450086327984
+     },
+     "A_dev": {
+      "mmd_degree": 32.008833338701415,
+      "mmd_clustering": 62.75525308838129,
+      "mmd_4orbits": 118.35413469156542,
+      "mmd_spectral": 11.452300248281588
+     },
+     "A_test": {
+      "mmd_degree": 26.21341229771401,
+      "mmd_clustering": 54.70917183594109,
+      "mmd_4orbits": 105.68220936196501,
+      "mmd_spectral": 8.35123134855209
+     },
+     "B_test": {
+      "mmd_degree": 35.761697363497106,
+      "mmd_clustering": 57.25810242627327,
+      "mmd_4orbits": 92.6773579951207,
+      "mmd_spectral": 11.482971596598945
+     },
+     "structure": {
+      "communities": 3.2291666666666665,
+      "coarse_self": 498.6354166666667,
+      "coarse_cross": 21.635416666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03549917665321301,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.2086805555555555,
+      "leaf_nodes": 122.47916666666667,
+      "leaf_within": 504.21875,
+      "leaf_cross": 21.635416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.583333333333333,
+      "between_density": 0.0038499136197331224
+     }
+    },
+    "76800": {
+     "A_overlap": {
+      "mmd_degree": 25.704547797530395,
+      "mmd_clustering": 54.78273378020599,
+      "mmd_4orbits": 90.57731023745022,
+      "mmd_spectral": 8.113418892475188
+     },
+     "A_dev": {
+      "mmd_degree": 21.978431491135765,
+      "mmd_clustering": 60.67131286185861,
+      "mmd_4orbits": 102.78996850897508,
+      "mmd_spectral": 9.091631003340428
+     },
+     "A_test": {
+      "mmd_degree": 17.318852083821,
+      "mmd_clustering": 53.41579240994675,
+      "mmd_4orbits": 83.75236833142664,
+      "mmd_spectral": 8.57225869910927
+     },
+     "B_test": {
+      "mmd_degree": 17.872603081503293,
+      "mmd_clustering": 53.37514962226714,
+      "mmd_4orbits": 83.8923838847954,
+      "mmd_spectral": 6.63844418790438
+     },
+     "structure": {
+      "communities": 3.34375,
+      "coarse_self": 496.5416666666667,
+      "coarse_cross": 23.729166666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03677581204949549,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.6663194444444445,
+      "leaf_nodes": 117.25,
+      "leaf_within": 503.3854166666667,
+      "leaf_cross": 23.729166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.84375,
+      "between_density": 0.0039049770079351074
+     }
+    },
+    "81600": {
+     "A_overlap": {
+      "mmd_degree": 7.340197785195901,
+      "mmd_clustering": 52.968806438365334,
+      "mmd_4orbits": 63.04665832255438,
+      "mmd_spectral": 6.164253366160999
+     },
+     "A_dev": {
+      "mmd_degree": 6.054809119877103,
+      "mmd_clustering": 59.1510701079942,
+      "mmd_4orbits": 76.86729124435509,
+      "mmd_spectral": 8.7498268616375
+     },
+     "A_test": {
+      "mmd_degree": 5.001283874937812,
+      "mmd_clustering": 52.151596870594105,
+      "mmd_4orbits": 67.9804142326495,
+      "mmd_spectral": 8.759891818994614
+     },
+     "B_test": {
+      "mmd_degree": 6.502593742068852,
+      "mmd_clustering": 51.54070000989472,
+      "mmd_4orbits": 61.84862712155442,
+      "mmd_spectral": 6.321019639902614
+     },
+     "structure": {
+      "communities": 3.09375,
+      "coarse_self": 496.5625,
+      "coarse_cross": 23.708333333333332,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03622437848084228,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.512847222222223,
+      "leaf_nodes": 109.63541666666667,
+      "leaf_within": 502.65625,
+      "leaf_cross": 23.708333333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.09375,
+      "between_density": 0.004503114109284153
+     }
+    },
+    "86400": {
+     "A_overlap": {
+      "mmd_degree": 30.675553594752493,
+      "mmd_clustering": 56.46934357011609,
+      "mmd_4orbits": 133.07912414321757,
+      "mmd_spectral": 8.940631805134158
+     },
+     "A_dev": {
+      "mmd_degree": 25.468144995383525,
+      "mmd_clustering": 63.7205673110515,
+      "mmd_4orbits": 143.56460657369362,
+      "mmd_spectral": 10.673184117522938
+     },
+     "A_test": {
+      "mmd_degree": 21.384178215363203,
+      "mmd_clustering": 55.56306498420892,
+      "mmd_4orbits": 111.95971643419674,
+      "mmd_spectral": 10.452517227582447
+     },
+     "B_test": {
+      "mmd_degree": 15.341090812704294,
+      "mmd_clustering": 54.18547742481901,
+      "mmd_4orbits": 75.44551757983929,
+      "mmd_spectral": 8.237830925369671
+     },
+     "structure": {
+      "communities": 3.3854166666666665,
+      "coarse_self": 499.3020833333333,
+      "coarse_cross": 20.96875,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.03301548009079089,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.133680555555555,
+      "leaf_nodes": 121.03125,
+      "leaf_within": 505.5208333333333,
+      "leaf_cross": 20.96875,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.21875,
+      "between_density": 0.0033399065897131643
+     }
+    },
+    "91200": {
+     "A_overlap": {
+      "mmd_degree": 6.534687175126841,
+      "mmd_clustering": 53.144603758717295,
+      "mmd_4orbits": 86.40417720966411,
+      "mmd_spectral": 6.748535071418038
+     },
+     "A_dev": {
+      "mmd_degree": 6.7454711418919455,
+      "mmd_clustering": 59.276364809503605,
+      "mmd_4orbits": 94.98099307865634,
+      "mmd_spectral": 7.58742344246266
+     },
+     "A_test": {
+      "mmd_degree": 7.841916419582873,
+      "mmd_clustering": 52.34674073270083,
+      "mmd_4orbits": 87.50377801288953,
+      "mmd_spectral": 6.661648890738503
+     },
+     "B_test": {
+      "mmd_degree": 8.499642975386967,
+      "mmd_clustering": 54.55212938434711,
+      "mmd_4orbits": 89.22494826408837,
+      "mmd_spectral": 5.096112522368967
+     },
+     "structure": {
+      "communities": 3.3958333333333335,
+      "coarse_self": 498.4479166666667,
+      "coarse_cross": 21.822916666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.035709950686137866,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.575347222222223,
+      "leaf_nodes": 109.10416666666667,
+      "leaf_within": 505.4791666666667,
+      "leaf_cross": 21.822916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 7.03125,
+      "between_density": 0.004615075694745113
+     }
+    },
+    "96000": {
+     "A_overlap": {
+      "mmd_degree": 12.288881916876049,
+      "mmd_clustering": 55.11150753247422,
+      "mmd_4orbits": 102.16649282515132,
+      "mmd_spectral": 7.25413277800202
+     },
+     "A_dev": {
+      "mmd_degree": 14.26619681715846,
+      "mmd_clustering": 62.17236716274889,
+      "mmd_4orbits": 111.20300472474385,
+      "mmd_spectral": 9.376695817877145
+     },
+     "A_test": {
+      "mmd_degree": 16.306735186703,
+      "mmd_clustering": 54.89375022654185,
+      "mmd_4orbits": 109.99708325604664,
+      "mmd_spectral": 9.804585394937781
+     },
+     "B_test": {
+      "mmd_degree": 14.222121040431857,
+      "mmd_clustering": 55.04005424288936,
+      "mmd_4orbits": 102.76091533993521,
+      "mmd_spectral": 7.105634281139528
+     },
+     "structure": {
+      "communities": 3.2708333333333335,
+      "coarse_self": 500.5416666666667,
+      "coarse_cross": 19.729166666666668,
+      "coarse_total": 520.2708333333334,
+      "coarse_cross_fraction": 0.030705796949424557,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.213888888888889,
+      "leaf_nodes": 102.73958333333333,
+      "leaf_within": 508.40625,
+      "leaf_cross": 19.729166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 7.864583333333333,
+      "between_density": 0.004359064544867001
+     }
+    }
+   }
+  },
+  "R5-1280-graphs": {
+   "checkpoints": 21,
+   "candidates_many": 420,
+   "released_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 9600,
+     "test": 14.697631845193682
+    },
+    "mmd_clustering": {
+     "step": 14400,
+     "test": 52.77525157333855
+    },
+    "mmd_4orbits": {
+     "step": 24000,
+     "test": 75.34778945240484
+    },
+    "mmd_spectral": {
+     "step": 14400,
+     "test": 7.047304884832517
+    }
+   },
+   "released_appended_test_minimum": {
+    "mmd_degree": {
+     "step": 24000,
+     "test": 7.62214611149914
+    },
+    "mmd_clustering": {
+     "step": 14400,
+     "test": 52.77525157333855
+    },
+    "mmd_4orbits": {
+     "step": 33600,
+     "test": 63.96895964920945
+    },
+    "mmd_spectral": {
+     "step": 14400,
+     "test": 7.047304884832517
+    }
+   },
+   "many_candidates_per_metric_min_on_overlapping_validation": {
+    "mmd_degree": {
+     "step": 9600,
+     "test": 10.100801374938628
+    },
+    "mmd_clustering": {
+     "step": 9600,
+     "test": 53.315208802996125
+    },
+    "mmd_4orbits": {
+     "step": 9600,
+     "test": 73.14345784576213
+    },
+    "mmd_spectral": {
+     "step": 19200,
+     "test": 6.619480019365742
+    }
+   },
+   "many_candidates_test_minimum": {
+    "mmd_degree": 7.175270472596029,
+    "mmd_clustering": 51.897447502044635,
+    "mmd_4orbits": 50.27976816470546,
+    "mmd_spectral": 5.580048814374905
+   },
+   "single_checkpoint_ranksum_on_disjoint_validation": {
+    "step": 24000,
+    "test_independent_set": {
+     "mmd_degree": 12.611475869935163,
+     "mmd_clustering": 52.98966315825949,
+     "mmd_4orbits": 73.99222587968588,
+     "mmd_spectral": 9.340203341568154
+    }
+   },
+   "final_checkpoint": {
+    "step": 96000,
+    "test_independent_set": {
+     "mmd_degree": 25.173130014373378,
+     "mmd_clustering": 56.04687885159342,
+     "mmd_4orbits": 74.95059694298726,
+     "mmd_spectral": 9.879087677816978
+    }
+   },
+   "final_structure": {
+    "communities": 3.25,
+    "coarse_self": 457.8541666666667,
+    "coarse_cross": 17.197916666666668,
+    "coarse_total": 475.0520833333333,
+    "coarse_cross_fraction": 0.03155513447842489,
+    "linked_pair_fraction": 1.0,
+    "cross_per_linked_pair": 4.142013888888889,
+    "leaf_nodes": 116.20833333333333,
+    "leaf_within": 464.96875,
+    "leaf_cross": 17.197916666666668,
+    "leaf_cross_minus_coarse_cross": 0.0,
+    "leaf_within_minus_coarse_self": 7.114583333333333,
+    "between_density": 0.003384060491565581
+   },
+   "selected_structure": {
+    "communities": 2.9895833333333335,
+    "coarse_self": 458.6666666666667,
+    "coarse_cross": 16.385416666666668,
+    "coarse_total": 475.0520833333333,
+    "coarse_cross_fraction": 0.030084375943864525,
+    "linked_pair_fraction": 1.0,
+    "cross_per_linked_pair": 4.760416666666667,
+    "leaf_nodes": 106.5,
+    "leaf_within": 465.1354166666667,
+    "leaf_cross": 16.385416666666668,
+    "leaf_cross_minus_coarse_cross": 0.0,
+    "leaf_within_minus_coarse_self": 6.46875,
+    "between_density": 0.003888621129865598
+   },
+   "per_step": {
+    "1280": {
+     "A_overlap": {
+      "mmd_degree": 34.719879249521135,
+      "mmd_clustering": 56.386797209555276,
+      "mmd_4orbits": 128.0589429699463,
+      "mmd_spectral": 12.301916912757838
+     },
+     "A_dev": {
+      "mmd_degree": 27.95975395653261,
+      "mmd_clustering": 61.27693027544741,
+      "mmd_4orbits": 134.27940752646307,
+      "mmd_spectral": 11.093521728365197
+     },
+     "A_test": {
+      "mmd_degree": 22.48872584103112,
+      "mmd_clustering": 54.360274542883005,
+      "mmd_4orbits": 112.99676924748309,
+      "mmd_spectral": 9.975002873431116
+     },
+     "B_test": {
+      "mmd_degree": 27.438041061187857,
+      "mmd_clustering": 54.393687557551495,
+      "mmd_4orbits": 104.61342279240662,
+      "mmd_spectral": 6.989983111594933
+     },
+     "structure": {
+      "communities": 3.6979166666666665,
+      "coarse_self": 448.3125,
+      "coarse_cross": 26.739583333333332,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.07905235366290904,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 6.778472222222221,
+      "leaf_nodes": 113.88541666666667,
+      "leaf_within": 459.15625,
+      "leaf_cross": 26.71875,
+      "leaf_cross_minus_coarse_cross": -0.020833333333333332,
+      "leaf_within_minus_coarse_self": 10.84375,
+      "between_density": 0.012026509104699802
+     }
+    },
+    "4800": {
+     "A_overlap": {
+      "mmd_degree": 32.11990264280584,
+      "mmd_clustering": 56.32112268674109,
+      "mmd_4orbits": 92.61677611986674,
+      "mmd_spectral": 10.376516107539313
+     },
+     "A_dev": {
+      "mmd_degree": 26.89975825609414,
+      "mmd_clustering": 61.91677192007765,
+      "mmd_4orbits": 88.72169368229669,
+      "mmd_spectral": 10.163058860915175
+     },
+     "A_test": {
+      "mmd_degree": 20.724982385115,
+      "mmd_clustering": 54.59957330479333,
+      "mmd_4orbits": 80.72254145147703,
+      "mmd_spectral": 9.358114250342497
+     },
+     "B_test": {
+      "mmd_degree": 22.078688059681273,
+      "mmd_clustering": 54.523539931358684,
+      "mmd_4orbits": 67.1142636812701,
+      "mmd_spectral": 7.503542985171974
+     },
+     "structure": {
+      "communities": 3.59375,
+      "coarse_self": 448.8645833333333,
+      "coarse_cross": 26.1875,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.05224084546740123,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.932291666666667,
+      "leaf_nodes": 111.26041666666667,
+      "leaf_within": 460.3229166666667,
+      "leaf_cross": 26.1875,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 11.458333333333334,
+      "between_density": 0.005760832496636856
+     }
+    },
+    "9600": {
+     "A_overlap": {
+      "mmd_degree": 10.04897258768711,
+      "mmd_clustering": 55.39173977742421,
+      "mmd_4orbits": 89.85479002473643,
+      "mmd_spectral": 8.163903541460238
+     },
+     "A_dev": {
+      "mmd_degree": 13.810577981032912,
+      "mmd_clustering": 61.011253017204076,
+      "mmd_4orbits": 90.57255683877823,
+      "mmd_spectral": 10.080087672077465
+     },
+     "A_test": {
+      "mmd_degree": 14.697631845193682,
+      "mmd_clustering": 54.96430805846357,
+      "mmd_4orbits": 99.0779533045689,
+      "mmd_spectral": 10.13583518804495
+     },
+     "B_test": {
+      "mmd_degree": 6.633171737501886,
+      "mmd_clustering": 53.60718457285262,
+      "mmd_4orbits": 72.981805939965,
+      "mmd_spectral": 10.560363958995067
+     },
+     "structure": {
+      "communities": 2.9270833333333335,
+      "coarse_self": 465.0625,
+      "coarse_cross": 9.989583333333334,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.017851273717528038,
+      "linked_pair_fraction": 0.9548611111111112,
+      "cross_per_linked_pair": 3.1076388888888893,
+      "leaf_nodes": 97.41666666666667,
+      "leaf_within": 475.8541666666667,
+      "leaf_cross": 9.989583333333334,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 10.791666666666666,
+      "between_density": 0.002777439982551778
+     }
+    },
+    "14400": {
+     "A_overlap": {
+      "mmd_degree": 16.143069451839853,
+      "mmd_clustering": 55.04809669331412,
+      "mmd_4orbits": 109.89118736253596,
+      "mmd_spectral": 8.118961087653975
+     },
+     "A_dev": {
+      "mmd_degree": 13.959280239010052,
+      "mmd_clustering": 60.24305451924516,
+      "mmd_4orbits": 88.87486499289362,
+      "mmd_spectral": 7.70394649979167
+     },
+     "A_test": {
+      "mmd_degree": 11.461388295018304,
+      "mmd_clustering": 52.77525157333855,
+      "mmd_4orbits": 88.62199587420761,
+      "mmd_spectral": 7.047304884832517
+     },
+     "B_test": {
+      "mmd_degree": 16.154139575776938,
+      "mmd_clustering": 54.02395062779704,
+      "mmd_4orbits": 78.51164327297737,
+      "mmd_spectral": 7.816496018981933
+     },
+     "structure": {
+      "communities": 3.3541666666666665,
+      "coarse_self": 447.3125,
+      "coarse_cross": 27.739583333333332,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.06775357499338798,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 6.685763888888888,
+      "leaf_nodes": 107.48958333333333,
+      "leaf_within": 456.2291666666667,
+      "leaf_cross": 27.739583333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 8.916666666666666,
+      "between_density": 0.009093354320537398
+     }
+    },
+    "19200": {
+     "A_overlap": {
+      "mmd_degree": 15.218268021286452,
+      "mmd_clustering": 56.19152727185611,
+      "mmd_4orbits": 107.28884285793045,
+      "mmd_spectral": 8.97612520163138
+     },
+     "A_dev": {
+      "mmd_degree": 12.572950010848016,
+      "mmd_clustering": 61.393620864173094,
+      "mmd_4orbits": 108.4772800192359,
+      "mmd_spectral": 8.511537922599732
+     },
+     "A_test": {
+      "mmd_degree": 9.173275052654528,
+      "mmd_clustering": 55.04958949107393,
+      "mmd_4orbits": 106.99146207891039,
+      "mmd_spectral": 8.486544553262476
+     },
+     "B_test": {
+      "mmd_degree": 11.335427996594705,
+      "mmd_clustering": 52.612230229195326,
+      "mmd_4orbits": 95.82063184482362,
+      "mmd_spectral": 7.247425877381364
+     },
+     "structure": {
+      "communities": 3.2916666666666665,
+      "coarse_self": 457.9791666666667,
+      "coarse_cross": 17.072916666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03015863296366329,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 3.6916666666666664,
+      "leaf_nodes": 108.6875,
+      "leaf_within": 466.96875,
+      "leaf_cross": 17.072916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 8.989583333333334,
+      "between_density": 0.0034849220953781647
+     }
+    },
+    "24000": {
+     "A_overlap": {
+      "mmd_degree": 13.344169169914988,
+      "mmd_clustering": 55.20720761425696,
+      "mmd_4orbits": 79.77281312789167,
+      "mmd_spectral": 9.414924992852791
+     },
+     "A_dev": {
+      "mmd_degree": 10.581946007034437,
+      "mmd_clustering": 60.146099875252986,
+      "mmd_4orbits": 78.85214101577695,
+      "mmd_spectral": 10.493927394142455
+     },
+     "A_test": {
+      "mmd_degree": 7.62214611149914,
+      "mmd_clustering": 53.18031379906475,
+      "mmd_4orbits": 75.34778945240484,
+      "mmd_spectral": 8.208017688215774
+     },
+     "B_test": {
+      "mmd_degree": 12.611475869935163,
+      "mmd_clustering": 52.98966315825949,
+      "mmd_4orbits": 73.99222587968588,
+      "mmd_spectral": 9.340203341568154
+     },
+     "structure": {
+      "communities": 2.9895833333333335,
+      "coarse_self": 458.6666666666667,
+      "coarse_cross": 16.385416666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.030084375943864525,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.760416666666667,
+      "leaf_nodes": 106.5,
+      "leaf_within": 465.1354166666667,
+      "leaf_cross": 16.385416666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.46875,
+      "between_density": 0.003888621129865598
+     }
+    },
+    "28800": {
+     "A_overlap": {
+      "mmd_degree": 30.94919723269407,
+      "mmd_clustering": 58.054792890827784,
+      "mmd_4orbits": 109.61729959920119,
+      "mmd_spectral": 13.163807979676312
+     },
+     "A_dev": {
+      "mmd_degree": 25.344358668815794,
+      "mmd_clustering": 64.32452676895815,
+      "mmd_4orbits": 107.37400376359578,
+      "mmd_spectral": 13.499497867583976
+     },
+     "A_test": {
+      "mmd_degree": 20.697642751347445,
+      "mmd_clustering": 56.87538358278653,
+      "mmd_4orbits": 85.0179347621961,
+      "mmd_spectral": 12.110626694619597
+     },
+     "B_test": {
+      "mmd_degree": 27.995388310756432,
+      "mmd_clustering": 55.83894927847531,
+      "mmd_4orbits": 97.15183437014305,
+      "mmd_spectral": 9.830438269579966
+     },
+     "structure": {
+      "communities": 3.3854166666666665,
+      "coarse_self": 454.8541666666667,
+      "coarse_cross": 20.197916666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03630656748381846,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.261458333333333,
+      "leaf_nodes": 115.3125,
+      "leaf_within": 460.03125,
+      "leaf_cross": 20.197916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.177083333333333,
+      "between_density": 0.0037377241559977945
+     }
+    },
+    "33600": {
+     "A_overlap": {
+      "mmd_degree": 34.98639914122448,
+      "mmd_clustering": 56.02187214054322,
+      "mmd_4orbits": 90.16975129598973,
+      "mmd_spectral": 14.509389335914058
+     },
+     "A_dev": {
+      "mmd_degree": 28.699657471022988,
+      "mmd_clustering": 62.82411756164659,
+      "mmd_4orbits": 84.42862144046111,
+      "mmd_spectral": 15.681694094624943
+     },
+     "A_test": {
+      "mmd_degree": 25.164884406401853,
+      "mmd_clustering": 55.39982051140572,
+      "mmd_4orbits": 63.96895964920945,
+      "mmd_spectral": 13.482071726500733
+     },
+     "B_test": {
+      "mmd_degree": 32.51212684947768,
+      "mmd_clustering": 54.24990148143034,
+      "mmd_4orbits": 61.9863584195051,
+      "mmd_spectral": 11.65228187294609
+     },
+     "structure": {
+      "communities": 3.0729166666666665,
+      "coarse_self": 458.71875,
+      "coarse_cross": 16.333333333333332,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.029493275723224372,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.272222222222222,
+      "leaf_nodes": 118.91666666666667,
+      "leaf_within": 467.34375,
+      "leaf_cross": 16.333333333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 8.625,
+      "between_density": 0.0030928464235205574
+     }
+    },
+    "38400": {
+     "A_overlap": {
+      "mmd_degree": 35.956897361125954,
+      "mmd_clustering": 56.114393024871,
+      "mmd_4orbits": 94.5675278226569,
+      "mmd_spectral": 12.029548139680601
+     },
+     "A_dev": {
+      "mmd_degree": 29.727207710731562,
+      "mmd_clustering": 63.42622976428787,
+      "mmd_4orbits": 88.744194281662,
+      "mmd_spectral": 12.347263943241149
+     },
+     "A_test": {
+      "mmd_degree": 24.916021859949122,
+      "mmd_clustering": 55.29619642180135,
+      "mmd_4orbits": 73.89780960528773,
+      "mmd_spectral": 10.515844023213372
+     },
+     "B_test": {
+      "mmd_degree": 25.478114400651286,
+      "mmd_clustering": 54.45948166644709,
+      "mmd_4orbits": 70.05019877221108,
+      "mmd_spectral": 9.468578855492238
+     },
+     "structure": {
+      "communities": 3.0729166666666665,
+      "coarse_self": 457.0729166666667,
+      "coarse_cross": 17.979166666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.031969798066907314,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.797916666666667,
+      "leaf_nodes": 113.42708333333333,
+      "leaf_within": 461.7291666666667,
+      "leaf_cross": 17.979166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 4.65625,
+      "between_density": 0.003571876096946871
+     }
+    },
+    "43200": {
+     "A_overlap": {
+      "mmd_degree": 53.92478764836284,
+      "mmd_clustering": 59.856025246971086,
+      "mmd_4orbits": 141.7708888907386,
+      "mmd_spectral": 18.49869847336949
+     },
+     "A_dev": {
+      "mmd_degree": 44.12850269047297,
+      "mmd_clustering": 66.47614574438578,
+      "mmd_4orbits": 123.06074120188573,
+      "mmd_spectral": 16.57773971546583
+     },
+     "A_test": {
+      "mmd_degree": 36.749062472974046,
+      "mmd_clustering": 58.7433110906939,
+      "mmd_4orbits": 95.86219779014976,
+      "mmd_spectral": 15.812731015877324
+     },
+     "B_test": {
+      "mmd_degree": 49.70647817861806,
+      "mmd_clustering": 57.73044708588764,
+      "mmd_4orbits": 130.91467453295814,
+      "mmd_spectral": 10.731617302817797
+     },
+     "structure": {
+      "communities": 3.8958333333333335,
+      "coarse_self": 450.2604166666667,
+      "coarse_cross": 24.791666666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.04425957059112933,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 3.6545138888888893,
+      "leaf_nodes": 124.53125,
+      "leaf_within": 456.2291666666667,
+      "leaf_cross": 24.791666666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.96875,
+      "between_density": 0.0036006381165136453
+     }
+    },
+    "48000": {
+     "A_overlap": {
+      "mmd_degree": 27.291818764653364,
+      "mmd_clustering": 57.2217059473601,
+      "mmd_4orbits": 115.86431853859284,
+      "mmd_spectral": 10.689083145853928
+     },
+     "A_dev": {
+      "mmd_degree": 21.689665200741004,
+      "mmd_clustering": 63.26587438956986,
+      "mmd_4orbits": 122.61674390690091,
+      "mmd_spectral": 11.115303384976238
+     },
+     "A_test": {
+      "mmd_degree": 17.544033338569687,
+      "mmd_clustering": 56.41381909109482,
+      "mmd_4orbits": 91.06879573155544,
+      "mmd_spectral": 9.697355723980783
+     },
+     "B_test": {
+      "mmd_degree": 27.108780369868857,
+      "mmd_clustering": 56.09893689033264,
+      "mmd_4orbits": 95.48820570421928,
+      "mmd_spectral": 7.356347961941845
+     },
+     "structure": {
+      "communities": 3.1770833333333335,
+      "coarse_self": 457.1875,
+      "coarse_cross": 17.864583333333332,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03243029314812818,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.457638888888888,
+      "leaf_nodes": 114.03125,
+      "leaf_within": 461.5416666666667,
+      "leaf_cross": 17.864583333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 4.354166666666667,
+      "between_density": 0.0035865837909121686
+     }
+    },
+    "52800": {
+     "A_overlap": {
+      "mmd_degree": 38.71713956902334,
+      "mmd_clustering": 59.27563945073437,
+      "mmd_4orbits": 135.67636541484458,
+      "mmd_spectral": 15.399082557953747
+     },
+     "A_dev": {
+      "mmd_degree": 31.901605626032172,
+      "mmd_clustering": 66.03736469548919,
+      "mmd_4orbits": 141.576317526183,
+      "mmd_spectral": 15.617445647621908
+     },
+     "A_test": {
+      "mmd_degree": 26.936370102673692,
+      "mmd_clustering": 58.61495243214737,
+      "mmd_4orbits": 109.25714913127979,
+      "mmd_spectral": 13.258762883588737
+     },
+     "B_test": {
+      "mmd_degree": 21.31920495366968,
+      "mmd_clustering": 55.682467865161414,
+      "mmd_4orbits": 95.47559979994925,
+      "mmd_spectral": 7.381217646266203
+     },
+     "structure": {
+      "communities": 3.09375,
+      "coarse_self": 455.8541666666667,
+      "coarse_cross": 19.197916666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03497289643892796,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 5.311458333333333,
+      "leaf_nodes": 116.65625,
+      "leaf_within": 460.3854166666667,
+      "leaf_cross": 19.197916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 4.53125,
+      "between_density": 0.003879948302254877
+     }
+    },
+    "57600": {
+     "A_overlap": {
+      "mmd_degree": 23.301278438025097,
+      "mmd_clustering": 57.31152020323296,
+      "mmd_4orbits": 124.49646866854084,
+      "mmd_spectral": 11.679133644460604
+     },
+     "A_dev": {
+      "mmd_degree": 17.20962652498215,
+      "mmd_clustering": 63.648861137214006,
+      "mmd_4orbits": 135.80722522939308,
+      "mmd_spectral": 11.498721299555648
+     },
+     "A_test": {
+      "mmd_degree": 14.36338012335403,
+      "mmd_clustering": 56.35024995491582,
+      "mmd_4orbits": 96.80564563112392,
+      "mmd_spectral": 10.696645518420533
+     },
+     "B_test": {
+      "mmd_degree": 14.213180486754462,
+      "mmd_clustering": 54.78599296270011,
+      "mmd_4orbits": 82.58551913859718,
+      "mmd_spectral": 6.658769945422804
+     },
+     "structure": {
+      "communities": 3.3333333333333335,
+      "coarse_self": 454.4270833333333,
+      "coarse_cross": 20.625,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.036759775021002354,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.412847222222222,
+      "leaf_nodes": 113.54166666666667,
+      "leaf_within": 459.9375,
+      "leaf_cross": 20.625,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.510416666666667,
+      "between_density": 0.003894417186664416
+     }
+    },
+    "62400": {
+     "A_overlap": {
+      "mmd_degree": 24.217639524697574,
+      "mmd_clustering": 56.01663444636193,
+      "mmd_4orbits": 111.05415394529103,
+      "mmd_spectral": 12.107006924783947
+     },
+     "A_dev": {
+      "mmd_degree": 19.469270553376106,
+      "mmd_clustering": 62.355791360039035,
+      "mmd_4orbits": 111.30235533450721,
+      "mmd_spectral": 11.031878790623617
+     },
+     "A_test": {
+      "mmd_degree": 15.693456793044458,
+      "mmd_clustering": 55.22477509809035,
+      "mmd_4orbits": 99.01528193084243,
+      "mmd_spectral": 10.154287134139128
+     },
+     "B_test": {
+      "mmd_degree": 19.83778460137753,
+      "mmd_clustering": 54.15778778789476,
+      "mmd_4orbits": 74.16731768788202,
+      "mmd_spectral": 7.7435560582961305
+     },
+     "structure": {
+      "communities": 3.3020833333333335,
+      "coarse_self": 455.2395833333333,
+      "coarse_cross": 19.8125,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.036008174893830146,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.433333333333334,
+      "leaf_nodes": 112.52083333333333,
+      "leaf_within": 460.1770833333333,
+      "leaf_cross": 19.8125,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 4.9375,
+      "between_density": 0.003909645437635443
+     }
+    },
+    "67200": {
+     "A_overlap": {
+      "mmd_degree": 47.01459484308113,
+      "mmd_clustering": 61.66659357265455,
+      "mmd_4orbits": 183.34792422940913,
+      "mmd_spectral": 15.756176422109247
+     },
+     "A_dev": {
+      "mmd_degree": 39.07583885601839,
+      "mmd_clustering": 68.70790722154267,
+      "mmd_4orbits": 184.23092252441435,
+      "mmd_spectral": 17.052560120354833
+     },
+     "A_test": {
+      "mmd_degree": 32.38808095473278,
+      "mmd_clustering": 60.99738819014958,
+      "mmd_4orbits": 134.00384182589136,
+      "mmd_spectral": 14.277878786313813
+     },
+     "B_test": {
+      "mmd_degree": 40.18405985080431,
+      "mmd_clustering": 57.03187251472406,
+      "mmd_4orbits": 106.47292374583333,
+      "mmd_spectral": 11.851353492773553
+     },
+     "structure": {
+      "communities": 3.34375,
+      "coarse_self": 456.5104166666667,
+      "coarse_cross": 18.541666666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03332130441255457,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 3.937152777777778,
+      "leaf_nodes": 123.375,
+      "leaf_within": 461.96875,
+      "leaf_cross": 18.541666666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.458333333333333,
+      "between_density": 0.0030394241565611436
+     }
+    },
+    "72000": {
+     "A_overlap": {
+      "mmd_degree": 43.8861392189116,
+      "mmd_clustering": 59.14230653375443,
+      "mmd_4orbits": 135.47954369663154,
+      "mmd_spectral": 16.850416381051893
+     },
+     "A_dev": {
+      "mmd_degree": 36.86364622267435,
+      "mmd_clustering": 66.02575144224426,
+      "mmd_4orbits": 141.69944048655586,
+      "mmd_spectral": 18.222604387862162
+     },
+     "A_test": {
+      "mmd_degree": 29.86173867862285,
+      "mmd_clustering": 58.47495240775426,
+      "mmd_4orbits": 102.2890189633224,
+      "mmd_spectral": 14.986689714189039
+     },
+     "B_test": {
+      "mmd_degree": 35.95454059550085,
+      "mmd_clustering": 55.918530587225035,
+      "mmd_4orbits": 78.8763511709917,
+      "mmd_spectral": 12.20005470466945
+     },
+     "structure": {
+      "communities": 3.15625,
+      "coarse_self": 455.6979166666667,
+      "coarse_cross": 19.354166666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03489835761420853,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.846527777777777,
+      "leaf_nodes": 119.95833333333333,
+      "leaf_within": 460.8020833333333,
+      "leaf_cross": 19.354166666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 5.104166666666667,
+      "between_density": 0.0034731973849823974
+     }
+    },
+    "76800": {
+     "A_overlap": {
+      "mmd_degree": 17.03448019376563,
+      "mmd_clustering": 56.36157146147884,
+      "mmd_4orbits": 89.05531268101441,
+      "mmd_spectral": 9.96505316188978
+     },
+     "A_dev": {
+      "mmd_degree": 14.177361324076987,
+      "mmd_clustering": 61.7997933733965,
+      "mmd_4orbits": 94.01327161344727,
+      "mmd_spectral": 11.214927977729383
+     },
+     "A_test": {
+      "mmd_degree": 10.946631909485305,
+      "mmd_clustering": 54.7698771667322,
+      "mmd_4orbits": 78.39737529061355,
+      "mmd_spectral": 9.077433647044275
+     },
+     "B_test": {
+      "mmd_degree": 16.124313510728072,
+      "mmd_clustering": 54.49543021829873,
+      "mmd_4orbits": 68.96237926828618,
+      "mmd_spectral": 7.164221615719502
+     },
+     "structure": {
+      "communities": 3.1145833333333335,
+      "coarse_self": 457.7291666666667,
+      "coarse_cross": 17.322916666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03138981162804366,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.577083333333333,
+      "leaf_nodes": 109.32291666666667,
+      "leaf_within": 462.3645833333333,
+      "leaf_cross": 17.322916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 4.635416666666667,
+      "between_density": 0.0038277694047845427
+     }
+    },
+    "81600": {
+     "A_overlap": {
+      "mmd_degree": 26.693065666650195,
+      "mmd_clustering": 57.816030274270254,
+      "mmd_4orbits": 123.05898640477564,
+      "mmd_spectral": 13.416513622179549
+     },
+     "A_dev": {
+      "mmd_degree": 20.40218039307229,
+      "mmd_clustering": 63.212643674979255,
+      "mmd_4orbits": 123.1531327165829,
+      "mmd_spectral": 13.019393627949238
+     },
+     "A_test": {
+      "mmd_degree": 15.499377560785454,
+      "mmd_clustering": 55.68996978486628,
+      "mmd_4orbits": 88.73340472498897,
+      "mmd_spectral": 11.261233462112052
+     },
+     "B_test": {
+      "mmd_degree": 21.033788586474202,
+      "mmd_clustering": 54.47968552356285,
+      "mmd_4orbits": 67.39576504903599,
+      "mmd_spectral": 10.689142600214696
+     },
+     "structure": {
+      "communities": 3.3541666666666665,
+      "coarse_self": 453.9791666666667,
+      "coarse_cross": 21.072916666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.037574696384180144,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.449652777777778,
+      "leaf_nodes": 115.34375,
+      "leaf_within": 458.9270833333333,
+      "leaf_cross": 21.072916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 4.947916666666667,
+      "between_density": 0.0038395572210865284
+     }
+    },
+    "86400": {
+     "A_overlap": {
+      "mmd_degree": 50.94588548441603,
+      "mmd_clustering": 59.566070331753494,
+      "mmd_4orbits": 135.58943447116766,
+      "mmd_spectral": 17.638044500255965
+     },
+     "A_dev": {
+      "mmd_degree": 42.377142121392986,
+      "mmd_clustering": 66.72273033471672,
+      "mmd_4orbits": 133.3460915085973,
+      "mmd_spectral": 17.849022542069328
+     },
+     "A_test": {
+      "mmd_degree": 36.28745200271055,
+      "mmd_clustering": 58.89482187258016,
+      "mmd_4orbits": 95.1625385473469,
+      "mmd_spectral": 16.542445998983133
+     },
+     "B_test": {
+      "mmd_degree": 43.80939358590963,
+      "mmd_clustering": 57.99931417679567,
+      "mmd_4orbits": 79.84054796167763,
+      "mmd_spectral": 13.324532517317689
+     },
+     "structure": {
+      "communities": 3.2604166666666665,
+      "coarse_self": 455.75,
+      "coarse_cross": 19.302083333333332,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.0350927448446615,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.564236111111112,
+      "leaf_nodes": 123.02083333333333,
+      "leaf_within": 462.7083333333333,
+      "leaf_cross": 19.302083333333332,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 6.958333333333333,
+      "between_density": 0.0033468366577411603
+     }
+    },
+    "91200": {
+     "A_overlap": {
+      "mmd_degree": 38.52951826315532,
+      "mmd_clustering": 55.69394933842061,
+      "mmd_4orbits": 101.08873622777311,
+      "mmd_spectral": 13.882117656327742
+     },
+     "A_dev": {
+      "mmd_degree": 32.22235259852302,
+      "mmd_clustering": 62.85964085401231,
+      "mmd_4orbits": 89.42772482336699,
+      "mmd_spectral": 15.037042681879997
+     },
+     "A_test": {
+      "mmd_degree": 27.428008849088805,
+      "mmd_clustering": 55.18145258668288,
+      "mmd_4orbits": 69.23945771806373,
+      "mmd_spectral": 12.32780581714521
+     },
+     "B_test": {
+      "mmd_degree": 32.801118463674506,
+      "mmd_clustering": 55.30130309618415,
+      "mmd_4orbits": 68.25092855065026,
+      "mmd_spectral": 11.537853537891385
+     },
+     "structure": {
+      "communities": 3.03125,
+      "coarse_self": 459.6979166666667,
+      "coarse_cross": 15.354166666666666,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.028148287852918202,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.278125,
+      "leaf_nodes": 117.17708333333333,
+      "leaf_within": 469.15625,
+      "leaf_cross": 15.354166666666666,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 9.458333333333334,
+      "between_density": 0.0030366549370311794
+     }
+    },
+    "96000": {
+     "A_overlap": {
+      "mmd_degree": 31.656652786477224,
+      "mmd_clustering": 56.86210192493683,
+      "mmd_4orbits": 111.71990792523114,
+      "mmd_spectral": 12.947439342367417
+     },
+     "A_dev": {
+      "mmd_degree": 26.07286076376902,
+      "mmd_clustering": 62.958142029700475,
+      "mmd_4orbits": 113.45875784045049,
+      "mmd_spectral": 13.10198394948947
+     },
+     "A_test": {
+      "mmd_degree": 22.148089035419318,
+      "mmd_clustering": 55.954013022693836,
+      "mmd_4orbits": 84.0610351350585,
+      "mmd_spectral": 11.628198773421916
+     },
+     "B_test": {
+      "mmd_degree": 25.173130014373378,
+      "mmd_clustering": 56.04687885159342,
+      "mmd_4orbits": 74.95059694298726,
+      "mmd_spectral": 9.879087677816978
+     },
+     "structure": {
+      "communities": 3.25,
+      "coarse_self": 457.8541666666667,
+      "coarse_cross": 17.197916666666668,
+      "coarse_total": 475.0520833333333,
+      "coarse_cross_fraction": 0.03155513447842489,
+      "linked_pair_fraction": 1.0,
+      "cross_per_linked_pair": 4.142013888888889,
+      "leaf_nodes": 116.20833333333333,
+      "leaf_within": 464.96875,
+      "leaf_cross": 17.197916666666668,
+      "leaf_cross_minus_coarse_cross": 0.0,
+      "leaf_within_minus_coarse_self": 7.114583333333333,
+      "between_density": 0.003384060491565581
+     }
+    }
+   }
+  }
+ }
+}
