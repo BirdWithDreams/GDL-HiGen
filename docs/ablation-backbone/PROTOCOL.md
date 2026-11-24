@@ -1,8 +1,29 @@
 # Backbone ablation: GraphGPS vs GRIT vs GatedGCN+
 
-Status: **exploratory ablation, not a reproduction.** SBM **job 75398** has been running since
+Status: **exploratory ablation, not a reproduction.** SBM **job 75398** ran from
 2026-11-18 07:57 UTC on Piz: `normal` QoS, one `blas` **1g** slice (RTX PRO 6000 Blackwell MIG
-1g.24gb), 8 CPUs, 28 GB RAM, 3-day limit.
+1g.24gb), 8 CPUs, 28 GB RAM, 3-day limit. It **completed** on 2026-11-19 at 07:59 UTC (elapsed
+24 h 02 min, exit 0, `BACKBONE_ABLATION_COMPLETE`). All arms reached 96,000 updates, ran 30 evaluations
+and passed every cross-arm data check through step 96,000. All three W&B runs are `finished`.
+
+Result (single seed 1234; test MMD ×1000, mean ± std over 3 sampling seeds; the `single` checkpoint
+is the lowest rank-sum over the four validation MMDs, so the test set is never used for selection):
+
+| Arm | `single` step | Degree | Clustering | 4-orbit | Spectral | `final` (96k) Degree / Clust / 4-orbit / Spectral |
+|---|---|---|---|---|---|---|
+| GraphGPS | 60,800 | 5.9 ± 1.2 | 51.7 ± 0.1 | 59.0 ± 9.3 | 7.4 ± 1.2 | 3.5 / 51.4 / 62.6 / 7.6 |
+| GRIT | 64,000 | 4.6 ± 1.3 | 50.5 ± 0.5 | 58.2 ± 11.4 | 6.9 ± 0.8 | 7.5 / 52.9 / 65.7 / 6.9 |
+| GatedGCN+ | 25,600 | 8.3 ± 2.2 | 52.8 ± 0.9 | 81.1 ± 12.6 | 9.1 ± 0.8 | 14.8 / 55.1 / 109.0 / 11.3 |
+
+GRIT and GraphGPS are within seed spread of each other. GatedGCN+, which has no attention, is
+clearly worse on 4-orbit, spectral and degree MMD. All arms overfit heavily: validation NLL rises
+from about 1.03 at step 3,200 to 3.1 (GraphGPS), 3.8 (GRIT) and 5.8 (GatedGCN+) at 96k, while
+train-graph NLL falls to about 0.2. The rise is almost all at the leaf level. Validation MMDs do
+not degrade in step with the NLL.
+Plot: `artifacts/reports/ablation-backbone/metric-dynamics-final.png`. Selection details:
+`artifacts/reports/ablation-backbone/checkpoint-selection-final.json`. Both are built from the full
+W&B history (`exp/ablation_backbone/wandb-history/history-final-20261122.json`) by
+`scripts/agent/exp/backbone-ablation/{fetch,plot}_wandb_history.py`.
 
 History: job 75371 (one 2g slice) was submitted on 2026-11-17 and pended for about 10.5 h on
 `Resources`, so it was cancelled while still pending. At the user's request, the user's DD2 defence
@@ -16,6 +37,159 @@ W&B runs: GraphGPS `39332cf8`, GRIT `2f969c5f`, GatedGCN+ `c0281f7d`. At startup
 and 192. The three arms advanced together at about 0.9 s per update. That projects to about 24 h of
 training plus 30 evaluations; the first evaluation is at step 3,200. Process peaks at step 64 were
 2.3 GB (GraphGPS), 3.6 GB (GRIT) and 2.3 GB (GatedGCN+).
+
+Report for the local-split run: `artifacts/reports/ablation-backbone/REPORT.md`.
+
+### Second comparison: the authors' released split (job 76194)
+
+Status: **completed.** Resumed as job 76337 (2026-11-23 17:47 UTC, `normal` QoS, 1g slice) from step
+44,800; it completed on 2026-11-24 at 07:24 UTC (elapsed 12 h 37 min, exit 0). All three arms reached 96,000
+updates and 30 evaluations, and the cross-arm data checks passed through step 96,000. Results:
+`artifacts/reports/ablation-backbone/REPORT.md` ("Second comparison"), selection
+`checkpoint-selection-paper-split.json`, plot `paper-split-dynamics-final.png` (both built by
+`scripts/agent/exp/backbone-ablation/final_results.py` from the per-step `metrics.json`). See "Recovery
+after the quota failure" below. History of the first attempt (job 76194):
+
+The job ran from 2026-11-22 09:35 UTC on one `blas` 1g slice and
+stopped at 23:00 UTC: `OSError: [Errno 122] Disk quota exceeded` in GatedGCN+, after which the
+peer-failure rule stopped GraphGPS and GRIT. All arms had reached 50,688 updates with 15 intact
+evaluations (to 48,000).
+
+Before the error was raised, the network filesystem silently truncated checkpoint writes.
+`check_outputs.py` loaded every file (`exp/ablation_backbone/receipts/integrity-20261123.txt`):
+- The last intact checkpoint common to all arms is **`step_000044800.pth`**.
+- `step_000048000.pth` is broken in every arm.
+- `state_latest.pth` is broken for GraphGPS and GRIT; GatedGCN+'s is valid at 50,688.
+
+Resuming requires pointing each `latest.json` at `step_000044800.pth` and moving the broken files
+aside. Partial plot: `artifacts/reports/ablation-backbone/paper-split-dynamics-partial.png`.
+It is the same three-arm comparison with the same code, configs, seed, optimizer, 96,000 updates,
+evaluation schedule and selection rules. Only the split differs.
+
+| Setting | Paper | Released implementation | This run |
+|---|---|---|---|
+| Split | Section 5 / Appendix D: random 80/20 train/test; 20% of training used for validation; no seed or IDs given | `data/SBM.zip` (DFS only): train = sbm0–159, validation = sbm0–39 (inside train), test = sbm160–199. This is the unshuffled 80/20 split, and the released runner takes validation as the first graphs of the training list. | The released membership exactly: **160 train / 40 validation / 40 test**. Validation graphs are training graphs; test is disjoint from train. |
+| Hierarchies | Two-level Louvain, BFS sorted by cutset (Appendix E) | DFS order only, so the cache is not usable with BFSDC | Byte-identical BFSDC files from the local-split run (`data/paper_candidates`, the same hashes as Piz `data/scaling-v1/small`), reassigned to the released membership |
+
+Verification:
+- `prepare_paper_split.py` confirmed that the membership equals the released cache and that all 200 leaf graphs are isomorphic to the authors' graphs with the same ID (self-loops removed).
+- The 240 data files (`data/paper-split-v1`, `manifest.json`) were hashed after transfer and again in the allocation (`DATA_VERIFIED`).
+- Each arm logs `SPLIT {160, 40, 40, validation_train_overlap 40, test_train_overlap 0}` and asserts both counts.
+- Source: 71 manifest hashes were verified (`SOURCE_AND_WANDB_VERIFIED`), and the cross-arm data checks passed through step 128 at startup.
+- Local smoke: `exp/ablation_backbone/smoke-paper-split-20261122*` (4 steps per arm, no W&B).
+
+Departures and consequences:
+- **Validation overlaps training**, as in the released code. Selection on validation MMDs is therefore optimistic: it selects for how well the model reproduces training graphs. Report both the `single` (overlapping validation) and `final` checkpoints, and do not compare this run's selection with the disjoint run as if they used the same rule.
+- With 160 training graphs, 96,000 updates at batch 2 equal 1,200 epochs, against 1,500 in the local-split run. The update count is kept the same rather than the epoch count.
+- The test graphs are the authors' 40 graphs, so test MMDs can be compared with the HiGen paper's setting. They are still not a reproduction of Table 1: the training protocol, sampler and evaluator follow the rest of this document.
+
+Running record:
+- W&B group `sbm-backbone-ablation-paper-split-seed1234-20261122`: GraphGPS `cd53f029`, GRIT `60a38777`, GatedGCN+ `3911fe8d`, named `backbone-papersplit-<arm>-seed1234`.
+- Remote source: `/home/zhuraa/projects/GDL-HiGen/exp/backbone-ablation-papersplit-20261122/source`.
+- Receipts: `exp/ablation_backbone/receipts/{transfer-papersplit-1,submit-papersplit-1}`.
+- The first job's deployment manifest is kept as `scripts/agent/exp/backbone-ablation/deployment_manifest-75398.json`.
+- Speed is about 0.83 s per update in lockstep, so about 24 h including the 30 evaluations.
+
+### Third: mask control `graphgps_nomask` (job 76201)
+
+Status: **completed.** Resumed as job 76338 (2026-11-23 17:47 UTC, `normal` QoS) from step 67,200; it
+completed on 2026-11-23 at 21:50 UTC (elapsed 3 h 03 min, exit 0). It reached 96,000 updates and 30 evaluations, and
+`MATCH_REFERENCE_VERIFIED` held through step 96,000. Results: `artifacts/reports/ablation-backbone/analysis/ANALYSIS.md`
+("Update 2026-11-24"), `checkpoint-selection-mask-control.json`, `mask-control-dynamics-final.png`.
+See "Recovery after the quota failure" below. First attempt (job 76201): **failed at 79,936 updates** (2026-11-22 22:51 UTC, `Disk quota exceeded`, the
+same event as 76194). 24 evaluations (to 76,800) and 1,250 reference data checks (all passed) are
+intact. Silent truncation broke `step_000070400`–`step_000080000.pth` and `state_latest.pth`; the
+last intact checkpoint is **`step_000067200.pth`**. Partial results and the corrected interpretation:
+`artifacts/reports/ablation-backbone/analysis/ANALYSIS.md` ("Update 2026-11-23").
+
+Original submission: started 2026-11-22 12:44 UTC on Piz with **`filler` QoS**: one `blas` 1g slice, 8 CPUs,
+28 GB, 3-day limit. Both `normal` slots were in use (76194 and an unrelated job). Filler jobs can be
+preempted, and Piz then requeues them (`JobRequeue=1`, `PreemptMode=REQUEUE`). The runner resumes from
+`results/graphgps_nomask/latest.json`, and the W&B run ID is derived from the output path, so a
+requeued job continues the same run. After any requeue, check that `MATCH_REFERENCE_VERIFIED` continues
+past the resume step.
+
+Startup record:
+- `SOURCE_AND_WANDB_VERIFIED` (73 files).
+- `MATCH_REFERENCE_VERIFIED` against job 75398 at steps 0, 64 and 128.
+- W&B run `3b7b2d09`.
+- About 0.37 s per update running alone, so about 10 h of training plus 30 evaluations.
+- Remote source: `/home/zhuraa/projects/GDL-HiGen/exp/backbone-ablation-nomask-20261122/source`.
+- Receipts: `exp/ablation_backbone/receipts/{transfer-nomask-1,submit-nomask-1}`.
+
+**Why:** the model analysis (`artifacts/reports/ablation-backbone/analysis/ANALYSIS.md`) found a
+confound. In the two masked arms the between-community edge predictor is pair-agnostic: per-graph NLL
+is identical across GraphGPS and GRIT. GatedGCN+, which has no mask, learns pair-specific scores and
+overfits them. Its deficit therefore mixes "no global attention" with "no community mask". This arm
+separates the two.
+
+**What changes:** `configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml` is the GraphGPS baseline
+with `model.mask_bipart_attention: false`. Without `attn_bias`, the BiasedTransformer branch runs full
+attention with key-padding only (`utils/layer/gps_layer.py`, the `attn_bias is None` path). Its
+parameters are identical to the masked baseline, and nothing else differs from it (checked by
+`ALLOWED_DIFFERENCES` and the `expected_backbone` assertion). The resulting 2 × 2 reading:
+
+| | Community mask | No mask |
+|---|---|---|
+| Global attention | GraphGPS (75398) | **GraphGPS no-mask (this arm)** |
+| No global attention | not applicable | GatedGCN+ (75398) |
+
+**Design: one arm with a reference data stream.** Running the arm alone departs from the
+"one comparison, one job" rule. Re-running all four arms in one allocation would cost four arms of
+compute instead of one, and would not reproduce 75398 bitwise anyway, because of dropout RNG streams. Instead,
+`run_backbone.py --reference-matching` compares the arm's data barrier, at every 64 updates, with the
+record job 75398 wrote for the same step (`results/matching/graphgps-*.json`, 1,501 records). Each
+record holds the data-file manifest hash and the dataset/prefix RNG hash. Any difference stops the run.
+The arm therefore trains on exactly the same batches and prefix samples as the original arms.
+
+Everything else is the same as 75398: data `data/scaling-v1/small`, seed, 96,000 updates, evaluation
+every 3,200 updates and the same selection rules. W&B uses the same group
+(`sbm-backbone-ablation-seed1234-20261117`) and the run name `backbone-graphgps_nomask-seed1234`.
+
+**Prepared and verified:**
+- **Unit tests:** all 30 pass.
+- **Local 128-step run** (`exp/ablation_backbone/nomask-prep-20261122/`, W&B off): `data_streams_sha256` equals job 75398's records at steps 0, 64 and 128. `data_sha256` differs locally only because the local data path differs; on Piz the path is the same.
+- **Deployment:** manifest has 73 hashed files; batch file `scripts/agent/exp/backbone-ablation/launch_nomask.sbatch`. The paper-split job's manifest is kept as `deployment_manifest-76194.json`.
+- **Changes to the shared scripts:** the cross-arm barrier waits only for `--peers`, which `launch_all.py` sets to the arms it launches. `launch_all.py --arms` selects the arms. Defaults reproduce the original three-arm behaviour.
+
+### Recovery after the quota failure (2026-11-23)
+
+1. **Space:** 293 old HiGen checkpoints (25.4 GB) were deleted after approval. All validation-selected,
+   final, resume and initial checkpoints were kept (`artifacts/audit/piz-storage-20261123.md`).
+2. **Durable checkpoints:** `run_backbone.py` now writes each checkpoint and `latest.json` through one
+   descriptor with `fsync`, checks the byte count, and only then renames it into place. A serialized
+   checkpoint must also pass a zip CRC check. A quota error now stops the run with the previous
+   checkpoint intact, instead of silently truncating files. The payload is unchanged (`restore`
+   reads it). A local save/resume test passed (`exp/ablation_backbone/durable-save-test-20261123`).
+3. **Deployment:** the new `run_backbone.py` and `launch_all.py` were copied into both existing source
+   folders, so the results paths, and therefore the W&B run IDs, stay the same. The old files are kept
+   as `*.pre-resume-20261123`, and both `deployment_manifest.json` files were updated (71 and 73
+   files verified).
+4. **Reset** (`scripts/agent/exp/backbone-ablation/reset_after_quota.py`; receipt
+   `exp/ablation_backbone/receipts/reset-resume-20261123.txt`): broken checkpoints, the old
+   `latest.json` and zero-byte `.tmp` files were moved (not deleted) to
+   `results/quota-failure-20261122/`. Each `latest.json` now points to the last intact retained
+   checkpoint: 44,800 for all paper-split arms (in lockstep) and 67,200 for the no-mask control.
+5. **Resubmission:** 76337 (paper split) and 76338 (no-mask) on `normal` QoS. Startup passed
+   `DATA_VERIFIED`, `SOURCE_AND_WANDB_VERIFIED`, the cross-arm barriers and, for no-mask, the 75398
+   reference barriers. Evaluations already saved by the first attempt (48,000 for the paper split,
+   70,400–76,800 for no-mask) are reused without recomputation.
+   **Correction 2026-11-24:** the startup check compared only the first replayed steps. The full comparison
+   of `history.jsonl` after completion shows:
+   - Exact replay (max difference 0.0 at every replayed step) for paper-split GraphGPS and GatedGCN+
+     (44,864–50,688) and for no-mask (67,264–79,936).
+   - **GRIT diverges.** It is exact through step 46,016, then differs from 46,080 on (largest logged-loss
+     difference 0.021). The data stream is unaffected (all cross-arm checks pass). GRIT's attention uses
+     `torch_scatter` atomic additions, which `torch.use_deterministic_algorithms(True)` does not
+     police; this is the likely source.
+   - Consequence: GRIT's reused 48,000 evaluation (written 2026-11-22) comes from the first-attempt
+     trajectory, not from the `step_000048000.pth` now on disk. Every other GRIT evaluation (51,200
+     onward) comes from the resumed trajectory. No selection rule picks step 48,000 for GRIT, so the
+     reported results are unaffected. A model-based analysis at that step must regenerate samples from
+     the checkpoint.
+6. **Consequences:** `history.jsonl` and W&B contain duplicate rows for the replayed steps
+   (44,864–50,688 and 67,264–79,936). Analyses keep the last row per step, which belongs to the
+   trajectory of the checkpoints on disk. Values are identical, except for GRIT's from 46,080 to 50,688.
 
 The local smoke check below only shows that the arms train and generate.
 
