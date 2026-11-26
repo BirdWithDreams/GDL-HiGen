@@ -1,0 +1,265 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+INFO  | 2026-11-13 11:16:34,706 | main.py                   | line 49   : Writing log file to exp/ws/ws_n30_k4_p010/-integration/log_exp_27982.txt
+INFO  | 2026-11-13 11:16:34,707 | main.py                   | line 50   : Exp instance g_id = 27982
+INFO  | 2026-11-13 11:16:34,707 | main.py                   | line 51   : Exp comment = None
+INFO  | 2026-11-13 11:16:34,707 | main.py                   | line 52   : Config =
+INFO  | 2026-11-13 11:16:34,708 | main.py                   | line 57   : Use AUTOMATIC MIXED PRECISION (AMP): False
+*** *** Running on CPU *** ***
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+{'_verbose': 3,
+ 'config_save_name': 'exp/ws/ws_n30_k4_p010/-integration/config_27982.yaml',
+ 'dataset': {'cache_root': 'data/ws',
+             'coarsening_alg': 'SC0',
+             'coarsening_seed': 2718,
+             'data_path': 'data/ws',
+             'dev_ratio': 0.1,
+             'generator': 'watts_strogatz',
+             'is_overwrite_precompute': False,
+             'is_sample_subgraph': True,
+             'level_startFromRoot': False,
+             'loader_name': 'higen_data',
+             'max_num_nodes_all': 30,
+             'name': 'ws_n30_k4_p010',
+             'no_self_edge': 'last',
+             'node_order': 'BFSDC',
+             'num_bigraph_batch': 1,
+             'num_levels': 2,
+             'num_subgraph_batch': 5,
+             'split_seed': 2026,
+             'split_shuffle': True,
+             'train_ratio': 0.8,
+             'ws': {'k': 4,
+                    'n': 30,
+                    'num_graphs': 30,
+                    'p': 0.1,
+                    'seed': 42000}},
+ 'device': 'cpu',
+ 'draw_training': False,
+ 'exp_dir': 'exp/ws/ws_n30_k4_p010/',
+ 'exp_name': '-integration',
+ 'gpus': [0],
+ 'gt': {'act': 'relu',
+        'attn_dropout': 0.5,
+        'batch_norm': True,
+        'dim_hidden': 16,
+        'dim_inner': 16,
+        'dropout': 0.0,
+        'full_graph': True,
+        'gamma': 1e-05,
+        'layer_norm': False,
+        'layer_type': 'CustomGatedGCN+Transformer',
+        'layers': 8,
+        'layers_pre_mp': 0,
+        'n_heads': 4,
+        'pna_degrees': [],
+        'posenc_EquivStableLapPE_enable': False,
+        'residual': True},
+ 'model': {'LP_model': 'b10_m12_s1',
+           'NLL_avg': 'adv',
+           'context_parent': 'GPSModel',
+           'context_part': 'aug',
+           'dimension_reduce': True,
+           'dist': 'mix_multinomial',
+           'dropout_gps': 0.0,
+           'edge_feat_dim': 12,
+           'edge_weight': 1.0,
+           'embedding_dim': 16,
+           'gen_completion': 'NumEdges',
+           'gnn_aug_bipart': 'GPSModel',
+           'gnn_aug_part': 'GATgran',
+           'has_attention': True,
+           'has_edge_weight': True,
+           'hidden_dim': 16,
+           'hidden_dim_gps': 16,
+           'is_sym': True,
+           'layer_type_gps': 'CustomGatedGCN+Transformer',
+           'layers_gps': 8,
+           'link_attr_type': 'diff',
+           'link_cntx_type': 'cat72',
+           'link_cntx_type_bp': 'cat3',
+           'max_num_nodes': [],
+           'model_selfedge': True,
+           'name': 'model_higen',
+           'node_feat_types': ['SignNet', 'RWSE', 'Cycles'],
+           'num_GNN_layers': 2,
+           'num_GNN_prop': 1,
+           'num_canonical_order': 1,
+           'num_mix_component': 6,
+           'postMixBP': False,
+           'shrd_premb_part': True,
+           'to_joint_aug_bp': 'all',
+           'use_gran_feat': 'only'},
+ 'pgnn': {'act': 'gelu',
+          'dim_hidden': 16,
+          'dim_inner': 16,
+          'dim_out': 16,
+          'dropout': 0.0,
+          'layers': 8,
+          'layers_pre_mp': 0,
+          'norm': 'instance'},
+ 'posenc_Cycles': {'dim_pe': 0,
+                   'enable': True,
+                   'kernel': {'times_func': 'range(3,6)'},
+                   'layers': 0,
+                   'model': 'Identity',
+                   'n_heads': 4,
+                   'pass_as_var': False,
+                   'post_layers': 0,
+                   'raw_norm_type': 'none'},
+ 'posenc_LapPE': {'dim_pe': 16,
+                  'eigen': {'eigvec_norm': 'L2',
+                            'laplacian_norm': 'none',
+                            'max_freqs': 8},
+                  'enable': True,
+                  'layers': 2,
+                  'model': 'DeepSet',
+                  'n_heads': 4,
+                  'pass_as_var': False,
+                  'raw_norm_type': 'none'},
+ 'posenc_RWSE': {'dim_pe': 8,
+                 'enable': True,
+                 'kernel': {'times_func': 'range(1,9)'},
+                 'layers': 1,
+                 'model': 'Linear',
+                 'n_heads': 4,
+                 'pass_as_var': False,
+                 'post_layers': 0,
+                 'raw_norm_type': 'BatchNorm'},
+ 'posenc_SignNet': {'dim_pe': 8,
+                    'eigen': {'eigvec_norm': 'L2',
+                              'laplacian_norm': 'none',
+                              'max_freqs': 8},
+                    'enable': True,
+                    'layers': 2,
+                    'model': 'DeepSet',
+                    'n_heads': 4,
+                    'pass_as_var': False,
+                    'phi_hidden_dim': 64,
+                    'phi_out_dim': 4,
+                    'post_layers': 2,
+                    'raw_norm_type': 'none'},
+ 'posenc_StableLapPE': {'eigen': {'eigvec_norm': 'L2',
+                                  'laplacian_norm': 'none',
+                                  'max_freqs': 8},
+                        'enable': True,
+                        'model': 'none',
+                        'pass_as_var': False,
+                        'raw_norm_type': 'none'},
+ 'run_id': '27982',
+ 'save_dir': 'exp/ws/ws_n30_k4_p010/-integration',
+ 'seed': 1234,
+ 'test': {'batch_size': 1,
+          'better_vis': True,
+          'is_single_plot': False,
+          'is_test_ER': False,
+          'is_vis': True,
+          'num_test_gen': 3,
+          'num_vis': 3,
+          'num_workers': 0,
+          'test_model_dir': None,
+          'test_model_name': 'model_snapshot_0001000.pth',
+          'vis_num_row': 5},
+ 'train': {'batch_size': 2,
+           'display_iter': 1,
+           'is_resume': False,
+           'lr': 0.0005,
+           'lr_decay': 0.3,
+           'lr_decay_epoch': [1000000000],
+           'max_epoch': 1,
+           'momentum': 0.9,
+           'num_workers': 0,
+           'optimizer': 'Adam',
+           'resume_dir': None,
+           'resume_epoch': 5000,
+           'resume_model': 'model_snapshot_0000100.pth',
+           'shuffle': True,
+           'snapshot_epoch': 1,
+           'valid_epoch': 50,
+           'wd': 0.0},
+ 'use_amp': False,
+ 'use_gpu': False}
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+device cpu
+modularity score in k_min=3 and k_max=7:  [0.5004166666666667, 0.5423611111111111, 0.5143055555555556, 0.49694444444444447, 0.5051388888888889]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4690277777777778, 0.5131944444444444, 0.5131944444444444, 0.49347222222222215, 0.47888888888888886]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5177777777777778, 0.5604166666666667, 0.5430555555555555, 0.5147222222222222, 0.4880555555555556]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5290277777777778, 0.5579166666666666, 0.5545833333333334, 0.5290277777777778, 0.5023611111111111]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4931944444444444, 0.5349999999999999, 0.5629166666666666, 0.5152777777777777, 0.48500000000000004]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5031944444444445, 0.5493055555555555, 0.5531944444444444, 0.5447222222222222, 0.5213888888888888]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.47402777777777777, 0.4965277777777778, 0.5113888888888889, 0.5102777777777777, 0.4855555555555556]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5144444444444445, 0.5586111111111112, 0.5586111111111112, 0.5061111111111112, 0.4880555555555555]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5470833333333334, 0.5484722222222222, 0.5451388888888888, 0.5476388888888889, 0.5198611111111111]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4565277777777778, 0.5140277777777778, 0.5116666666666667, 0.49152777777777773, 0.5043055555555556]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4227777777777777, 0.5105555555555555, 0.5068055555555555, 0.4879166666666666, 0.4859722222222222]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.48874999999999996, 0.5215277777777778, 0.5470833333333333, 0.5259722222222223, 0.5054166666666666]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.42944444444444446, 0.46625, 0.47930555555555554, 0.4766666666666667, 0.46722222222222226]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.487361111111111, 0.5323611111111111, 0.5473611111111111, 0.5330555555555555, 0.5056944444444444]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5061111111111111, 0.525, 0.49902777777777774, 0.5126388888888889, 0.4952777777777777]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5156944444444445, 0.5604166666666667, 0.5315277777777778, 0.508611111111111, 0.4666666666666666]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4306944444444445, 0.5127777777777778, 0.5245833333333333, 0.5034722222222222, 0.46736111111111117]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.512361111111111, 0.5418055555555555, 0.5240277777777778, 0.5047222222222222, 0.48847222222222214]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.534861111111111, 0.5652777777777778, 0.5634722222222222, 0.5586111111111112, 0.5330555555555555]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.49902777777777774, 0.5309722222222222, 0.5516666666666666, 0.5406944444444444, 0.5006944444444444]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5079166666666666, 0.5490277777777778, 0.5623611111111111, 0.5301388888888889, 0.48819444444444443]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.49208333333333326, 0.4865277777777778, 0.4831944444444445, 0.4761111111111111, 0.4488888888888889]
+(Number of Nodes, Number of levels) :  ([3, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.49569444444444444, 0.5156944444444445, 0.5315277777777777, 0.48125, 0.46597222222222223]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5177777777777778, 0.502361111111111, 0.5101388888888889, 0.4966666666666667, 0.4883333333333333]
+(Number of Nodes, Number of levels) :  ([3, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5094444444444444, 0.5281944444444444, 0.5290277777777778, 0.5127777777777778, 0.5016666666666666]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4815277777777778, 0.5156944444444445, 0.5352777777777777, 0.5133333333333333, 0.4827777777777778]
+(Number of Nodes, Number of levels) :  ([5, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.5004166666666667, 0.4948611111111111, 0.5066666666666666, 0.5090277777777777, 0.4723611111111111]
+(Number of Nodes, Number of levels) :  ([6, 30], 2)
+modularity score in k_min=3 and k_max=7:  [0.4790277777777777, 0.5165277777777778, 0.5143055555555556, 0.49374999999999997, 0.4665277777777777]
+(Number of Nodes, Number of levels) :  ([4, 30], 2)
+  0%|          | 0/24 [00:00<?, ?it/s]100%|██████████| 24/24 [00:00<00:00, 899.65it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 886.50it/s]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 827.28it/s]
+INFO  | 2026-11-13 11:17:00,241 | higen_runner.py           | line 133  : Train/val/test = 24/3/3
+INFO  | 2026-11-13 11:17:00,241 | higen_runner.py           | line 152  : LEVEL 0, No Edges vs. Edges in training set = 0.23195876288659795
+INFO  | 2026-11-13 11:17:00,241 | higen_runner.py           | line 152  : LEVEL 1, No Edges vs. Edges in training set = 6.5
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+INFO  | 2026-11-13 11:17:00,413 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000001 = 2.263840
+INFO  | 2026-11-13 11:17:00,455 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000002 = 1.935048
+INFO  | 2026-11-13 11:17:00,498 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000003 = 1.986533
+INFO  | 2026-11-13 11:17:00,538 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000004 = 2.007388
+INFO  | 2026-11-13 11:17:00,579 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000005 = 2.618640
+INFO  | 2026-11-13 11:17:00,620 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000006 = 2.016905
+INFO  | 2026-11-13 11:17:00,661 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000007 = 1.744806
+INFO  | 2026-11-13 11:17:00,701 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000008 = 2.154650
+INFO  | 2026-11-13 11:17:00,741 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000009 = 2.365693
+INFO  | 2026-11-13 11:17:00,783 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000010 = 1.951637
+INFO  | 2026-11-13 11:17:00,826 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000011 = 1.812727
+INFO  | 2026-11-13 11:17:00,869 | higen_runner.py           | line 265  : NLL Loss @ EPOCH 0001 iteration 0000012 = 2.136358
+INFO  | 2026-11-13 11:17:00,869 | higen_runner.py           | line 273  : SNAPSHOT @ epoch 0001
+INFO  | 2026-11-13 11:17:00,919 | higen_runner.py           | line 279  : ******************** NLL Loss @ epoch 0001= 2.082852

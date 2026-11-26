@@ -1,0 +1,229 @@
+{
+  "per_seed": [
+    {
+      "condition": "ws0",
+      "seed": 1101,
+      "epoch": 30,
+      "mmd2_degree": 0.6985589723217691,
+      "mmd2_clustering": 0.7864439128155529,
+      "mean_clustering": 0.0022575757575757573,
+      "nodes_mean": 50.0,
+      "mean_degree": 2.1513333333333335,
+      "density": 0.04390476190476191,
+      "triangles": 0.15,
+      "transitivity": 0.0025516755178365477,
+      "node_count_wasserstein": 20.0,
+      "valid_count": 60
+    },
+    {
+      "condition": "imdb-a",
+      "seed": 51101,
+      "epoch": 30,
+      "mmd2_degree": 0.30839581873394484,
+      "mmd2_clustering": 0.18146167012862136,
+      "mean_clustering": 0.6455029280334331,
+      "nodes_mean": 23.15,
+      "mean_degree": 3.8826365227748907,
+      "density": 0.188020524812575,
+      "triangles": 30.283333333333335,
+      "transitivity": 0.24967969280193011,
+      "node_count_wasserstein": 5.299999999999999,
+      "valid_count": 59
+    },
+    {
+      "condition": "imdb-b",
+      "seed": 51101,
+      "epoch": 30,
+      "mmd2_degree": 0.3436080505081509,
+      "mmd2_clustering": 0.44350468636462703,
+      "mean_clustering": 0.2689438835461608,
+      "nodes_mean": 21.383333333333333,
+      "mean_degree": 2.8067362775220936,
+      "density": 0.15184694280913383,
+      "triangles": 11.3,
+      "transitivity": 0.12392354642447306,
+      "node_count_wasserstein": 4.116666666666665,
+      "valid_count": 59
+    }
+  ],
+  "summary": [
+    {
+      "condition": "ws0",
+      "epoch": 30,
+      "completed_seeds": 1,
+      "mmd2_degree": {
+        "mean": 0.6985589723217691,
+        "sample_sd": null
+      },
+      "mmd2_clustering": {
+        "mean": 0.7864439128155529,
+        "sample_sd": null
+      },
+      "mean_clustering": {
+        "mean": 0.0022575757575757573,
+        "sample_sd": null
+      },
+      "nodes_mean": {
+        "mean": 50.0,
+        "sample_sd": null
+      },
+      "mean_degree": {
+        "mean": 2.1513333333333335,
+        "sample_sd": null
+      },
+      "density": {
+        "mean": 0.04390476190476191,
+        "sample_sd": null
+      },
+      "triangles": {
+        "mean": 0.15,
+        "sample_sd": null
+      },
+      "transitivity": {
+        "mean": 0.0025516755178365477,
+        "sample_sd": null
+      },
+      "node_count_wasserstein": {
+        "mean": 20.0,
+        "sample_sd": null
+      },
+      "valid_count": {
+        "mean": 60.0,
+        "sample_sd": null
+      }
+    },
+    {
+      "condition": "imdb-a",
+      "epoch": 30,
+      "completed_seeds": 1,
+      "mmd2_degree": {
+        "mean": 0.30839581873394484,
+        "sample_sd": null
+      },
+      "mmd2_clustering": {
+        "mean": 0.18146167012862136,
+        "sample_sd": null
+      },
+      "mean_clustering": {
+        "mean": 0.6455029280334331,
+        "sample_sd": null
+      },
+      "nodes_mean": {
+        "mean": 23.15,
+        "sample_sd": null
+      },
+      "mean_degree": {
+        "mean": 3.8826365227748907,
+        "sample_sd": null
+      },
+      "density": {
+        "mean": 0.188020524812575,
+        "sample_sd": null
+      },
+      "triangles": {
+        "mean": 30.283333333333335,
+        "sample_sd": null
+      },
+      "transitivity": {
+        "mean": 0.24967969280193011,
+        "sample_sd": null
+      },
+      "node_count_wasserstein": {
+        "mean": 5.299999999999999,
+        "sample_sd": null
+      },
+      "valid_count": {
+        "mean": 59.0,
+        "sample_sd": null
+      }
+    },
+    {
+      "condition": "imdb-b",
+      "epoch": 30,
+      "completed_seeds": 1,
+      "mmd2_degree": {
+        "mean": 0.3436080505081509,
+        "sample_sd": null
+      },
+      "mmd2_clustering": {
+        "mean": 0.44350468636462703,
+        "sample_sd": null
+      },
+      "mean_clustering": {
+        "mean": 0.2689438835461608,
+        "sample_sd": null
+      },
+      "nodes_mean": {
+        "mean": 21.383333333333333,
+        "sample_sd": null
+      },
+      "mean_degree": {
+        "mean": 2.8067362775220936,
+        "sample_sd": null
+      },
+      "density": {
+        "mean": 0.15184694280913383,
+        "sample_sd": null
+      },
+      "triangles": {
+        "mean": 11.3,
+        "sample_sd": null
+      },
+      "transitivity": {
+        "mean": 0.12392354642447306,
+        "sample_sd": null
+      },
+      "node_count_wasserstein": {
+        "mean": 4.116666666666665,
+        "sample_sd": null
+      },
+      "valid_count": {
+        "mean": 59.0,
+        "sample_sd": null
+      }
+    }
+  ],
+  "paired_imdb": [
+    {
+      "epoch": 30,
+      "seed": 51101,
+      "B_minus_A_clustering_mmd2": 0.2620430162360057
+    }
+  ],
+  "paired_summary": [
+    {
+      "epoch": 30,
+      "paired_seeds": 1,
+      "mean": 0.2620430162360057,
+      "sample_sd": null
+    }
+  ],
+  "gap_evolution": [],
+  "epoch30_vs_historical": [
+    {
+      "condition": "ws0",
+      "seed": 1101,
+      "archived_report": "reports/ws-multiseed-2026-11-13/p000-seed1101-evaluation.json",
+      "new_minus_archived_degree_mmd2": 0.0,
+      "new_minus_archived_clustering_mmd2": 0.0,
+      "note": "Fresh epoch30 retained separately; never substituted for archived baseline."
+    },
+    {
+      "condition": "imdb-a",
+      "seed": 51101,
+      "archived_report": "reports/imdb-binary/seed51101-evaluation.json",
+      "new_minus_archived_degree_mmd2": 0.0,
+      "new_minus_archived_clustering_mmd2": 0.0,
+      "note": "Fresh epoch30 retained separately; never substituted for archived baseline."
+    },
+    {
+      "condition": "imdb-b",
+      "seed": 51101,
+      "archived_report": "reports/imdb-hierarchy-sensitivity/seed51101-evaluation.json",
+      "new_minus_archived_degree_mmd2": 0.0,
+      "new_minus_archived_clustering_mmd2": 0.0,
+      "note": "Fresh epoch30 retained separately; never substituted for archived baseline."
+    }
+  ],
+  "interpretation": "Predefined exploratory curves. Never select a best test checkpoint. Null SD means fewer than2 seeds."
+}

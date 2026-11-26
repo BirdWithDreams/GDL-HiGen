@@ -1,0 +1,125 @@
+{
+  "p000-seed1101": {
+    "weighted_sha256": "abe1d4edf0cca4343c0d5e2dee7aabbb301363dfbac81aa7aa2b9e5c1ef3f148",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": true,
+      "byte_identical": true,
+      "argv": [
+        "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+        "-u",
+        "-B",
+        "main.py",
+        "-c",
+        "exp/ws_multiseed/ws120_n30_k4_p000/-seed1101/config.yaml",
+        "--gpu",
+        "-1",
+        "--test",
+        "--model_name",
+        "30",
+        "--tag",
+        "replay60"
+      ],
+      "seconds": 7.686107249930501
+    }
+  },
+  "p000-seed2202": {
+    "weighted_sha256": "be18fa1a10f06c897416e1eaabda5f4761bfd1ca2594231c7d638590956e1879",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": false
+    }
+  },
+  "p000-seed3303": {
+    "weighted_sha256": "02c381abda64f9201ada7deb0f22524455855cfa52ff5f086838d9d90f2b93bb",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": false
+    }
+  },
+  "p010-seed11101": {
+    "weighted_sha256": "a6a51396794b80b34f3d3e664a8bbee58bbae3c7200713fe7ed13fa10148bd09",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": true,
+      "byte_identical": true,
+      "argv": [
+        "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+        "-u",
+        "-B",
+        "main.py",
+        "-c",
+        "exp/ws_multiseed/ws120_n30_k4_p010/-seed11101/config.yaml",
+        "--gpu",
+        "-1",
+        "--test",
+        "--model_name",
+        "30",
+        "--tag",
+        "replay60"
+      ],
+      "seconds": 6.956545832916163
+    }
+  },
+  "p010-seed12202": {
+    "weighted_sha256": "dfc26074ab7db960a99d6bcbba0af708f793a52e7204841adf96480d591f3a61",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": false
+    }
+  },
+  "p010-seed13303": {
+    "weighted_sha256": "bcd71af1f330cb245f97c3c35e8d45f953b7e9051ff4b4d404196b7d279e4201",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": false
+    }
+  },
+  "p100-seed21101": {
+    "weighted_sha256": "1e69d0610445c11c5aad71b5a42995ce4316007a4792c0eae198d4cf89339421",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": true,
+      "byte_identical": true,
+      "argv": [
+        "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+        "-u",
+        "-B",
+        "main.py",
+        "-c",
+        "exp/ws_multiseed/ws120_n30_k4_p100/-seed21101/config.yaml",
+        "--gpu",
+        "-1",
+        "--test",
+        "--model_name",
+        "30",
+        "--tag",
+        "replay60"
+      ],
+      "seconds": 7.320314375101589
+    }
+  },
+  "p100-seed22202": {
+    "weighted_sha256": "8e2e5d9143ae380e4db74a9b7758ae258d62dab6445ed8f0194a330254c80452",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": false
+    }
+  },
+  "p100-seed23303": {
+    "weighted_sha256": "01d8f6ecdca997f7acbd16ddb5640a79a732925e18db06133ec5f6eb43c91b3f",
+    "metrics_exactly_recomputed": true,
+    "weighted_artifact_unchanged": true,
+    "generation_replay": {
+      "performed": false
+    }
+  }
+}

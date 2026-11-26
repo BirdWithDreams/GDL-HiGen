@@ -1,0 +1,50 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+UPDATE 1/100 loss=1.990717 val=None lr=0.0005 grad=1.1264 seconds=0.086
+UPDATE 2/100 loss=2.031947 val=None lr=0.0005 grad=3.3317 seconds=0.072
+UPDATE 3/100 loss=1.924558 val=None lr=0.0005 grad=1.1132 seconds=0.074
+UPDATE 4/100 loss=1.821484 val=None lr=0.0005 grad=1.4111 seconds=0.075
+UPDATE 5/100 loss=1.835963 val=None lr=0.0005 grad=0.92979 seconds=0.076
+UPDATE 6/100 loss=1.799016 val=None lr=0.0005 grad=0.89849 seconds=0.076
+UPDATE 7/100 loss=1.845078 val=None lr=0.0005 grad=0.90065 seconds=0.073
+UPDATE 8/100 loss=1.865880 val=None lr=0.0005 grad=0.87631 seconds=0.072
+UPDATE 9/100 loss=1.756054 val=None lr=0.0005 grad=1.2602 seconds=0.070
+UPDATE 10/100 loss=1.741179 val=None lr=0.0005 grad=1.0755 seconds=0.071
+UPDATE 11/100 loss=1.877229 val=None lr=0.0005 grad=0.94935 seconds=0.074
+UPDATE 12/100 loss=1.788089 val=None lr=0.0005 grad=1.1541 seconds=0.072
+UPDATE 13/100 loss=1.755482 val=None lr=0.0005 grad=1.5244 seconds=0.070
+UPDATE 14/100 loss=1.740264 val=None lr=0.0005 grad=9.0234 seconds=0.071
+UPDATE 15/100 loss=1.852804 val=None lr=0.0005 grad=1.6973 seconds=0.075
+UPDATE 16/100 loss=1.690718 val=None lr=0.0005 grad=11.268 seconds=0.074
+UPDATE 17/100 loss=1.814665 val=None lr=0.0005 grad=1.0285 seconds=0.073
+UPDATE 18/100 loss=1.798341 val=None lr=0.0005 grad=2.6205 seconds=0.077
+UPDATE 19/100 loss=1.604922 val=None lr=0.0005 grad=1.2426 seconds=0.075
+UPDATE 20/100 loss=1.675814 val=None lr=0.0005 grad=16.65 seconds=0.071
+UPDATE 21/100 loss=1.643712 val=None lr=0.0005 grad=3.46 seconds=0.077
+UPDATE 22/100 loss=1.586663 val=None lr=0.0005 grad=3.7211 seconds=0.079
+UPDATE 23/100 loss=1.510844 val=None lr=0.0005 grad=8.0786 seconds=0.076
+UPDATE 24/100 loss=1.596139 val=None lr=0.0005 grad=5.8671 seconds=0.076
+UPDATE 25/100 loss=1.573728 val=1.5868887503941853 lr=0.0005 grad=6.2748 seconds=0.074
+UPDATE 26/100 loss=1.493210 val=None lr=0.0005 grad=1.2615 seconds=0.071
+UPDATE 27/100 loss=1.342596 val=None lr=0.0005 grad=1.1745 seconds=0.073
+UPDATE 28/100 loss=1.392729 val=None lr=0.0005 grad=1.9851 seconds=0.072
+UPDATE 29/100 loss=1.376496 val=None lr=0.0005 grad=1.6083 seconds=0.073
+UPDATE 30/100 loss=1.440254 val=None lr=0.0005 grad=5.2754 seconds=0.073
+UPDATE 31/100 loss=1.470788 val=None lr=0.0005 grad=12.408 seconds=0.069
+UPDATE 32/100 loss=1.344965 val=None lr=0.0005 grad=3.1774 seconds=0.069
+UPDATE 33/100 loss=1.377933 val=None lr=0.0005 grad=2.4905 seconds=0.069
+UPDATE 34/100 loss=1.373299 val=None lr=0.0005 grad=2.2513 seconds=0.068
+UPDATE 35/100 loss=1.236963 val=None lr=0.0005 grad=2.5106 seconds=0.071
+UPDATE 36/100 loss=1.272080 val=None lr=0.0005 grad=1.8976 seconds=0.073
+UPDATE 37/100 loss=1.234153 val=None lr=0.0005 grad=9.3862 seconds=0.074
+{"reason": "interrupted", "optimizer_step": 37}

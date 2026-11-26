@@ -1,5 +1,49 @@
-.idea
+# Local environments, editor state and OS metadata
+.idea/
+/.venv/
+/venv/
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Python bytecode and tool caches
 __pycache__/
-exp/
-data/smoke/
-smoke-run.log
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local datasets, preprocessed hierarchies and experiment runs.
+# Already-tracked upstream datasets are unaffected by these rules.
+/exp/
+/data/smoke/
+/data/ws/
+/data/ba/
+/data/imdb/
+/smoke-run.log
+
+# Some historical runners store learned states and samples inside reports/.
+# Keep these binary artifacts in the separately transferred research archive.
+/reports/**/checkpoints/
+/reports/**/*.pt
+/reports/**/*.pth
+/reports/**/*.pickle
+/reports/**/*.pickle.xz
+/reports/**/*.pkl
+/reports/**/.lock
+
+# LaTeX build intermediates; retain source, bibliography, figures and final PDFs.
+/reports/**/*.aux
+/reports/**/*.blg
+/reports/**/*.toc
+/reports/**/*.out
+/reports/**/*.fls
+/reports/**/*.fdb_latexmk
+/reports/**/*.synctex.gz
+
+# Intentionally keep research scripts/configs, Markdown/HTML reports, JSON/CSV
+# metrics and provenance, diagnostic logs, PNG/PDF figures and dependency lockfiles visible.

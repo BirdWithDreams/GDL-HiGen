@@ -1,0 +1,24 @@
+{
+  "unit_checks_passed": 9,
+  "models_constructed": 0,
+  "model_forwards": 0,
+  "optimizer_updates": 0,
+  "generated_graphs": 0,
+  "new_checkpoint_evaluations": 0,
+  "baseline_runs_rerun": false,
+  "main_experiments_started": false,
+  "historical_files_checked": 2981,
+  "historical_files_changed": [],
+  "new_run_directories_not_created": [
+    "exp/protocol-engineering/final-lr-ws0-1e-4",
+    "exp/protocol-engineering/final-lr-imdb-a-1e-4"
+  ],
+  "source_config_hashes": {
+    "scripts/final_lr_comparison.py": "f34eea3026883bdebcb34ac9c9576c971e131d51835aa9cbf6018de68cc98c19",
+    "scripts/analyze_final_lr.py": "c384d13bb674687715d800c254eb55c54030767a3c0a8b22f8ada7f1523d90cb",
+    "scripts/test_final_lr_comparison.py": "0ed6bc3a97e47b726581f7ecdd760ef1c34faec2b6f3766e98047b31a9272606",
+    "configs/protocol/final_lr_ws0_1e-4.yaml": "83de3b4109f22c2de62ab2a44aec2fbb9f052e767bbf19491e315215576a65d9",
+    "configs/protocol/final_lr_imdb_a_1e-4.yaml": "524a649c5af14ada2a4fc4a8ee34d5432f71cfc9d78d2712ad091da89992b60d"
+  },
+  "generation_ceiling": "Unchanged implemented per-community finite bound: WS31 / IMDB56; no completion-policy or decoder changes"
+}

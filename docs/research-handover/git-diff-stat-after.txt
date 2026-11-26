@@ -1,0 +1,9 @@
+ .gitignore                             |   3 +
+ README.md                              | 118 +++++++++++++++++++++++++++++++++
+ higen_runner.py                        |  86 ++++++++++++++++++++++--
+ main.py                                |   7 +-
+ model_higen.py                         |  30 ++++++++-
+ utils/dataset/dataset_preprocessing.py |  11 +++
+ utils/dataset/graph_corsening.py       |  10 +--
+ utils/vis_helper.py                    |   6 +-
+ 8 files changed, 253 insertions(+), 18 deletions(-)

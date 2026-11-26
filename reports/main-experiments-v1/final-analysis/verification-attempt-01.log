@@ -1,0 +1,13 @@
+Verifying ws0-seed1101
+Traceback (most recent call last):
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/main-experiments-v1/final-analysis/analyze.py", line 215, in <module>
+    if __name__=='__main__':main()
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/main-experiments-v1/final-analysis/analyze.py", line 138, in main
+    check(draw['sample']==i and draw['binding']==done['binding'] and sig(draw['graph'])==sig(graphs[i]),job+f' sample export {step}/{i}')
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/main-experiments-v1/final-analysis/analyze.py", line 38, in sig
+    return [(sorted(map(int,g.nodes())),sorted((min(int(u),int(v)),max(int(u),int(v)),float(d.get('edge_weight',d.get('weight',1)))) for u,v,d in g.edges(data=True)),sorted((int(n),tuple(map(int,d.get('child_nodes',[])))) for n,d in g.nodes(data=True))) for g in levels]
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/main-experiments-v1/final-analysis/analyze.py", line 38, in <listcomp>
+    return [(sorted(map(int,g.nodes())),sorted((min(int(u),int(v)),max(int(u),int(v)),float(d.get('edge_weight',d.get('weight',1)))) for u,v,d in g.edges(data=True)),sorted((int(n),tuple(map(int,d.get('child_nodes',[])))) for n,d in g.nodes(data=True))) for g in levels]
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/main-experiments-v1/final-analysis/analyze.py", line 38, in <genexpr>
+    return [(sorted(map(int,g.nodes())),sorted((min(int(u),int(v)),max(int(u),int(v)),float(d.get('edge_weight',d.get('weight',1)))) for u,v,d in g.edges(data=True)),sorted((int(n),tuple(map(int,d.get('child_nodes',[])))) for n,d in g.nodes(data=True))) for g in levels]
+TypeError: 'NoneType' object is not iterable

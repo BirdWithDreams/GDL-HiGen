@@ -1,0 +1,42 @@
+{
+  "selection": "All 24 historical final epoch30 runs (five families plus IMDB B/C/D); all existing numeric extended checkpoints, no quality-based selection.",
+  "baseline_seeds": [
+    81001,
+    82002,
+    83003,
+    84004,
+    85005
+  ],
+  "generated_per_baseline": 60,
+  "real_real_resamples": 20,
+  "real_real_seed": 91000,
+  "degree_switch_attempts_per_edge": 20,
+  "kernel": "exp(-TV(normalized per-graph histograms)^2/2)",
+  "sigma": 1,
+  "clustering_bins": 100,
+  "clustering_range": [
+    0,
+    1
+  ],
+  "estimator": "biased V-statistic including diagonal",
+  "diagnostic_estimator": "unbiased U-statistic, can be negative; no replacement of historical metrics",
+  "scalar_distance": "1-Wasserstein; graph samples unpaired; absolute mean difference separately",
+  "scalar_units": {
+    "nodes": "nodes",
+    "density": "edge fraction",
+    "mean_degree": "edges per node",
+    "mean_clustering": "coefficient",
+    "triangles": "triangles per graph"
+  },
+  "effective_sample_caution": "inverse Simpson topology count is not inferential ESS",
+  "baseline_fit": "84 training graphs only, empirical joint (n,density) for ER; training-source degree sequences for switching",
+  "provenance": "All prior test findings and new held-out comparisons are exploratory; no checkpoint/parameter selection.",
+  "environment": {
+    "python": "3.10.22",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "networkx": "3.4.2",
+    "torch": "2.8.0",
+    "matplotlib": "3.10.9"
+  }
+}

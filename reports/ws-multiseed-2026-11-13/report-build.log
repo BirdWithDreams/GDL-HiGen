@@ -1,0 +1,7 @@
+| p | Degree MMD² ↓ | Clustering MMD² ↓ | Generated node count | Generated mean degree |
+| --- | --- | --- | --- | --- |
+| 0.0 | 0.67228 ± 0.06899 | 0.76335 ± 0.03924 | 42.00000 ± 8.00000 | 2.27692 ± 0.21867 |
+| 0.1 | 0.25145 ± 0.07711 | 0.31488 ± 0.16243 | 33.66667 ± 1.15470 | 3.16493 ± 0.25360 |
+| 1.0 | 0.02886 ± 0.01729 | 0.02676 ± 0.01395 | 32.33333 ± 1.15470 | 3.54929 ± 0.17424 |
+- degree_mmd2: p=1 < p=0.1 < p=0 mean ordering **True**; complete observed seed-range separation **True**.
+- clustering_mmd2: p=1 < p=0.1 < p=0 mean ordering **True**; complete observed seed-range separation **True**.

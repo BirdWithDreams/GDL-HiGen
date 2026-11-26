@@ -72,6 +72,17 @@ def get_multilevel_graph_dataset(
     """
     kwargs.update({'graph_name': graph_type})
 
+    dataset_config = kwargs.pop('dataset_config', None)
+    if dataset_config is not None and dataset_config.get('generator') == 'imdb_binary':
+        from utils.dataset.imdb_binary import load_imdb_binary
+        return load_imdb_binary(dataset_config,max_num_level)
+    if dataset_config is not None and dataset_config.get('generator') == 'barabasi_albert':
+        from utils.dataset.barabasi_albert import load_barabasi_albert
+        return load_barabasi_albert(dataset_config, max_num_level)
+    if dataset_config is not None and dataset_config.get('generator') == 'watts_strogatz':
+        from utils.dataset.watts_strogatz import load_watts_strogatz
+        return load_watts_strogatz(dataset_config, max_num_level)
+
     if not isinstance(node_orders, list):
         node_orders = [node_orders]
 

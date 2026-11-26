@@ -1,0 +1,127 @@
+{
+  "condition": "imdb-b",
+  "training_seed": 51101,
+  "epoch": 1,
+  "optimizer_step": 2,
+  "sampling_seed": 551101,
+  "generated_count": 3,
+  "smoke_only": true,
+  "reference_ids": [
+    38,
+    48,
+    33,
+    20,
+    102,
+    103,
+    7,
+    96,
+    27,
+    114,
+    54,
+    2,
+    112,
+    76,
+    69,
+    51,
+    28,
+    29,
+    115,
+    77,
+    56,
+    26,
+    6,
+    1
+  ],
+  "convention": "All outputs; positive-edge binary copy; biased Gaussian-TV MMD2 sigma1; clustering100 bins",
+  "checkpoint_sha256": "358a45f0bf9b29f00230a6dcf33a2a2d32ed7a3a39eafad0e964b52751ba328d",
+  "seconds": 0.1296618750784546,
+  "mmd2_degree": 0.3039590958334315,
+  "mmd2_clustering": 0.42783697126260356,
+  "node_count_wasserstein": 6.5,
+  "reference_summary": {
+    "count": 24,
+    "nodes_mean": 22.416666666666668,
+    "nodes_std": 12.277746354912026,
+    "nodes_min": 12,
+    "nodes_max": 60,
+    "node_count_distribution": {
+      "12": 0.125,
+      "13": 0.041666666666666664,
+      "14": 0.16666666666666666,
+      "15": 0.08333333333333333,
+      "16": 0.041666666666666664,
+      "17": 0.041666666666666664,
+      "18": 0.041666666666666664,
+      "19": 0.041666666666666664,
+      "20": 0.041666666666666664,
+      "21": 0.041666666666666664,
+      "24": 0.041666666666666664,
+      "27": 0.041666666666666664,
+      "28": 0.041666666666666664,
+      "31": 0.041666666666666664,
+      "35": 0.041666666666666664,
+      "36": 0.041666666666666664,
+      "51": 0.041666666666666664,
+      "60": 0.041666666666666664
+    },
+    "mean_degree": 9.785760993411047,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.9450046841473349
+  },
+  "generated_summary": {
+    "count": 3,
+    "nodes_mean": 20.333333333333332,
+    "nodes_std": 2.6246692913372702,
+    "nodes_min": 18,
+    "nodes_max": 24,
+    "node_count_distribution": {
+      "18": 0.3333333333333333,
+      "19": 0.3333333333333333,
+      "24": 0.3333333333333333
+    },
+    "mean_degree": 3.4741715399610134,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.3936960456697299
+  },
+  "density": 0.1826438431970805,
+  "triangles": 14.666666666666666,
+  "transitivity": 0.3278626135768993,
+  "per_graph": [
+    {
+      "nodes": 18,
+      "edges": 28,
+      "density": 0.1830065359477124,
+      "triangles": 8,
+      "transitivity": 0.26373626373626374
+    },
+    {
+      "nodes": 19,
+      "edges": 37,
+      "density": 0.21637426900584794,
+      "triangles": 20,
+      "transitivity": 0.40816326530612246
+    },
+    {
+      "nodes": 24,
+      "edges": 41,
+      "density": 0.14855072463768115,
+      "triangles": 16,
+      "transitivity": 0.3116883116883117
+    }
+  ],
+  "validity": [
+    {
+      "sample": 0,
+      "valid": true
+    },
+    {
+      "sample": 1,
+      "valid": true
+    },
+    {
+      "sample": 2,
+      "valid": true
+    }
+  ],
+  "valid_count": 3
+}

@@ -1,0 +1,33 @@
+schema: 1
+base_config: configs/imdb_binary/higen_imdb_seed51101.yaml
+source_cache: data/imdb/cache/imdb_binary120/156e72e4b6362d89
+validation_cache: data/imdb/cache/imdb_binary120/156e72e4b6362d89
+input_width: train_max
+model:
+  embedding_dim: 64
+  hidden_dim: 64
+  hidden_dim_gps: 64
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  layers_gps: 8
+  layer_type_gps: CustomGatedGCN+Transformer
+  num_mix_component: 6
+  dist: mix_multinomial
+training:
+  seed: 51101
+  max_updates: 100
+  batch_size: 2
+  lr: 0.0005
+  weight_decay: 0.0
+  validation_seed: 9000001
+  validation_every_updates: 25
+  checkpoint_every_updates: 10
+  checkpoint_steps: [25, 50, 75, 100]
+  gradient_clip_norm: null
+  schedule: {name: constant}
+evaluation:
+  kernel: laplacian_tv
+  bandwidth: 1.0
+  clustering_bins: 100
+  projection: positive_weight_binary
+  baseline_attempts_per_edge: 20

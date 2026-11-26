@@ -1,0 +1,65 @@
+{
+  "p000": {
+    "generation_argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ws_preliminary/ws_n30_k4_p000/-fixed240/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "20",
+      "--tag",
+      "reproducibility30"
+    ],
+    "generation_repeat_seconds": 6.047806791961193,
+    "weighted_output_sha256": "5e136de21f0ff5cc9a3f0cb9e35f1da73b60292b4f20012e6a8cb37c0bc7eb19",
+    "generation_byte_identical": true,
+    "evaluation_exactly_reproduced": true,
+    "weighted_file_unchanged_after_projection": true
+  },
+  "p010": {
+    "generation_argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ws_preliminary/ws_n30_k4_p010/-fixed240/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "20",
+      "--tag",
+      "reproducibility30"
+    ],
+    "generation_repeat_seconds": 5.703251707949676,
+    "weighted_output_sha256": "5f099e515d181f308862a486214ab4b9706991e0257447a89ee050dcd3c41d97",
+    "generation_byte_identical": true,
+    "evaluation_exactly_reproduced": true,
+    "weighted_file_unchanged_after_projection": true
+  },
+  "p100": {
+    "generation_argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ws_preliminary/ws_n30_k4_p100/-fixed240/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "20",
+      "--tag",
+      "reproducibility30"
+    ],
+    "generation_repeat_seconds": 5.458214167039841,
+    "weighted_output_sha256": "5bff271eda2b39a1a64cc8c685c0f22497b91787c87aee682c11138c10c869fb",
+    "generation_byte_identical": true,
+    "evaluation_exactly_reproduced": true,
+    "weighted_file_unchanged_after_projection": true
+  }
+}

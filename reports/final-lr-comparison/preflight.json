@@ -1,0 +1,31 @@
+{
+  "verified": true,
+  "models_constructed": 0,
+  "optimizer_updates": 0,
+  "fresh_initialization": true,
+  "matched_beyond_lr": true,
+  "cases": [
+    {
+      "condition": "ws0",
+      "seed": 1101,
+      "lr": 0.0001,
+      "updates": 15000,
+      "baseline": "exp/protocol-engineering/phase-b-ws0-a",
+      "generation_loop_limits": [
+        6,
+        31
+      ]
+    },
+    {
+      "condition": "imdb_a",
+      "seed": 51101,
+      "lr": 0.0001,
+      "updates": 15000,
+      "baseline": "exp/protocol-engineering/phase-b-imdb-a",
+      "generation_loop_limits": [
+        8,
+        56
+      ]
+    }
+  ]
+}

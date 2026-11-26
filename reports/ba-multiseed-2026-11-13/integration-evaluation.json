@@ -1,0 +1,396 @@
+{
+  "cache_id": "2c4c76f0b68c9527",
+  "split": "dev",
+  "reference_ids": [
+    2
+  ],
+  "reference_count": 1,
+  "generated_count": 3,
+  "convention": "Binary projection of strictly positive edge weights, all nodes retained; weighted artifacts unchanged. Biased MMD squared with Gaussian TV kernel, sigma=1; clustering bins=100 on [0,1]. All reference and generated graphs included, no size matching or filtering.",
+  "mmd2_degree": 0.15251325615082645,
+  "mmd2_clustering": 0.13209967074864415,
+  "node_count_wasserstein": 5.0,
+  "reference_summary": {
+    "count": 1,
+    "nodes_mean": 30.0,
+    "nodes_std": 0.0,
+    "nodes_min": 30,
+    "nodes_max": 30,
+    "node_count_distribution": {
+      "30": 1.0
+    },
+    "mean_degree": 3.7333333333333334,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.2515995115995116
+  },
+  "generated_summary": {
+    "count": 3,
+    "nodes_mean": 25.0,
+    "nodes_std": 0.0,
+    "nodes_min": 25,
+    "nodes_max": 25,
+    "node_count_distribution": {
+      "25": 1.0
+    },
+    "mean_degree": 3.0933333333333337,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.21722077922077923
+  },
+  "validity": [
+    {
+      "sample_id": 0,
+      "valid": true,
+      "properties": {
+        "nodes": 25,
+        "edges": 36,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 11,
+        "degree_mean": 2.88,
+        "degree_std": 2.4383601046605072,
+        "degree_histogram": [
+          0,
+          9,
+          6,
+          4,
+          1,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "average_clustering": 0.20331601731601734,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 56.0,
+        "max_weight": 8.0
+      }
+    },
+    {
+      "sample_id": 1,
+      "valid": true,
+      "properties": {
+        "nodes": 25,
+        "edges": 44,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 11,
+        "degree_mean": 3.52,
+        "degree_std": 2.156293115510969,
+        "degree_histogram": [
+          0,
+          2,
+          5,
+          9,
+          6,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "average_clustering": 0.24503030303030301,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 56.0,
+        "max_weight": 7.0
+      }
+    },
+    {
+      "sample_id": 2,
+      "valid": true,
+      "properties": {
+        "nodes": 25,
+        "edges": 36,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 11,
+        "degree_mean": 2.88,
+        "degree_std": 2.4383601046605072,
+        "degree_histogram": [
+          0,
+          9,
+          6,
+          4,
+          1,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "average_clustering": 0.20331601731601734,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 56.0,
+        "max_weight": 8.0
+      }
+    }
+  ],
+  "valid_count": 3,
+  "generated": [
+    {
+      "nodes": 25,
+      "edges": 36,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 11,
+      "degree_mean": 2.88,
+      "degree_std": 2.4383601046605072,
+      "degree_histogram": [
+        0,
+        9,
+        6,
+        4,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "average_clustering": 0.20331601731601734,
+      "community_count": 3,
+      "largest_community_size": 11,
+      "modularity": 0.45794753086419754
+    },
+    {
+      "nodes": 25,
+      "edges": 44,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 11,
+      "degree_mean": 3.52,
+      "degree_std": 2.156293115510969,
+      "degree_histogram": [
+        0,
+        2,
+        5,
+        9,
+        6,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "average_clustering": 0.24503030303030301,
+      "community_count": 5,
+      "largest_community_size": 7,
+      "modularity": 0.4305268595041322
+    },
+    {
+      "nodes": 25,
+      "edges": 36,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 11,
+      "degree_mean": 2.88,
+      "degree_std": 2.4383601046605072,
+      "degree_histogram": [
+        0,
+        9,
+        6,
+        4,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "average_clustering": 0.20331601731601734,
+      "community_count": 3,
+      "largest_community_size": 11,
+      "modularity": 0.45794753086419754
+    }
+  ],
+  "reference": [
+    {
+      "nodes": 30,
+      "edges": 56,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 13,
+      "degree_mean": 3.7333333333333334,
+      "degree_std": 2.874408151641346,
+      "degree_histogram": [
+        0,
+        1,
+        14,
+        4,
+        4,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "average_clustering": 0.2515995115995116,
+      "community_count": 6,
+      "largest_community_size": 8,
+      "modularity": 0.3172831632653061
+    }
+  ],
+  "seconds": 0.015011625015176833,
+  "hubs": {
+    "reference": {
+      "definition": "Binary positive-edge projection, all nodes retained; thresholds 8 and 12 fixed before evaluation. Top decile uses ceil(0.1*N); degree-mass share sums degrees (not unique incident edges). Gini=sum_i,j|d_i-d_j|/(2*N*sum(d)); Freeman centralization=sum(max(d)-d)/((N-1)(N-2)).",
+      "mean": {
+        "max_degree": 13.0,
+        "normalized_max_degree": 0.4482758620689655,
+        "degree_q90": 6.100000000000001,
+        "fraction_degree_ge8": 0.06666666666666667,
+        "fraction_degree_ge12": 0.06666666666666667,
+        "degree_mass_share_ge8": 0.23214285714285715,
+        "top10pct_degree_share": 0.29464285714285715,
+        "degree_gini": 0.3470238095238095,
+        "degree_centralization": 0.34236453201970446
+      },
+      "per_graph": [
+        {
+          "max_degree": 13,
+          "normalized_max_degree": 0.4482758620689655,
+          "degree_q90": 6.100000000000001,
+          "fraction_degree_ge8": 0.06666666666666667,
+          "fraction_degree_ge12": 0.06666666666666667,
+          "degree_mass_share_ge8": 0.23214285714285715,
+          "top10pct_degree_share": 0.29464285714285715,
+          "degree_gini": 0.3470238095238095,
+          "degree_centralization": 0.34236453201970446,
+          "degree_ccdf": [
+            1.0,
+            1.0,
+            0.9666666666666667,
+            0.5,
+            0.36666666666666664,
+            0.23333333333333334,
+            0.16666666666666666,
+            0.1,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667,
+            0.06666666666666667
+          ]
+        }
+      ]
+    },
+    "generated": {
+      "definition": "Binary positive-edge projection, all nodes retained; thresholds 8 and 12 fixed before evaluation. Top decile uses ceil(0.1*N); degree-mass share sums degrees (not unique incident edges). Gini=sum_i,j|d_i-d_j|/(2*N*sum(d)); Freeman centralization=sum(max(d)-d)/((N-1)(N-2)).",
+      "mean": {
+        "max_degree": 11.0,
+        "normalized_max_degree": 0.4583333333333333,
+        "degree_q90": 5.266666666666668,
+        "fraction_degree_ge8": 0.08,
+        "fraction_degree_ge12": 0.0,
+        "degree_mass_share_ge8": 0.2516835016835017,
+        "top10pct_degree_share": 0.3261784511784512,
+        "degree_gini": 0.3663636363636364,
+        "degree_centralization": 0.3580917874396135
+      },
+      "per_graph": [
+        {
+          "max_degree": 11,
+          "normalized_max_degree": 0.4583333333333333,
+          "degree_q90": 5.600000000000001,
+          "fraction_degree_ge8": 0.08,
+          "fraction_degree_ge12": 0.0,
+          "degree_mass_share_ge8": 0.2638888888888889,
+          "top10pct_degree_share": 0.3472222222222222,
+          "degree_gini": 0.41,
+          "degree_centralization": 0.3677536231884058,
+          "degree_ccdf": [
+            1.0,
+            1.0,
+            0.64,
+            0.4,
+            0.24,
+            0.2,
+            0.12,
+            0.08,
+            0.08,
+            0.04,
+            0.04,
+            0.04
+          ]
+        },
+        {
+          "max_degree": 11,
+          "normalized_max_degree": 0.4583333333333333,
+          "degree_q90": 4.600000000000001,
+          "fraction_degree_ge8": 0.08,
+          "fraction_degree_ge12": 0.0,
+          "degree_mass_share_ge8": 0.22727272727272727,
+          "top10pct_degree_share": 0.2840909090909091,
+          "degree_gini": 0.2790909090909091,
+          "degree_centralization": 0.338768115942029,
+          "degree_ccdf": [
+            1.0,
+            1.0,
+            0.92,
+            0.72,
+            0.36,
+            0.12,
+            0.08,
+            0.08,
+            0.08,
+            0.08,
+            0.04,
+            0.04
+          ]
+        },
+        {
+          "max_degree": 11,
+          "normalized_max_degree": 0.4583333333333333,
+          "degree_q90": 5.600000000000001,
+          "fraction_degree_ge8": 0.08,
+          "fraction_degree_ge12": 0.0,
+          "degree_mass_share_ge8": 0.2638888888888889,
+          "top10pct_degree_share": 0.3472222222222222,
+          "degree_gini": 0.41,
+          "degree_centralization": 0.3677536231884058,
+          "degree_ccdf": [
+            1.0,
+            1.0,
+            0.64,
+            0.4,
+            0.24,
+            0.2,
+            0.12,
+            0.08,
+            0.08,
+            0.04,
+            0.04,
+            0.04
+          ]
+        }
+      ]
+    }
+  }
+}

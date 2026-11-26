@@ -1,0 +1,50 @@
+modularity score in k_min=5 and k_max=9:  [0.30453730374457383, 0.25283540914438724, 0.24825347884295507, 0.25180250720110353, 0.25298551665381963]
+(Number of Nodes, Number of levels) :  ([5, 55], 2)
+modularity score in k_min=2 and k_max=5:  [0.11033965096641025, 0.11521861512478893, 0.11540626759241876, 0.08463126290110715]
+(Number of Nodes, Number of levels) :  ([4, 15], 2)
+{
+  "cache_id": "e36623f1108590df",
+  "cache_path": "data/imdb/cache/imdb6_integration/e36623f1108590df",
+  "graphs_verified": 2,
+  "source_count": 6,
+  "source_ids": [
+    650,
+    277,
+    159,
+    272,
+    364,
+    427
+  ],
+  "split_counts": {
+    "train": 4,
+    "dev": 1,
+    "test": 1
+  },
+  "all_preserved_and_consistent": true,
+  "input_width_fit_train_only": 55,
+  "raw_communities": [
+    {
+      "source_index": 650,
+      "sc0_count": 5,
+      "sc0_largest": 26,
+      "sc0_modularity": 0.30453730374457383,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 28,
+        "modularity": 0.42807091565580757
+      }
+    },
+    {
+      "source_index": 277,
+      "sc0_count": 4,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.11540626759241876,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.16663539125539495
+      }
+    }
+  ],
+  "seconds": 2.4923021249705926
+}

@@ -1,0 +1,28 @@
+{
+  "tests_passed": 7,
+  "models_constructed": 0,
+  "optimizer_updates": 0,
+  "generated_graphs": 0,
+  "scientific_evaluations": 0,
+  "phase_b_started": false,
+  "source_config_hashes": {
+    "scripts/lr_pilot_phase_a.py": "4b7fde48e4b17e272ec7af09a4aac012e5d36e6d4fa2138b4b70d2bf3e05791a",
+    "scripts/compare_lr_phase_a.py": "61d9999476658d79d2c25ceab1dc2e60f536fa36c917c8e1307efbf47812fb2c",
+    "scripts/test_lr_phase_a.py": "d5a8852dc199f3b1e427a7ca13c0f5a8b049ae1dc34eaef8d92518d0b81bf9fc",
+    "configs/protocol/lr_phase_a_ws0_a.yaml": "4421859a91b5e3642714672d77ddb6c17904567caba76caada585e677e87614a",
+    "configs/protocol/lr_phase_a_ws0_b.yaml": "a65a3a875a995057d60fbf992628dda5a3a3e5cc85e79bb8b2de5f0251946df4"
+  },
+  "historical_files_checked": 2678,
+  "historical_files_changed": [],
+  "prior_corrected_source_config_files_checked": 18,
+  "run_directories_not_created": [
+    "exp/protocol-engineering/lr-phase-a-ws0-a",
+    "exp/protocol-engineering/lr-phase-a-ws0-b"
+  ],
+  "choices": {
+    "warmup_updates": 250,
+    "validation_every_updates": 250,
+    "checkpoint_every_updates": 250,
+    "sampling_seed": 601101
+  }
+}

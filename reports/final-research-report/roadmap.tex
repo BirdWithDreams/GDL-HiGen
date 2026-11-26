@@ -1,0 +1,50 @@
+\section{Research roadmap: how the questions evolved}\label{sec:roadmap}
+This reference preserves the reasoning behind the sequence, including hypotheses that were narrowed or rejected. A later result does not retrospectively turn an exploratory question into a preregistered test. The stages below follow the experiment log; the original reports and machine-readable results are indexed in Appendix~\ref{app:navigation}.
+
+\subsection*{1. Establish execution, then ask whether structure matters: WS}
+\textbf{Question.} Could the repository run end to end on the available Mac, and would equal-size graphs with different organization be reproduced equally well? \textbf{Design.} After the handcrafted CPU smoke check, we integrated WS with $n=30$, $k=4$, and $p\in\{0,0.1,1\}$. We progressed from a 30-source integration and pilot to 120 sources per condition, three model seeds and a fixed update budget. Within each comparison, node count, edge count, model pattern and evaluation convention were held fixed while rewiring varied.
+
+\textbf{Observation and lesson.} The main degree/clustering discrepancies declined as rewiring increased; regular rings were poorly reproduced and generated size was biased. A correctly sampled 30-node root did not guarantee a 30-node output. \textbf{Next question.} Was this pattern specific to the regular-to-rewired family, or would another organization, such as hubs, behave differently?
+
+\subsection*{2. Broaden structural coverage: BA}
+\textbf{Question.} How would the same pipeline behave on preferential-attachment networks with hubs? \textbf{Design.} BA used $n=30$, attachment parameter two, 120 sources and the established model and budget. We added maximum-degree and degree-tail diagnostics. BA's 56 edges were preserved rather than artificially matched to WS's 60.
+
+\textbf{Observation and lesson.} Mean histogram discrepancies fell between WS $p=0.1$ and $p=1$, but hub concentration and size were imperfectly calibrated. One favorable degree-tail summary did not imply accurate overall hub structure. \textbf{Next question.} Would the same conclusions survive a real benchmark with variable size, high density and repeated topologies? BA versus WS alone could not isolate a hub effect.
+
+\subsection*{3. Integrate a real-world structural benchmark: IMDB-BINARY}
+\textbf{Question.} Could the pipeline preserve and model the original TU graph cohort without using class labels or filtering away inconvenient samples? \textbf{Design.} We selected 120 original IMDB sources by a fixed seed, retained the 84/12/24 split convention, and used the same model pattern with training-derived input width 55. We audited provenance, connectivity, duplicates and source reconstruction before training.
+
+\textbf{Observation and lesson.} Average generated size appeared reasonable, but density and clustering were much lower than the reference. Two weighted HGs failed consistency after a community cap was reached. Source-ID disjointness also did not imply topology-disjointness. \textbf{Next question.} Which properties of the actual SC0 decomposition accompanied these family-level outcomes?
+
+\subsection*{4. Describe the hierarchies already used}
+\textbf{Question.} Were community sizes, modularity or internal edge shares aligned with generation quality? \textbf{Design.} We reused the 84 training HGs per family and measured their stored partitions, then ran a small three-graph/two-seed stability pilot.
+
+\textbf{Observation and lesson.} Ring lattices had the highest modularity yet the worst generation. Pilot ARI was low for rings and IMDB, but high for the other selected examples. These are descriptive associations, not a ranking of intrinsic hierarchy quality. \textbf{Next question.} Did low ARI mean that the model really saw different kinds of hierarchies?
+
+\subsection*{5. Test the ambiguity interpretation: WS ring symmetry}
+\textbf{Question.} Could alternative SC0 seeds provide a meaningful decomposition intervention on regular rings? \textbf{Design.} On three archived training identities we used six deterministic SC0 seeds, measured ARI, and compared partitions under all ring rotations and reflections as well as weighted coarse isomorphism.
+
+\textbf{Observation and lesson.} Assignment agreement varied, but all tested partitions were equivalent under ring symmetry and shared five communities of six. Low ARI alone had overstated evidence of intrinsic ambiguity. \textbf{Next decision.} We skipped redundant retraining and moved the seed intervention to IMDB, where the pilot suggested genuinely different coarse structures might exist.
+
+\subsection*{6. Hold raw graphs fixed: IMDB SC0 offsets}
+\textbf{Question.} Could the preprocessing seed change intrinsic hierarchy structure and then affect generation? \textbf{Design.} A training-only screen compared offsets 2718, 7001 and 7002. We selected offset 7001 for matched models against the archived offset-2718 baseline, preserving sources, splits, capacity, training seeds and evaluation settings.
+
+\textbf{Observation and lesson.} The full cache comparison identified 14/84 training sources with nonisomorphic weighted coarse graphs. Clustering MMD$^2$ increased for all three paired model seeds under offset 7001. \textbf{Next question.} What changed within these source representations, given that their raw edges were identical?
+
+\subsection*{7. Locate the structural changes: edges and triangles}
+\textbf{Question.} Did the alternative partition redistribute the work between internal and between-community generation? \textbf{Design.} We counted edges and triangles by community placement on both cached versions of every training graph. The total number of source triangles was an invariant, not an outcome allowed to change.
+
+\textbf{Observation and lesson.} Total triangles matched per graph. All measured allocation changes occurred in the 14 nonisomorphic pairs, with large, oppositely signed contributions from a few dense sources. Generated clustering also changed, but this did not prove that triangle placement caused it. \textbf{Next question.} Would swapping just those 14 HG objects reproduce the complete offset effect?
+
+\subsection*{8. Localize the intervention: A/B/C/D swaps}
+\textbf{Question.} How much of the pipeline response followed the 14 structurally changed sources, and how much followed the remaining 70? \textbf{Design.} A and B used the complete original caches; C and D swapped complementary training groups. We reused A/B models and trained only C/D with the same seeds and budgets. Figure~\ref{fig:swap-design} shows the construction.
+
+\textbf{Observation and lesson.} C nearly reproduced B's mean clustering discrepancy, while D also worsened it. C's effect exceeded D's in two seeds, not all three, and the combined effect was nonadditive on the MMD$^2$ scale. \textbf{Next question.} Why could the supposedly coarse-equivalent 70-source swap matter? Equality of summary statistics was clearly not enough to call D an identical-input control.
+
+\subsection*{9. Inspect what reaches training: tensor audit}
+\textbf{Question.} What actually differs after loading, augmentation and collation? \textbf{Design.} We read the archived training items, invoked the real dataset transformations with controlled RNG resets, and compared numeric fields at the forward boundary. We did not retrain or run a model-forward invariance experiment.
+
+\textbf{Observation and lesson.} Of 70 pairs, 26 matched numerically in the tested states, 43 had reordered arrays with equal canonical edge/target mappings, and source 968 had a different labeled cross-community target mapping. Coarse equivalence did not ensure equal numerical representations. \textbf{Final decision.} Close the experimental phase with a claim about complete training-representation sensitivity. Triangle-placement and permutation mechanisms remain open interpretations, not demonstrated causes.
+
+\paragraph{How to read the rest of this reference.}
+Use the background section for notation, the experiment sections for detailed evidence, Section~\ref{sec:claim-guide} for claim boundaries, Appendix~\ref{app:glossary} for terminology, and Appendix~\ref{app:navigation} to find the exact archived source behind a result. Exact table values and the original reproducibility appendices are retained even where the narrative uses rounded numbers.

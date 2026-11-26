@@ -1,0 +1,18 @@
+VALIDATION [ws0 | seed=1101] epoch 1: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=1.000000 at 1; meaningful=True; stale=0/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke/resumed/checkpoints/epoch_0001.pt
+BEST VALIDATION checkpoint epoch 1: 1.000000
+[ws0 | seed=1101] Epoch 1/1000 | Step 1/42000 | Train 1.993223 | Val 1.0 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:01:07 | Train trend None
+INTERRUPTION REQUESTED: finishing current epoch; checkpoint will be atomic. A second signal still waits safely.
+VALIDATION [ws0 | seed=1101] epoch 2: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=0.999500 at 2; meaningful=False; stale=1/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke/resumed/checkpoints/epoch_0002.pt
+BEST VALIDATION checkpoint epoch 2: 0.999500
+[ws0 | seed=1101] Epoch 2/1000 | Step 2/42000 | Train 1.912442 | Val 0.9995 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:01:55 | Train trend -0.0807809829711914
+STOPPED SAFELY at complete epoch; resume from checkpoints/latest.pt
+RESUME [ws0 | seed=1101] completed epoch 2, step 2, LR 0.0005
+VALIDATION [ws0 | seed=1101] epoch 3: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=0.999500 at 2; meaningful=False; stale=2/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke/resumed/checkpoints/epoch_0003.pt
+[ws0 | seed=1101] Epoch 3/1000 | Step 3/42000 | Train 1.969317 | Val 0.9995 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:01:32 | Train trend -0.02390599250793457
+FINISHED [ws0 | seed=1101] epoch 3: validation_stagnation_2_epochs

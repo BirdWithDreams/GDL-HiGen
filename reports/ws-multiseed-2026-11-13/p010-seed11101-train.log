@@ -1,0 +1,259 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+*** *** Running on CPU *** ***
+INFO  | 2026-11-13 12:06:19,786 | main.py                   | line 49   : Writing log file to exp/ws_multiseed/ws120_n30_k4_p010/-seed11101/log_exp_31579.txt
+INFO  | 2026-11-13 12:06:19,786 | main.py                   | line 50   : Exp instance g_id = 31579
+INFO  | 2026-11-13 12:06:19,786 | main.py                   | line 51   : Exp comment = None
+INFO  | 2026-11-13 12:06:19,787 | main.py                   | line 52   : Config =
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+{'_verbose': 3,
+ 'config_save_name': 'exp/ws_multiseed/ws120_n30_k4_p010/-seed11101/config_31579.yaml',
+ 'dataset': {'cache_root': 'data/ws',
+             'coarsening_alg': 'SC0',
+             'coarsening_seed': 2718,
+             'data_path': 'data/ws',
+             'dev_ratio': 0.1,
+             'generator': 'watts_strogatz',
+             'is_overwrite_precompute': False,
+             'is_sample_subgraph': True,
+             'level_startFromRoot': False,
+             'loader_name': 'higen_data',
+             'max_num_nodes_all': 30,
+             'name': 'ws120_n30_k4_p010',
+             'no_self_edge': 'last',
+             'node_order': 'BFSDC',
+             'num_bigraph_batch': 1,
+             'num_levels': 2,
+             'num_subgraph_batch': 5,
+             'split_seed': 2026,
+             'split_shuffle': True,
+             'train_ratio': 0.7,
+             'ws': {'k': 4,
+                    'n': 30,
+                    'num_graphs': 120,
+                    'p': 0.1,
+                    'seed': 142000}},
+ 'device': 'cpu',
+ 'draw_training': False,
+ 'exp_dir': 'exp/ws_multiseed/ws120_n30_k4_p010/',
+ 'exp_name': '-seed11101',
+ 'gpus': [0],
+ 'gt': {'act': 'relu',
+        'attn_dropout': 0.5,
+        'batch_norm': True,
+        'dim_hidden': 16,
+        'dim_inner': 16,
+        'dropout': 0.0,
+        'full_graph': True,
+        'gamma': 1e-05,
+        'layer_norm': False,
+        'layer_type': 'CustomGatedGCN+Transformer',
+        'layers': 8,
+        'layers_pre_mp': 0,
+        'n_heads': 4,
+        'pna_degrees': [],
+        'posenc_EquivStableLapPE_enable': False,
+        'residual': True},
+ 'model': {'LP_model': 'b10_m12_s1',
+           'NLL_avg': 'adv',
+           'context_parent': 'GPSModel',
+           'context_part': 'aug',
+           'dimension_reduce': True,
+           'dist': 'mix_multinomial',
+           'dropout_gps': 0.0,
+           'edge_feat_dim': 12,
+           'edge_weight': 1.0,
+           'embedding_dim': 16,
+           'gen_completion': 'NumEdges',
+           'gnn_aug_bipart': 'GPSModel',
+           'gnn_aug_part': 'GATgran',
+           'has_attention': True,
+           'has_edge_weight': True,
+           'hidden_dim': 16,
+           'hidden_dim_gps': 16,
+           'is_sym': True,
+           'layer_type_gps': 'CustomGatedGCN+Transformer',
+           'layers_gps': 8,
+           'link_attr_type': 'diff',
+           'link_cntx_type': 'cat72',
+           'link_cntx_type_bp': 'cat3',
+           'max_num_nodes': [],
+           'model_selfedge': True,
+           'name': 'model_higen',
+           'node_feat_types': ['SignNet', 'RWSE', 'Cycles'],
+           'num_GNN_layers': 2,
+           'num_GNN_prop': 1,
+           'num_canonical_order': 1,
+           'num_mix_component': 6,
+           'postMixBP': False,
+           'shrd_premb_part': True,
+           'to_joint_aug_bp': 'all',
+           'use_gran_feat': 'only'},
+ 'pgnn': {'act': 'gelu',
+          'dim_hidden': 16,
+          'dim_inner': 16,
+          'dim_out': 16,
+          'dropout': 0.0,
+          'layers': 8,
+          'layers_pre_mp': 0,
+          'norm': 'instance'},
+ 'posenc_Cycles': {'dim_pe': 0,
+                   'enable': True,
+                   'kernel': {'times_func': 'range(3,6)'},
+                   'layers': 0,
+                   'model': 'Identity',
+                   'n_heads': 4,
+                   'pass_as_var': False,
+                   'post_layers': 0,
+                   'raw_norm_type': 'none'},
+ 'posenc_LapPE': {'dim_pe': 16,
+                  'eigen': {'eigvec_norm': 'L2',
+                            'laplacian_norm': 'none',
+                            'max_freqs': 8},
+                  'enable': True,
+                  'layers': 2,
+                  'model': 'DeepSet',
+                  'n_heads': 4,
+                  'pass_as_var': False,
+                  'raw_norm_type': 'none'},
+ 'posenc_RWSE': {'dim_pe': 8,
+                 'enable': True,
+                 'kernel': {'times_func': 'range(1,9)'},
+                 'layers': 1,
+                 'model': 'Linear',
+                 'n_heads': 4,
+                 'pass_as_var': False,
+                 'post_layers': 0,
+                 'raw_norm_type': 'BatchNorm'},
+ 'posenc_SignNet': {'dim_pe': 8,
+                    'eigen': {'eigvec_norm': 'L2',
+                              'laplacian_norm': 'none',
+                              'max_freqs': 8},
+                    'enable': True,
+                    'layers': 2,
+                    'model': 'DeepSet',
+                    'n_heads': 4,
+                    'pass_as_var': False,
+                    'phi_hidden_dim': 64,
+                    'phi_out_dim': 4,
+                    'post_layers': 2,
+                    'raw_norm_type': 'none'},
+ 'posenc_StableLapPE': {'eigen': {'eigvec_norm': 'L2',
+                                  'laplacian_norm': 'none',
+                                  'max_freqs': 8},
+                        'enable': True,
+                        'model': 'none',
+                        'pass_as_var': False,
+                        'raw_norm_type': 'none'},
+ 'run_id': '31579',
+ 'save_dir': 'exp/ws_multiseed/ws120_n30_k4_p010/-seed11101',
+ 'seed': 11101,
+ 'test': {'batch_size': 1,
+          'better_vis': True,
+          'is_single_plot': False,
+          'is_test_ER': False,
+          'is_vis': False,
+          'num_test_gen': 60,
+          'num_vis': 3,
+          'num_workers': 0,
+          'sampling_seed': 511101,
+          'test_model_dir': None,
+          'test_model_name': 'model_snapshot_0001000.pth',
+          'trace_sizes': True,
+          'vis_num_row': 5},
+ 'train': {'batch_size': 2,
+           'display_iter': 42,
+           'is_resume': False,
+           'lr': 0.0005,
+           'lr_decay': 0.3,
+           'lr_decay_epoch': [1000000000],
+           'max_epoch': 30,
+           'momentum': 0.9,
+           'num_workers': 0,
+           'optimizer': 'Adam',
+           'resume_dir': None,
+           'resume_epoch': 5000,
+           'resume_model': 'model_snapshot_0000100.pth',
+           'shuffle': True,
+           'snapshot_epoch': 30,
+           'valid_epoch': 50,
+           'wd': 0.0},
+ 'use_amp': False,
+ 'use_gpu': False}
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+device cpu
+INFO  | 2026-11-13 12:06:19,789 | main.py                   | line 57   : Use AUTOMATIC MIXED PRECISION (AMP): False
+  0%|          | 0/84 [00:00<?, ?it/s] 88%|████████▊ | 74/84 [00:00<00:00, 730.93it/s]100%|██████████| 84/84 [00:00<00:00, 739.00it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]100%|██████████| 12/12 [00:00<00:00, 814.34it/s]
+  0%|          | 0/24 [00:00<?, ?it/s]100%|██████████| 24/24 [00:00<00:00, 758.49it/s]
+INFO  | 2026-11-13 12:06:20,235 | higen_runner.py           | line 136  : Train/val/test = 84/12/24
+INFO  | 2026-11-13 12:06:20,236 | higen_runner.py           | line 155  : LEVEL 0, No Edges vs. Edges in training set = 0.2691292875989446
+INFO  | 2026-11-13 12:06:20,237 | higen_runner.py           | line 155  : LEVEL 1, No Edges vs. Edges in training set = 6.5
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+INFO  | 2026-11-13 12:06:20,405 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0001 iteration 0000001 = 2.014745
+INFO  | 2026-11-13 12:06:22,283 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0001 iteration 0000042 = 1.933783
+INFO  | 2026-11-13 12:06:22,283 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0001= 1.933783
+INFO  | 2026-11-13 12:06:24,203 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0002 iteration 0000084 = 1.522482
+INFO  | 2026-11-13 12:06:24,204 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0002= 1.522482
+INFO  | 2026-11-13 12:06:26,174 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0003 iteration 0000126 = 1.210852
+INFO  | 2026-11-13 12:06:26,175 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0003= 1.210852
+INFO  | 2026-11-13 12:06:28,079 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0004 iteration 0000168 = 1.079047
+INFO  | 2026-11-13 12:06:28,080 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0004= 1.079047
+INFO  | 2026-11-13 12:06:29,944 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0005 iteration 0000210 = 1.035437
+INFO  | 2026-11-13 12:06:29,945 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0005= 1.035437
+INFO  | 2026-11-13 12:06:31,978 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0006 iteration 0000252 = 1.018243
+INFO  | 2026-11-13 12:06:31,979 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0006= 1.018243
+INFO  | 2026-11-13 12:06:34,076 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0007 iteration 0000294 = 1.018584
+INFO  | 2026-11-13 12:06:34,077 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0007= 1.018584
+INFO  | 2026-11-13 12:06:36,134 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0008 iteration 0000336 = 0.976255
+INFO  | 2026-11-13 12:06:36,135 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0008= 0.976255
+INFO  | 2026-11-13 12:06:38,027 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0009 iteration 0000378 = 1.015133
+INFO  | 2026-11-13 12:06:38,027 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0009= 1.015133
+INFO  | 2026-11-13 12:06:39,906 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0010 iteration 0000420 = 1.005096
+INFO  | 2026-11-13 12:06:39,907 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0010= 1.005096
+INFO  | 2026-11-13 12:06:41,858 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0011 iteration 0000462 = 0.979248
+INFO  | 2026-11-13 12:06:41,858 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0011= 0.979248
+INFO  | 2026-11-13 12:06:44,004 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0012 iteration 0000504 = 0.955021
+INFO  | 2026-11-13 12:06:44,004 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0012= 0.955021
+INFO  | 2026-11-13 12:06:45,953 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0013 iteration 0000546 = 0.955482
+INFO  | 2026-11-13 12:06:45,954 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0013= 0.955482
+INFO  | 2026-11-13 12:06:47,786 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0014 iteration 0000588 = 0.948379
+INFO  | 2026-11-13 12:06:47,787 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0014= 0.948379
+INFO  | 2026-11-13 12:06:49,613 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0015 iteration 0000630 = 0.937704
+INFO  | 2026-11-13 12:06:49,613 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0015= 0.937704
+INFO  | 2026-11-13 12:06:51,524 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0016 iteration 0000672 = 0.932188
+INFO  | 2026-11-13 12:06:51,525 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0016= 0.932188
+INFO  | 2026-11-13 12:06:53,507 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0017 iteration 0000714 = 0.931964
+INFO  | 2026-11-13 12:06:53,508 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0017= 0.931964
+INFO  | 2026-11-13 12:06:55,491 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0018 iteration 0000756 = 0.931549
+INFO  | 2026-11-13 12:06:55,492 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0018= 0.931549
+INFO  | 2026-11-13 12:06:57,346 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0019 iteration 0000798 = 0.947357
+INFO  | 2026-11-13 12:06:57,347 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0019= 0.947357
+INFO  | 2026-11-13 12:06:59,295 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0020 iteration 0000840 = 0.925192
+INFO  | 2026-11-13 12:06:59,295 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0020= 0.925192
+INFO  | 2026-11-13 12:07:01,226 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0021 iteration 0000882 = 0.900063
+INFO  | 2026-11-13 12:07:01,227 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0021= 0.900063
+INFO  | 2026-11-13 12:07:03,108 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0022 iteration 0000924 = 0.902310
+INFO  | 2026-11-13 12:07:03,108 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0022= 0.902310
+INFO  | 2026-11-13 12:07:05,075 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0023 iteration 0000966 = 0.928499
+INFO  | 2026-11-13 12:07:05,076 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0023= 0.928499
+INFO  | 2026-11-13 12:07:07,020 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0024 iteration 0001008 = 0.902240
+INFO  | 2026-11-13 12:07:07,021 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0024= 0.902240
+INFO  | 2026-11-13 12:07:08,941 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0025 iteration 0001050 = 0.918595
+INFO  | 2026-11-13 12:07:08,942 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0025= 0.918595
+INFO  | 2026-11-13 12:07:10,780 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0026 iteration 0001092 = 0.926462
+INFO  | 2026-11-13 12:07:10,781 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0026= 0.926462
+INFO  | 2026-11-13 12:07:12,608 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0027 iteration 0001134 = 0.922959
+INFO  | 2026-11-13 12:07:12,609 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0027= 0.922959
+INFO  | 2026-11-13 12:07:14,432 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0028 iteration 0001176 = 0.906263
+INFO  | 2026-11-13 12:07:14,433 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0028= 0.906263
+INFO  | 2026-11-13 12:07:16,309 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0029 iteration 0001218 = 0.900451
+INFO  | 2026-11-13 12:07:16,309 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0029= 0.900451
+INFO  | 2026-11-13 12:07:18,168 | higen_runner.py           | line 288  : NLL Loss @ EPOCH 0030 iteration 0001260 = 0.911447
+INFO  | 2026-11-13 12:07:18,168 | higen_runner.py           | line 296  : SNAPSHOT @ epoch 0030
+INFO  | 2026-11-13 12:07:18,222 | higen_runner.py           | line 302  : ******************** NLL Loss @ epoch 0030= 0.911447

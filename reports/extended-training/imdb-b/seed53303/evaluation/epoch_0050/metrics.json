@@ -1,0 +1,770 @@
+{
+  "condition": "imdb-b",
+  "training_seed": 53303,
+  "epoch": 50,
+  "optimizer_step": 2100,
+  "sampling_seed": 553303,
+  "generated_count": 60,
+  "smoke_only": false,
+  "reference_ids": [
+    38,
+    48,
+    33,
+    20,
+    102,
+    103,
+    7,
+    96,
+    27,
+    114,
+    54,
+    2,
+    112,
+    76,
+    69,
+    51,
+    28,
+    29,
+    115,
+    77,
+    56,
+    26,
+    6,
+    1
+  ],
+  "convention": "All outputs; positive-edge binary copy; biased Gaussian-TV MMD2 sigma1; clustering100 bins",
+  "checkpoint_sha256": "2eab4b7903b0a1d6f619cdda295aed5a253392f64e5f309a1a0d99508b61acdb",
+  "checkpoint_roles": [
+    "periodic_or_designated"
+  ],
+  "seconds": 2.0355071660596877,
+  "mmd2_degree": 0.10557582744638028,
+  "mmd2_clustering": 0.2676593945259189,
+  "node_count_wasserstein": 4.699999999999998,
+  "reference_summary": {
+    "count": 24,
+    "nodes_mean": 22.416666666666668,
+    "nodes_std": 12.277746354912026,
+    "nodes_min": 12,
+    "nodes_max": 60,
+    "node_count_distribution": {
+      "12": 0.125,
+      "13": 0.041666666666666664,
+      "14": 0.16666666666666666,
+      "15": 0.08333333333333333,
+      "16": 0.041666666666666664,
+      "17": 0.041666666666666664,
+      "18": 0.041666666666666664,
+      "19": 0.041666666666666664,
+      "20": 0.041666666666666664,
+      "21": 0.041666666666666664,
+      "24": 0.041666666666666664,
+      "27": 0.041666666666666664,
+      "28": 0.041666666666666664,
+      "31": 0.041666666666666664,
+      "35": 0.041666666666666664,
+      "36": 0.041666666666666664,
+      "51": 0.041666666666666664,
+      "60": 0.041666666666666664
+    },
+    "mean_degree": 9.785760993411047,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.9450046841473349
+  },
+  "generated_summary": {
+    "count": 60,
+    "nodes_mean": 19.383333333333333,
+    "nodes_std": 6.8070837286527395,
+    "nodes_min": 11,
+    "nodes_max": 61,
+    "node_count_distribution": {
+      "11": 0.05,
+      "12": 0.06666666666666667,
+      "13": 0.03333333333333333,
+      "15": 0.08333333333333333,
+      "16": 0.13333333333333333,
+      "17": 0.03333333333333333,
+      "19": 0.13333333333333333,
+      "20": 0.05,
+      "21": 0.13333333333333333,
+      "22": 0.06666666666666667,
+      "23": 0.06666666666666667,
+      "24": 0.06666666666666667,
+      "25": 0.03333333333333333,
+      "26": 0.03333333333333333,
+      "61": 0.016666666666666666
+    },
+    "mean_degree": 5.971729367401071,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.6743087513966977
+  },
+  "density": 0.3494296175668374,
+  "triangles": 73.1,
+  "transitivity": 0.5579868589634803,
+  "per_graph": [
+    {
+      "nodes": 15,
+      "edges": 37,
+      "density": 0.3523809523809524,
+      "triangles": 34,
+      "transitivity": 0.5964912280701754
+    },
+    {
+      "nodes": 16,
+      "edges": 44,
+      "density": 0.36666666666666664,
+      "triangles": 48,
+      "transitivity": 0.6180257510729614
+    },
+    {
+      "nodes": 16,
+      "edges": 44,
+      "density": 0.36666666666666664,
+      "triangles": 48,
+      "transitivity": 0.6075949367088608
+    },
+    {
+      "nodes": 15,
+      "edges": 37,
+      "density": 0.3523809523809524,
+      "triangles": 34,
+      "transitivity": 0.5862068965517241
+    },
+    {
+      "nodes": 19,
+      "edges": 55,
+      "density": 0.3216374269005848,
+      "triangles": 68,
+      "transitivity": 0.6238532110091743
+    },
+    {
+      "nodes": 26,
+      "edges": 68,
+      "density": 0.20923076923076922,
+      "triangles": 60,
+      "transitivity": 0.3991130820399113
+    },
+    {
+      "nodes": 24,
+      "edges": 85,
+      "density": 0.3079710144927536,
+      "triangles": 114,
+      "transitivity": 0.5419968304278923
+    },
+    {
+      "nodes": 61,
+      "edges": 203,
+      "density": 0.11092896174863388,
+      "triangles": 241,
+      "transitivity": 0.15946184384649317
+    },
+    {
+      "nodes": 20,
+      "edges": 59,
+      "density": 0.3105263157894737,
+      "triangles": 79,
+      "transitivity": 0.6475409836065574
+    },
+    {
+      "nodes": 21,
+      "edges": 54,
+      "density": 0.2571428571428571,
+      "triangles": 45,
+      "transitivity": 0.4205607476635514
+    },
+    {
+      "nodes": 20,
+      "edges": 70,
+      "density": 0.3684210526315789,
+      "triangles": 90,
+      "transitivity": 0.5192307692307693
+    },
+    {
+      "nodes": 26,
+      "edges": 70,
+      "density": 0.2153846153846154,
+      "triangles": 74,
+      "transitivity": 0.43700787401574803
+    },
+    {
+      "nodes": 19,
+      "edges": 94,
+      "density": 0.5497076023391813,
+      "triangles": 192,
+      "transitivity": 0.62882096069869
+    },
+    {
+      "nodes": 19,
+      "edges": 92,
+      "density": 0.5380116959064327,
+      "triangles": 186,
+      "transitivity": 0.6473317865429234
+    },
+    {
+      "nodes": 21,
+      "edges": 55,
+      "density": 0.2619047619047619,
+      "triangles": 44,
+      "transitivity": 0.4049079754601227
+    },
+    {
+      "nodes": 21,
+      "edges": 77,
+      "density": 0.36666666666666664,
+      "triangles": 108,
+      "transitivity": 0.5373134328358209
+    },
+    {
+      "nodes": 11,
+      "edges": 25,
+      "density": 0.45454545454545453,
+      "triangles": 19,
+      "transitivity": 0.5816326530612245
+    },
+    {
+      "nodes": 21,
+      "edges": 83,
+      "density": 0.3952380952380952,
+      "triangles": 128,
+      "transitivity": 0.5705794947994056
+    },
+    {
+      "nodes": 20,
+      "edges": 54,
+      "density": 0.28421052631578947,
+      "triangles": 52,
+      "transitivity": 0.5288135593220339
+    },
+    {
+      "nodes": 19,
+      "edges": 99,
+      "density": 0.5789473684210527,
+      "triangles": 218,
+      "transitivity": 0.6533466533466533
+    },
+    {
+      "nodes": 21,
+      "edges": 91,
+      "density": 0.43333333333333335,
+      "triangles": 171,
+      "transitivity": 0.6551724137931034
+    },
+    {
+      "nodes": 12,
+      "edges": 35,
+      "density": 0.5303030303030303,
+      "triangles": 42,
+      "transitivity": 0.6961325966850829
+    },
+    {
+      "nodes": 16,
+      "edges": 44,
+      "density": 0.36666666666666664,
+      "triangles": 49,
+      "transitivity": 0.6150627615062761
+    },
+    {
+      "nodes": 11,
+      "edges": 24,
+      "density": 0.43636363636363634,
+      "triangles": 19,
+      "transitivity": 0.6333333333333333
+    },
+    {
+      "nodes": 22,
+      "edges": 61,
+      "density": 0.26406926406926406,
+      "triangles": 57,
+      "transitivity": 0.4362244897959184
+    },
+    {
+      "nodes": 23,
+      "edges": 64,
+      "density": 0.25296442687747034,
+      "triangles": 58,
+      "transitivity": 0.41037735849056606
+    },
+    {
+      "nodes": 25,
+      "edges": 52,
+      "density": 0.17333333333333334,
+      "triangles": 25,
+      "transitivity": 0.24429967426710097
+    },
+    {
+      "nodes": 21,
+      "edges": 89,
+      "density": 0.4238095238095238,
+      "triangles": 156,
+      "transitivity": 0.6190476190476191
+    },
+    {
+      "nodes": 13,
+      "edges": 34,
+      "density": 0.4358974358974359,
+      "triangles": 33,
+      "transitivity": 0.5963855421686747
+    },
+    {
+      "nodes": 22,
+      "edges": 62,
+      "density": 0.2683982683982684,
+      "triangles": 86,
+      "transitivity": 0.6771653543307087
+    },
+    {
+      "nodes": 19,
+      "edges": 54,
+      "density": 0.3157894736842105,
+      "triangles": 64,
+      "transitivity": 0.6075949367088608
+    },
+    {
+      "nodes": 15,
+      "edges": 37,
+      "density": 0.3523809523809524,
+      "triangles": 36,
+      "transitivity": 0.627906976744186
+    },
+    {
+      "nodes": 23,
+      "edges": 70,
+      "density": 0.2766798418972332,
+      "triangles": 76,
+      "transitivity": 0.4830508474576271
+    },
+    {
+      "nodes": 19,
+      "edges": 52,
+      "density": 0.30409356725146197,
+      "triangles": 54,
+      "transitivity": 0.5225806451612903
+    },
+    {
+      "nodes": 17,
+      "edges": 48,
+      "density": 0.35294117647058826,
+      "triangles": 61,
+      "transitivity": 0.6853932584269663
+    },
+    {
+      "nodes": 15,
+      "edges": 37,
+      "density": 0.3523809523809524,
+      "triangles": 36,
+      "transitivity": 0.627906976744186
+    },
+    {
+      "nodes": 16,
+      "edges": 42,
+      "density": 0.35,
+      "triangles": 40,
+      "transitivity": 0.5504587155963303
+    },
+    {
+      "nodes": 12,
+      "edges": 35,
+      "density": 0.5303030303030303,
+      "triangles": 40,
+      "transitivity": 0.6666666666666666
+    },
+    {
+      "nodes": 24,
+      "edges": 52,
+      "density": 0.18840579710144928,
+      "triangles": 34,
+      "transitivity": 0.3469387755102041
+    },
+    {
+      "nodes": 16,
+      "edges": 43,
+      "density": 0.35833333333333334,
+      "triangles": 45,
+      "transitivity": 0.5947136563876652
+    },
+    {
+      "nodes": 16,
+      "edges": 42,
+      "density": 0.35,
+      "triangles": 42,
+      "transitivity": 0.5701357466063348
+    },
+    {
+      "nodes": 22,
+      "edges": 60,
+      "density": 0.2597402597402597,
+      "triangles": 72,
+      "transitivity": 0.6118980169971672
+    },
+    {
+      "nodes": 21,
+      "edges": 87,
+      "density": 0.4142857142857143,
+      "triangles": 151,
+      "transitivity": 0.6274238227146814
+    },
+    {
+      "nodes": 24,
+      "edges": 56,
+      "density": 0.2028985507246377,
+      "triangles": 41,
+      "transitivity": 0.36826347305389223
+    },
+    {
+      "nodes": 21,
+      "edges": 83,
+      "density": 0.3952380952380952,
+      "triangles": 127,
+      "transitivity": 0.5627769571639586
+    },
+    {
+      "nodes": 12,
+      "edges": 35,
+      "density": 0.5303030303030303,
+      "triangles": 40,
+      "transitivity": 0.6666666666666666
+    },
+    {
+      "nodes": 19,
+      "edges": 55,
+      "density": 0.3216374269005848,
+      "triangles": 67,
+      "transitivity": 0.6109422492401215
+    },
+    {
+      "nodes": 17,
+      "edges": 48,
+      "density": 0.35294117647058826,
+      "triangles": 55,
+      "transitivity": 0.625
+    },
+    {
+      "nodes": 13,
+      "edges": 34,
+      "density": 0.4358974358974359,
+      "triangles": 34,
+      "transitivity": 0.6296296296296297
+    },
+    {
+      "nodes": 15,
+      "edges": 37,
+      "density": 0.3523809523809524,
+      "triangles": 35,
+      "transitivity": 0.6140350877192983
+    },
+    {
+      "nodes": 24,
+      "edges": 74,
+      "density": 0.26811594202898553,
+      "triangles": 98,
+      "transitivity": 0.6036960985626283
+    },
+    {
+      "nodes": 23,
+      "edges": 52,
+      "density": 0.20553359683794467,
+      "triangles": 28,
+      "transitivity": 0.27906976744186046
+    },
+    {
+      "nodes": 16,
+      "edges": 43,
+      "density": 0.35833333333333334,
+      "triangles": 46,
+      "transitivity": 0.6026200873362445
+    },
+    {
+      "nodes": 25,
+      "edges": 67,
+      "density": 0.22333333333333333,
+      "triangles": 68,
+      "transitivity": 0.4584269662921348
+    },
+    {
+      "nodes": 11,
+      "edges": 24,
+      "density": 0.43636363636363634,
+      "triangles": 19,
+      "transitivity": 0.6195652173913043
+    },
+    {
+      "nodes": 22,
+      "edges": 61,
+      "density": 0.26406926406926406,
+      "triangles": 79,
+      "transitivity": 0.6546961325966851
+    },
+    {
+      "nodes": 12,
+      "edges": 35,
+      "density": 0.5303030303030303,
+      "triangles": 41,
+      "transitivity": 0.6795580110497238
+    },
+    {
+      "nodes": 16,
+      "edges": 43,
+      "density": 0.35833333333333334,
+      "triangles": 45,
+      "transitivity": 0.5973451327433629
+    },
+    {
+      "nodes": 19,
+      "edges": 94,
+      "density": 0.5497076023391813,
+      "triangles": 188,
+      "transitivity": 0.6137105549510338
+    },
+    {
+      "nodes": 23,
+      "edges": 56,
+      "density": 0.22134387351778656,
+      "triangles": 46,
+      "transitivity": 0.47750865051903113
+    }
+  ],
+  "validity": [
+    {
+      "sample": 0,
+      "valid": true
+    },
+    {
+      "sample": 1,
+      "valid": true
+    },
+    {
+      "sample": 2,
+      "valid": true
+    },
+    {
+      "sample": 3,
+      "valid": true
+    },
+    {
+      "sample": 4,
+      "valid": true
+    },
+    {
+      "sample": 5,
+      "valid": true
+    },
+    {
+      "sample": 6,
+      "valid": true
+    },
+    {
+      "sample": 7,
+      "valid": false,
+      "error": "Hierarchy weight mismatch: {(0, 0): 55.0, (0, 1): 117.0, (0, 2): 66.0, (1, 1): 4.0, (1, 2): 31.0} != {(0, 0): 567.0, (0, 1): 117.0, (0, 2): 66.0, (1, 1): 4.0, (1, 2): 31.0}"
+    },
+    {
+      "sample": 8,
+      "valid": true
+    },
+    {
+      "sample": 9,
+      "valid": true
+    },
+    {
+      "sample": 10,
+      "valid": true
+    },
+    {
+      "sample": 11,
+      "valid": true
+    },
+    {
+      "sample": 12,
+      "valid": true
+    },
+    {
+      "sample": 13,
+      "valid": true
+    },
+    {
+      "sample": 14,
+      "valid": true
+    },
+    {
+      "sample": 15,
+      "valid": true
+    },
+    {
+      "sample": 16,
+      "valid": true
+    },
+    {
+      "sample": 17,
+      "valid": true
+    },
+    {
+      "sample": 18,
+      "valid": true
+    },
+    {
+      "sample": 19,
+      "valid": true
+    },
+    {
+      "sample": 20,
+      "valid": true
+    },
+    {
+      "sample": 21,
+      "valid": true
+    },
+    {
+      "sample": 22,
+      "valid": true
+    },
+    {
+      "sample": 23,
+      "valid": true
+    },
+    {
+      "sample": 24,
+      "valid": true
+    },
+    {
+      "sample": 25,
+      "valid": true
+    },
+    {
+      "sample": 26,
+      "valid": true
+    },
+    {
+      "sample": 27,
+      "valid": true
+    },
+    {
+      "sample": 28,
+      "valid": true
+    },
+    {
+      "sample": 29,
+      "valid": true
+    },
+    {
+      "sample": 30,
+      "valid": true
+    },
+    {
+      "sample": 31,
+      "valid": true
+    },
+    {
+      "sample": 32,
+      "valid": true
+    },
+    {
+      "sample": 33,
+      "valid": true
+    },
+    {
+      "sample": 34,
+      "valid": true
+    },
+    {
+      "sample": 35,
+      "valid": true
+    },
+    {
+      "sample": 36,
+      "valid": true
+    },
+    {
+      "sample": 37,
+      "valid": true
+    },
+    {
+      "sample": 38,
+      "valid": true
+    },
+    {
+      "sample": 39,
+      "valid": true
+    },
+    {
+      "sample": 40,
+      "valid": true
+    },
+    {
+      "sample": 41,
+      "valid": true
+    },
+    {
+      "sample": 42,
+      "valid": true
+    },
+    {
+      "sample": 43,
+      "valid": true
+    },
+    {
+      "sample": 44,
+      "valid": true
+    },
+    {
+      "sample": 45,
+      "valid": true
+    },
+    {
+      "sample": 46,
+      "valid": true
+    },
+    {
+      "sample": 47,
+      "valid": true
+    },
+    {
+      "sample": 48,
+      "valid": true
+    },
+    {
+      "sample": 49,
+      "valid": true
+    },
+    {
+      "sample": 50,
+      "valid": true
+    },
+    {
+      "sample": 51,
+      "valid": true
+    },
+    {
+      "sample": 52,
+      "valid": true
+    },
+    {
+      "sample": 53,
+      "valid": true
+    },
+    {
+      "sample": 54,
+      "valid": true
+    },
+    {
+      "sample": 55,
+      "valid": true
+    },
+    {
+      "sample": 56,
+      "valid": true
+    },
+    {
+      "sample": 57,
+      "valid": true
+    },
+    {
+      "sample": 58,
+      "valid": true
+    },
+    {
+      "sample": 59,
+      "valid": true
+    }
+  ],
+  "valid_count": 59
+}

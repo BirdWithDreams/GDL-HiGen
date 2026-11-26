@@ -1,0 +1,40 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+test_archived_cache_is_authoritative_for_resolved_dataset (__main__.ArchivedIntegrationTests) ... ok
+test_imdb_matched_materialization_across_hierarchy_variants (__main__.ArchivedIntegrationTests) ... /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+ok
+test_output_isolation (__main__.ArchivedIntegrationTests) ... ok
+test_real_root_provenance_matches_generation_tuple_order (__main__.ArchivedIntegrationTests) ... ok
+test_resolved_configuration_and_matched_contracts (__main__.ArchivedIntegrationTests) ... ok
+test_width64_real_model_three_updates_resume (__main__.ArchivedIntegrationTests) ... ok
+test_abrupt_failure_replays_only_uncommitted_updates (__main__.FixedStepTests) ... ok
+test_budget_not_controlled_by_flat_validation (__main__.FixedStepTests) ... ok
+test_competing_run_cannot_write_metadata_before_lock (__main__.FixedStepTests) ... ok
+test_completed_resume_recovers_missing_final_without_updates (__main__.FixedStepTests) ... ok
+test_exact_mid_epoch_stop_and_checkpoint_contents (__main__.FixedStepTests) ... ok
+test_gradient_logging_and_optional_clipping (__main__.FixedStepTests) ... ok
+test_identity_and_settings_mismatch_rejected (__main__.FixedStepTests) ... ok
+test_nonfinite_loss_and_gradient_leave_durable_step_intact (__main__.FixedStepTests) ... ok
+test_nonfinite_validation_is_failure_and_restores_rng (__main__.FixedStepTests) ... ok
+test_permutation_cursor_and_rng_roundtrip (__main__.FixedStepTests) ... ok
+test_resume_bitwise_and_designated_preservation (__main__.FixedStepTests) ... ok
+test_schedule_values_and_restore (__main__.FixedStepTests) ... ok
+test_validation_rejects_new_lazy_without_materializing (__main__.FixedStepTests) ... ok
+test_validation_restores_parameters_buffers_modes_and_rng (__main__.FixedStepTests) ... ok
+test_invalid_hierarchy_retained_and_empty_not_filtered (__main__.MetricTests) ... ok
+test_metric_formula_projection_and_histogram_consistency (__main__.MetricTests) ... ok
+test_psd_nonnegative_and_original_counterexample_preserved (__main__.MetricTests) ... ok
+test_sampling_metadata_rejects_rng_reset_and_nontraining_roots (__main__.MetricTests) ... ok
+test_training_only_baseline_reproducibility_and_rigid_graph (__main__.MetricTests) ... ok
+test_unpaired_size_error_and_units (__main__.MetricTests) ... ok
+test_validation_test_routing_and_provenance (__main__.MetricTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 5.592s
+
+OK

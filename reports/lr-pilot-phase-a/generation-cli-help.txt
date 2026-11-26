@@ -1,0 +1,13 @@
+usage: lr_pilot_phase_a.py generate-evaluate [-h] --config CONFIG --run-dir
+                                             RUN_DIR
+                                             [--steps {1000,2500,5000} [{1000,2500,5000} ...]]
+                                             [--count {60}]
+                                             [--sampling-seed {601101}]
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --run-dir RUN_DIR
+  --steps {1000,2500,5000} [{1000,2500,5000} ...]
+  --count {60}
+  --sampling-seed {601101}

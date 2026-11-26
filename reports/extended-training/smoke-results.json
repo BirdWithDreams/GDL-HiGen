@@ -1,0 +1,24 @@
+{
+  "validation_does_not_change_train_state_ws0": true,
+  "abrupt_mid_epoch_resume_matches_uninterrupted_exactly": true,
+  "real_SIGINT_epoch_boundary_resume_exact": true,
+  "imdb-a_validation_finite": true,
+  "imdb-a_validation_isolated_exact": true,
+  "imdb-a_generation_evaluation": {
+    "outputs": 3,
+    "valid": 3
+  },
+  "imdb-b_validation_finite": true,
+  "imdb-b_validation_isolated_exact": true,
+  "imdb-b_generation_evaluation": {
+    "outputs": 3,
+    "valid": 3
+  },
+  "ws0_generation_evaluation": {
+    "outputs": 3,
+    "valid": 3
+  },
+  "smoke_optimizer_updates": 25,
+  "note": "25 optimizer updates include one discarded partial-epoch update; all smoke datasets use only two batches per epoch.",
+  "seconds": 8.633690583053976
+}

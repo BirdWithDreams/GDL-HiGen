@@ -1,0 +1,50 @@
+{
+  "runs": [
+    {
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "config": "configs/imdb_binary/higen_imdb_seed51101.yaml",
+      "run_dir": "exp/imdb_binary/imdb_binary120/-seed51101"
+    },
+    {
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "config": "configs/imdb_binary/higen_imdb_seed52202.yaml",
+      "run_dir": "exp/imdb_binary/imdb_binary120/-seed52202"
+    },
+    {
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "config": "configs/imdb_binary/higen_imdb_seed53303.yaml",
+      "run_dir": "exp/imdb_binary/imdb_binary120/-seed53303"
+    }
+  ],
+  "selection_seed": 341000,
+  "split_seed": 2026,
+  "count": 120,
+  "split_counts": [
+    84,
+    12,
+    24
+  ],
+  "cleaned": false,
+  "labels_features": "No y/x/source node features used; only topology; native HiGen structural encodings retained",
+  "component_policy": "No LCC filtering or graph discard; explicit disconnected failure",
+  "input_width": "Training-only maximum source graph node count; other model settings unchanged",
+  "epochs": 30,
+  "updates_per_model": 1260,
+  "total_updates": 3780,
+  "generated_per_model": 60,
+  "metrics": "Unchanged binary projection and Gaussian-TV biased histogram MMD2 sigma1, clustering100bins[0,1]",
+  "selection": "Fixed final epoch30 only, no heldout selection",
+  "sampling": "Separate seed once after checkpoint load; no per-graph reset; original mode/approximate-mode sampler",
+  "integration_source_ids": [
+    650,
+    277,
+    159,
+    272,
+    364,
+    427
+  ],
+  "integration_rationale": "Six main-training sources, including maximum-size and maximum-edge training examples; 4/1/1 tiny split; no main heldout test used"
+}

@@ -1,0 +1,52 @@
+# Phase B only; use scripts.development_phase_b.
+schema: 1
+base_config: configs/imdb_binary/higen_imdb_seed51101.yaml
+source_cache: data/imdb/cache/imdb_binary120/156e72e4b6362d89
+validation_cache: data/imdb/cache/imdb_binary120/156e72e4b6362d89
+input_width: train_max
+model:
+  embedding_dim: 64
+  hidden_dim: 64
+  hidden_dim_gps: 64
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  layers_gps: 8
+  layer_type_gps: CustomGatedGCN+Transformer
+  num_mix_component: 6
+  dist: mix_multinomial
+training:
+  seed: 51101
+  max_updates: 15000
+  batch_size: 2
+  lr: 0.0005
+  weight_decay: 0.0
+  validation_seed: 9000001
+  validation_every_updates: 250
+  checkpoint_every_updates: 250
+  checkpoint_steps:
+  - 5000
+  - 10000
+  - 15000
+  gradient_clip_norm: null
+  schedule:
+    name: constant
+    horizon_updates: 30000
+evaluation:
+  kernel: laplacian_tv
+  bandwidth: 1.0
+  clustering_bins: 100
+  projection: positive_weight_binary
+  baseline_attempts_per_edge: 20
+numerics:
+  likelihood: masked-logsumexp-v2
+  batchnorm_validation: train_only_parent_gps_cumulative_v1
+  nonfinite: fail_before_sanitization
+  calibration_seed: 9100001
+  calibration_passes: 1
+phase_b:
+  condition: imdb-a
+  stage: B
+  generated_count: 60
+  sampling_seed: 601101
+  reference_split: validation
+  provisional_research_updates: 30000

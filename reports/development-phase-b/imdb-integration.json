@@ -1,0 +1,1289 @@
+{
+  "compatible": true,
+  "checkpoint_models_evaluated": 0,
+  "optimizer_updates": 0,
+  "generated_graphs": 0,
+  "fresh_training_only_shape_initialization_forwards": 1,
+  "training_only_calibration_forwards": 42,
+  "validation_forwards": 0,
+  "train_validation_cached_shapes": {
+    "train": [
+      {
+        "nodes": 15,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          9,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          12,
+          3
+        ]
+      },
+      {
+        "nodes": 19,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          11,
+          4,
+          4
+        ]
+      },
+      {
+        "nodes": 19,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          8,
+          6,
+          5
+        ]
+      },
+      {
+        "nodes": 23,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          11,
+          8,
+          4
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          3
+        ]
+      },
+      {
+        "nodes": 25,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          7,
+          5,
+          5,
+          4,
+          4
+        ]
+      },
+      {
+        "nodes": 27,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          7,
+          6,
+          5,
+          5,
+          4
+        ]
+      },
+      {
+        "nodes": 55,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          26,
+          18,
+          5,
+          5,
+          1
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          11,
+          1,
+          3
+        ]
+      },
+      {
+        "nodes": 26,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          10,
+          5,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          3
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          10,
+          5
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          11,
+          1
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          12,
+          2
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          5
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          9,
+          4,
+          1
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          3
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          4
+        ]
+      },
+      {
+        "nodes": 18,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          15,
+          3
+        ]
+      },
+      {
+        "nodes": 19,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          10,
+          6,
+          3
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          9,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "nodes": 18,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          7,
+          6,
+          5
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          7,
+          5
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          13,
+          2
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          10,
+          4
+        ]
+      },
+      {
+        "nodes": 18,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          11,
+          7
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          6
+        ]
+      },
+      {
+        "nodes": 17,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          7,
+          6,
+          4
+        ]
+      },
+      {
+        "nodes": 21,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          6,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          5
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          5
+        ]
+      },
+      {
+        "nodes": 18,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          13,
+          5
+        ]
+      },
+      {
+        "nodes": 21,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          7,
+          6,
+          4,
+          4
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          10,
+          2
+        ]
+      },
+      {
+        "nodes": 16,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          12,
+          4
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          5
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          7,
+          5,
+          3
+        ]
+      },
+      {
+        "nodes": 30,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          27,
+          2,
+          1
+        ]
+      },
+      {
+        "nodes": 19,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          9,
+          7,
+          3
+        ]
+      },
+      {
+        "nodes": 27,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          7,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "nodes": 25,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          9,
+          7,
+          5,
+          4
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          7,
+          5
+        ]
+      },
+      {
+        "nodes": 17,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          16,
+          1
+        ]
+      },
+      {
+        "nodes": 19,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          8,
+          6,
+          5
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          7,
+          5
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          5,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 28,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          16,
+          9,
+          3
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          7,
+          5
+        ]
+      },
+      {
+        "nodes": 27,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          10,
+          7,
+          6,
+          4
+        ]
+      },
+      {
+        "nodes": 20,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          9,
+          6,
+          5
+        ]
+      },
+      {
+        "nodes": 16,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          7,
+          5,
+          4
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          6,
+          4,
+          4
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          4
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          11,
+          1
+        ]
+      },
+      {
+        "nodes": 22,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          10,
+          8,
+          4
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          10,
+          5
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          11,
+          2
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          6
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          4
+        ]
+      },
+      {
+        "nodes": 27,
+        "coarse_nodes": 5,
+        "part_sizes": [
+          10,
+          6,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 16,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          7,
+          9
+        ]
+      },
+      {
+        "nodes": 21,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          7,
+          5,
+          5,
+          4
+        ]
+      },
+      {
+        "nodes": 46,
+        "coarse_nodes": 6,
+        "part_sizes": [
+          17,
+          8,
+          7,
+          5,
+          5,
+          4
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          4
+        ]
+      },
+      {
+        "nodes": 29,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          10,
+          7,
+          7,
+          5
+        ]
+      },
+      {
+        "nodes": 34,
+        "coarse_nodes": 7,
+        "part_sizes": [
+          8,
+          6,
+          5,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 26,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          11,
+          7,
+          4,
+          4
+        ]
+      },
+      {
+        "nodes": 35,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          16,
+          4,
+          10,
+          5
+        ]
+      },
+      {
+        "nodes": 32,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          18,
+          9,
+          5
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          7,
+          6
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          6,
+          5,
+          2
+        ]
+      },
+      {
+        "nodes": 34,
+        "coarse_nodes": 6,
+        "part_sizes": [
+          10,
+          6,
+          5,
+          5,
+          4,
+          4
+        ]
+      },
+      {
+        "nodes": 24,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          10,
+          7,
+          7
+        ]
+      },
+      {
+        "nodes": 27,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          20,
+          5,
+          2
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          5,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          9,
+          6
+        ]
+      },
+      {
+        "nodes": 30,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          13,
+          7,
+          5,
+          5
+        ]
+      },
+      {
+        "nodes": 28,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          11,
+          6,
+          6,
+          5
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          4
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          6
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          7
+        ]
+      },
+      {
+        "nodes": 14,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          11,
+          3
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          4
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "nodes": 20,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          12,
+          7,
+          1
+        ]
+      },
+      {
+        "nodes": 21,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          8,
+          7,
+          6
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          10,
+          5
+        ]
+      },
+      {
+        "nodes": 19,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          8,
+          7,
+          4
+        ]
+      },
+      {
+        "nodes": 58,
+        "coarse_nodes": 8,
+        "part_sizes": [
+          19,
+          7,
+          8,
+          5,
+          5,
+          5,
+          5,
+          4
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          8,
+          4,
+          1
+        ]
+      },
+      {
+        "nodes": 12,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          10,
+          2
+        ]
+      },
+      {
+        "nodes": 30,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          18,
+          11,
+          1
+        ]
+      },
+      {
+        "nodes": 16,
+        "coarse_nodes": 4,
+        "part_sizes": [
+          5,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "nodes": 13,
+        "coarse_nodes": 2,
+        "part_sizes": [
+          8,
+          5
+        ]
+      },
+      {
+        "nodes": 15,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          7,
+          5,
+          3
+        ]
+      },
+      {
+        "nodes": 18,
+        "coarse_nodes": 3,
+        "part_sizes": [
+          8,
+          6,
+          4
+        ]
+      }
+    ]
+  },
+  "calibration": {
+    "policy": "train_only_parent_gps_cumulative_v1",
+    "target_seed": 9100001,
+    "batch_size": 2,
+    "training_graph_count": 84,
+    "batches": 42,
+    "dropout": false,
+    "passes": 1,
+    "running_statistic_rule": "reset then equal-batch cumulative averages; not exact population-weighted moments",
+    "calibrated_module_counts": {
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.norm2": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.local_model.bn_node_x": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.local_model.bn_edge_e": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.norm1_local": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.norm1_attn": 42,
+      "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.norm2": 42
+    },
+    "parameters_unchanged": true
+  },
+  "bn_observations": {
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.local_model.bn_node_x": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.local_model.bn_edge_e": {
+      "calls": 42,
+      "min_effective_observations": 7,
+      "max_effective_observations": 32
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.norm1_local": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.norm1_attn": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    },
+    "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.norm2": {
+      "calls": 42,
+      "min_effective_observations": 4,
+      "max_effective_observations": 11
+    }
+  },
+  "original_model_and_rng_unchanged": true,
+  "initialization": {
+    "constructor": {
+      "initialized_trainable_parameters": 1763629,
+      "by_component": {
+        "embedding": 3584,
+        "graph_gen_levels.0.gnn_aug_part": 104320,
+        "graph_gen_levels.0.gnn_aug_bipart": 414116,
+        "graph_gen_levels.0.gnn_parent_mdl": 414116,
+        "graph_gen_levels.0.link_pred_part": 103019,
+        "graph_gen_levels.1.gnn_aug_part": 104320,
+        "graph_gen_levels.1.gnn_aug_bipart": 414116,
+        "graph_gen_levels.1.link_pred_part": 103019,
+        "graph_gen_levels.1.link_pred_bp": 103019
+      },
+      "uninitialized_parameter_tensors": [
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.pre_emb_layer.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.pre_emb_layer.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.0.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.0.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.1.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.1.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.2.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.2.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.3.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.3.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.4.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.4.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.5.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.5.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.6.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.6.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.7.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.7.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.pre_emb_layer.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.pre_emb_layer.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.0.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.1.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.2.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.3.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.4.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.5.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.6.local_model.C.bias",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.local_model.C.weight",
+        "graph_gen_levels.0.gnn_parent_mdl.GNN_model.layers.7.local_model.C.bias",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_bn.model.0.weight",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_bn.model.0.bias",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_selfedge.model.0.weight",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_selfedge.model.0.bias",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_mn.model.0.weight",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_mn.model.0.bias",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_alpha.model.0.weight",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_alpha.model.0.bias",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_cntx.model.0.weight",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_cntx.model.0.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.pre_emb_layer.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.pre_emb_layer.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.0.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.0.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.1.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.1.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.2.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.2.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.3.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.3.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.4.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.4.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.5.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.5.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.6.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.6.local_model.C.bias",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.7.local_model.C.weight",
+        "graph_gen_levels.1.gnn_aug_bipart.GNN_model.layers.7.local_model.C.bias",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_bn.model.0.weight",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_bn.model.0.bias",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_selfedge.model.0.weight",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_selfedge.model.0.bias",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_mn.model.0.weight",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_mn.model.0.bias",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_alpha.model.0.weight",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_alpha.model.0.bias",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_cntx.model.0.weight",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_cntx.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_bn.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_bn.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_selfedge.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_selfedge.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_mn.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_mn.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_alpha.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_alpha.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_cntx.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_cntx.model.0.bias"
+      ],
+      "initialized_parameter_sha256": "5517d068b6ad8ff032860e3f064efe61842dc18b8dcd7ea7ef18e7063bd15631",
+      "counting": "Unique registered parameters; unused initialized branches included; lazy tensors excluded."
+    },
+    "materialized_before_updates": {
+      "initialized_trainable_parameters": 2014445,
+      "by_component": {
+        "embedding": 3584,
+        "graph_gen_levels.0.gnn_aug_part": 104320,
+        "graph_gen_levels.0.gnn_aug_bipart": 414116,
+        "graph_gen_levels.0.gnn_parent_mdl": 444644,
+        "graph_gen_levels.0.link_pred_part": 150379,
+        "graph_gen_levels.1.gnn_aug_part": 104320,
+        "graph_gen_levels.1.gnn_aug_bipart": 477476,
+        "graph_gen_levels.1.link_pred_part": 170859,
+        "graph_gen_levels.1.link_pred_bp": 144747
+      },
+      "uninitialized_parameter_tensors": [
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.pre_emb_layer.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.pre_emb_layer.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.0.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.0.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.1.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.1.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.2.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.2.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.3.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.3.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.4.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.4.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.5.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.5.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.6.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.6.local_model.C.bias",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.7.local_model.C.weight",
+        "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.7.local_model.C.bias",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_selfedge.model.0.weight",
+        "graph_gen_levels.0.link_pred_part.model_linkpred.output_selfedge.model.0.bias",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_selfedge.model.0.weight",
+        "graph_gen_levels.1.link_pred_part.model_linkpred.output_selfedge.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_bn.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_bn.model.0.bias",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_selfedge.model.0.weight",
+        "graph_gen_levels.1.link_pred_bp.model_linkpred.output_selfedge.model.0.bias"
+      ],
+      "initialized_parameter_sha256": "dc5385f321088a288848456cf33c6d5c1facfe60f899f16717c6bc37387ce688",
+      "counting": "Unique registered parameters; unused initialized branches included; lazy tensors excluded."
+    },
+    "calibration_source_ids": [
+      277,
+      159
+    ],
+    "calibration_target_seed": 8000001,
+    "note": "Independent training RNG starts after shape initialization; no historical trajectory claim."
+  },
+  "calibrated_bn_sha256": "f4116aa57d1aa7bf4da7414833109bab03303f45bdead3f57610e0bd8c5d7402",
+  "limitations": "One untrained-model training-only pass verifies shapes/state isolation, not stability of future trained checkpoints"
+}

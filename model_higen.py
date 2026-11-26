@@ -253,6 +253,17 @@ class Conditional_Graph_Gen(nn.Module):
                         num_leafedges=G_parent.num_leafedges,
                     )
                     if g_aug.edge_index_aug.numel() == 0 and self.no_self_edge:
+                        if (self.dist_part == 'mix_multinomial'
+                                and self.link_pred_part.is_connected_graph
+                                and g_aug.all_weight == 0):
+                            # A zero-budget community is a singleton. Keeping
+                            # it active would retain hypothetical edges when
+                            # the next step has a negative remaining budget.
+                            g_aug.edge_index = g_aug.edge_index_orig
+                            g_aug.edge_weight = g_aug.edge_weight_orig
+                            g_aug.is_completed = True
+                            del g_aug.edge_index_aug, g_aug.edge_weight_aug
+                            G_parent.child_part[part_id] = g_aug
                         continue
                     if 'mix_Bernouli' in self.dist_part:
                         # max_num_nodes_in_child_part is sampled each time, it is used to stop generation.
@@ -290,6 +301,17 @@ class Conditional_Graph_Gen(nn.Module):
                     part_.num_nodes = mask.sum().item()
                     part_.parent_node_id = part_.parent_node_id[mask]
                     part_.part_id_of_node = part_.part_id_of_node[mask]
+
+            if self.config.test.get('trace_sizes', False):
+                # Observation only: no additional samples or graph mutations.
+                self.last_size_trace = [{
+                    'part_id': part_id,
+                    'internal_weight_budget': float(G_parent.adj(is_weighted=True)[part_id, part_id]),
+                    'realized_nodes': int(part.num_nodes),
+                    'realized_internal_weight': float(torch.tril(part.adj(is_weighted=True)).sum()),
+                    'is_completed': bool(part.get('is_completed', False)),
+                    'node_loop_limit': int(self.max_num_nodes),
+                } for part_id, part in enumerate(G_parent.child_part)]
 
             # BiPart generation
             G_parent.child_bipart = [None] * G_parent.num_edges
@@ -433,7 +455,9 @@ class Conditional_Graph_Gen(nn.Module):
         g_level.graph_name = f"O{0}_L{self.level}"
         g_level.sum_leafedges = G_parent.sum_leafedges
         g_level.num_leafedges = G_parent.num_leafedges
-        del (g_aug.edge_weight_aug, g_aug.edge_index_aug)
+        for key in ('edge_weight_aug', 'edge_index_aug'):
+            if key in g_aug:
+                del g_aug[key]
         return g_level
 
 
@@ -475,7 +499,9 @@ class Edge_Link_Prediction(nn.Module):
 
         _gen_completion = self.config.model.gen_completion.split('_')
         self.gen_completion_part = _gen_completion[0]
-        self.gen_completion_bipart = _gen_completion[1] if len(_gen_completion) > 1 else None
+        # An omitted bipartite option enables no completion heuristics.
+        # Generation checks this value with string membership tests.
+        self.gen_completion_bipart = _gen_completion[1] if len(_gen_completion) > 1 else ''
         _gen_sampling = _gen_completion[2] if len(_gen_completion) > 2 else 'mode'
         self._probe_mode = 'mode' in _gen_sampling.lower()
         if self._probe_mode:

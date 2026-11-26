@@ -1,0 +1,53 @@
+{
+  "test_only": true,
+  "optimizer_updates": 0,
+  "matched_initialization": {
+    "initialized_trainable_parameters": 2014445,
+    "by_component": {
+      "embedding": 3584,
+      "graph_gen_levels.0.gnn_aug_part": 104320,
+      "graph_gen_levels.0.gnn_aug_bipart": 414116,
+      "graph_gen_levels.0.gnn_parent_mdl": 444644,
+      "graph_gen_levels.0.link_pred_part": 150379,
+      "graph_gen_levels.1.gnn_aug_part": 104320,
+      "graph_gen_levels.1.gnn_aug_bipart": 477476,
+      "graph_gen_levels.1.link_pred_part": 170859,
+      "graph_gen_levels.1.link_pred_bp": 144747
+    },
+    "uninitialized_parameter_tensors": [
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.pre_emb_layer.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.pre_emb_layer.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.0.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.0.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.1.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.1.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.2.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.2.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.3.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.3.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.4.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.4.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.5.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.5.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.6.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.6.local_model.C.bias",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.7.local_model.C.weight",
+      "graph_gen_levels.0.gnn_aug_bipart.GNN_model.layers.7.local_model.C.bias",
+      "graph_gen_levels.0.link_pred_part.model_linkpred.output_selfedge.model.0.weight",
+      "graph_gen_levels.0.link_pred_part.model_linkpred.output_selfedge.model.0.bias",
+      "graph_gen_levels.1.link_pred_part.model_linkpred.output_selfedge.model.0.weight",
+      "graph_gen_levels.1.link_pred_part.model_linkpred.output_selfedge.model.0.bias",
+      "graph_gen_levels.1.link_pred_bp.model_linkpred.output_bn.model.0.weight",
+      "graph_gen_levels.1.link_pred_bp.model_linkpred.output_bn.model.0.bias",
+      "graph_gen_levels.1.link_pred_bp.model_linkpred.output_selfedge.model.0.weight",
+      "graph_gen_levels.1.link_pred_bp.model_linkpred.output_selfedge.model.0.bias"
+    ],
+    "initialized_parameter_sha256": "dc5385f321088a288848456cf33c6d5c1facfe60f899f16717c6bc37387ce688",
+    "counting": "Unique registered parameters; unused initialized branches included; lazy tensors excluded."
+  },
+  "materialized_parameter_hash_identical": true,
+  "training_source_ids": [
+    277,
+    159
+  ]
+}

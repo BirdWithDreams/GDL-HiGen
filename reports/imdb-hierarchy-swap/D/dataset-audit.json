@@ -1,0 +1,1458 @@
+{
+  "cache_id": "9ac1246d3e017cba",
+  "cache_path": "data/imdb/cache/imdb_binary120/9ac1246d3e017cba",
+  "graphs_verified": 120,
+  "source_count": 120,
+  "source_ids": [
+    123,
+    192,
+    47,
+    968,
+    800,
+    790,
+    936,
+    162,
+    240,
+    523,
+    650,
+    400,
+    152,
+    16,
+    821,
+    530,
+    272,
+    285,
+    982,
+    474,
+    841,
+    307,
+    291,
+    525,
+    644,
+    410,
+    956,
+    155,
+    666,
+    223,
+    625,
+    100,
+    566,
+    136,
+    455,
+    521,
+    420,
+    70,
+    582,
+    241,
+    358,
+    398,
+    159,
+    804,
+    658,
+    922,
+    427,
+    335,
+    682,
+    60,
+    87,
+    121,
+    441,
+    277,
+    396,
+    268,
+    346,
+    688,
+    562,
+    743,
+    288,
+    364,
+    362,
+    373,
+    490,
+    487,
+    334,
+    169,
+    73,
+    102,
+    814,
+    596,
+    371,
+    903,
+    404,
+    719,
+    763,
+    856,
+    369,
+    928,
+    611,
+    128,
+    873,
+    511,
+    593,
+    51,
+    766,
+    25,
+    672,
+    888,
+    943,
+    820,
+    817,
+    247,
+    77,
+    325,
+    74,
+    189,
+    393,
+    191,
+    636,
+    542,
+    847,
+    352,
+    710,
+    999,
+    676,
+    228,
+    94,
+    374,
+    987,
+    63,
+    738,
+    211,
+    749,
+    683,
+    188,
+    767,
+    470,
+    185
+  ],
+  "split_counts": {
+    "train": 84,
+    "dev": 12,
+    "test": 24
+  },
+  "all_preserved_and_consistent": true,
+  "input_width_fit_train_only": 55,
+  "raw_communities": [
+    {
+      "source_index": 123,
+      "sc0_count": 3,
+      "sc0_largest": 6,
+      "sc0_modularity": 0.3722448979591836,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 5,
+        "modularity": 0.39142857142857135
+      }
+    },
+    {
+      "source_index": 192,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": -0.04040404040404036,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 47,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.20037807183364847,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.24952741020793953
+      }
+    },
+    {
+      "source_index": 968,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.3671875,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.3671875
+      }
+    },
+    {
+      "source_index": 800,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.4430594028931979,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.45429362880886426
+      }
+    },
+    {
+      "source_index": 790,
+      "sc0_count": 4,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.4808,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 8,
+        "modularity": 0.4843555555555556
+      }
+    },
+    {
+      "source_index": 936,
+      "sc0_count": 2,
+      "sc0_largest": 11,
+      "sc0_modularity": -0.013888888888888864,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 162,
+      "sc0_count": 5,
+      "sc0_largest": 12,
+      "sc0_modularity": 0.4314257742969028,
+      "greedy": {
+        "community_count": 6,
+        "largest_community_size": 6,
+        "modularity": 0.44161623353506585
+      }
+    },
+    {
+      "source_index": 240,
+      "sc0_count": 2,
+      "sc0_largest": 11,
+      "sc0_modularity": -0.027959331880900495,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 18,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 523,
+      "sc0_count": 4,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.5068899214869412,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 7,
+        "modularity": 0.5139400737061369
+      }
+    },
+    {
+      "source_index": 650,
+      "sc0_count": 5,
+      "sc0_largest": 26,
+      "sc0_modularity": 0.30453730374457383,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 28,
+        "modularity": 0.42807091565580757
+      }
+    },
+    {
+      "source_index": 400,
+      "sc0_count": 4,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.43487654320987656,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 10,
+        "modularity": 0.45759259259259255
+      }
+    },
+    {
+      "source_index": 152,
+      "sc0_count": 4,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.4713510701545779,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 9,
+        "modularity": 0.4967672413793104
+      }
+    },
+    {
+      "source_index": 16,
+      "sc0_count": 2,
+      "sc0_largest": 13,
+      "sc0_modularity": 0.06262806530504339,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 10,
+        "modularity": 0.08394474188644327
+      }
+    },
+    {
+      "source_index": 821,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.2126890203813281,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.25509533201840884
+      }
+    },
+    {
+      "source_index": 530,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.22714681440443205,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.2738919667590028
+      }
+    },
+    {
+      "source_index": 272,
+      "sc0_count": 3,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.09385012459950158,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 8,
+        "modularity": 0.1435119259522962
+      }
+    },
+    {
+      "source_index": 285,
+      "sc0_count": 4,
+      "sc0_largest": 5,
+      "sc0_modularity": 0.37436084733382036,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 4,
+        "modularity": 0.39116143170197226
+      }
+    },
+    {
+      "source_index": 982,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.2644444444444445,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.2911111111111111
+      }
+    },
+    {
+      "source_index": 474,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.25233088672882364,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 8,
+        "modularity": 0.25203332672088874
+      }
+    },
+    {
+      "source_index": 841,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": -0.031746031746031814,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 15,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 307,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.2720107650903498,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.31064975009611695
+      }
+    },
+    {
+      "source_index": 291,
+      "sc0_count": 4,
+      "sc0_largest": 16,
+      "sc0_modularity": 0.21899444444444444,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 13,
+        "modularity": 0.2719833333333333
+      }
+    },
+    {
+      "source_index": 525,
+      "sc0_count": 3,
+      "sc0_largest": 27,
+      "sc0_modularity": -0.006360153256705087,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 30,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 644,
+      "sc0_count": 4,
+      "sc0_largest": 13,
+      "sc0_modularity": 0.4975464876033058,
+      "greedy": {
+        "community_count": 6,
+        "largest_community_size": 7,
+        "modularity": 0.5161415289256198
+      }
+    },
+    {
+      "source_index": 410,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.4062051134731398,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.4359379488652686
+      }
+    },
+    {
+      "source_index": 956,
+      "sc0_count": 3,
+      "sc0_largest": 14,
+      "sc0_modularity": -0.020470613063205675,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 27,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 155,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.3929584120982987,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.4203686200378072
+      }
+    },
+    {
+      "source_index": 666,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.2596153846153846,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.29567307692307687
+      }
+    },
+    {
+      "source_index": 223,
+      "sc0_count": 3,
+      "sc0_largest": 6,
+      "sc0_modularity": 0.3400292184075968,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.3758217677136596
+      }
+    },
+    {
+      "source_index": 625,
+      "sc0_count": 3,
+      "sc0_largest": 16,
+      "sc0_modularity": 0.36647928994082846,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 15,
+        "modularity": 0.3788165680473373
+      }
+    },
+    {
+      "source_index": 100,
+      "sc0_count": 3,
+      "sc0_largest": 20,
+      "sc0_modularity": 0.10999243503025986,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 19,
+        "modularity": 0.1633922214311142
+      }
+    },
+    {
+      "source_index": 566,
+      "sc0_count": 2,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.346938775510204,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.346938775510204
+      }
+    },
+    {
+      "source_index": 136,
+      "sc0_count": 4,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.28961600865332615,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 10,
+        "modularity": 0.28691184424012983
+      }
+    },
+    {
+      "source_index": 455,
+      "sc0_count": 2,
+      "sc0_largest": 11,
+      "sc0_modularity": -0.013888888888888864,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 521,
+      "sc0_count": 3,
+      "sc0_largest": 5,
+      "sc0_modularity": 0.33653846153846156,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 4,
+        "modularity": 0.3550295857988166
+      }
+    },
+    {
+      "source_index": 420,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.34235735110370674,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.3571428571428571
+      }
+    },
+    {
+      "source_index": 70,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.22714681440443205,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.2738919667590028
+      }
+    },
+    {
+      "source_index": 582,
+      "sc0_count": 3,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.3514995375875281,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 8,
+        "modularity": 0.3883604174924032
+      }
+    },
+    {
+      "source_index": 241,
+      "sc0_count": 2,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.3144290123456791,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 6,
+        "modularity": 0.33333333333333337
+      }
+    },
+    {
+      "source_index": 358,
+      "sc0_count": 3,
+      "sc0_largest": 12,
+      "sc0_modularity": 0.25503171744067665,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 11,
+        "modularity": 0.29117393687837734
+      }
+    },
+    {
+      "source_index": 398,
+      "sc0_count": 5,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.5000725794745245,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 6,
+        "modularity": 0.5137175206851502
+      }
+    },
+    {
+      "source_index": 159,
+      "sc0_count": 2,
+      "sc0_largest": 12,
+      "sc0_modularity": -0.022857142857142885,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 15,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 804,
+      "sc0_count": 3,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.4422579718471703,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 9,
+        "modularity": 0.4422579718471703
+      }
+    },
+    {
+      "source_index": 658,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.3268698060941828,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.3521083410280086
+      }
+    },
+    {
+      "source_index": 922,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.3551587301587301,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.3908730158730158
+      }
+    },
+    {
+      "source_index": 427,
+      "sc0_count": 3,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.42242187499999995,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 8,
+        "modularity": 0.444296875
+      }
+    },
+    {
+      "source_index": 335,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": -0.025252525252525276,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 682,
+      "sc0_count": 6,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.518259036518073,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 9,
+        "modularity": 0.5585281170562341
+      }
+    },
+    {
+      "source_index": 60,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.3268698060941828,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.3521083410280086
+      }
+    },
+    {
+      "source_index": 87,
+      "sc0_count": 3,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.3160153396639883,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 9,
+        "modularity": 0.3565558802045289
+      }
+    },
+    {
+      "source_index": 121,
+      "sc0_count": 2,
+      "sc0_largest": 17,
+      "sc0_modularity": -0.006172839506172853,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 18,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 441,
+      "sc0_count": 2,
+      "sc0_largest": 15,
+      "sc0_modularity": -0.01633986928104572,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 18,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 277,
+      "sc0_count": 4,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.11540626759241876,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.16663539125539495
+      }
+    },
+    {
+      "source_index": 396,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.17233560090702943,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 6,
+        "modularity": 0.2142857142857143
+      }
+    },
+    {
+      "source_index": 268,
+      "sc0_count": 3,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.44607709750566893,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 9,
+        "modularity": 0.46145124716553293
+      }
+    },
+    {
+      "source_index": 346,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.4238754325259515,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.4381007304882737
+      }
+    },
+    {
+      "source_index": 688,
+      "sc0_count": 3,
+      "sc0_largest": 5,
+      "sc0_modularity": 0.33653846153846156,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 4,
+        "modularity": 0.3550295857988166
+      }
+    },
+    {
+      "source_index": 562,
+      "sc0_count": 3,
+      "sc0_largest": 18,
+      "sc0_modularity": 0.022817193705395828,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 26,
+        "modularity": 0.07026187703425003
+      }
+    },
+    {
+      "source_index": 743,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.24652777777777773,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 9,
+        "modularity": 0.28874999999999995
+      }
+    },
+    {
+      "source_index": 288,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.2961060032449973,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.32747431043807457
+      }
+    },
+    {
+      "source_index": 364,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.4368896484375,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.4583740234375
+      }
+    },
+    {
+      "source_index": 362,
+      "sc0_count": 2,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.013605442176870644,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.0226757369614512
+      }
+    },
+    {
+      "source_index": 373,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.3539496527777778,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.37825520833333337
+      }
+    },
+    {
+      "source_index": 490,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.11385242191036668,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.13218650973291082
+      }
+    },
+    {
+      "source_index": 487,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.05536332179930793,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.08458285274894264
+      }
+    },
+    {
+      "source_index": 334,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": -0.025252525252525276,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 169,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.23703305563020705,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 9,
+        "modularity": 0.2768073098629401
+      }
+    },
+    {
+      "source_index": 73,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.3551587301587301,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.3908730158730158
+      }
+    },
+    {
+      "source_index": 102,
+      "sc0_count": 4,
+      "sc0_largest": 13,
+      "sc0_modularity": 0.2551187005414411,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 13,
+        "modularity": 0.31656809662640567
+      }
+    },
+    {
+      "source_index": 814,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": -0.031746031746031814,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 15,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 596,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": -0.03409090909090913,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 371,
+      "sc0_count": 2,
+      "sc0_largest": 7,
+      "sc0_modularity": -0.0441919191919192,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 903,
+      "sc0_count": 3,
+      "sc0_largest": 18,
+      "sc0_modularity": -0.017394636015325725,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 30,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 404,
+      "sc0_count": 3,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.0748444444444443,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 10,
+        "modularity": 0.1244444444444444
+      }
+    },
+    {
+      "source_index": 719,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.31207133058984915,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 5,
+        "modularity": 0.3244170096021948
+      }
+    },
+    {
+      "source_index": 763,
+      "sc0_count": 3,
+      "sc0_largest": 6,
+      "sc0_modularity": 0.3514660493827161,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 5,
+        "modularity": 0.36882716049382713
+      }
+    },
+    {
+      "source_index": 856,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.29903628117913833,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.3049886621315193
+      }
+    },
+    {
+      "source_index": 369,
+      "sc0_count": 2,
+      "sc0_largest": 12,
+      "sc0_modularity": -0.018838304552590217,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 14,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 928,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.12345679012345678,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.16049382716049387
+      }
+    },
+    {
+      "source_index": 611,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.337472607742878,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.35792549306062826
+      }
+    },
+    {
+      "source_index": 128,
+      "sc0_count": 6,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.47515066818062707,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 10,
+        "modularity": 0.4772032491920691
+      }
+    },
+    {
+      "source_index": 873,
+      "sc0_count": 5,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.5113549763755525,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 6,
+        "modularity": 0.5208047553726567
+      }
+    },
+    {
+      "source_index": 511,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.3970051132213295,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.3970051132213295
+      }
+    },
+    {
+      "source_index": 593,
+      "sc0_count": 3,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.41420118343195267,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 6,
+        "modularity": 0.43491124260355024
+      }
+    },
+    {
+      "source_index": 51,
+      "sc0_count": 2,
+      "sc0_largest": 16,
+      "sc0_modularity": -0.006920415224913548,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 17,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 766,
+      "sc0_count": 4,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.45861327600107493,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 6,
+        "modularity": 0.47957538296156954
+      }
+    },
+    {
+      "source_index": 25,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.10227272727272728,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 5,
+        "modularity": 0.13972107438016526
+      }
+    },
+    {
+      "source_index": 672,
+      "sc0_count": 7,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.4877450980392157,
+      "greedy": {
+        "community_count": 6,
+        "largest_community_size": 8,
+        "modularity": 0.5220588235294117
+      }
+    },
+    {
+      "source_index": 888,
+      "sc0_count": 2,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.04071428571428571,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.061224489795918324
+      }
+    },
+    {
+      "source_index": 943,
+      "sc0_count": 5,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.4826241924704834,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 7,
+        "modularity": 0.4826241924704834
+      }
+    },
+    {
+      "source_index": 820,
+      "sc0_count": 4,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.46103595791420976,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 9,
+        "modularity": 0.4643889466990403
+      }
+    },
+    {
+      "source_index": 817,
+      "sc0_count": 4,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.43017578125,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 6,
+        "modularity": 0.44775390625
+      }
+    },
+    {
+      "source_index": 247,
+      "sc0_count": 2,
+      "sc0_largest": 11,
+      "sc0_modularity": -0.013888888888888864,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 77,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.2961060032449973,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.32747431043807457
+      }
+    },
+    {
+      "source_index": 325,
+      "sc0_count": 2,
+      "sc0_largest": 7,
+      "sc0_modularity": -0.0441919191919192,
+      "greedy": {
+        "community_count": 1,
+        "largest_community_size": 12,
+        "modularity": 0.0
+      }
+    },
+    {
+      "source_index": 74,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.4368896484375,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.4583740234375
+      }
+    },
+    {
+      "source_index": 189,
+      "sc0_count": 3,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.28124622630117135,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 10,
+        "modularity": 0.38521917642796766
+      }
+    },
+    {
+      "source_index": 393,
+      "sc0_count": 3,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.3113967962452811,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 9,
+        "modularity": 0.3476686052443628
+      }
+    },
+    {
+      "source_index": 191,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.3929591836734694,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.39357142857142857
+      }
+    },
+    {
+      "source_index": 636,
+      "sc0_count": 6,
+      "sc0_largest": 17,
+      "sc0_modularity": 0.5448444444444445,
+      "greedy": {
+        "community_count": 7,
+        "largest_community_size": 11,
+        "modularity": 0.5693777777777778
+      }
+    },
+    {
+      "source_index": 542,
+      "sc0_count": 3,
+      "sc0_largest": 6,
+      "sc0_modularity": 0.32644628099173556,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 5,
+        "modularity": 0.35123966942148765
+      }
+    },
+    {
+      "source_index": 847,
+      "sc0_count": 3,
+      "sc0_largest": 11,
+      "sc0_modularity": 0.4565614997713763,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 8,
+        "modularity": 0.48628257887517146
+      }
+    },
+    {
+      "source_index": 352,
+      "sc0_count": 5,
+      "sc0_largest": 18,
+      "sc0_modularity": 0.45540386981088804,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 30,
+        "modularity": 0.4691442004962365
+      }
+    },
+    {
+      "source_index": 710,
+      "sc0_count": 2,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.22714681440443205,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.2738919667590028
+      }
+    },
+    {
+      "source_index": 999,
+      "sc0_count": 5,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.4277921047411228,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 9,
+        "modularity": 0.44981154532830786
+      }
+    },
+    {
+      "source_index": 676,
+      "sc0_count": 3,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.38532021604938277,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 9,
+        "modularity": 0.39236111111111116
+      }
+    },
+    {
+      "source_index": 228,
+      "sc0_count": 5,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.3882757184506455,
+      "greedy": {
+        "community_count": 4,
+        "largest_community_size": 9,
+        "modularity": 0.42737401082882126
+      }
+    },
+    {
+      "source_index": 94,
+      "sc0_count": 2,
+      "sc0_largest": 10,
+      "sc0_modularity": 0.17832647462277088,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 9,
+        "modularity": 0.22616598079561046
+      }
+    },
+    {
+      "source_index": 374,
+      "sc0_count": 2,
+      "sc0_largest": 12,
+      "sc0_modularity": 0.13573407202216067,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 11,
+        "modularity": 0.17996883656509702
+      }
+    },
+    {
+      "source_index": 987,
+      "sc0_count": 5,
+      "sc0_largest": 6,
+      "sc0_modularity": 0.4204881656804734,
+      "greedy": {
+        "community_count": 5,
+        "largest_community_size": 5,
+        "modularity": 0.44119822485207105
+      }
+    },
+    {
+      "source_index": 63,
+      "sc0_count": 2,
+      "sc0_largest": 7,
+      "sc0_modularity": 0.2738919667590028,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 6,
+        "modularity": 0.2894736842105263
+      }
+    },
+    {
+      "source_index": 738,
+      "sc0_count": 4,
+      "sc0_largest": 8,
+      "sc0_modularity": 0.3715041572184428,
+      "greedy": {
+        "community_count": 3,
+        "largest_community_size": 7,
+        "modularity": 0.4208868732678256
+      }
+    },
+    {
+      "source_index": 211,
+      "sc0_count": 8,
+      "sc0_largest": 19,
+      "sc0_modularity": 0.43436107957026815,
+      "greedy": {
+        "community_count": 7,
+        "largest_community_size": 15,
+        "modularity": 0.4349724866800594
+      }
+    },
+    {
+      "source_index": 749,
+      "sc0_count": 5,
+      "sc0_largest": 30,
+      "sc0_modularity": 0.16421050115338187,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 29,
+        "modularity": 0.2118378014430222
+      }
+    },
+    {
+      "source_index": 683,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.2720107650903498,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.31064975009611695
+      }
+    },
+    {
+      "source_index": 188,
+      "sc0_count": 2,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.11989795918367338,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.17233560090702943
+      }
+    },
+    {
+      "source_index": 767,
+      "sc0_count": 3,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.12081128747795408,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 7,
+        "modularity": 0.16666666666666663
+      }
+    },
+    {
+      "source_index": 470,
+      "sc0_count": 4,
+      "sc0_largest": 9,
+      "sc0_modularity": 0.06905769659166848,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 8,
+        "modularity": 0.12296725328580974
+      }
+    },
+    {
+      "source_index": 185,
+      "sc0_count": 2,
+      "sc0_largest": 13,
+      "sc0_modularity": -0.0006376873206504173,
+      "greedy": {
+        "community_count": 2,
+        "largest_community_size": 11,
+        "modularity": 0.0012753746413008346
+      }
+    }
+  ],
+  "seconds": 0.9727977499132976
+}

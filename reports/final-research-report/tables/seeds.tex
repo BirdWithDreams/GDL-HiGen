@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Condition & Source base & Training seeds & Sampling seeds\\\midrule
+WS $p=0$ & 141000 & 1101, 2202, 3303 & 501101, 502202, 503303\\
+WS $p=0.1$ & 142000 & 11101, 12202, 13303 & 511101, 512202, 513303\\
+WS $p=1$ & 143000 & 21101, 22202, 23303 & 521101, 522202, 523303\\
+BA & 241000 & 41101, 42202, 43303 & 541101, 542202, 543303\\
+IMDB & 341000 (selection) & 51101, 52202, 53303 & 551101, 552202, 553303\\
+\bottomrule\end{tabular}
+\caption{Fixed source and run seeds. Source base plus sample index generates synthetic cohorts; IMDB uses a catalog selection permutation.}\label{tab:seeds}
+\end{table}

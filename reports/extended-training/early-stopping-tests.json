@@ -1,0 +1,14 @@
+{
+  "minimum_300": true,
+  "patience_150": true,
+  "relative_threshold_0_1_percent": true,
+  "subthreshold_best_saved_without_patience_reset": true,
+  "nan_inf_explicit_failure": true,
+  "real_model_updates": 6,
+  "scripted_validation_for_controller_test_only": true,
+  "complete_checkpoint_state_and_best_state_preserved": true,
+  "designated_checkpoints_preserved": true,
+  "terminal_resume_is_noop": true,
+  "resume_matches_uninterrupted_model_optimizer_scheduler_rng_and_losses": true,
+  "available_checkpoint_discovery": true
+}

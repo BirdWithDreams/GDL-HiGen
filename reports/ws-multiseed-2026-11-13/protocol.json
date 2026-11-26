@@ -1,0 +1,109 @@
+{
+  "runs": [
+    {
+      "condition": "p000",
+      "p": 0.0,
+      "replicate": 1,
+      "training_seed": 1101,
+      "sampling_seed": 501101,
+      "config": "configs/ws_multiseed/higen_ws_p000_seed1101.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p000/-seed1101"
+    },
+    {
+      "condition": "p000",
+      "p": 0.0,
+      "replicate": 2,
+      "training_seed": 2202,
+      "sampling_seed": 502202,
+      "config": "configs/ws_multiseed/higen_ws_p000_seed2202.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p000/-seed2202"
+    },
+    {
+      "condition": "p000",
+      "p": 0.0,
+      "replicate": 3,
+      "training_seed": 3303,
+      "sampling_seed": 503303,
+      "config": "configs/ws_multiseed/higen_ws_p000_seed3303.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p000/-seed3303"
+    },
+    {
+      "condition": "p010",
+      "p": 0.1,
+      "replicate": 1,
+      "training_seed": 11101,
+      "sampling_seed": 511101,
+      "config": "configs/ws_multiseed/higen_ws_p010_seed11101.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p010/-seed11101"
+    },
+    {
+      "condition": "p010",
+      "p": 0.1,
+      "replicate": 2,
+      "training_seed": 12202,
+      "sampling_seed": 512202,
+      "config": "configs/ws_multiseed/higen_ws_p010_seed12202.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p010/-seed12202"
+    },
+    {
+      "condition": "p010",
+      "p": 0.1,
+      "replicate": 3,
+      "training_seed": 13303,
+      "sampling_seed": 513303,
+      "config": "configs/ws_multiseed/higen_ws_p010_seed13303.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p010/-seed13303"
+    },
+    {
+      "condition": "p100",
+      "p": 1.0,
+      "replicate": 1,
+      "training_seed": 21101,
+      "sampling_seed": 521101,
+      "config": "configs/ws_multiseed/higen_ws_p100_seed21101.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p100/-seed21101"
+    },
+    {
+      "condition": "p100",
+      "p": 1.0,
+      "replicate": 2,
+      "training_seed": 22202,
+      "sampling_seed": 522202,
+      "config": "configs/ws_multiseed/higen_ws_p100_seed22202.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p100/-seed22202"
+    },
+    {
+      "condition": "p100",
+      "p": 1.0,
+      "replicate": 3,
+      "training_seed": 23303,
+      "sampling_seed": 523303,
+      "config": "configs/ws_multiseed/higen_ws_p100_seed23303.yaml",
+      "run_dir": "exp/ws_multiseed/ws120_n30_k4_p100/-seed23303"
+    }
+  ],
+  "source_graphs_per_condition": 120,
+  "split_counts": [
+    84,
+    12,
+    24
+  ],
+  "split_seed": 2026,
+  "dataset_seed_bases": {
+    "p000": 141000,
+    "p010": 142000,
+    "p100": 143000
+  },
+  "coarsening_seed_base": 2718,
+  "optimizer_steps_per_epoch": 42,
+  "epochs": 30,
+  "optimizer_steps_per_model": 1260,
+  "optimizer_steps_total": 11340,
+  "generated_per_model": 60,
+  "model_baseline": "Identical model dictionary to preliminary; no architecture/distribution/order/coarsening changes",
+  "sampling": "Existing mode/approximate-mode sampler, distinct run seed set once after checkpoint load; no per-graph reset",
+  "selection": "Fixed final epoch30; no validation/test checkpoint selection",
+  "execution": "Sequential CPU, one OMP/OpenBLAS thread, batch2, no AMP",
+  "metrics": "Biased per-graph histogram MMD2, Gaussian TV sigma1, clustering100bins[0,1], binary positive-edge projection, 24 heldout references vs60 generated",
+  "aggregation": "Arithmetic mean and sample SD (ddof=1) across three run-level metrics; node count and degree summarize each run before aggregating"
+}

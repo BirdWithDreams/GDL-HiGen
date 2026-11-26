@@ -1,0 +1,938 @@
+{
+  "cache": "data/imdb/cache/imdb_binary120/156e72e4b6362d89",
+  "selection": "12 equally spaced order-statistic ranks of training edge count",
+  "selection_indices": [
+    35,
+    15,
+    116,
+    65,
+    49,
+    92,
+    90,
+    74,
+    11,
+    42,
+    85,
+    10
+  ],
+  "alt_seed_base_offsets": [
+    7001,
+    7002
+  ],
+  "base_seed_rule": "2718 + TU source index",
+  "graphs": [
+    {
+      "selection_index": 35,
+      "source_id": 521,
+      "nodes": 12,
+      "edges": 26,
+      "variants": [
+        {
+          "seed": 3239,
+          "community_sizes": [
+            3,
+            4,
+            5
+          ],
+          "community_count": 3,
+          "modularity": 0.33653846153846156,
+          "within_edges": 19,
+          "between_edges": 7,
+          "coarse_edges": 5,
+          "coarse_selfloops": 3
+        },
+        {
+          "seed": 7522,
+          "community_sizes": [
+            3,
+            4,
+            5
+          ],
+          "community_count": 3,
+          "modularity": 0.33653846153846156,
+          "within_edges": 19,
+          "between_edges": 7,
+          "coarse_edges": 5,
+          "coarse_selfloops": 3
+        },
+        {
+          "seed": 7523,
+          "community_sizes": [
+            3,
+            4,
+            5
+          ],
+          "community_count": 3,
+          "modularity": 0.33653846153846156,
+          "within_edges": 19,
+          "between_edges": 7,
+          "coarse_edges": 5,
+          "coarse_selfloops": 3
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3239,
+            7522
+          ],
+          "ari": 0.7043673012318029,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3239,
+            7523
+          ],
+          "ari": 0.7043673012318029,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7522,
+            7523
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 15,
+      "source_id": 530,
+      "nodes": 12,
+      "edges": 38,
+      "variants": [
+        {
+          "seed": 3248,
+          "community_sizes": [
+            4,
+            8
+          ],
+          "community_count": 2,
+          "modularity": 0.22714681440443205,
+          "within_edges": 34,
+          "between_edges": 4,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7531,
+          "community_sizes": [
+            4,
+            8
+          ],
+          "community_count": 2,
+          "modularity": 0.22714681440443205,
+          "within_edges": 34,
+          "between_edges": 4,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7532,
+          "community_sizes": [
+            4,
+            8
+          ],
+          "community_count": 2,
+          "modularity": 0.22714681440443205,
+          "within_edges": 34,
+          "between_edges": 4,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3248,
+            7531
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3248,
+            7532
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7531,
+            7532
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 116,
+      "source_id": 188,
+      "nodes": 12,
+      "edges": 42,
+      "variants": [
+        {
+          "seed": 2906,
+          "community_sizes": [
+            3,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.11989795918367338,
+          "within_edges": 39,
+          "between_edges": 3,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7189,
+          "community_sizes": [
+            3,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.11989795918367338,
+          "within_edges": 39,
+          "between_edges": 3,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7190,
+          "community_sizes": [
+            3,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.11989795918367338,
+          "within_edges": 39,
+          "between_edges": 3,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            2906,
+            7189
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            2906,
+            7190
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7189,
+            7190
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 65,
+      "source_id": 487,
+      "nodes": 12,
+      "edges": 51,
+      "variants": [
+        {
+          "seed": 3205,
+          "community_sizes": [
+            3,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.05536332179930793,
+          "within_edges": 39,
+          "between_edges": 12,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7488,
+          "community_sizes": [
+            3,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.05536332179930793,
+          "within_edges": 39,
+          "between_edges": 12,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7489,
+          "community_sizes": [
+            3,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.05536332179930793,
+          "within_edges": 39,
+          "between_edges": 12,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3205,
+            7488
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3205,
+            7489
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7488,
+            7489
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 49,
+      "source_id": 60,
+      "nodes": 15,
+      "edges": 57,
+      "variants": [
+        {
+          "seed": 2778,
+          "community_sizes": [
+            6,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.3268698060941828,
+          "within_edges": 51,
+          "between_edges": 6,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7061,
+          "community_sizes": [
+            6,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.3268698060941828,
+          "within_edges": 51,
+          "between_edges": 6,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7062,
+          "community_sizes": [
+            6,
+            9
+          ],
+          "community_count": 2,
+          "modularity": 0.3268698060941828,
+          "within_edges": 51,
+          "between_edges": 6,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            2778,
+            7061
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            2778,
+            7062
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7061,
+            7062
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 92,
+      "source_id": 817,
+      "nodes": 21,
+      "edges": 64,
+      "variants": [
+        {
+          "seed": 3535,
+          "community_sizes": [
+            4,
+            4,
+            6,
+            7
+          ],
+          "community_count": 4,
+          "modularity": 0.43017578125,
+          "within_edges": 48,
+          "between_edges": 16,
+          "coarse_edges": 7,
+          "coarse_selfloops": 4
+        },
+        {
+          "seed": 7818,
+          "community_sizes": [
+            4,
+            4,
+            6,
+            7
+          ],
+          "community_count": 4,
+          "modularity": 0.43017578125,
+          "within_edges": 48,
+          "between_edges": 16,
+          "coarse_edges": 7,
+          "coarse_selfloops": 4
+        },
+        {
+          "seed": 7819,
+          "community_sizes": [
+            4,
+            4,
+            6,
+            7
+          ],
+          "community_count": 4,
+          "modularity": 0.43017578125,
+          "within_edges": 48,
+          "between_edges": 16,
+          "coarse_edges": 7,
+          "coarse_selfloops": 4
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3535,
+            7818
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3535,
+            7819
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7818,
+            7819
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 90,
+      "source_id": 943,
+      "nodes": 25,
+      "edges": 67,
+      "variants": [
+        {
+          "seed": 3661,
+          "community_sizes": [
+            4,
+            4,
+            5,
+            5,
+            7
+          ],
+          "community_count": 5,
+          "modularity": 0.48262419247048344,
+          "within_edges": 49,
+          "between_edges": 18,
+          "coarse_edges": 9,
+          "coarse_selfloops": 5
+        },
+        {
+          "seed": 7944,
+          "community_sizes": [
+            4,
+            4,
+            5,
+            5,
+            7
+          ],
+          "community_count": 5,
+          "modularity": 0.4826241924704834,
+          "within_edges": 49,
+          "between_edges": 18,
+          "coarse_edges": 9,
+          "coarse_selfloops": 5
+        },
+        {
+          "seed": 7945,
+          "community_sizes": [
+            4,
+            4,
+            5,
+            5,
+            7
+          ],
+          "community_count": 5,
+          "modularity": 0.4826241924704834,
+          "within_edges": 49,
+          "between_edges": 18,
+          "coarse_edges": 9,
+          "coarse_selfloops": 5
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3661,
+            7944
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3661,
+            7945
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7944,
+            7945
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 74,
+      "source_id": 404,
+      "nodes": 15,
+      "edges": 75,
+      "variants": [
+        {
+          "seed": 3122,
+          "community_sizes": [
+            1,
+            3,
+            11
+          ],
+          "community_count": 3,
+          "modularity": 0.0748444444444443,
+          "within_edges": 58,
+          "between_edges": 17,
+          "coarse_edges": 5,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7405,
+          "community_sizes": [
+            1,
+            3,
+            11
+          ],
+          "community_count": 3,
+          "modularity": 0.0748444444444443,
+          "within_edges": 58,
+          "between_edges": 17,
+          "coarse_edges": 5,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7406,
+          "community_sizes": [
+            1,
+            3,
+            11
+          ],
+          "community_count": 3,
+          "modularity": 0.0748444444444443,
+          "within_edges": 58,
+          "between_edges": 17,
+          "coarse_edges": 5,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3122,
+            7405
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3122,
+            7406
+          ],
+          "ari": 0.6148202494497432,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7405,
+            7406
+          ],
+          "ari": 0.6148202494497432,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 11,
+      "source_id": 400,
+      "nodes": 26,
+      "edges": 90,
+      "variants": [
+        {
+          "seed": 3118,
+          "community_sizes": [
+            4,
+            4,
+            7,
+            11
+          ],
+          "community_count": 4,
+          "modularity": 0.4348765432098765,
+          "within_edges": 74,
+          "between_edges": 16,
+          "coarse_edges": 7,
+          "coarse_selfloops": 4
+        },
+        {
+          "seed": 7401,
+          "community_sizes": [
+            4,
+            4,
+            7,
+            11
+          ],
+          "community_count": 4,
+          "modularity": 0.43487654320987656,
+          "within_edges": 74,
+          "between_edges": 16,
+          "coarse_edges": 7,
+          "coarse_selfloops": 4
+        },
+        {
+          "seed": 7402,
+          "community_sizes": [
+            4,
+            4,
+            7,
+            11
+          ],
+          "community_count": 4,
+          "modularity": 0.43487654320987656,
+          "within_edges": 74,
+          "between_edges": 16,
+          "coarse_edges": 7,
+          "coarse_selfloops": 4
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3118,
+            7401
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            3118,
+            7402
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        },
+        {
+          "seeds": [
+            7401,
+            7402
+          ],
+          "ari": 1.0,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 42,
+      "source_id": 159,
+      "nodes": 15,
+      "edges": 105,
+      "variants": [
+        {
+          "seed": 2877,
+          "community_sizes": [
+            3,
+            12
+          ],
+          "community_count": 2,
+          "modularity": -0.022857142857142885,
+          "within_edges": 69,
+          "between_edges": 36,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7160,
+          "community_sizes": [
+            4,
+            11
+          ],
+          "community_count": 2,
+          "modularity": -0.027936507936507933,
+          "within_edges": 61,
+          "between_edges": 44,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7161,
+          "community_sizes": [
+            4,
+            11
+          ],
+          "community_count": 2,
+          "modularity": -0.027936507936507933,
+          "within_edges": 61,
+          "between_edges": 44,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            2877,
+            7160
+          ],
+          "ari": 0.2775229357798165,
+          "weighted_coarse_isomorphic": false
+        },
+        {
+          "seeds": [
+            2877,
+            7161
+          ],
+          "ari": -0.12385321100917432,
+          "weighted_coarse_isomorphic": false
+        },
+        {
+          "seeds": [
+            7160,
+            7161
+          ],
+          "ari": -0.05625931445603577,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 85,
+      "source_id": 51,
+      "nodes": 17,
+      "edges": 136,
+      "variants": [
+        {
+          "seed": 2769,
+          "community_sizes": [
+            1,
+            16
+          ],
+          "community_count": 2,
+          "modularity": -0.006920415224913548,
+          "within_edges": 120,
+          "between_edges": 16,
+          "coarse_edges": 2,
+          "coarse_selfloops": 1
+        },
+        {
+          "seed": 7052,
+          "community_sizes": [
+            6,
+            11
+          ],
+          "community_count": 2,
+          "modularity": -0.0285467128027682,
+          "within_edges": 70,
+          "between_edges": 66,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        },
+        {
+          "seed": 7053,
+          "community_sizes": [
+            6,
+            11
+          ],
+          "community_count": 2,
+          "modularity": -0.0285467128027682,
+          "within_edges": 70,
+          "between_edges": 66,
+          "coarse_edges": 3,
+          "coarse_selfloops": 2
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            2769,
+            7052
+          ],
+          "ari": 0.09734513274336283,
+          "weighted_coarse_isomorphic": false
+        },
+        {
+          "seeds": [
+            2769,
+            7053
+          ],
+          "ari": -0.05309734513274336,
+          "weighted_coarse_isomorphic": false
+        },
+        {
+          "seeds": [
+            7052,
+            7053
+          ],
+          "ari": -0.030303030303030304,
+          "weighted_coarse_isomorphic": true
+        }
+      ]
+    },
+    {
+      "selection_index": 10,
+      "source_id": 650,
+      "nodes": 55,
+      "edges": 785,
+      "variants": [
+        {
+          "seed": 3368,
+          "community_sizes": [
+            1,
+            1,
+            1,
+            9,
+            17,
+            26
+          ],
+          "community_count": 6,
+          "modularity": 0.3039457990182158,
+          "within_edges": 497,
+          "between_edges": 288,
+          "coarse_edges": 18,
+          "coarse_selfloops": 3
+        },
+        {
+          "seed": 7651,
+          "community_sizes": [
+            1,
+            1,
+            13,
+            14,
+            26
+          ],
+          "community_count": 5,
+          "modularity": 0.3021712848391416,
+          "within_edges": 494,
+          "between_edges": 291,
+          "coarse_edges": 13,
+          "coarse_selfloops": 3
+        },
+        {
+          "seed": 7652,
+          "community_sizes": [
+            1,
+            1,
+            3,
+            25,
+            25
+          ],
+          "community_count": 5,
+          "modularity": 0.3639474218021015,
+          "within_edges": 603,
+          "between_edges": 182,
+          "coarse_edges": 11,
+          "coarse_selfloops": 3
+        }
+      ],
+      "pairs": [
+        {
+          "seeds": [
+            3368,
+            7651
+          ],
+          "ari": 0.7107533252634359,
+          "weighted_coarse_isomorphic": false
+        },
+        {
+          "seeds": [
+            3368,
+            7652
+          ],
+          "ari": 0.6668465300865085,
+          "weighted_coarse_isomorphic": false
+        },
+        {
+          "seeds": [
+            7651,
+            7652
+          ],
+          "ari": 0.6363961013509394,
+          "weighted_coarse_isomorphic": false
+        }
+      ]
+    }
+  ]
+}

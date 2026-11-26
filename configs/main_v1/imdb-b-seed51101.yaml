@@ -1,0 +1,58 @@
+# Frozen main research protocol v1; use scripts.main_research_v1.
+schema: 1
+base_config: configs/imdb_hierarchy_sensitivity/higen_imdb_sc0_7001_seed51101.yaml
+source_cache: data/imdb/cache/imdb_binary120/ef7be498dd55f128
+validation_cache: data/imdb/cache/imdb_binary120/156e72e4b6362d89
+input_width: train_max
+model:
+  embedding_dim: 64
+  hidden_dim: 64
+  hidden_dim_gps: 64
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  layers_gps: 8
+  layer_type_gps: CustomGatedGCN+Transformer
+  num_mix_component: 6
+  dist: mix_multinomial
+training:
+  seed: 51101
+  max_updates: 15000
+  batch_size: 2
+  lr: 0.0001
+  weight_decay: 0.0
+  validation_seed: 9000001
+  validation_every_updates: 250
+  checkpoint_every_updates: 250
+  checkpoint_steps:
+  - 5000
+  - 10000
+  - 15000
+  gradient_clip_norm: null
+  schedule:
+    name: constant
+    horizon_updates: 30000
+evaluation:
+  kernel: laplacian_tv
+  bandwidth: 1.0
+  clustering_bins: 100
+  projection: positive_weight_binary
+  baseline_attempts_per_edge: 20
+numerics:
+  likelihood: masked-logsumexp-v2
+  batchnorm_validation: train_only_parent_gps_cumulative_v1
+  nonfinite: fail_before_sanitization
+  calibration_seed: 9100001
+  calibration_passes: 1
+main:
+  version: higen-main-v1
+  job: imdb-b-seed51101
+  condition: imdb-b
+  question: RQ2
+  cohort: imdb
+  seed_rank: 0
+  sampling_seed: 551101
+  samples: 60
+  primary_step: 15000
+  secondary_steps:
+  - 5000
+  - 10000

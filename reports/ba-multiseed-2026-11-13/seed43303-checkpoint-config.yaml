@@ -1,0 +1,193 @@
+config_save_name: exp/ba_multiseed/ba120_n30_m2/-seed43303/config_37545.yaml
+dataset:
+  ba:
+    m: 2
+    n: 30
+    num_graphs: 120
+    seed: 241000
+  cache_root: data/ba
+  coarsening_alg: SC0
+  coarsening_seed: 2718
+  data_path: data/ba
+  dev_ratio: 0.1
+  generator: barabasi_albert
+  is_overwrite_precompute: false
+  is_sample_subgraph: true
+  level_startFromRoot: false
+  loader_name: higen_data
+  max_num_nodes_all: 30
+  name: ba120_n30_m2
+  no_self_edge: last
+  node_order: BFSDC
+  num_bigraph_batch: 1
+  num_levels: 2
+  num_subgraph_batch: 5
+  split_seed: 2026
+  split_shuffle: true
+  train_ratio: 0.7
+device: cpu
+draw_training: false
+exp_dir: exp/ba_multiseed/ba120_n30_m2/
+exp_name: -seed43303
+gpus:
+- 0
+gt:
+  act: relu
+  attn_dropout: 0.5
+  batch_norm: true
+  dim_hidden: 16
+  dim_inner: 16
+  dropout: 0.0
+  full_graph: true
+  gamma: 1.0e-05
+  layer_norm: false
+  layer_type: CustomGatedGCN+Transformer
+  layers: 8
+  layers_pre_mp: 0
+  n_heads: 4
+  pna_degrees: []
+  posenc_EquivStableLapPE_enable: false
+  residual: true
+model:
+  LP_model: b10_m12_s1
+  NLL_avg: adv
+  context_parent: GPSModel
+  context_part: aug
+  dimension_reduce: true
+  dist: mix_multinomial
+  dropout_gps: 0.0
+  edge_feat_dim: 12
+  edge_weight: 1.0
+  embedding_dim: 16
+  gen_completion: NumEdges
+  gnn_aug_bipart: GPSModel
+  gnn_aug_part: GATgran
+  has_attention: true
+  has_edge_weight: true
+  hidden_dim: 16
+  hidden_dim_gps: 16
+  is_sym: true
+  layer_type_gps: CustomGatedGCN+Transformer
+  layers_gps: 8
+  link_attr_type: diff
+  link_cntx_type: cat72
+  link_cntx_type_bp: cat3
+  max_num_nodes: []
+  model_selfedge: true
+  name: model_higen
+  node_feat_types:
+  - SignNet
+  - RWSE
+  - Cycles
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  num_canonical_order: 1
+  num_mix_component: 6
+  postMixBP: false
+  shrd_premb_part: true
+  to_joint_aug_bp: all
+  use_gran_feat: only
+pgnn:
+  act: gelu
+  dim_hidden: 16
+  dim_inner: 16
+  dim_out: 16
+  dropout: 0.0
+  layers: 8
+  layers_pre_mp: 0
+  norm: instance
+posenc_Cycles:
+  dim_pe: 0
+  enable: true
+  kernel:
+    times_func: range(3,6)
+  layers: 0
+  model: Identity
+  n_heads: 4
+  pass_as_var: false
+  post_layers: 0
+  raw_norm_type: none
+posenc_LapPE:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: none
+    max_freqs: 8
+  enable: true
+  layers: 2
+  model: DeepSet
+  n_heads: 4
+  pass_as_var: false
+  raw_norm_type: none
+posenc_RWSE:
+  dim_pe: 8
+  enable: true
+  kernel:
+    times_func: range(1,9)
+  layers: 1
+  model: Linear
+  n_heads: 4
+  pass_as_var: false
+  post_layers: 0
+  raw_norm_type: BatchNorm
+posenc_SignNet:
+  dim_pe: 8
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: none
+    max_freqs: 8
+  enable: true
+  layers: 2
+  model: DeepSet
+  n_heads: 4
+  pass_as_var: false
+  phi_hidden_dim: 64
+  phi_out_dim: 4
+  post_layers: 2
+  raw_norm_type: none
+posenc_StableLapPE:
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: none
+    max_freqs: 8
+  enable: true
+  model: none
+  pass_as_var: false
+  raw_norm_type: none
+run_id: '37545'
+save_dir: exp/ba_multiseed/ba120_n30_m2/-seed43303
+seed: 43303
+test:
+  batch_size: 1
+  better_vis: true
+  is_single_plot: false
+  is_test_ER: false
+  is_vis: false
+  num_test_gen: 60
+  num_vis: 3
+  num_workers: 0
+  sampling_seed: 543303
+  test_model_dir: exp/ba_multiseed/ba120_n30_m2/-seed43303
+  test_model_name: model_snapshot_0000030.pth
+  trace_sizes: true
+  vis_num_row: 5
+train:
+  batch_size: 2
+  display_iter: 42
+  is_resume: true
+  lr: 0.0005
+  lr_decay: 0.3
+  lr_decay_epoch:
+  - 1000000000
+  max_epoch: 30
+  momentum: 0.9
+  num_workers: 0
+  optimizer: Adam
+  resume_dir: exp/ba_multiseed/ba120_n30_m2/-seed43303
+  resume_epoch: 30
+  resume_model: model_snapshot_0000030.pth
+  shuffle: true
+  snapshot_epoch: 30
+  valid_epoch: 50
+  wd: 0.0
+use_gpu: false

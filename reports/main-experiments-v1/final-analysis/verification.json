@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "checks": 14055,
+    "checkpoints": 54,
+    "evaluations": 72,
+    "generation_sets": 54,
+    "generated_graphs": 3240,
+    "baseline_evaluations": 60,
+    "baseline_graphs": 1800,
+    "real_real_comparisons": 30
+  },
+  "issues": [],
+  "pair_controls": [
+    {
+      "seed": 51101,
+      "initial_weights_equal": true,
+      "order_equal": true,
+      "root_requests_equal": true,
+      "raw_hash_equal": true,
+      "common_validation_cache": true,
+      "same_eval_reference": true
+    },
+    {
+      "seed": 52202,
+      "initial_weights_equal": true,
+      "order_equal": true,
+      "root_requests_equal": true,
+      "raw_hash_equal": true,
+      "common_validation_cache": true,
+      "same_eval_reference": true
+    },
+    {
+      "seed": 53303,
+      "initial_weights_equal": true,
+      "order_equal": true,
+      "root_requests_equal": true,
+      "raw_hash_equal": true,
+      "common_validation_cache": true,
+      "same_eval_reference": true
+    }
+  ],
+  "archived_training_failures": [
+    {
+      "job": "imdb-b-seed52202",
+      "file": "exp/main-research-v1/imdb-b/seed52202/failures-interruption-20261123-225735.jsonl",
+      "last_completed_in_memory": 3113,
+      "attempted_update": 3113,
+      "phase": "checkpoint",
+      "error": "[Errno 32] Broken pipe",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/scripts/protocol_training.py\", line 286, in train_fixed\n    print(f'UPDATE {step}/{settings[\"max_updates\"]} loss={row[\"train_loss\"]:.6f} val={val} lr={lr:.7g} grad={norm:.5g} seconds={update_seconds:.3f}',flush=True)\nBrokenPipeError: [Errno 32] Broken pipe\n"
+    }
+  ],
+  "warnings": {
+    "Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym": 34,
+    "Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)": 76,
+    "torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)": 19
+  },
+  "recovery": {
+    "version": "root-mass-tensor-compat-v1",
+    "error": {
+      "error": "AttributeError(\"'int' object has no attribute 'long'\")",
+      "committed_samples": 0,
+      "requested": 60
+    },
+    "original_failure_sha256": "dfb47054992edd82b769814c6feb652858117e6d8e0121a98dc7f326b4a1d797",
+    "sampling_start_sha256": "2ef734ceadd83fdf70a9db62b7ac425a91889a4ecd51643532c467f526b448e2",
+    "binding": {
+      "checkpoint_sha256": "ea76b0917a69c727670e08c91dff6f8fb4aba4e6e114a82413eb35aa5161bd30",
+      "identity_sha256": "b44cf8e05191f9575476f9f6b97ba0dca99138e7e70e416a98748e718b2044df",
+      "seed": 501101,
+      "count": 60
+    },
+    "reason": "Constructor type failure before decoder call; continue same saved root draws and RNG; no samples replaced",
+    "adapter_sha256": "afaeddba6dcc30d1b29a91b5dbd34fd8ef2304746cbd3b2130e0fd1469f64b21"
+  },
+  "seconds": 14.36343208299968,
+  "scope": "Existing artifacts and descriptive statistics only; no model construction, forwards, optimizer updates, random graph generation or metric reevaluation"
+}

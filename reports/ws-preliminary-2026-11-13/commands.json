@@ -1,0 +1,152 @@
+[
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "configs/ws_preliminary/higen_ws_p000.yaml",
+      "--gpu",
+      "-1",
+      "--tag",
+      "fixed240"
+    ],
+    "log": "p000-train.log",
+    "seconds": 41.3224494169699,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ws_preliminary/ws_n30_k4_p000/-fixed240/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "20",
+      "--tag",
+      "generation30"
+    ],
+    "log": "p000-generate.log",
+    "seconds": 5.997027083067223,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "configs/ws_preliminary/higen_ws_p010.yaml",
+      "--gpu",
+      "-1",
+      "--tag",
+      "fixed240"
+    ],
+    "log": "p010-train.log",
+    "seconds": 14.268401540932246,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ws_preliminary/ws_n30_k4_p010/-fixed240/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "20",
+      "--tag",
+      "generation30"
+    ],
+    "log": "p010-generate.log",
+    "seconds": 5.8989076249999925,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "configs/ws_preliminary/higen_ws_p100.yaml",
+      "--gpu",
+      "-1",
+      "--tag",
+      "fixed240"
+    ],
+    "log": "p100-train.log",
+    "seconds": 44.80860358395148,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ws_preliminary/ws_n30_k4_p100/-fixed240/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "20",
+      "--tag",
+      "generation30"
+    ],
+    "log": "p100-generate.log",
+    "seconds": 5.523903249995783,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.evaluate_ws",
+      "--config",
+      "configs/ws_preliminary/higen_ws_p000.yaml",
+      "--generated",
+      "exp/ws_preliminary/ws_n30_k4_p000/-fixed240/-generation30/gen_graphs_epoch_0000020.pickle.xz"
+    ],
+    "log": "p000-evaluation.json",
+    "seconds": 1.4942525000078604,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.evaluate_ws",
+      "--config",
+      "configs/ws_preliminary/higen_ws_p010.yaml",
+      "--generated",
+      "exp/ws_preliminary/ws_n30_k4_p010/-fixed240/-generation30/gen_graphs_epoch_0000020.pickle.xz"
+    ],
+    "log": "p010-evaluation.json",
+    "seconds": 1.4905505840433761,
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.evaluate_ws",
+      "--config",
+      "configs/ws_preliminary/higen_ws_p100.yaml",
+      "--generated",
+      "exp/ws_preliminary/ws_n30_k4_p100/-fixed240/-generation30/gen_graphs_epoch_0000020.pickle.xz"
+    ],
+    "log": "p100-evaluation.json",
+    "seconds": 1.4912224160507321,
+    "returncode": 0
+  }
+]

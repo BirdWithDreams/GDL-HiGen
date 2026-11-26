@@ -1,0 +1,187 @@
+[
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "-m",
+      "scripts.prepare_ba",
+      "--config",
+      "configs/ba_multiseed/higen_ba_seed41101.yaml",
+      "--report-dir",
+      "reports/ba-multiseed-2026-11-13"
+    ],
+    "log": "preprocessing.log",
+    "seconds": 117.65084037499037,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "main.py",
+      "-c",
+      "configs/ba_multiseed/higen_ba_seed41101.yaml",
+      "--gpu",
+      "-1",
+      "--tag",
+      "seed41101"
+    ],
+    "log": "seed41101-train.log",
+    "seconds": 62.18251870793756,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ba_multiseed/ba120_n30_m2/-seed41101/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "30",
+      "--tag",
+      "generation60"
+    ],
+    "log": "seed41101-generate.log",
+    "seconds": 7.896551874931902,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "main.py",
+      "-c",
+      "configs/ba_multiseed/higen_ba_seed42202.yaml",
+      "--gpu",
+      "-1",
+      "--tag",
+      "seed42202"
+    ],
+    "log": "seed42202-train.log",
+    "seconds": 62.687941499985754,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ba_multiseed/ba120_n30_m2/-seed42202/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "30",
+      "--tag",
+      "generation60"
+    ],
+    "log": "seed42202-generate.log",
+    "seconds": 7.202258624951355,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "main.py",
+      "-c",
+      "configs/ba_multiseed/higen_ba_seed43303.yaml",
+      "--gpu",
+      "-1",
+      "--tag",
+      "seed43303"
+    ],
+    "log": "seed43303-train.log",
+    "seconds": 62.240907083963975,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-u",
+      "-B",
+      "main.py",
+      "-c",
+      "exp/ba_multiseed/ba120_n30_m2/-seed43303/config.yaml",
+      "--gpu",
+      "-1",
+      "--test",
+      "--model_name",
+      "30",
+      "--tag",
+      "generation60"
+    ],
+    "log": "seed43303-generate.log",
+    "seconds": 8.102022457984276,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.evaluate_ws",
+      "--config",
+      "configs/ba_multiseed/higen_ba_seed41101.yaml",
+      "--generated",
+      "exp/ba_multiseed/ba120_n30_m2/-seed41101/-generation60/gen_graphs_epoch_0000030.pickle.xz",
+      "--hub-diagnostics"
+    ],
+    "log": "seed41101-evaluation.json",
+    "seconds": 1.711446875007823,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.evaluate_ws",
+      "--config",
+      "configs/ba_multiseed/higen_ba_seed42202.yaml",
+      "--generated",
+      "exp/ba_multiseed/ba120_n30_m2/-seed42202/-generation60/gen_graphs_epoch_0000030.pickle.xz",
+      "--hub-diagnostics"
+    ],
+    "log": "seed42202-evaluation.json",
+    "seconds": 1.648742499994114,
+    "returncode": 0,
+    "error": null
+  },
+  {
+    "argv": [
+      "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+      "-B",
+      "-m",
+      "scripts.evaluate_ws",
+      "--config",
+      "configs/ba_multiseed/higen_ba_seed43303.yaml",
+      "--generated",
+      "exp/ba_multiseed/ba120_n30_m2/-seed43303/-generation60/gen_graphs_epoch_0000030.pickle.xz",
+      "--hub-diagnostics"
+    ],
+    "log": "seed43303-evaluation.json",
+    "seconds": 1.60954733309336,
+    "returncode": 0,
+    "error": null
+  }
+]

@@ -1,6 +1,7 @@
 import os
 import sys
 import traceback
+import random
 from pprint import pprint
 import numpy as np
 import torch
@@ -38,6 +39,7 @@ def make_config(command_str=command_str):
     config._verbose = 3
 
     np.random.seed(config.seed)
+    random.seed(config.seed)
     torch.manual_seed(config.seed)
     torch.cuda.manual_seed_all(config.seed)
 
@@ -59,7 +61,8 @@ def make_config(command_str=command_str):
 #####################################
 
 def run_main(config, args, logger):
-
+    if args.test:
+        config.train.is_resume = False
     runner = HiGeN_Runner(config)
 
     if args.draw_training:

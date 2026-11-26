@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,longtable,graphicx}
+\usepackage{caption,subcaption,float,placeins,enumitem,fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small HiGen: structure and representation sensitivity}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=*}
+\newcommand{\mmd}{\operatorname{MMD}^{2}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pathref}[1]{\nolinkurl{#1}}
+\title{Investigating Structural and Hierarchical\\[3pt]Representation Sensitivity in HiGen}
+\author{Personal research reference\\[3pt]Dataset and hierarchy study --- Graph Deep Learning}
+\date{14 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This study investigates how graph structure and hierarchical representation relate to HiGen generation quality. We integrated Watts--Strogatz (WS), Barab\'asi--Albert (BA), and original TU IMDB-BINARY graphs into a reproducible CPU pipeline, retaining SC0 spectral coarsening and the existing generative model. Main comparisons used 120 source graphs per condition, disjoint source-ID splits of 84/12/24, three training seeds, 1,260 optimizer updates per model, and 60 generated graphs per run. Within WS, degree and clustering histogram discrepancies decreased with rewiring probability, while high partition modularity did not imply good generation. An apparent partition-instability signal on ring lattices disappeared after accounting for rotational and reflection symmetry. On a fixed IMDB cohort, changing the SC0 seed offset altered weighted coarse structure for 14 of 84 training graphs and increased mean clustering MMD$^2$ from $0.20566$ to $0.37911$. Hybrid hierarchy swaps implicated both the 14 structurally changed sources and the remaining 70 sources, with seed-dependent, nonadditive effects. A tensor audit found that coarse equivalence does not ensure identical training representations. These results establish local pipeline sensitivity to hierarchy construction, while leaving triangle-placement and permutation mechanisms unresolved. Size/density mismatch, three-seed uncertainty, duplicate source topologies, and occasional weighted hierarchy failures limit broader claims.
+\end{abstract}
+
+\paragraph{Purpose of this document.} This is a comprehensive personal research reference, not the final 4--8-page team submission. It preserves the complete investigation so that its decisions, evidence and limitations can be revisited without reconstructing the conversation. The contents and glossary support selective reading; the original tables and reproducibility material remain available in full.
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+\section{Introduction}
+Graph generative models aim to reproduce distributions over networks rather than predict labels on a fixed graph. Matching only the number of vertices or edges is insufficient: networks with equal size and edge count can differ in degree variability, triangle closure, hubs and community organization. A useful generator must preserve several of these properties jointly, especially when generated networks are intended for simulation or downstream model testing.
+
+Hierarchical generation offers a way to organize this task. Instead of generating every edge in a single global sequence, a model can generate a coarse graph and then refine its communities and their connections. HiGen follows this coarse-to-fine strategy and uses separate networks for communities and cross-community edges, with integer edge weights and a multinomial formulation \citep{karami2023higen,higenrepo}. The representation supplied to such a model is itself a choice: the same raw network may admit several plausible partitions. This motivates two linked questions: how does source structural organization relate to fidelity, and how sensitive is the implemented pipeline to alternative decompositions of the same sources?
+
+This contribution concerns dataset integration, structural evaluation and hierarchy analysis. It does not reproduce all original-paper benchmarks or claim a new state-of-the-art result. The experiments use the repository's small smoke-width configuration and short, fixed CPU budgets. Other team members study node permutations and neural backbones independently; no results from those studies are assumed here.
+
+The investigation developed in stages. We first established execution and valid hierarchical reconstruction, then broadened graph-family coverage. The synthetic comparison suggested that triangle-rich regular graphs were difficult under this configuration. We examined SC0 communities to ask whether partition quality or ambiguity could explain that pattern. Ring symmetry ruled out one naive interpretation of low partition agreement. IMDB then provided a fixed-source setting with genuine coarse-structure variation, enabling matched hierarchy interventions. Finally, an audit of numerical training inputs narrowed what those interventions can claim to isolate.
+
+The contributions are: a reproducible structure-only loading and cache path; a shared weighted-validity and binary-topology evaluation protocol; matched hierarchy-offset and group-swap comparisons; and a read-only tensor audit distinguishing topology, partition and numerical representation. The last contribution is important because a hierarchy intervention can change more than a scalar partition statistic.
+
+\input{roadmap.tex}
+
+\section{Background and notation}
+\subsection{Graphs, partitions and weighted coarse representations}
+Let $G=(V,E)$ be a simple undirected source graph with $n=|V|$ vertices and $m=|E|$ edges. A partition $\mathcal P=\{C_1,\ldots,C_K\}$ consists of disjoint nonempty communities covering $V$. Define a weighted coarse graph with vertices $1,\ldots,K$ and weights
+\begin{equation}
+ W_{ab}=\begin{cases}
+ |\{\{u,v\}\in E:u\in C_a,v\in C_b\}|,&a\ne b,\\
+ |\{\{u,v\}\in E:u,v\in C_a\}|,&a=b.
+ \end{cases}
+ \label{eq:coarse}
+\end{equation}
+For $a\ne b$, the symmetric entries $W_{ab}=W_{ba}$ describe the same undirected coarse edge. Diagonal entries encode internal edge budgets, not source self-loops. Thus
+$\sum_a W_{aa}+\sum_{a<b}W_{ab}=m$.
+A valid refinement must realize these budgets exactly in the leaf graph. Source leaves have unit edge weights; generated leaves can have larger integer weights.
+
+In the tested two-level representation, the coarse graph is followed by the source/leaf graph. Coarse-node \texttt{child\_nodes} specifies its children, and leaf \texttt{part\_id\_of\_node} identifies the parent community. We checked that these agree and cover every leaf once. Counting coarse self-loops twice would incorrectly inflate internal mass; our audits count each stored undirected edge once as in Eq.~\eqref{eq:coarse}.
+
+HiGen conditions refinement on parent information. The configured multinomial path allocates remaining integer mass during community construction, followed by cross-community generation. Root node count is conditioning information, but this implementation does not enforce that realized community sizes sum exactly to the sampled root size. This distinction is central to the size diagnostics in Section~\ref{sec:datasets}.
+
+\paragraph{A small illustrative coarse graph.} Suppose one community contains three internal edges, a second contains two, and four source edges connect them. The coarse representation has two nodes, self-loop budgets three and two, and a connecting weight four. Renaming the communities does not create a new weighted coarse structure. Weighted coarse isomorphism asks whether a relabeling preserves these budgets and the checked community-size attributes. It does not preserve the detailed identity of every source endpoint or the order of entries in a tensor. This is a schematic example, not an extra experiment.
+
+\subsection{SC0, modularity and partition agreement}
+The repository's SC0 path uses spectral clustering on the adjacency affinity. For an $n$-node graph it searches
+\begin{equation}
+ K_{\min}=\max(2,\lfloor0.7\sqrt n\rfloor),\qquad
+ K_{\max}=\min(n,\lfloor1.3\sqrt n\rfloor),
+\end{equation}
+with 1,000 initializations per candidate, retaining the partition of highest modularity. The experiments preserve this implementation; they do not introduce a new community-detection objective.
+
+\paragraph{Intuition: changing an offset changes the map, not the territory.} SC0 receives the same raw network but uses a different source-specific random state to search for communities. For IMDB source 159, offset 2718 gives seed 2877, whereas offset 7001 gives seed 7160. The altered search can return another partition, or an equivalent one. A training seed instead initializes learning from the already prepared hierarchies; a sampling seed controls subsequent draws from a trained checkpoint. These three seed roles should never be conflated.
+
+For adjacency $A$, degrees $d_u$, and membership $c(u)$, modularity is
+\begin{equation}
+ Q(\mathcal P)=\frac{1}{2m}\sum_{u,v}\left(A_{uv}-\frac{d_ud_v}{2m}\right)
+ \mathbf1\{c(u)=c(v)\}.
+\end{equation}
+It compares within-community connectivity to a degree-based null term. It is a descriptive partition statistic, not proof of meaningful hierarchy or an independent predictor of generation quality.
+
+Adjusted Rand Index (ARI) compares two partitions of the same labeled vertices, correcting pairwise agreement for chance. With contingency counts $n_{ij}=|C_i\cap D_j|$, row and column sums $a_i,b_j$, let $S=\sum_{ij}\binom{n_{ij}}2$, $R=\sum_i\binom{a_i}2$, $T=\sum_j\binom{b_j}2$, and $N=\binom n2$. Then
+\begin{equation}
+ \mathrm{ARI}=\frac{S-RT/N}{(R+T)/2-RT/N}.
+\end{equation}
+ARI is one for identical partitions up to renamed communities, around zero for chance agreement, and can be negative. It does not account for graph automorphisms: moving a partition around a symmetric ring can lower ARI while preserving the full hierarchy up to isomorphism.
+
+\paragraph{Intuition: move the boundaries around a clock face.} A partition of a regular ring can be shifted by one vertex without changing the sizes or shapes of its communities. Many labeled vertex pairs now have different same-community status, so ARI drops. Rotating the entire ring aligns the two decompositions again. Assignment disagreement and intrinsic structural disagreement therefore answer different questions.
+
+\subsection{Topology metrics and MMD convention}
+The degree of vertex $u$ is $d_u$. Its local clustering coefficient is $c_u=2t_u/[d_u(d_u-1)]$ for $d_u\ge2$, and zero otherwise, where $t_u$ counts triangles incident to $u$. Graph density is $2m/[n(n-1)]$. Mean degree, density and mean local clustering are computed graph-wise and then averaged, rather than pooling vertices from differently sized graphs. Transitivity is a distinct global closed-triplet ratio.
+
+For each graph, evaluation constructs a normalized degree histogram or a 100-bin histogram of local clustering on $[0,1]$. Let $h_i$ and $g_j$ be real and generated histogram vectors. The project uses
+\begin{align}
+ \mathrm{TV}(h,g)&=\tfrac12\|h-g\|_1,\qquad
+ k(h,g)=\exp[-\mathrm{TV}(h,g)^2/(2\sigma^2)],\quad\sigma=1,\\
+ \widehat{\mmd}_{\mathrm b}&=\frac1{r^2}\sum_{i,i'}k(h_i,h_{i'})
+ +\frac1{s^2}\sum_{j,j'}k(g_j,g_{j'})
+ -\frac2{rs}\sum_{i,j}k(h_i,g_j).\label{eq:mmd}
+\end{align}
+Here $r=24$ references and $s=60$ generated graphs in the main studies. This is the archived Gaussian-TV histogram discrepancy convention, with diagonal terms retained; smaller values mean closer histogram sets under this convention. Finite-sample bias and the limited summaries prevent interpreting a low value as complete distributional fidelity. We do not rely on an unverified claim that this chosen distance kernel provides a universally characteristic embedding. Bandwidth and bins were not tuned on the test sets.
+
+Weighted generated artifacts are preserved. Evaluation makes a new simple graph containing all original nodes and every strictly positive-weight edge. This binary projection measures unweighted topology but hides multiplicity and mass concentration. Weighted hierarchical validity is therefore reported separately.
+
+\section{Experimental setup and reproducibility}
+\subsection{Environment, implementation and scope of reproduction}
+The local course fork tracks the official implementation \citep{higenrepo}. The starting record identifies commit \texttt{464a346}; subsequent experimental work remained on \texttt{new-datasets} without automatic commits. Native Apple Silicon CPU execution used Python 3.10.22, PyTorch 2.8.0, PyG 2.6.1, NumPy 1.26.4, SciPy 1.15.3, NetworkX 3.4.2 and torch-scatter 2.1.2. The scatter extension was built without CUDA. Main runs used one OMP/OpenBLAS thread and no AMP. These versions differ from the upstream README's Python 3.8/PyTorch 1.13.1/PyG 2.2 environment; this is not a platform-identical replication.
+
+The initial handcrafted smoke run demonstrated loading, two training updates and three weighted generations. It did not exercise raw-graph coarsening. Compatibility work removed invalid NetworkX plotting arguments and supported CPU dependencies. A missing completion-string default was repaired. More consequentially, a zero-internal-budget connected multinomial community was completed as a singleton instead of entering a negative-budget step with hypothetical edges. That bug fix changes affected generated outputs and is part of the tested implementation, not merely a visualization repair. Subsequent studies share it. No new backbone, likelihood, permutation method or output-size constraint was introduced.
+
+Dataset infrastructure added ordinary NetworkX WS/BA generators, structure-only TU loading, deterministic disjoint splits and configuration-specific cache fingerprints. The overlapping split issue in the earlier loading path was repaired before the controlled comparisons. Cache identities include source parameters, splits, coarsening seeds, order, versions and preprocessing source hashes. Exact VF2++ checks replaced slow legacy isomorphism comparisons where appropriate, without changing the unweighted equivalence definition.
+
+\subsection{Shared main-run protocol}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ll}\toprule
+Setting & Main study value\\\midrule
+Source cohort / split & 120 graphs; 84 train, 12 validation, 24 test\\
+Training & 30 epochs, batch 2, 42 batches/epoch, 1,260 updates\\
+Replicates / outputs & 3 training seeds; 60 generated graphs/model\\
+Optimizer & Adam, learning rate $5\times10^{-4}$, weight decay 0\\
+Backbone pattern & CustomGatedGCN+Transformer; GPS layers 8, width 16\\
+Likelihood / order & six-component \texttt{mix\_multinomial}; BFSDC; one order\\
+Hierarchy / encodings & two-level SC0; SignNet, RWSE, Cycles\\
+Training sampling & up to 5 part steps; joint all-bipart targets\\
+Loader / checkpoint & shuffle true; 0 workers; fixed final epoch 30\\
+Generation & original NumEdges/mode/approximate-mode path\\\bottomrule
+\end{tabular}
+\caption{Common main-run settings. These are small-model fixed-budget experiments, not convergence claims or a full reproduction of the paper's evaluation suite.}\label{tab:protocol}
+\end{table}
+
+Model training and sampling seeds are distinct. Sampling is seeded once after checkpoint load; states advance across 60 outputs. The existing modal decisions remain part of the sampler, so repeated sizes or topologies do not imply accidental reseeding. Replays verified same-environment generation identity for selected checkpoints, not cross-platform training identity.
+
+Only training graphs fit root/size/degree statistics, sparsity ratios and hierarchy-derived loop limits. Validation was disjoint but unused for checkpoint selection in the fixed-budget runner. The held-out graphs were used for structural evaluation after runs were fixed. Later hierarchy hypotheses were motivated by earlier test results; consequently, the full research sequence is exploratory rather than a preregistered confirmatory test on an untouched final test set.
+
+Every main run has 1,260 actual updates, recorded in loss histories; equal epochs alone would not suffice if source counts differed. Sample standard deviations use $\mathrm{ddof}=1$ across the three run-level measurements. They mix model-initialization/training and designated sampling-seed variability, conditional on one source cohort. They are not confidence intervals or uncertainty across source selections.
+
+\subsection{Datasets and model capacity}
+WS \citep{watts1998} was chosen to vary rewiring while fixing $n=30$, initial neighborhood $k=4$, and $m=60$. Conditions $p=0,0.1,1$ each contain 120 independently seeded generator calls. At $p=0$ these calls yield the same ring lattice: source-ID disjointness does not create structural novelty. BA \citep{barabasi1999} adds preferential-attachment hubs using $n=30,m_{\mathrm{BA}}=2$ edges per new vertex. The NetworkX default initial star gives 56 total edges, not WS's 60; $m_{\mathrm{BA}}$ is distinct from total edge count $m$.
+
+IMDB-BINARY was obtained through PyG's original \texttt{TUDataset} variant, with \texttt{cleaned=False}, no transforms, features or labels used. The TU collection attributes this benchmark to \citet{yanardag2015}; its collection is described by \citet{morris2020}. Of 1,000 connected, loop-free source graphs, a uniform seeded permutation selected 120 without replacement. The selected cohort spans 12--60 nodes and 26--785 edges; its mean size is 19.817 and mean density 0.543. No largest-connected-component filtering, deduplication or resampling occurred. Relabeling and undirected conversion were checked against raw topology. The downloaded files and listing supplied no verified dataset-specific license; redistribution rights remain unresolved.
+
+Exact isomorphism auditing found 537 topology classes in the full catalog and 99 in the selected cohort. Six of 24 test sources match a training topology, across five shared classes and 17 cross-split source pairs. The splits are source-ID-disjoint, not topology-disjoint. We report this rather than silently altering the benchmark distribution.
+
+Synthetic configurations use adjacency input width 30. IMDB resolves that width from the training maximum, 55, without using the larger held-out maximum 60. This adds $16(55-30)=400$ input-projection parameters; the hidden backbone and likelihood pattern remain fixed. The IMDB archive reports 211,613 initialized trainable parameters. It is therefore incorrect to claim equal parameter counts across all graph families. Within the IMDB A/B/C/D comparison, model configurations, input width and checkpoint shape signatures match.
+
+\section{Structural dataset experiments}\label{sec:datasets}
+\subsection{From integration checks to the main comparison}
+A one-epoch WS $p=0.1$ integration run used 30 sources and a 24/3/3 split. It generated 22-node graphs from correctly sampled 30-node roots. A subsequent one-seed preliminary comparison used the same 30-source conditions, 20 epochs/240 updates and 30 outputs per model. The resulting degree/clustering MMD$^2$ pairs were $0.77041/0.78694$, $0.36334/0.39640$ and $0.04609/0.06904$ for increasing $p$; generated sizes were 52, 39 and 34. These pilot values are not the later main results.
+
+The enlarged 120-source, three-seed comparison was designed to check whether this descriptive trend survived a larger reference set and model-seed variation. Source sample size, split, number of updates and replicates changed together, so differences from the pilot cannot be assigned to training duration alone. BA and IMDB integrations likewise passed small preprocessing/training/generation gates before their main budgets.
+
+\input{tables/dataset-main.tex}
+
+\subsection{WS: a controlled structural family, with an important degeneracy}
+Within WS, the degree-MMD$^2$ ranges for $p=0$, $0.1$, and $1$ were approximately $0.594$--$0.724$, $0.165$--$0.312$, and $0.013$--$0.047$. Clustering ranges were $0.718$--$0.786$, $0.162$--$0.485$, and $0.014$--$0.042$. The ordering survives all three seeds in this archive. However, the result does not show that random graphs are inherently better modeled by hierarchical generation. The $p=1$ reference already has low clustering, and size and degree calibration also improve as $p$ increases.
+
+Generated ring-lattice outputs average 42 vertices against 30 source vertices and have very low mean clustering ($0.03809$). The corresponding $p=0.1$ and $p=1$ mean clustering values are $0.24770$ and $0.10340$. All 540 WS outputs pass weighted consistency and are connected. Diversity varies markedly: the $p=0$ runs contain 44, 10 and 47 distinct binary topologies among 60 outputs, whereas the $p=1$ runs each contain 60. Constant within-run sizes remain a genuine sampler outcome.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/family-comparison.png}
+\caption{Archived multi-seed family comparison. Error bars represent sample SD over three run-level metrics. Cross-family contrasts mix size, density, source diversity and input-capacity differences; they are not causal effects of one structural property. Source: IMDB comparison artifact.}\label{fig:families}
+\end{figure}
+
+\subsection{Why graph-size conditioning does not guarantee graph-size fidelity}
+The trace starts at training-only \texttt{PMF\_stat\_HG.sample2()}, which samples root statistics, then \texttt{HG.make\_root\_graph}. In the traced one-epoch run, all roots correctly recorded target $n=30$ and mass 60. The multinomial community path stops primarily when internal edge mass is exhausted; it does not impose a global sum of child sizes equal to the root count. A zero-budget community becomes a singleton, while a tree-like realization can use one more vertex than its internal edge mass. The configured input width is not a global generated-size bound.
+
+For the traced 22-node leaf, the six internal budgets were $(29,8,4,2,1,0)$. The realized community sizes were $(7,5,4,3,2,1)$. All budgets were spent and the output was valid, despite the size mismatch. Preliminary $p=0$ budgets instead produced oversized, nearly tree-like communities. No padding, clipping, graph rejection or node-count forcing was applied. This explains why node-count discrepancy is a model/sampler outcome rather than a loader failure, but does not establish its unique cause across all checkpoints.
+
+\subsection{BA: hub behavior beyond a single degree discrepancy}
+BA's degree and clustering MMD$^2$ lie between WS $p=1$ and $p=0.1$ in mean, but individual model ranges overlap. All 180 BA HGs are consistent and connected, with 60 distinct binary topologies per run. Mean degree is underproduced ($3.203$ versus source $3.733$), yet average maximum degree is overproduced: $15.067\pm1.685$ versus held-out $13.125$. Degree Gini is $0.399\pm0.074$ versus $0.326$; hub concentration is therefore imperfectly calibrated.
+
+The absolute degree-tail fraction $P(D\ge8)$ averages $0.0860\pm0.0346$ versus held-out $0.0889$, but this agreement does not repair the other diagnostics. Normalized maxima, Gini and top-degree mass share are useful because generated size is 32--35 rather than 30. Top-decile summaries also have a rounding caveat: $\lceil0.1n\rceil$ selects four generated vertices versus three real vertices. No power-law exponent was fitted, and 30-node networks do not establish asymptotic scale-free behavior. BA differs from WS in growth mechanism, edge count, degree variance and triangles; no observed contrast isolates hubs alone.
+
+\subsection{IMDB: mean size can conceal density and validity failures}
+IMDB's mean generated size, $22.12\pm2.02$, resembles the held-out mean 22.42. However, node-count Wasserstein distance is $4.806\pm0.744$, and generated within-run ranges extend to 60--62 nodes. Mean density is $0.226\pm0.056$, far below held-out $0.523$; mean degree is $4.379\pm0.768$ versus $9.786$, and local clustering is $0.621\pm0.022$ versus $0.945$. Thus an apparently calibrated size mean does not imply joint structural fidelity.
+
+Two of 180 IMDB outputs fail weighted hierarchy consistency. Both legitimately sampled dense training-source root statistics (source 650, 55 vertices and mass 785), then hit the inherited 56-node per-community cap with internal mass unspent. One community spent 55 of budget 414; another spent 55 of budget 710. Binary leaves remained connected, but coarse and leaf masses disagreed. All outputs remain in metrics. No cap adjustment or post-hoc mass repair was introduced. This distinguishes topological plausibility from exact hierarchical validity.
+
+\section{What the cached decompositions reveal}
+\input{tables/hierarchy.tex}
+The source hierarchy analysis uses all 84 training HGs in each condition, not generated greedy-modularity partitions. It verifies parent assignments and exact edge aggregation before computing community statistics. The ring lattice has the highest mean SC0 modularity ($0.550$), while its generation discrepancies are largest. BA and fully rewired WS have lower modularity and smaller internal edge shares, yet much lower MMD$^2$. Modularity alone therefore fails as an empirical ordering of generation quality in this archive.
+
+Comparisons involving IMDB must account for different size and density. Its training graphs average 18.93 nodes and density 0.545, versus synthetic density around 0.13. Its high internal edge fraction ($0.776$) coexists with low modularity ($0.255$) because modularity subtracts a degree-based null expectation. These quantities are not interchangeable measures of hierarchy quality.
+
+A pilot stability check selected low/median/high edge-count training graphs and reran SC0 with two seeds. The three-graph mean ARI was 0.356 for WS $p=0$, 1 for WS $p=0.1$, WS $p=1$ and BA, and 0.411 for IMDB. These exploratory numbers neither estimate cohort-wide stability precisely nor identify a performance mechanism. They motivated tests of structural equivalence before spending more training budget.
+
+\section{Ring symmetry changes the interpretation of low ARI}
+The first instability hypothesis was that ambiguous community assignments might destabilize hierarchical learning on the regular ring. We tested six deterministic SC0 seeds (7001--7006) on archived training IDs 53, 42 and 16. These are distinct identities but the same ring topology, so the repeated sources check execution rather than supply independent structural examples.
+
+Across all 45 within-source seed pairs, ARI ranges from 0.275 to 1, with mean 0.549, but every partition is equivalent under one of 30 rotations or 30 reflections. Every partition has five communities of size six, modularity 0.550, 45 internal and 15 between-community edges. Weighted coarse graphs are isomorphic, with five self-loops of weight nine and five external edges of weight three. All 84 archived training HGs share the same coarse-weight signature.
+
+Accordingly, retraining was not justified for this screen: it would not vary intrinsic hierarchy structure as intended. The lesson is methodological. Partition disagreement on fixed vertex labels can reflect symmetry rather than substantively different decompositions. This result does not prove that arbitrary relabeling is harmless to the implemented neural pipeline; that is a separate invariance question.
+
+\section{Fixed-source IMDB SC0 sensitivity}
+\subsection{Training-only screening and matched models}
+We screened 12 representative training sources at evenly spaced ranks of edge count. Candidate per-source seeds were offset plus TU source index, using offsets 2718, 7001 and 7002. Three screened sources had nonisomorphic weighted coarse alternatives; seven of 36 seed pairs were nonisomorphic. Unlike the ring result, coarse nonisomorphism provides evidence of a changed intrinsic aggregate hierarchy. The first candidate offset meeting that condition, 7001, was used for the bounded matched comparison.
+
+The complete caches differ in weighted coarse structure for 14/84 training sources. Mean SC0 community count changes only $2.940\to2.964$ and modularity $0.25507\to0.25531$, showing that small aggregate differences can hide substantial per-source changes. The same three model and sampling seeds were used at both offsets, with the same raw cohort, split and width 55. Offset 2718 is denoted A and offset 7001 B.
+
+Mean degree MMD$^2$ changes from $0.24574\pm0.07480$ to $0.26177\pm0.07972$; clustering MMD$^2$ changes from $0.20566\pm0.04947$ to $0.37911\pm0.12186$. All three paired clustering discrepancies increase. Mean generated clustering falls $0.62149\to0.43928$, while mean size changes $22.12\to22.69$. Weighted validity changes $178/180\to177/180$; all binary leaves remain connected. These observations establish a local response of the implemented pipeline to the seed-offset intervention, not an effect attributable uniquely to a partition statistic.
+
+\subsection{Validation representation and causal scope}
+A/B validation and test HG files differ, although source identities and topology match. Inspection of the runner showed that training uses only training files, generation statistics fit on training HGs, and evaluation uses identical raw test graphs. The final epoch-30 checkpoint is fixed; validation performs no model selection. Therefore these archived representation differences do not affect the stated validation-selection pathway under this protocol. This justification would fail if future code used validation HGs for checkpoint selection or inference conditioning.
+
+The intervention bundles community membership, coarse structure, BFSDC-reordered representation and constructed training targets. Even where weighted coarse graphs are isomorphic, serialized numerical inputs may differ. The later tensor audit is necessary to interpret that residual group correctly.
+
+\section{Edge budgets and triangle placement}
+The raw graph topology is invariant across offsets, so total triangle count must agree per source. All 84 pairs satisfy this invariant: the training cohort has 30,073 triangles under either hierarchy. We classify triangles by whether their three vertices occupy one, two or three communities, rather than confusing coarse triangles with leaf triangles.
+
+\input{tables/triangles.tex}
+Across the full cohort, B places on average 1.18 more edges and 13.75 more triangles across community boundaries. The 14 nonisomorphic pairs account for all measured allocation changes; the other 70 preserve these summary quantities. Among the 14, seven increase and seven decrease crossing-triangle counts. Source 525 contributes $+1,761$ and source 562 $-875$; together they account for 58.7\% of the sum of absolute changes, and the five largest account for 82.8\%. The change is concentrated in dense sources rather than uniformly distributed.
+
+\paragraph{Intuition: the same triangle becomes a different coordination task.} If all three triangle vertices lie in one community, all its edges belong to one internal generation problem. Put one vertex in another community and two triangle edges become cross-community targets. Put the vertices in three communities and closure spans three community pairs. No source triangle was destroyed; its edges were assigned to different generation tasks. This makes triangle placement a plausible explanation to inspect, but does not test whether the learned components actually fail for that reason.
+
+The hypothesis was that triangles moved across boundaries require coordinated closure across the model's internal and bipartite generation components. The number of nonzero community pairs changes little ($2.226\to2.262$), so changed allocation magnitude or placement may matter more than simply more pair blocks. This is a hypothesis about learning targets, not measured component-level causal evidence.
+
+Existing generated artifacts show a lower mean triangle count under B, $30.76\pm16.88$ versus A's $39.01\pm19.30$, and lower transitivity. Yet seed 53303 generates more triangles under B (41.43 versus 25.62) while its mean local clustering decreases. Raw triangle count depends on size and degree; it cannot substitute for clustering-distribution fidelity. Nothing in this analysis identifies which source graph drove the learned effect.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/triangle-placement.png}
+\caption{Paired source allocation differences, B minus A. Changes are concentrated in the 14 coarse-nonisomorphic sources. Boxplots describe source-level changes, not uncertainty in generated-model performance. Source: existing mechanism analysis.}\label{fig:triangles}
+\end{figure}
+
+\section{Controlled hierarchy-group swaps}
+\subsection{A four-cell intervention on existing HG objects}
+To separate the two groups, C uses B hierarchies only for the 14 coarse-nonisomorphic training sources and A for the other 70; D uses A for those 14 and B for the other 70. Both new caches use A validation/test hierarchies. Exact source-file hashes verified all 240 copied HGs, including source order, names, root node counts, mass, depth and leaf preservation. Cache paths are distinct and no coarsening is rerun for a copied hierarchy.
+
+A/B results are reused. Only C/D were newly trained: six models, three matched seeds, 7,560 new optimizer updates, and 360 new outputs. Model/train/test settings and checkpoint tensor shapes match across all four variants. This design isolates groups of full cached HG changes, not triangle placement independently of other fields.
+
+\input{swap-diagram.tex}
+
+\input{tables/swap-main.tex}
+\input{tables/swap-seeds.tex}
+
+\subsection{Paired effects and interaction}
+Relative to A, clustering MMD$^2$ increases in every seed under B, C and D. Mean changes are $+0.17344$, $+0.17156$, and $+0.10628$, respectively. C has the larger mean group effect, but it exceeds D's effect only for seeds 51101 and 52202. C nearly matches B in mean while its per-seed C-minus-B differences are $-0.07289$, $+0.04312$ and $+0.02410$. The mean does not demonstrate stable per-seed equivalence.
+
+Define a descriptive interaction contrast on metric $M$ as
+\begin{equation}
+ I_s=M_{B,s}-M_{C,s}-M_{D,s}+M_{A,s},
+\end{equation}
+where $s$ is a matched training seed. For clustering MMD$^2$, $I_s$ is $+0.00040,-0.18558,-0.12800$, with mean $-0.10439$. The first seed is approximately additive, while the other two are subadditive on this metric scale. Nonlinear distribution metrics and stochastic optimization make nonadditivity unsurprising; this is not proof of a specific interaction mechanism. Three seeds give no precise estimate of a population interaction.
+
+Generated local clustering decreases relative to A for all variants and seeds, but degree-MMD$^2$, size and density shifts have mixed signs. All 720 A/B/C/D binary leaves are connected; weighted validity is 178, 177, 178 and 178 of 180. Incomplete outputs are retained in all topology metrics. Source topology and architecture were held fixed, but changed training representations can alter subsequent stochastic trajectories.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/swap-paired.png}
+\caption{Matched-seed trajectories across A/B/C/D. Lines identify training seeds, not a continuous treatment. C and B are similar in mean but their ordering changes by seed. Source: archived group-swap analysis.}\label{fig:swap}
+\end{figure}
+
+\section{Tensor-level audit: topology is not the training input}
+\subsection{The actual input path}
+The runner serializes each training item as a one-order HG list. \texttt{HigenData.\_\_getitem\_\_} unpickles it, establishes parent/root links, clones parent features, builds edge features and SignNet/RWSE/Cycles encodings, and samples up to five autoregressive part steps per level with a dataset-local NumPy RandomState. Joint all-bipart mode constructs candidate edges and labels for every relevant community pair.
+
+\texttt{collate\_fn} assigns graph IDs, sample counts and parent-node offsets, then creates PyG batches with indices and follow-batch vectors. The model's level forward receives part, bipart and parent batches. GNN paths consume adjacency and features; likelihoods also consume candidate labels, remaining/cut/self weights, parent budgets and grouping indices. A scalar coarse summary therefore cannot certify equality of the actual forward-boundary arrays.
+
+\paragraph{Intuition: the same list contents can arrive in a different order.} An edge list might store two candidate connections as $(e_1,e_2)$ with labels $(1,0)$, or as $(e_2,e_1)$ with labels $(0,1)$. The edge-to-label mapping is identical, but the arrays are not. Whether the implemented computation is invariant to that reordering requires a forward/loss test, particularly when grouping indices or stochastic operations are involved. The tensor audit measured array and mapping equality; it did not perform that invariance test.
+
+The audit read archived training files and invoked these real transformations under three controlled resets of Python, NumPy, Torch and dataset-local states. Freshly unpickled HGs prevented in-memory feature mutations from changing caches. Comparison was exact in shape, dtype and numerical value, with matching NaN padding treated equal. It conservatively includes all emitted numeric fields; not every emitted field is necessarily used in every model branch.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{p{0.71\linewidth}r}\toprule
+Controlled comparison among 70 coarse-isomorphic pairs & Count\\\midrule
+Exact matching numeric/tensor forward-boundary inputs in tested states & 26\\
+Reordered arrays with equal canonical weighted edge/target maps & 43\\
+Different labeled cross-community target mapping (source 968) & 1\\\bottomrule
+\end{tabular}
+\caption{Tensor-audit classifications. These are not pickle-byte classifications or proofs of full model invariance.}\label{tab:audit}
+\end{table}
+
+\subsection{What differs and what has not been proved}
+The level-0 and part-sample outputs match. Differences arise at level 1 in serialized parent-edge order and the all-bipart arrays exposed by item construction; collation propagates them. Forty-four pairs differ in parent \texttt{edge\_index}, aligned weights/features and bipart candidate-edge order; 43 differ in label-array order. Some also reorder augmented weights and community-pair block sizes. Canonical sorting recovers equal weighted edge/label maps for 43 of the 44. This is narrower than proving a complete permutation correspondence for every auxiliary tensor or loss operation.
+
+Source 277 is a representative exact pair. Source 968 retains the same coarse budgets and internal community topology but differs in 14 labeled leaf adjacency positions, all between communities; its candidate edge mapping remains different after sorting. The audit does not recover a semantic raw-source vertex mapping, so it cannot attribute that one case uniquely to node reordering versus community-membership change. Earlier checks showed all 70 ordered community-size sequences and sorted weighted coarse adjacencies matched; serialized edge-list order was a finer distinction.
+
+Every paired dataset-local sampling RNG ends in the same state for these isolated tests. Initial materialized parameter hashes also match across A/B/C/D within each training seed. However, the harness collates one graph at a time, not the original two-graph minibatches, and does not replay all 30 historical epochs. Batch trajectories were not logged. Equal seeds do not guarantee identical future draw consumption when graph sizes, forward paths or tensor ordering change.
+
+No model-forward/loss invariance, gradient equality or training nondeterminism test was performed. Thus the evidence supports representation differences compatible with permutation sensitivity; it does not demonstrate that edge permutation changes the exact model function or that source 968 causes D's quality change. D is a complete-representation intervention, not an identical-input control. This refinement preserves the validity of the archived results while narrowing their mechanism claim.
+
+\section{Discussion and implications}
+\input{claims-guide.tex}
+
+\subsection{An evidence hierarchy}
+\textbf{Observed.} Structural discrepancies differ strongly within WS; high source modularity coexists with poor generation. Ring partitions with low ARI can be symmetry-equivalent. Fixed-source IMDB SC0 offsets yield different weighted coarse hierarchies and generated clustering. Hybrid swaps affect clustering discrepancy in all three seeds. Coarse-isomorphic HGs can still yield different tensor arrays.
+
+\textbf{Supported interpretation.} In this small-model, fixed-budget pipeline, source organization and hierarchical representation are relevant to fidelity. The 14-source group has the larger average swap effect, while the 70-source group also matters. The controlled hierarchy intervention is stronger evidence than the cross-family correlation because raw source topology is fixed; it still acts on complete representations and their training consequences.
+
+\textbf{Hypothesized mechanism.} Reassigning internal and crossing edge/triangle budgets may change learned closure behavior, while edge/candidate ordering and optimization dynamics may amplify differences. Dense sources may have disproportionate influence. These accounts are compatible with the measurements but have not been isolated.
+
+\textbf{Not established.} The study does not show that high modularity is harmful, that hubs alone determine fidelity, that real-world graphs are intrinsically harder, that triangle placement alone causes the IMDB effect, or that the neural model violates a particular permutation-invariance guarantee. It also does not establish convergence, generality across cohorts, or a universal best SC0 seed.
+
+\subsection{Connections to teammate studies}
+The permutation study can complement these results by testing controlled relabelings and ordered tensor transformations while recording graph identity and RNG trajectories. Our symmetry result illustrates why ARI alone is not a permutation test, and the tensor audit shows why graph isomorphism alone is not an identical-input test. Teammate evidence of invariance would challenge an ordering-based explanation; evidence of sensitivity under controlled transformations would make it more plausible. Neither result is assumed here.
+
+The backbone study can assess whether the same hierarchy targets are handled differently by another message-passing or attention architecture. To interpret such findings, the hierarchy files, capacity rule, target construction and sampling protocol should be held fixed or explicitly varied. Our results cannot predict whether a stronger backbone would repair triangle closure, size calibration or cap failures. An apparent gain could also be sensitive to representation choice. These are conceptual connections, not invented teammate outcomes.
+
+\section{Limitations and conclusion}
+Only three training seeds and one cohort/split per condition were used; two SC0 offsets were trained for IMDB. Sampling seeds vary with training seeds, so reported SD does not isolate initialization from generation randomness. The exploratory sequence repeatedly inspected the same held-out reference set, limiting confirmatory inference. Histogram discrepancies omit many global structural properties, and positive-edge projection suppresses weighted multiplicity.
+
+WS $p=0$ is a degenerate topology distribution, while IMDB has isomorphic structures across source-ID splits. Cross-family graphs differ in size, density, edge counts and a necessary input-projection capacity adjustment. Short smoke-width training budgets are not evidence of convergence. Generated sizes need not equal conditioned sizes, and dense IMDB roots sometimes terminate with unspent mass. Historical batch trajectories are unavailable; canonical edge equality is not model-forward invariance.
+
+Within these limits, the strongest conclusion is that hierarchical graph-generation fidelity depends on the concrete hierarchical training representation as well as source topology. Structural equivalence must be tested at the appropriate level: raw graph, partition under automorphisms, weighted coarse graph, and model input tensors answer different questions. The IMDB swaps show local sensitivity to complete hierarchy changes, while the final audit prevents assigning that sensitivity to triangle placement or ordering alone. The experimental phase is complete; no further training is required to report this scoped conclusion.
+
+\clearpage
+\appendix
+\section{Detailed per-seed results and paired contrasts}
+\input{tables/all-seeds.tex}
+\input{tables/swap-diagnostics.tex}
+\input{tables/swap-deltas.tex}
+\input{tables/interaction.tex}
+
+\section{Seeds, source identity and configuration provenance}
+\input{tables/seeds.tex}
+\input{tables/source-stats.tex}
+Synthetic graph $i\in\{0,\ldots,119\}$ uses its cohort base seed plus $i$. IMDB selection uses a catalog permutation with seed 341000 and retains its first 120 entries. All cohorts use a permutation of the 120 selected positions with split seed 2026 and contiguous 84/12/24 slices. Baseline SC0 seeds are $2718+i$ for synthetic source index $i$ and $2718+\mathrm{TU\ source\ ID}$ for IMDB. The alternative IMDB offset is 7001. Original TU zero-based IDs are retained in manifests and HG names, not used as classification labels.
+
+The 14 affected IMDB training source IDs are 159, 650, 596, 455, 441, 240, 334, 525, 189, 325, 51, 371, 291 and 562. They were recovered from the paired source audit, not selected from generation quality. C/D are literal copies from their designated A/B HG objects. Their model/sampling seeds are the IMDB seeds in Table~\ref{tab:seeds}.
+
+\section{Commands, runtime and implementation records}
+\begin{Verbatim}[fontsize=\footnotesize]
+# Historical execution interfaces; do not rerun to build this report.
+.venv/bin/python -B main.py -c CONFIG --gpu -1 --tag TAG
+.venv/bin/python -B main.py -c SAVED_CONFIG --gpu -1 \
+  --test --model_name 30 --tag generation60
+.venv/bin/python -B -m scripts.evaluate_ws \
+  --config CONFIG --generated WEIGHTED_OUTPUT
+\end{Verbatim}
+Each report directory records exact argv, logs, return codes and artifact paths in \texttt{commands.json}. Main training costs differ by study and measured timing boundary: BA's primary subprocess total was 332.93\,s; IMDB A's was 244.76\,s; offset B's 253.80\,s. These include their reported preparation/training/generation/evaluation stages and should not be added to separately stated training-method times. C/D command timings are provided in the swap record. They describe small CPU runs, not scaling laws.
+
+The initial smoke reported 212,733 initialized trainable parameters for handcrafted graphs. The archive does not provide a like-for-like reconciliation of that smoke count with the later 211,613 IMDB figure; it is not used to establish matched capacity. The verified cross-family adjacency-width change is 400 parameters, while exact within-IMDB model shapes match. Counts of initialized checkpoint tensor elements include buffers and are not trainable-parameter counts; this report does not substitute one for the other.
+
+\section{Authoritative source map and reconciliation notes}
+The repository's \texttt{EXPERIMENT\_LOG.md} supplies chronology; machine-readable run records supply table values. Report prose supplies intervention rationale and failure diagnoses. A source manifest accompanying this document fingerprints the reports, relevant result files, configurations and analysis scripts read for synthesis. No historical report was regenerated in place.
+
+\begin{longtable}{p{0.29\linewidth}p{0.65\linewidth}}
+\toprule Claim group & Repository source directory under \texttt{reports/}\\\midrule\endhead
+Environment and compatibility & \pathref{macos-smoke-2026-11-13/}\\
+Initial WS integration & \pathref{ws-integration-2026-11-13/}\\
+30-graph pilot & \pathref{ws-preliminary-2026-11-13/}\\
+WS main results & \pathref{ws-multiseed-2026-11-13/}\\
+BA and hub diagnostics & \pathref{ba-multiseed-2026-11-13/}\\
+IMDB source and main study & \pathref{imdb-binary/}\\
+Training hierarchy statistics & \pathref{hierarchy-analysis/}\\
+Ring symmetry screen & \pathref{hierarchy-sensitivity/}\\
+IMDB offset comparison & \pathref{imdb-hierarchy-sensitivity/}\\
+Triangles and edge placement & \pathref{imdb-hierarchy-mechanism/}\\
+Four-condition swap & \pathref{imdb-hierarchy-swap/}\\
+Final representation audit & \pathref{imdb-tensor-audit/}\\\bottomrule
+\end{longtable}
+
+Apparent conflicts are resolved by scope: pilot and main studies use different cohorts and budgets; source SC0 communities differ from generated greedy communities; average size agreement does not imply distribution agreement; connected binary leaves can have invalid weighted hierarchies; low ARI need not imply nonisomorphic hierarchy; and coarse isomorphism need not imply equal tensors. The final tensor classification is conservatively described as exact numerical equality versus canonical edge/target equivalence, rather than a proof that all 43 reordered cases are full model-invariant permutations. Unresolved issues are the causal mechanism, exact historical batch trajectories, and dataset redistribution terms. None is filled with an invented result.
+
+\input{reference-tools.tex}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

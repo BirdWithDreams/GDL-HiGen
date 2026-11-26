@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "/Users/fatihtekin/.local/share/uv/python/cpython-3.10-macos-aarch64-none/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Users/fatihtekin/.local/share/uv/python/cpython-3.10-macos-aarch64-none/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/scripts/audit_imdb_source.py", line 35, in <module>
+    assert nx.is_isomorphic(g,relabeled)
+  File "<class 'networkx.utils.decorators.argmap'> compilation 17", line 3, in argmap_is_isomorphic_14
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/utils/backends.py", line 967, in __call__
+    return self.orig_func(*args, **kwargs)
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorph.py", line 249, in is_isomorphic
+    return gm.is_isomorphic()
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 289, in is_isomorphic
+    x = next(self.isomorphisms_iter())
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 299, in isomorphisms_iter
+    yield from self.match()
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 321, in match
+    yield from self.match()
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 321, in match
+    yield from self.match()
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 321, in match
+    yield from self.match()
+  [Previous line repeated 19 more times]
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 320, in match
+    newstate = self.state.__class__(self, G1_node, G2_node)
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/algorithms/isomorphism/isomorphvf2.py", line 1089, in __init__
+    [neighbor for neighbor in GM.G2[node] if neighbor not in GM.core_2]
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/classes/graph.py", line 522, in __getitem__
+    return self.adj[n]
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/classes/coreviews.py", line 82, in __getitem__
+    return AtlasView(self._atlas[name])
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/networkx/classes/coreviews.py", line 44, in __init__
+    def __init__(self, d):
+KeyboardInterrupt

@@ -1,0 +1,32 @@
+{
+  "input_files_checked": 143,
+  "historical_files_changed": [],
+  "completed_runs": 4,
+  "existing_evaluations": 12,
+  "samples_retained": 720,
+  "figure_pairs": [
+    "final-size-distributions.png",
+    "gradient-distributions.png",
+    "learning-comparison.png",
+    "secondary-quality.png",
+    "structural-comparison.png"
+  ],
+  "model_forwards": 0,
+  "new_training_updates": 0,
+  "new_generated_graphs": 0,
+  "new_checkpoint_evaluations": 0,
+  "decision": {
+    "learning_rate": 0.0001,
+    "schedule": "constant",
+    "optimizer_updates": 15000,
+    "freeze_protocol": true,
+    "budget_rationale": "Common observed stable exposure ceiling, not evidence of fidelity optimality or convergence; no support for extrapolating to 30000",
+    "primary_checkpoint": 15000,
+    "secondary_diagnostic_checkpoints": [
+      5000,
+      10000
+    ],
+    "further_lr_search_recommended": false
+  },
+  "analysis_script_sha256": "67275ba26a3e358b774ffc96a0b8c545b0500fd7c8b617dd49db56ea06f66008"
+}

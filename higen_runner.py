@@ -2,6 +2,9 @@
 from __future__ import (division, print_function)
 import os, sys, time
 import pickle, lzma
+import json
+import random
+import hashlib
 import networkx as nx
 import numpy as np
 from collections import defaultdict
@@ -20,6 +23,8 @@ from utils.logger import get_logger
 from utils.train_helper import snapshot, load_model
 from utils.vis_helper import draw_HG_list_separate
 from utils.graph_helper import *
+from utils.dataset.watts_strogatz import split_indices
+from utils.dataset.synthetic_cache import prepare_cache, SYNTHETIC_GENERATORS
 
 try:
     ###
@@ -38,6 +43,7 @@ np.random.RandomState(seed=1234)
 class HiGeN_Runner(object):
 
     def __init__(self, config):
+        prepare_cache(config)
         config.logger = logger
         self.config = config
         config.model.temperature = 1
@@ -69,7 +75,8 @@ class HiGeN_Runner(object):
             self.config.save_dir = self.train_conf.resume_dir
 
         ## to load and save graphs
-        if self.dataset_conf.is_overwrite_precompute:
+        if (self.dataset_conf.is_overwrite_precompute
+                or self.dataset_conf.get('generator') in SYNTHETIC_GENERATORS):
             _graphs0 = get_multilevel_graph_dataset(
                 config.dataset.name,
                 node_orders=self.dataset_conf.node_order,
@@ -79,11 +86,14 @@ class HiGeN_Runner(object):
                 level_startFromRoot=config.dataset.level_startFromRoot,
                 load_afew=config.dataset.get('load_afew', np.inf),
                 coarsening_alg=config.dataset.get('coarsening_alg', 'Louvain'),
+                dataset_config=config.dataset,
             )
 
             _graphs = []
             for i_g, _graph in enumerate(_graphs0):
                 if _graph[0][0] is None:
+                    if self.dataset_conf.get('generator') in SYNTHETIC_GENERATORS:
+                        raise ValueError(f'Incomplete synthetic hierarchy for sample {i_g}; no samples may be dropped')
                     print("removing graph : ", _graph[0][-1].get('graph_name', i_g))
                     continue
                 _graphs.append(_graph)
@@ -91,7 +101,7 @@ class HiGeN_Runner(object):
             self.num_graphs = len(_graphs)
             self.num_train = int(float(self.num_graphs) * self.train_ratio)
             self.num_dev = int(float(self.num_graphs) * self.dev_ratio)
-            self.num_test_gt = self.num_graphs - self.num_train
+            self.num_test_gt = self.num_graphs - self.num_train - self.num_dev
             self.num_test_gen = config.test.num_test_gen
 
             ### to shuffle all graphs
@@ -99,9 +109,15 @@ class HiGeN_Runner(object):
                 self.npr = np.random.RandomState(self.seed)
                 self.npr.shuffle(_graphs)
 
-            self.graphs_train = _graphs[:self.num_train]
-            self.graphs_dev = _graphs[:self.num_dev]
-            self.graphs_test = _graphs[self.num_train:]
+            splits = split_indices(self.num_graphs, self.train_ratio, self.dev_ratio,
+                                   config.dataset.get('split_seed', self.seed),
+                                   config.dataset.get('split_shuffle', False))
+            self.graphs_train = [_graphs[i] for i in splits['train']]
+            self.graphs_dev = [_graphs[i] for i in splits['dev']]
+            self.graphs_test = [_graphs[i] for i in splits['test']]
+            import json
+            with open(os.path.join(config.save_dir, 'split_indices.json'), 'w') as stream:
+                json.dump(splits, stream, indent=2)
 
             self.file_names_train, _ = save_load_graphs(self.graphs_train, 'train', config=config)
             self.file_names_dev, _ = save_load_graphs(self.graphs_dev, 'dev', config=config)
@@ -115,7 +131,7 @@ class HiGeN_Runner(object):
             self.num_train = len(self.graphs_train)
             self.num_dev = len(self.graphs_dev)
             self.num_test_gt = len(self.graphs_test)
-            self.num_graphs = self.num_test_gt + self.num_train
+            self.num_graphs = self.num_test_gt + self.num_train + self.num_dev
             self.num_test_gen = config.test.num_test_gen
 
         logger.info(f'Train/val/test = {self.num_train}/{self.num_dev}/{self.num_test_gt}')
@@ -139,12 +155,25 @@ class HiGeN_Runner(object):
         for l in range(self.num_levels):
             logger.info(f'LEVEL {l}, No Edges vs. Edges in training set = {self.config.dataset.sparse_ratio[l]}')
 
+        if self.dataset_conf.get('generator') in SYNTHETIC_GENERATORS:
+            provenance = {key: [orders[0].hg_name for orders in graphs]
+                          for key, graphs in [('train', self.graphs_train),
+                                              ('dev', self.graphs_dev), ('test', self.graphs_test)]}
+            if any(set(provenance[a]) & set(provenance[b])
+                   for a, b in [('train', 'dev'), ('train', 'test'), ('dev', 'test')]):
+                raise ValueError('Overlapping graph IDs in WS splits')
+            provenance.update(cache_id=self.dataset_conf.cache_id,
+                              generation_statistics_fit_ids=provenance['train'],
+                              model_selection='No validation/test selection in this runner')
+            with open(os.path.join(config.save_dir, 'data_provenance.json'), 'w') as stream:
+                json.dump(provenance, stream, indent=2)
         self.stat_HG_pmf = PMF_stat_HG(self.graphs_train)
         self.config.model.max_num_nodes = self.stat_HG_pmf.max_num_nodes
         self.config.model.stat_HG_pmf = self.stat_HG_pmf
 
 
     def train(self):
+        training_started = time.perf_counter()
         # to free up unused RAM
         del (self.graphs_train)
         del (self.graphs_dev)
@@ -209,7 +238,14 @@ class HiGeN_Runner(object):
         # Training Loop
         iter_count = 0
         results = defaultdict(list)
+        initial_digest = hashlib.sha256()
+        for name, parameter in model.named_parameters():
+            if not isinstance(parameter, torch.nn.parameter.UninitializedParameter):
+                initial_digest.update(name.encode())
+                initial_digest.update(parameter.detach().cpu().numpy().tobytes())
+        results['initial_materialized_parameter_sha256'] = initial_digest.hexdigest()
         for epoch in range(resume_epoch, self.train_conf.max_epoch):
+            epoch_started = time.perf_counter()
             model.train()
             train_iterator = train_loader.__iter__()
 
@@ -265,7 +301,11 @@ class HiGeN_Runner(object):
                 results['train_loss'][-1 * min(len(train_loader) , len(results['train_loss'])) : ]
             ).mean()
             logger.info("{} NLL Loss @ epoch {:04d}= {:05f}".format('*'*20, epoch+1, train_loss_avg_))
+            results['epoch_mean_loss'].append(float(train_loss_avg_))
+            results['epoch_seconds'].append(time.perf_counter() - epoch_started)
 
+        results['training_seconds'] = time.perf_counter() - training_started
+        results['optimizer_steps'] = iter_count
         with open(os.path.join(self.config.save_dir, 'train_stats.p'), 'wb') as f_train_stat:
             pickle.dump(results, f_train_stat)
         self.writer.close()
@@ -300,6 +340,14 @@ class HiGeN_Runner(object):
 
             ## To Generate Graphs
             model.eval()
+            sampling_seed = self.test_conf.get('sampling_seed')
+            if sampling_seed is not None:
+                # Seed once per run, after model construction/loading. Never
+                # reset inside the graph loop; preserve the model's sampler.
+                random.seed(sampling_seed)
+                np.random.seed(sampling_seed)
+                torch.manual_seed(sampling_seed)
+                logger.info(f'Generation sampling seed (set once): {sampling_seed}')
             HG_gen_ls, HG_gen_nx_ls = [], []
             num_nodes_pred = []
             num_test_batch = int(np.ceil(self.num_test_gen / self.test_conf.batch_size))
@@ -315,13 +363,33 @@ class HiGeN_Runner(object):
                 for i_sample, (n_levels, n_node_, sum_edge_, num_edge_) in enumerate(stat_HG_gen)]
 
             gen_runtime = []
+            size_trace = []
+            rng_audit = []
             for ii in tqdm(range(num_test_batch)):
                 batch_indexes = (ii * self.test_conf.batch_size,
                                  min((ii + 1) * self.test_conf.batch_size, self.num_test_gen))
                 with torch.no_grad():
+                    rng_before = hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest()
                     start_time = time.time()
                     HG_gen_ = model.generate(g_root_gen[batch_indexes[0]: batch_indexes[1]])
                     gen_runtime += [time.time() - start_time]
+                    rng_audit.append({'batch_start': batch_indexes[0], 'batch_end': batch_indexes[1],
+                                      'torch_rng_before': rng_before,
+                                      'torch_rng_after': hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest()})
+                    if self.test_conf.get('trace_sizes', False):
+                        for offset, hg in enumerate(HG_gen_):
+                            sample_id = batch_indexes[0] + offset
+                            root_stats = stat_HG_gen[sample_id]
+                            size_trace.append({
+                                'sample_id': sample_id,
+                                'sampled_levels': int(root_stats[0]),
+                                'sampled_leaf_nodes': int(root_stats[1]),
+                                'sampled_leaf_weight_sum': int(root_stats[2]),
+                                'sampled_leaf_directed_edges': int(root_stats[3]),
+                                'realized_nodes_per_level': [int(g.num_nodes) for g in hg],
+                                'partitions': [model.graph_gen_levels[l].last_size_trace
+                                               for l in range(len(hg))],
+                            })
                     if make_compact:
                         HG_gen_nx_ls += [
                             HG_.to_networkx(level=visualize_level, add_child_cluster=True, add_node_parts=False)
@@ -331,6 +399,12 @@ class HiGeN_Runner(object):
                     num_nodes_pred += [HG_[-1].num_nodes for HG_ in HG_gen_]
                     del HG_gen_
             logger.info(f'Average test time per mini-batch = {np.mean(gen_runtime)}')
+            with open(os.path.join(self.config.save_dir, 'sampling_rng_audit.json'), 'w') as stream:
+                json.dump({'sampling_seed': sampling_seed, 'seed_resets_in_graph_loop': 0,
+                           'batches': rng_audit}, stream, indent=2)
+            if self.test_conf.get('trace_sizes', False):
+                with open(os.path.join(self.config.save_dir, 'generation_size_trace.json'), 'w') as stream:
+                    json.dump({'samples': size_trace, 'generation_batch_seconds': gen_runtime}, stream, indent=2)
 
             if not make_compact:
                 HG_gen_nx_ls = [HG_.to_networkx(level=visualize_level, add_child_cluster=True, add_node_parts=False) for HG_ in HG_gen_ls]

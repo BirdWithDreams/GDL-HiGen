@@ -1,0 +1,24 @@
+test_analytic_value_gradient_padding_and_no_mutation (__main__.NumericsTests) ... ok
+test_empty_and_impossible_support (__main__.NumericsTests) ... /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/encoder/signnet_pos_encoder.py:178: DeprecationWarning: invalid escape sequence '\p'
+  """SignNet Positional Embedding node encoder.
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/performer_pytorch/performer_pytorch.py:17: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  TORCH_GE_1_8_0 = LooseVersion(torch.__version__) >= LooseVersion('1.8.0')
+ok
+test_exact_resume_and_ordinary_eval_restoration (__main__.NumericsTests) ... UPDATE 1/3 loss=0.001023 val=0.30143505334854126 lr=0.0005 grad=0.064075 seconds=0.006
+UPDATE 2/3 loss=0.548014 val=0.30064553022384644 lr=0.0005 grad=2.2617 seconds=0.000
+UPDATE 3/3 loss=0.014748 val=0.3000292181968689 lr=0.0005 grad=0.28108 seconds=0.000
+UPDATE 1/3 loss=0.001023 val=0.30143505334854126 lr=0.0005 grad=0.064075 seconds=0.000
+UPDATE 2/3 loss=0.548014 val=0.30064553022384644 lr=0.0005 grad=2.2617 seconds=0.000
+UPDATE 3/3 loss=0.014748 val=0.3000292181968689 lr=0.0005 grad=0.28108 seconds=0.000
+ok
+test_gradcheck_and_reductions (__main__.NumericsTests) ... ok
+test_high_precision (__main__.NumericsTests) ... ok
+test_invalid_inputs_and_exception_restoration (__main__.NumericsTests) ... ok
+test_strict_pre_sanitization_failure (__main__.NumericsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.814s
+
+OK

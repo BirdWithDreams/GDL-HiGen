@@ -1,0 +1,158 @@
+identical model state shapes 1716 entries; initialized elements 260493
+{
+  "aggregate": {
+    "A": {
+      "degree_mmd2": {
+        "mean": 0.2457369161948563,
+        "sample_sd": 0.07480069877318873
+      },
+      "clustering_mmd2": {
+        "mean": 0.20566492619337517,
+        "sample_sd": 0.04946862495809368
+      },
+      "mean_clustering": {
+        "mean": 0.621489823662873,
+        "sample_sd": 0.02171690106276228
+      },
+      "mean_triangles": {
+        "mean": 39.01111111111111,
+        "sample_sd": 19.299973613491844
+      },
+      "mean_nodes": {
+        "mean": 22.122222222222224,
+        "sample_sd": 2.0155184977605174
+      },
+      "mean_density": {
+        "mean": 0.2262301041843068,
+        "sample_sd": 0.05575939790942924
+      },
+      "mean_degree": {
+        "mean": 4.378529692774003,
+        "sample_sd": 0.7684125320691491
+      },
+      "node_count_wasserstein": {
+        "mean": 4.8055555555555545,
+        "sample_sd": 0.7439260218099143
+      },
+      "valid_hierarchy_total": 178,
+      "connected_total": 180
+    },
+    "B": {
+      "degree_mmd2": {
+        "mean": 0.2617675608934318,
+        "sample_sd": 0.07972424652696715
+      },
+      "clustering_mmd2": {
+        "mean": 0.37910858857114316,
+        "sample_sd": 0.12185852982258204
+      },
+      "mean_clustering": {
+        "mean": 0.4392844937728026,
+        "sample_sd": 0.15548231035840146
+      },
+      "mean_triangles": {
+        "mean": 30.75555555555555,
+        "sample_sd": 16.87576610057989
+      },
+      "mean_nodes": {
+        "mean": 22.688888888888886,
+        "sample_sd": 1.3431237774239133
+      },
+      "mean_density": {
+        "mean": 0.2050004790017367,
+        "sample_sd": 0.047621861313465956
+      },
+      "mean_degree": {
+        "mean": 4.103894701397596,
+        "sample_sd": 1.1376988694982808
+      },
+      "node_count_wasserstein": {
+        "mean": 4.694444444444445,
+        "sample_sd": 0.6012333003763873
+      },
+      "valid_hierarchy_total": 177,
+      "connected_total": 180
+    },
+    "C": {
+      "degree_mmd2": {
+        "mean": 0.24785509593398225,
+        "sample_sd": 0.11725974581364966
+      },
+      "clustering_mmd2": {
+        "mean": 0.37722041791280625,
+        "sample_sd": 0.11799877883917056
+      },
+      "mean_clustering": {
+        "mean": 0.479346259817193,
+        "sample_sd": 0.1221082515607153
+      },
+      "mean_triangles": {
+        "mean": 41.41111111111112,
+        "sample_sd": 26.311543375765986
+      },
+      "mean_nodes": {
+        "mean": 22.48888888888889,
+        "sample_sd": 1.7562850101953948
+      },
+      "mean_density": {
+        "mean": 0.22081705999036147,
+        "sample_sd": 0.07479915969417021
+      },
+      "mean_degree": {
+        "mean": 4.411333657471644,
+        "sample_sd": 1.3340764921127577
+      },
+      "node_count_wasserstein": {
+        "mean": 5.138888888888889,
+        "sample_sd": 0.5620728831085221
+      },
+      "valid_hierarchy_total": 178,
+      "connected_total": 180
+    },
+    "D": {
+      "degree_mmd2": {
+        "mean": 0.23634790822074567,
+        "sample_sd": 0.10377816922134826
+      },
+      "clustering_mmd2": {
+        "mean": 0.31194497182216524,
+        "sample_sd": 0.0814238389107445
+      },
+      "mean_clustering": {
+        "mean": 0.5614004588749375,
+        "sample_sd": 0.06926277352792674
+      },
+      "mean_triangles": {
+        "mean": 40.96666666666667,
+        "sample_sd": 33.19151916445592
+      },
+      "mean_nodes": {
+        "mean": 21.95555555555556,
+        "sample_sd": 1.9323512831474199
+      },
+      "mean_density": {
+        "mean": 0.22883917738425685,
+        "sample_sd": 0.08243287996215182
+      },
+      "mean_degree": {
+        "mean": 4.366174974181912,
+        "sample_sd": 1.3038364432843055
+      },
+      "node_count_wasserstein": {
+        "mean": 4.688888888888887,
+        "sample_sd": 0.7864006141439148
+      },
+      "valid_hierarchy_total": 178,
+      "connected_total": 180
+    }
+  },
+  "interaction": {
+    "per_seed": [
+      0.00039812886687973226,
+      -0.18557851856762775,
+      -0.1279952352106115
+    ],
+    "mean": -0.10439187497045317,
+    "definition": "B - C - D + A; nonadditivity on this metric scale"
+  }
+}

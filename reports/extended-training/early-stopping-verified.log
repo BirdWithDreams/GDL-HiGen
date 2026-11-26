@@ -1,0 +1,59 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+VALIDATION [ws0 | seed=1101] epoch 1: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=1.000000 at 1; meaningful=True; stale=0/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke-verified/uninterrupted/checkpoints/epoch_0001.pt
+BEST VALIDATION checkpoint epoch 1: 1.000000
+[ws0 | seed=1101] Epoch 1/1000 | Step 1/42000 | Train 1.993223 | Val 1.0 | LR 0.0005000 | Epoch 0.09s | Elapsed 00:00:00 | ETA-to-cap 00:02:41 | Train trend None
+VALIDATION [ws0 | seed=1101] epoch 2: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=0.999500 at 2; meaningful=False; stale=1/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke-verified/uninterrupted/checkpoints/epoch_0002.pt
+BEST VALIDATION checkpoint epoch 2: 0.999500
+[ws0 | seed=1101] Epoch 2/1000 | Step 2/42000 | Train 1.912442 | Val 0.9995 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:02:46 | Train trend -0.0807809829711914
+VALIDATION [ws0 | seed=1101] epoch 3: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=0.999500 at 2; meaningful=False; stale=2/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke-verified/uninterrupted/checkpoints/epoch_0003.pt
+[ws0 | seed=1101] Epoch 3/1000 | Step 3/42000 | Train 1.969317 | Val 0.9995 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:03:02 | Train trend -0.02390599250793457
+FINISHED [ws0 | seed=1101] epoch 3: validation_stagnation_2_epochs
+ALREADY FINISHED at epoch 3: validation_stagnation_2_epochs; resume will not restart patience
+VALIDATION [ws0 | seed=1101] epoch 1: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=1.000000 at 1; meaningful=True; stale=0/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke-verified/resumed/checkpoints/epoch_0001.pt
+BEST VALIDATION checkpoint epoch 1: 1.000000
+[ws0 | seed=1101] Epoch 1/1000 | Step 1/42000 | Train 1.993223 | Val 1.0 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:01:10 | Train trend None
+INTERRUPTION REQUESTED: finishing current epoch; checkpoint will be atomic. A second signal still waits safely.
+VALIDATION [ws0 | seed=1101] epoch 2: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=0.999500 at 2; meaningful=False; stale=1/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke-verified/resumed/checkpoints/epoch_0002.pt
+BEST VALIDATION checkpoint epoch 2: 0.999500
+[ws0 | seed=1101] Epoch 2/1000 | Step 2/42000 | Train 1.912442 | Val 0.9995 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:01:59 | Train trend -0.0807809829711914
+STOPPED SAFELY at complete epoch; resume from checkpoints/latest.pt
+RESUME [ws0 | seed=1101] completed epoch 2, step 2, LR 0.0005
+VALIDATION [ws0 | seed=1101] epoch 3: fixed held-out-dev samples; validation-only stopping, no test selection
+VALIDATION STATE best=0.999500 at 2; meaningful=False; stale=2/2 epochs
+CHECKPOINT saved /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/reports/extended-training/early-stopping-smoke-verified/resumed/checkpoints/epoch_0003.pt
+[ws0 | seed=1101] Epoch 3/1000 | Step 3/42000 | Train 1.969317 | Val 0.9995 | LR 0.0005000 | Epoch 0.05s | Elapsed 00:00:00 | ETA-to-cap 00:01:35 | Train trend -0.02390599250793457
+FINISHED [ws0 | seed=1101] epoch 3: validation_stagnation_2_epochs
+Unavailable checkpoints skipped: [30, 100, 200, 400, 600, 800, 1000]
+Unavailable checkpoints skipped: [600, 800, 1000]
+Historical preservation: 762 files unchanged
+{
+  "minimum_300": true,
+  "patience_150": true,
+  "relative_threshold_0_1_percent": true,
+  "subthreshold_best_saved_without_patience_reset": true,
+  "nan_inf_explicit_failure": true,
+  "real_model_updates": 6,
+  "scripted_validation_for_controller_test_only": true,
+  "complete_checkpoint_state_and_best_state_preserved": true,
+  "designated_checkpoints_preserved": true,
+  "terminal_resume_is_noop": true,
+  "resume_matches_uninterrupted_model_optimizer_scheduler_rng_and_losses": true,
+  "available_checkpoint_discovery": true
+}

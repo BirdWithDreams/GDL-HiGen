@@ -1,0 +1,203 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+*** *** Running on CPU *** ***
+INFO  | 2026-11-13 12:10:42,950 | main.py                   | line 49   : Writing log file to exp/ws_multiseed/ws120_n30_k4_p100/-seed21101/-generation60/log_exp_32180.txt
+INFO  | 2026-11-13 12:10:42,951 | main.py                   | line 50   : Exp instance g_id = 32180
+INFO  | 2026-11-13 12:10:42,951 | main.py                   | line 51   : Exp comment = None
+INFO  | 2026-11-13 12:10:42,951 | main.py                   | line 52   : Config =
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+{'_verbose': 3,
+ 'config_save_name': 'exp/ws_multiseed/ws120_n30_k4_p100/-seed21101/-generation60/config_test_32180.yaml',
+ 'dataset': {'cache_root': 'data/ws',
+             'coarsening_alg': 'SC0',
+             'coarsening_seed': 2718,
+             'data_path': 'data/ws',
+             'dev_ratio': 0.1,
+             'generator': 'watts_strogatz',
+             'is_overwrite_precompute': False,
+             'is_sample_subgraph': True,
+             'level_startFromRoot': False,
+             'loader_name': 'higen_data',
+             'max_num_nodes_all': 30,
+             'name': 'ws120_n30_k4_p100',
+             'no_self_edge': 'last',
+             'node_order': 'BFSDC',
+             'num_bigraph_batch': 1,
+             'num_levels': 2,
+             'num_subgraph_batch': 5,
+             'split_seed': 2026,
+             'split_shuffle': True,
+             'train_ratio': 0.7,
+             'ws': {'k': 4,
+                    'n': 30,
+                    'num_graphs': 120,
+                    'p': 1.0,
+                    'seed': 143000}},
+ 'device': 'cpu',
+ 'draw_training': False,
+ 'exp_dir': 'exp/ws_multiseed/ws120_n30_k4_p100/ws120_n30_k4_p100/',
+ 'exp_name': '-generation60',
+ 'gpus': [0],
+ 'gt': {'act': 'relu',
+        'attn_dropout': 0.5,
+        'batch_norm': True,
+        'dim_hidden': 16,
+        'dim_inner': 16,
+        'dropout': 0.0,
+        'full_graph': True,
+        'gamma': 1e-05,
+        'layer_norm': False,
+        'layer_type': 'CustomGatedGCN+Transformer',
+        'layers': 8,
+        'layers_pre_mp': 0,
+        'n_heads': 4,
+        'pna_degrees': [],
+        'posenc_EquivStableLapPE_enable': False,
+        'residual': True},
+ 'model': {'LP_model': 'b10_m12_s1',
+           'NLL_avg': 'adv',
+           'context_parent': 'GPSModel',
+           'context_part': 'aug',
+           'dimension_reduce': True,
+           'dist': 'mix_multinomial',
+           'dropout_gps': 0.0,
+           'edge_feat_dim': 12,
+           'edge_weight': 1.0,
+           'embedding_dim': 16,
+           'gen_completion': 'NumEdges',
+           'gnn_aug_bipart': 'GPSModel',
+           'gnn_aug_part': 'GATgran',
+           'has_attention': True,
+           'has_edge_weight': True,
+           'hidden_dim': 16,
+           'hidden_dim_gps': 16,
+           'is_sym': True,
+           'layer_type_gps': 'CustomGatedGCN+Transformer',
+           'layers_gps': 8,
+           'link_attr_type': 'diff',
+           'link_cntx_type': 'cat72',
+           'link_cntx_type_bp': 'cat3',
+           'max_num_nodes': [],
+           'model_selfedge': True,
+           'name': 'model_higen',
+           'node_feat_types': ['SignNet', 'RWSE', 'Cycles'],
+           'num_GNN_layers': 2,
+           'num_GNN_prop': 1,
+           'num_canonical_order': 1,
+           'num_mix_component': 6,
+           'postMixBP': False,
+           'shrd_premb_part': True,
+           'to_joint_aug_bp': 'all',
+           'use_gran_feat': 'only'},
+ 'pgnn': {'act': 'gelu',
+          'dim_hidden': 16,
+          'dim_inner': 16,
+          'dim_out': 16,
+          'dropout': 0.0,
+          'layers': 8,
+          'layers_pre_mp': 0,
+          'norm': 'instance'},
+ 'posenc_Cycles': {'dim_pe': 0,
+                   'enable': True,
+                   'kernel': {'times_func': 'range(3,6)'},
+                   'layers': 0,
+                   'model': 'Identity',
+                   'n_heads': 4,
+                   'pass_as_var': False,
+                   'post_layers': 0,
+                   'raw_norm_type': 'none'},
+ 'posenc_LapPE': {'dim_pe': 16,
+                  'eigen': {'eigvec_norm': 'L2',
+                            'laplacian_norm': 'none',
+                            'max_freqs': 8},
+                  'enable': True,
+                  'layers': 2,
+                  'model': 'DeepSet',
+                  'n_heads': 4,
+                  'pass_as_var': False,
+                  'raw_norm_type': 'none'},
+ 'posenc_RWSE': {'dim_pe': 8,
+                 'enable': True,
+                 'kernel': {'times_func': 'range(1,9)'},
+                 'layers': 1,
+                 'model': 'Linear',
+                 'n_heads': 4,
+                 'pass_as_var': False,
+                 'post_layers': 0,
+                 'raw_norm_type': 'BatchNorm'},
+ 'posenc_SignNet': {'dim_pe': 8,
+                    'eigen': {'eigvec_norm': 'L2',
+                              'laplacian_norm': 'none',
+                              'max_freqs': 8},
+                    'enable': True,
+                    'layers': 2,
+                    'model': 'DeepSet',
+                    'n_heads': 4,
+                    'pass_as_var': False,
+                    'phi_hidden_dim': 64,
+                    'phi_out_dim': 4,
+                    'post_layers': 2,
+                    'raw_norm_type': 'none'},
+ 'posenc_StableLapPE': {'eigen': {'eigvec_norm': 'L2',
+                                  'laplacian_norm': 'none',
+                                  'max_freqs': 8},
+                        'enable': True,
+                        'model': 'none',
+                        'pass_as_var': False,
+                        'raw_norm_type': 'none'},
+ 'run_id': '32180',
+ 'save_dir': 'exp/ws_multiseed/ws120_n30_k4_p100/-seed21101/-generation60',
+ 'seed': 21101,
+ 'test': {'batch_size': 1,
+          'better_vis': True,
+          'is_single_plot': False,
+          'is_test_ER': False,
+          'is_vis': False,
+          'num_test_gen': 60,
+          'num_vis': 3,
+          'num_workers': 0,
+          'sampling_seed': 521101,
+          'test_model_dir': 'exp/ws_multiseed/ws120_n30_k4_p100/-seed21101',
+          'test_model_name': 'model_snapshot_0000030.pth',
+          'trace_sizes': True,
+          'vis_num_row': 5},
+ 'train': {'batch_size': 2,
+           'display_iter': 42,
+           'is_resume': True,
+           'lr': 0.0005,
+           'lr_decay': 0.3,
+           'lr_decay_epoch': [1000000000],
+           'max_epoch': 30,
+           'momentum': 0.9,
+           'num_workers': 0,
+           'optimizer': 'Adam',
+           'resume_dir': 'exp/ws_multiseed/ws120_n30_k4_p100/-seed21101',
+           'resume_epoch': 30,
+           'resume_model': 'model_snapshot_0000030.pth',
+           'shuffle': True,
+           'snapshot_epoch': 30,
+           'valid_epoch': 50,
+           'wd': 0.0},
+ 'use_amp': False,
+ 'use_gpu': False}
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+device cpu
+INFO  | 2026-11-13 12:10:42,953 | main.py                   | line 57   : Use AUTOMATIC MIXED PRECISION (AMP): False
+  0%|          | 0/84 [00:00<?, ?it/s] 76%|███████▌  | 64/84 [00:00<00:00, 633.46it/s]100%|██████████| 84/84 [00:00<00:00, 632.34it/s]
+  0%|          | 0/12 [00:00<?, ?it/s]100%|██████████| 12/12 [00:00<00:00, 668.86it/s]
+  0%|          | 0/24 [00:00<?, ?it/s]100%|██████████| 24/24 [00:00<00:00, 619.31it/s]
+INFO  | 2026-11-13 12:10:43,456 | higen_runner.py           | line 136  : Train/val/test = 84/12/24
+INFO  | 2026-11-13 12:10:43,457 | higen_runner.py           | line 155  : LEVEL 0, No Edges vs. Edges in training set = 0.08413583375570198
+INFO  | 2026-11-13 12:10:43,457 | higen_runner.py           | line 155  : LEVEL 1, No Edges vs. Edges in training set = 6.5
+save dir :  exp/ws_multiseed/ws120_n30_k4_p100/-seed21101/-generation60
+INFO  | 2026-11-13 12:10:43,604 | higen_runner.py           | line 337  :  *** *** Model snapshot name: model_snapshot_0000030.pth
+INFO  | 2026-11-13 12:10:43,788 | higen_runner.py           | line 349  : Generation sampling seed (set once): 521101
+  0%|          | 0/60 [00:00<?, ?it/s]/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+  3%|▎         | 2/60 [00:00<00:02, 19.86it/s]  8%|▊         | 5/60 [00:00<00:02, 20.14it/s] 13%|█▎        | 8/60 [00:00<00:02, 20.23it/s] 18%|█▊        | 11/60 [00:00<00:02, 20.31it/s] 23%|██▎       | 14/60 [00:00<00:02, 20.35it/s] 28%|██▊       | 17/60 [00:00<00:02, 20.38it/s] 33%|███▎      | 20/60 [00:00<00:01, 20.41it/s] 38%|███▊      | 23/60 [00:01<00:01, 20.43it/s] 43%|████▎     | 26/60 [00:01<00:01, 20.41it/s] 48%|████▊     | 29/60 [00:01<00:01, 20.46it/s] 53%|█████▎    | 32/60 [00:01<00:01, 20.47it/s] 58%|█████▊    | 35/60 [00:01<00:01, 20.44it/s] 63%|██████▎   | 38/60 [00:01<00:01, 20.44it/s] 68%|██████▊   | 41/60 [00:02<00:00, 20.43it/s] 73%|███████▎  | 44/60 [00:02<00:00, 20.49it/s] 78%|███████▊  | 47/60 [00:02<00:00, 20.26it/s] 83%|████████▎ | 50/60 [00:02<00:00, 20.24it/s] 88%|████████▊ | 53/60 [00:02<00:00, 20.21it/s] 93%|█████████▎| 56/60 [00:02<00:00, 20.18it/s] 98%|█████████▊| 59/60 [00:02<00:00, 20.17it/s]100%|██████████| 60/60 [00:02<00:00, 20.32it/s]
+INFO  | 2026-11-13 12:10:46,745 | higen_runner.py           | line 400  : Average test time per mini-batch = 0.048772303263346355
+INFO  | 2026-11-13 12:10:46,769 | higen_runner.py           | line 433  : TOTAL NUMBER of parameters of model = 2.112130e+05

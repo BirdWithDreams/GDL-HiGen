@@ -1,0 +1,23 @@
+{
+  "optimizer_steps": 240,
+  "epochs": 20,
+  "steps_per_epoch": 12,
+  "batch_size": 2,
+  "train_graphs": 24,
+  "dev_graphs": 3,
+  "test_graphs": 3,
+  "generated_per_condition": 30,
+  "checkpoint_rule": "Fixed final epoch 20 only; no data-driven selection",
+  "training_and_generation_seed": 1234,
+  "split_seed": 2026,
+  "coarsening_seed_base": 2718,
+  "raw_seeds": {
+    "p000": 41000,
+    "p010": 42000,
+    "p100": 43000
+  },
+  "model_baseline": "identical model settings to higen_smoke.yaml",
+  "cpu_threads": 1,
+  "learning_rate": 0.0005,
+  "test_usage": "Evaluation only after all training and generation commands succeed; never model/size-stat fitting"
+}

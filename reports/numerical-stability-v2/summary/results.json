@@ -1,0 +1,366 @@
+{
+  "experiments": {
+    "legacy": {
+      "directory": "exp/protocol-engineering/ws0-width64-smoke100",
+      "epochs_completed": 2,
+      "epoch_fraction": 2.380952380952381,
+      "updates": 100,
+      "initial_training_loss": 1.9907166957855225,
+      "final_training_loss": 0.8045958280563354,
+      "median_gradient_norm": 1.0821102261543274,
+      "max_gradient_norm": 236.47093200683594,
+      "max_gradient_step": 80,
+      "gradient_norms_above_10": 2,
+      "gradient_clipping": false,
+      "recorded_update_validation_seconds": 8.44296725303866,
+      "validation": {
+        "25": 1.6881060202916462,
+        "50": 49.080334981282554,
+        "75": 46.60070037841797,
+        "100": 31.37713623046875
+      },
+      "numerical_failure_file_exists": false
+    },
+    "stable_ordinary": {
+      "directory": "exp/protocol-engineering/ws0-width64-stable-v2-smoke100",
+      "epochs_completed": 2,
+      "epoch_fraction": 2.380952380952381,
+      "updates": 100,
+      "initial_training_loss": 1.990716576576233,
+      "final_training_loss": 0.8097484111785889,
+      "median_gradient_norm": 1.5271837711334229,
+      "max_gradient_norm": 53.60932159423828,
+      "max_gradient_step": 79,
+      "gradient_norms_above_10": 6,
+      "gradient_clipping": false,
+      "recorded_update_validation_seconds": 7.991129418835044,
+      "validation": {
+        "25": 1.4972530206044514,
+        "50": 9.084362824757894,
+        "75": 23.181879997253418,
+        "100": 17.94072389602661
+      },
+      "numerical_failure_file_exists": false
+    },
+    "stable_calibrated": {
+      "directory": "exp/protocol-engineering/ws0-width64-stable-calibrated-v2-smoke100",
+      "epochs_completed": 2,
+      "epoch_fraction": 2.380952380952381,
+      "updates": 100,
+      "initial_training_loss": 1.990716576576233,
+      "final_training_loss": 0.8097484111785889,
+      "median_gradient_norm": 1.5271837711334229,
+      "max_gradient_norm": 53.60932159423828,
+      "max_gradient_step": 79,
+      "gradient_norms_above_10": 6,
+      "gradient_clipping": false,
+      "recorded_update_validation_seconds": 14.883887832053006,
+      "validation": {
+        "25": 1.5868887503941853,
+        "50": 1.0479800303777058,
+        "75": 0.8323500951131185,
+        "100": 0.7604660590489706
+      },
+      "numerical_failure_file_exists": false
+    }
+  },
+  "generation": {
+    "reference_count": 12,
+    "generated_count": 3,
+    "validity": [
+      {
+        "sample": 0,
+        "basic_valid": true,
+        "basic_error": null,
+        "hierarchy_valid": true,
+        "hierarchy_error": null
+      },
+      {
+        "sample": 1,
+        "basic_valid": true,
+        "basic_error": null,
+        "hierarchy_valid": true,
+        "hierarchy_error": null
+      },
+      {
+        "sample": 2,
+        "basic_valid": true,
+        "basic_error": null,
+        "hierarchy_valid": true,
+        "hierarchy_error": null
+      }
+    ],
+    "basic_valid_count": 3,
+    "hierarchy_valid_count": 3,
+    "kernel": {
+      "kernel": "laplacian_tv",
+      "bandwidth": 1.0,
+      "clustering_bins": 100,
+      "projection": "positive_weight_binary",
+      "baseline_attempts_per_edge": 20,
+      "estimator": "biased V-statistic, diagonals included; floating tolerance 1e-12; no clipping"
+    },
+    "weight_diagnostics": [
+      {
+        "binary_edges": 60,
+        "weighted_mass": 60.0,
+        "maximum_weight": 1.0
+      },
+      {
+        "binary_edges": 60,
+        "weighted_mass": 60.0,
+        "maximum_weight": 1.0
+      },
+      {
+        "binary_edges": 60,
+        "weighted_mass": 60.0,
+        "maximum_weight": 1.0
+      }
+    ],
+    "psd_mmd2_degree": 1.2316279013675042,
+    "historical_gaussian_squared_tv_mmd2_degree": 0.7859903640369235,
+    "psd_mmd2_clustering": 1.2642411176571153,
+    "historical_gaussian_squared_tv_mmd2_clustering": 0.7869386805747334,
+    "nodes": {
+      "reference": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "generated": [
+        53,
+        53,
+        53
+      ],
+      "wasserstein_1": 23.0,
+      "reference_mean": 30.0,
+      "generated_mean": 53.0,
+      "absolute_mean_difference": 23.0
+    },
+    "density": {
+      "reference": [
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862,
+        0.13793103448275862
+      ],
+      "generated": [
+        0.04354136429608128,
+        0.04354136429608128,
+        0.04354136429608128
+      ],
+      "wasserstein_1": 0.09438967018667735,
+      "reference_mean": 0.13793103448275865,
+      "generated_mean": 0.04354136429608128,
+      "absolute_mean_difference": 0.09438967018667738
+    },
+    "mean_degree": {
+      "reference": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "generated": [
+        2.2641509433962264,
+        2.2641509433962264,
+        2.2641509433962264
+      ],
+      "wasserstein_1": 1.7358490566037736,
+      "reference_mean": 4.0,
+      "generated_mean": 2.2641509433962264,
+      "absolute_mean_difference": 1.7358490566037736
+    },
+    "mean_clustering": {
+      "reference": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "generated": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wasserstein_1": 0.5,
+      "reference_mean": 0.5,
+      "generated_mean": 0.0,
+      "absolute_mean_difference": 0.5
+    },
+    "triangles": {
+      "reference": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "generated": [
+        0,
+        0,
+        0
+      ],
+      "wasserstein_1": 30.0,
+      "reference_mean": 30.0,
+      "generated_mean": 0.0,
+      "absolute_mean_difference": 30.0
+    },
+    "scalar_units": {
+      "nodes": "nodes",
+      "density": "edge fraction",
+      "mean_degree": "neighbors per node",
+      "mean_clustering": "coefficient",
+      "triangles": "triangles per graph"
+    },
+    "node_error_definition": "Unpaired empirical W1; no arbitrary indexed MAE",
+    "connectivity_fraction": 1.0,
+    "per_graph": [
+      {
+        "nodes": 53,
+        "edges": 60,
+        "density": 0.04354136429608128,
+        "mean_degree": 2.2641509433962264,
+        "mean_clustering": 0.0,
+        "triangles": 0,
+        "connected": true,
+        "components": 1
+      },
+      {
+        "nodes": 53,
+        "edges": 60,
+        "density": 0.04354136429608128,
+        "mean_degree": 2.2641509433962264,
+        "mean_clustering": 0.0,
+        "triangles": 0,
+        "connected": true,
+        "components": 1
+      },
+      {
+        "nodes": 53,
+        "edges": 60,
+        "density": 0.04354136429608128,
+        "mean_degree": 2.2641509433962264,
+        "mean_clustering": 0.0,
+        "triangles": 0,
+        "connected": true,
+        "components": 1
+      }
+    ],
+    "diversity": {
+      "samples": 3,
+      "exact_topology_classes": 3,
+      "uniqueness_fraction": 1.0,
+      "labeled_binary_unique": 3,
+      "class_sizes": [
+        1,
+        1,
+        1
+      ],
+      "method": "BLISS exact binary canonical labeling; high diversity is not necessarily fidelity"
+    }
+  },
+  "reference_split": "validation",
+  "test_graphs_evaluated": false,
+  "training_seeds": [
+    1101
+  ],
+  "training_updates_this_task": 200,
+  "toy_test_updates": 6,
+  "normalization": {
+    "same_historical_validation_targets": true,
+    "forward_count": 108,
+    "max_probability_sum_error": 2.708944180085382e-14,
+    "nonfinite_nll_count": 0,
+    "no_weights_or_buffers_modified": true
+  },
+  "restoration": {
+    "interrupted_at": 37,
+    "resumed_to": 100,
+    "comparison": "uninterrupted corrected-likelihood ordinary-eval trajectory vs interrupted/resumed same training with calibrated inference policy",
+    "checkpoints": [
+      {
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "parameters": true,
+        "step": 25,
+        "training_loss_identical": true
+      },
+      {
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "parameters": true,
+        "step": 50,
+        "training_loss_identical": true
+      },
+      {
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "parameters": true,
+        "step": 75,
+        "training_loss_identical": true
+      },
+      {
+        "model": true,
+        "optimizer": true,
+        "rng": true,
+        "sampler": true,
+        "scheduler": true,
+        "parameters": true,
+        "step": 100,
+        "training_loss_identical": true
+      }
+    ],
+    "optimizer_updates_per_trajectory": 100,
+    "calibration_does_not_change_training": true
+  }
+}

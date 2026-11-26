@@ -1,0 +1,50 @@
+\clearpage
+\section{Glossary for future reference}\label{app:glossary}
+The definitions below provide a quick reading aid; the equations and experimental conventions in the main text remain authoritative.
+\begin{longtable}{p{.27\linewidth}p{.67\linewidth}}
+\toprule Term & Meaning in this investigation\\\midrule\endhead
+HiGen & Hierarchical Graph Generative Networks: the investigated model that generates a coarse representation and refines communities and their connections.\\
+Hierarchical graph generation & Generating a network through several resolutions. Here the two actual stored levels are a weighted coarse graph and a leaf graph; a root supplies global conditioning statistics.\\
+SC0 & The repository's spectral-clustering preprocessing path, with a prescribed candidate community-count range and modularity selection. It is not the neural generator.\\
+Coarsening offset & A base integer used to derive a source-specific clustering seed. For IMDB, actual SC0 random state equals offset plus TU source ID; offsets 2718 and 7001 denote complete preprocessing variants.\\
+Training seed & Initializes the model/training random processes, including the dataset-local sampler. It does not define a new source cohort or necessarily reproduce the same future RNG trajectory after inputs change.\\
+Sampling seed & Initializes generation randomness after loading a checkpoint. It is set once per run, not once per generated graph. Modal decisions remain part of the existing sampler.\\
+Community & One block of a partition of the source vertices. Communities are algorithm-dependent representations, not observed ground-truth labels in these datasets.\\
+Modularity & A partition statistic comparing observed internal connectivity to a degree-based null expectation. Larger values do not automatically mean better generative targets.\\
+ARI & Adjusted Rand Index: agreement between partitions on the same labeled vertices, corrected for chance. It ignores community-name permutations but not rotations of source vertex identities.\\
+Weighted coarse graph & A graph with one node per community and integer weights recording internal and intercommunity edge budgets. Its self-loop weights count internal edges.\\
+Isomorphism & A relabeling that preserves the relevant graph structure. Our weighted coarse checks also preserve community-size attributes and edge weights. It need not preserve a serialized array order.\\
+Degree & Number of neighbors of a vertex in the binary projection. A generated edge of weight greater than one still contributes one neighbor in topology evaluation.\\
+Clustering coefficient & Fraction of a vertex's neighbor pairs that are connected, with zero for degree below two. Mean local clustering and its histogram are different summaries.\\
+Density & Fraction of possible simple undirected edges present, $2m/[n(n-1)]$. Size and density must accompany triangle counts.\\
+MMD$^2$ & The archived histogram-set discrepancy in Eq.~\eqref{eq:mmd}, with a Gaussian-TV convention and diagonal terms retained. It compares selected summaries, not every graph property.\\
+Internal / between edges & Source edges whose endpoints lie in the same / different partition blocks. These roles can change without any raw edge changing.\\
+Edge budget & Integer edge-weight mass assigned to an internal community or a community pair. It is not necessarily the number of distinct positive-weight edges realized in a generated leaf.\\
+Triangle placement & Whether a fixed source triangle has vertices in one, two or three communities. Its classification changes with a partition, while its existence in the raw graph does not.\\
+Permutation sensitivity & A change in model computation or practical training/generation behavior after a controlled reordering. Graph isomorphism or changed edge-list order alone is not a forward-invariance test.\\
+Model-consumed tensors & Numerical arrays entering model computation: graph/candidate indices, features, labels, budgets and grouping information. The audit compared a conservative set of emitted numeric fields, some potentially unused in particular branches.\\
+Weighted HG consistency & Exact agreement between coarse budgets and aggregated leaf edge weights, plus valid parent membership and graph constraints. A connected binary leaf can still fail this check.\\
+Matched seed & The same recorded seed assigned to two conditions. This controls initial conditions more strongly than unrelated seeds but does not prove identical historical batches or optimization trajectories.\\\bottomrule
+\end{longtable}
+
+\section{Experiment navigation and source lookup}\label{app:navigation}
+All paths below are relative to the repository root. Each directory contains its original \texttt{REPORT.md}; the specific companion files locate values, identities or procedures. The report PDF's document outline navigates sections, while these repository paths navigate the evidence. Scripts listed here describe historical execution or audits; opening this reference does not require running them.
+
+\begin{longtable}{p{.24\linewidth}p{.70\linewidth}}
+\toprule Stage & Original report, results and implementation entry points\\\midrule\endhead
+Environment smoke & \pathref{reports/macos-smoke-2026-11-13/REPORT.md}; \pathref{validation.json} and \pathref{environment.txt} in that directory. Entry points: \pathref{requirements-macos-smoke.txt}, \pathref{scripts/validate_smoke.py}.\\[4pt]
+WS integration & \pathref{reports/ws-integration-2026-11-13/REPORT.md}. Configurations: \pathref{configs/higen_ws_p010.yaml} and other probabilities. Loader: \pathref{utils/dataset/watts_strogatz.py}; preparation: \pathref{scripts/prepare_ws.py}.\\[4pt]
+WS preliminary & \pathref{reports/ws-preliminary-2026-11-13/REPORT.md}; \pathref{comparison.csv}, \pathref{summary.json}, \pathref{initial-size-trace.json}. Driver: \pathref{scripts/run_ws_preliminary.py}. These are 30-source pilot results.\\[4pt]
+WS main study & \pathref{reports/ws-multiseed-2026-11-13/REPORT.md}; \pathref{per-seed.csv}, \pathref{aggregate.json}, \pathref{PROTOCOL.md}. Configurations: \pathref{configs/ws_multiseed/}. Driver: \pathref{scripts/run_ws_multiseed.py}.\\[4pt]
+BA main study & \pathref{reports/ba-multiseed-2026-11-13/REPORT.md}; \pathref{per-seed.csv}, \pathref{aggregate.json}, \pathref{dataset-audit.json}. Loader: \pathref{utils/dataset/barabasi_albert.py}; hub definitions: \pathref{utils/hub_metrics.py}.\\[4pt]
+IMDB main study & \pathref{reports/imdb-binary/REPORT.md}; \pathref{source-audit.json}, \pathref{manifest.json}, \pathref{per-seed.csv}, \pathref{generation-issues.json}. Loader: \pathref{utils/dataset/imdb_binary.py}; configurations: \pathref{configs/imdb_binary/}.\\[4pt]
+Hierarchy statistics & \pathref{reports/hierarchy-analysis/REPORT.md}; \pathref{metrics.json}, \pathref{decompositions.png}. Script: \pathref{scripts/analyze_hierarchy.py}. Statistics use cached training partitions, not generated greedy partitions.\\[4pt]
+Ring symmetry & \pathref{reports/hierarchy-sensitivity/REPORT.md}; \pathref{phase1.json}. Script: \pathref{scripts/analyze_ws0_sensitivity.py}. No additional ring training was launched.\\[4pt]
+IMDB SC0 screen and B & \pathref{reports/imdb-hierarchy-sensitivity/REPORT.md}; \pathref{phase1.json}, \pathref{full-training-hierarchies.json}, \pathref{results.json}. Scripts: \pathref{scripts/analyze_imdb_hierarchy_sensitivity.py}, \pathref{scripts/run_imdb_hierarchy_sensitivity.py}.\\[4pt]
+Edges and triangles & \pathref{reports/imdb-hierarchy-mechanism/REPORT.md}; \pathref{paired-per-source.csv}, \pathref{summary.json}. Script: \pathref{scripts/analyze_imdb_hierarchy_mechanism.py}. Distinguishes fixed source triangles from generated triangles.\\[4pt]
+A/B/C/D swaps & \pathref{reports/imdb-hierarchy-swap/REPORT.md}; \pathref{per-seed.csv}, \pathref{results.json}, \pathref{commands.json}, \pathref{C/} and \pathref{D/} cache audits. Scripts: \pathref{scripts/run_imdb_hierarchy_swap.py}, \pathref{scripts/analyze_imdb_hierarchy_swap.py}.\\[4pt]
+Final tensor audit & \pathref{reports/imdb-tensor-audit/REPORT.md}; \pathref{comparison.csv}, \pathref{per-source.json}, \pathref{execution.log}. Script: \pathref{scripts/audit_imdb_training_tensors.py}. Actual input construction is in \pathref{utils/higen_data.py}.\\\bottomrule
+\end{longtable}
+
+\paragraph{Practical lookup examples.}
+To explain why C's mean resembles B but not every seed does, read the swap \texttt{per-seed.csv} and Tables~\ref{tab:swapseeds} and \ref{tab:deltas}. To explain why low ring ARI did not trigger retraining, use the ring \texttt{phase1.json}, not the three-graph pilot alone. To discuss permutation sensitivity, begin with the tensor audit and its one-graph collation limit; do not promote the 43 canonical-map matches into a model-invariance result. To reproduce a reported metric definition, read \pathref{utils/structural_metrics.py} before reusing a number from a chart.

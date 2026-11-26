@@ -1,0 +1,672 @@
+{
+  "model_state_shapes_identical": true,
+  "initialized_state_tensor_elements": 260493,
+  "per_seed": [
+    {
+      "variant": "A",
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "optimizer_steps": 1260,
+      "first_loss": 4.961028575897217,
+      "last_loss": 0.9056897759437561,
+      "degree_mmd2": 0.30839581873394484,
+      "clustering_mmd2": 0.18146167012862136,
+      "mean_clustering": 0.6455029280334331,
+      "mean_triangles": 30.283333333333335,
+      "mean_nodes": 23.15,
+      "mean_density": 0.188020524812575,
+      "mean_degree": 3.8826365227748907,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        56
+      ],
+      "node_count_wasserstein": 5.299999999999999
+    },
+    {
+      "variant": "A",
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "optimizer_steps": 1260,
+      "first_loss": 2.197463035583496,
+      "last_loss": 0.767871081829071,
+      "degree_mmd2": 0.16292405996405224,
+      "clustering_mmd2": 0.26257499820835983,
+      "mean_clustering": 0.6032261231146208,
+      "mean_triangles": 61.13333333333333,
+      "mean_nodes": 19.8,
+      "mean_density": 0.29021397015744227,
+      "mean_degree": 5.263677417447755,
+      "connected": 60,
+      "valid_hierarchy": 60,
+      "invalid_sample_ids": [],
+      "node_count_wasserstein": 5.166666666666664
+    },
+    {
+      "variant": "A",
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "optimizer_steps": 1260,
+      "first_loss": 2.8314051628112793,
+      "last_loss": 1.0813398361206055,
+      "degree_mmd2": 0.26589086988657185,
+      "clustering_mmd2": 0.17295811024314434,
+      "mean_clustering": 0.6157404198405652,
+      "mean_triangles": 25.616666666666667,
+      "mean_nodes": 23.416666666666668,
+      "mean_density": 0.20045581758290326,
+      "mean_degree": 3.989275138099362,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        7
+      ],
+      "node_count_wasserstein": 3.9499999999999993
+    },
+    {
+      "variant": "B",
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "optimizer_steps": 1260,
+      "first_loss": 5.908317565917969,
+      "last_loss": 0.8879144191741943,
+      "degree_mmd2": 0.3436080505081509,
+      "clustering_mmd2": 0.44350468636462703,
+      "mean_clustering": 0.2689438835461608,
+      "mean_triangles": 11.3,
+      "mean_nodes": 21.383333333333333,
+      "mean_density": 0.15184694280913383,
+      "mean_degree": 2.8067362775220936,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        56
+      ],
+      "node_count_wasserstein": 4.116666666666665
+    },
+    {
+      "variant": "B",
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "optimizer_steps": 1260,
+      "first_loss": 2.197462797164917,
+      "last_loss": 0.7561225891113281,
+      "degree_mmd2": 0.1843431220940126,
+      "clustering_mmd2": 0.4552588586842048,
+      "mean_clustering": 0.47533447503644044,
+      "mean_triangles": 39.53333333333333,
+      "mean_nodes": 22.616666666666667,
+      "mean_density": 0.24377838916037095,
+      "mean_degree": 4.932456510228166,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        25
+      ],
+      "node_count_wasserstein": 4.6499999999999995
+    },
+    {
+      "variant": "B",
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "optimizer_steps": 1260,
+      "first_loss": 3.132678508758545,
+      "last_loss": 0.6412516832351685,
+      "degree_mmd2": 0.25735151007813184,
+      "clustering_mmd2": 0.23856222066459765,
+      "mean_clustering": 0.5735751227358066,
+      "mean_triangles": 41.43333333333333,
+      "mean_nodes": 24.066666666666666,
+      "mean_density": 0.21937610503570537,
+      "mean_degree": 4.572491316442529,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        7
+      ],
+      "node_count_wasserstein": 5.316666666666668
+    },
+    {
+      "variant": "C",
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "optimizer_steps": 1260,
+      "first_loss": 5.908317565917969,
+      "last_loss": 0.9047197699546814,
+      "degree_mmd2": 0.3611331064272043,
+      "clustering_mmd2": 0.3706179506364995,
+      "mean_clustering": 0.33965329748533707,
+      "mean_triangles": 16.483333333333334,
+      "mean_nodes": 22.75,
+      "mean_density": 0.15154224094460272,
+      "mean_degree": 3.009890295997441,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        56
+      ],
+      "node_count_wasserstein": 4.75
+    },
+    {
+      "variant": "C",
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "optimizer_steps": 1260,
+      "first_loss": 2.197463035583496,
+      "last_loss": 0.7714847326278687,
+      "degree_mmd2": 0.1269827874692988,
+      "clustering_mmd2": 0.4983818118127481,
+      "mean_clustering": 0.5657708079822596,
+      "mean_triangles": 68.91666666666667,
+      "mean_nodes": 20.616666666666667,
+      "mean_density": 0.3001273234134229,
+      "mean_degree": 5.665885154346154,
+      "connected": 60,
+      "valid_hierarchy": 60,
+      "invalid_sample_ids": [],
+      "node_count_wasserstein": 4.883333333333334
+    },
+    {
+      "variant": "C",
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "optimizer_steps": 1260,
+      "first_loss": 3.132678508758545,
+      "last_loss": 0.7158176898956299,
+      "degree_mmd2": 0.25544939390544363,
+      "clustering_mmd2": 0.26266149128917116,
+      "mean_clustering": 0.5326146739839824,
+      "mean_triangles": 38.833333333333336,
+      "mean_nodes": 24.1,
+      "mean_density": 0.21078161561305872,
+      "mean_degree": 4.558225522071338,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        7
+      ],
+      "node_count_wasserstein": 5.783333333333334
+    },
+    {
+      "variant": "D",
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "optimizer_steps": 1260,
+      "first_loss": 4.961028575897217,
+      "last_loss": 0.9024149179458618,
+      "degree_mmd2": 0.309760175082453,
+      "clustering_mmd2": 0.25395027698986916,
+      "mean_clustering": 0.61164524680486,
+      "mean_triangles": 28.916666666666668,
+      "mean_nodes": 23.483333333333334,
+      "mean_density": 0.1805885936828871,
+      "mean_degree": 3.811659197729674,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        56
+      ],
+      "node_count_wasserstein": 5.2
+    },
+    {
+      "variant": "D",
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "optimizer_steps": 1260,
+      "first_loss": 2.197462797164917,
+      "last_loss": 0.7489734888076782,
+      "degree_mmd2": 0.11761807265079138,
+      "clustering_mmd2": 0.4050305636474443,
+      "mean_clustering": 0.5901661689886011,
+      "mean_triangles": 78.5,
+      "mean_nodes": 19.783333333333335,
+      "mean_density": 0.3240214222952325,
+      "mean_degree": 5.8556101023714975,
+      "connected": 60,
+      "valid_hierarchy": 60,
+      "invalid_sample_ids": [],
+      "node_count_wasserstein": 5.083333333333332
+    },
+    {
+      "variant": "D",
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "optimizer_steps": 1260,
+      "first_loss": 2.8314051628112793,
+      "last_loss": 1.0702290534973145,
+      "degree_mmd2": 0.2816654769289926,
+      "clustering_mmd2": 0.27685407482918234,
+      "mean_clustering": 0.4823899608313514,
+      "mean_triangles": 15.483333333333333,
+      "mean_nodes": 22.6,
+      "mean_density": 0.18190751617465098,
+      "mean_degree": 3.4312556224445654,
+      "connected": 60,
+      "valid_hierarchy": 59,
+      "invalid_sample_ids": [
+        7
+      ],
+      "node_count_wasserstein": 3.7833333333333323
+    }
+  ],
+  "aggregate": {
+    "A": {
+      "degree_mmd2": {
+        "mean": 0.2457369161948563,
+        "sample_sd": 0.07480069877318873
+      },
+      "clustering_mmd2": {
+        "mean": 0.20566492619337517,
+        "sample_sd": 0.04946862495809368
+      },
+      "mean_clustering": {
+        "mean": 0.621489823662873,
+        "sample_sd": 0.02171690106276228
+      },
+      "mean_triangles": {
+        "mean": 39.01111111111111,
+        "sample_sd": 19.299973613491844
+      },
+      "mean_nodes": {
+        "mean": 22.122222222222224,
+        "sample_sd": 2.0155184977605174
+      },
+      "mean_density": {
+        "mean": 0.2262301041843068,
+        "sample_sd": 0.05575939790942924
+      },
+      "mean_degree": {
+        "mean": 4.378529692774003,
+        "sample_sd": 0.7684125320691491
+      },
+      "node_count_wasserstein": {
+        "mean": 4.8055555555555545,
+        "sample_sd": 0.7439260218099143
+      },
+      "valid_hierarchy_total": 178,
+      "connected_total": 180
+    },
+    "B": {
+      "degree_mmd2": {
+        "mean": 0.2617675608934318,
+        "sample_sd": 0.07972424652696715
+      },
+      "clustering_mmd2": {
+        "mean": 0.37910858857114316,
+        "sample_sd": 0.12185852982258204
+      },
+      "mean_clustering": {
+        "mean": 0.4392844937728026,
+        "sample_sd": 0.15548231035840146
+      },
+      "mean_triangles": {
+        "mean": 30.75555555555555,
+        "sample_sd": 16.87576610057989
+      },
+      "mean_nodes": {
+        "mean": 22.688888888888886,
+        "sample_sd": 1.3431237774239133
+      },
+      "mean_density": {
+        "mean": 0.2050004790017367,
+        "sample_sd": 0.047621861313465956
+      },
+      "mean_degree": {
+        "mean": 4.103894701397596,
+        "sample_sd": 1.1376988694982808
+      },
+      "node_count_wasserstein": {
+        "mean": 4.694444444444445,
+        "sample_sd": 0.6012333003763873
+      },
+      "valid_hierarchy_total": 177,
+      "connected_total": 180
+    },
+    "C": {
+      "degree_mmd2": {
+        "mean": 0.24785509593398225,
+        "sample_sd": 0.11725974581364966
+      },
+      "clustering_mmd2": {
+        "mean": 0.37722041791280625,
+        "sample_sd": 0.11799877883917056
+      },
+      "mean_clustering": {
+        "mean": 0.479346259817193,
+        "sample_sd": 0.1221082515607153
+      },
+      "mean_triangles": {
+        "mean": 41.41111111111112,
+        "sample_sd": 26.311543375765986
+      },
+      "mean_nodes": {
+        "mean": 22.48888888888889,
+        "sample_sd": 1.7562850101953948
+      },
+      "mean_density": {
+        "mean": 0.22081705999036147,
+        "sample_sd": 0.07479915969417021
+      },
+      "mean_degree": {
+        "mean": 4.411333657471644,
+        "sample_sd": 1.3340764921127577
+      },
+      "node_count_wasserstein": {
+        "mean": 5.138888888888889,
+        "sample_sd": 0.5620728831085221
+      },
+      "valid_hierarchy_total": 178,
+      "connected_total": 180
+    },
+    "D": {
+      "degree_mmd2": {
+        "mean": 0.23634790822074567,
+        "sample_sd": 0.10377816922134826
+      },
+      "clustering_mmd2": {
+        "mean": 0.31194497182216524,
+        "sample_sd": 0.0814238389107445
+      },
+      "mean_clustering": {
+        "mean": 0.5614004588749375,
+        "sample_sd": 0.06926277352792674
+      },
+      "mean_triangles": {
+        "mean": 40.96666666666667,
+        "sample_sd": 33.19151916445592
+      },
+      "mean_nodes": {
+        "mean": 21.95555555555556,
+        "sample_sd": 1.9323512831474199
+      },
+      "mean_density": {
+        "mean": 0.22883917738425685,
+        "sample_sd": 0.08243287996215182
+      },
+      "mean_degree": {
+        "mean": 4.366174974181912,
+        "sample_sd": 1.3038364432843055
+      },
+      "node_count_wasserstein": {
+        "mean": 4.688888888888887,
+        "sample_sd": 0.7864006141439148
+      },
+      "valid_hierarchy_total": 178,
+      "connected_total": 180
+    }
+  },
+  "paired_delta_from_A": {
+    "B": {
+      "degree_mmd2": {
+        "values": [
+          0.03521223177420607,
+          0.021419062129960365,
+          -0.008539359808440006
+        ],
+        "mean": 0.016030644698575475
+      },
+      "clustering_mmd2": {
+        "values": [
+          0.2620430162360057,
+          0.19268386047584496,
+          0.06560411042145331
+        ],
+        "mean": 0.17344366237776798
+      },
+      "mean_clustering": {
+        "values": [
+          -0.37655904448727234,
+          -0.12789164807818032,
+          -0.04216529710475858
+        ],
+        "mean": -0.1822053298900704
+      },
+      "mean_triangles": {
+        "values": [
+          -18.983333333333334,
+          -21.6,
+          15.816666666666663
+        ],
+        "mean": -8.255555555555558
+      },
+      "mean_nodes": {
+        "values": [
+          -1.7666666666666657,
+          2.8166666666666664,
+          0.6499999999999986
+        ],
+        "mean": 0.5666666666666664
+      },
+      "mean_density": {
+        "values": [
+          -0.036173582003441174,
+          -0.04643558099707132,
+          0.01892028745280211
+        ],
+        "mean": -0.021229625182570128
+      },
+      "mean_degree": {
+        "values": [
+          -1.075900245252797,
+          -0.3312209072195893,
+          0.5832161783431675
+        ],
+        "mean": -0.2746349913764063
+      },
+      "node_count_wasserstein": {
+        "values": [
+          -1.1833333333333336,
+          -0.5166666666666648,
+          1.366666666666669
+        ],
+        "mean": -0.11111111111110983
+      }
+    },
+    "C": {
+      "degree_mmd2": {
+        "values": [
+          0.05273728769325947,
+          -0.03594127249475343,
+          -0.010441475981128212
+        ],
+        "mean": 0.0021181797391259436
+      },
+      "clustering_mmd2": {
+        "values": [
+          0.18915628050787814,
+          0.23580681360438827,
+          0.08970338104602682
+        ],
+        "mean": 0.17155549171943107
+      },
+      "mean_clustering": {
+        "values": [
+          -0.30584963054809605,
+          -0.03745531513236111,
+          -0.08312574585658272
+        ],
+        "mean": -0.14214356384567997
+      },
+      "mean_triangles": {
+        "values": [
+          -13.8,
+          7.7833333333333385,
+          13.216666666666669
+        ],
+        "mean": 2.400000000000002
+      },
+      "mean_nodes": {
+        "values": [
+          -0.3999999999999986,
+          0.8166666666666664,
+          0.6833333333333336
+        ],
+        "mean": 0.36666666666666714
+      },
+      "mean_density": {
+        "values": [
+          -0.03647828386797228,
+          0.00991335325598064,
+          0.010325798030155459
+        ],
+        "mean": -0.005413044193945393
+      },
+      "mean_degree": {
+        "values": [
+          -0.8727462267774495,
+          0.40220773689839895,
+          0.5689503839719765
+        ],
+        "mean": 0.032803964697641984
+      },
+      "node_count_wasserstein": {
+        "values": [
+          -0.5499999999999989,
+          -0.28333333333333055,
+          1.8333333333333348
+        ],
+        "mean": 0.3333333333333351
+      }
+    },
+    "D": {
+      "degree_mmd2": {
+        "values": [
+          0.0013643563485081778,
+          -0.045305987313260854,
+          0.01577460704242073
+        ],
+        "mean": -0.00938900797411065
+      },
+      "clustering_mmd2": {
+        "values": [
+          0.0724886068612478,
+          0.14245556543908444,
+          0.103895964586038
+        ],
+        "mean": 0.10628004562879008
+      },
+      "mean_clustering": {
+        "values": [
+          -0.03385768122857313,
+          -0.01305995412601968,
+          -0.13335045900921377
+        ],
+        "mean": -0.06008936478793553
+      },
+      "mean_triangles": {
+        "values": [
+          -1.3666666666666671,
+          17.366666666666667,
+          -10.133333333333335
+        ],
+        "mean": 1.955555555555555
+      },
+      "mean_nodes": {
+        "values": [
+          0.3333333333333357,
+          -0.01666666666666572,
+          -0.8166666666666664
+        ],
+        "mean": -0.1666666666666655
+      },
+      "mean_density": {
+        "values": [
+          -0.007431931129687902,
+          0.03380745213779024,
+          -0.018548301408252282
+        ],
+        "mean": 0.0026090731999500183
+      },
+      "mean_degree": {
+        "values": [
+          -0.07097732504521659,
+          0.5919326849237425,
+          -0.5580195156547965
+        ],
+        "mean": -0.012354718592090178
+      },
+      "node_count_wasserstein": {
+        "values": [
+          -0.09999999999999876,
+          -0.08333333333333215,
+          -0.16666666666666696
+        ],
+        "mean": -0.11666666666666596
+      }
+    }
+  },
+  "interaction": {
+    "degree_mmd2": {
+      "per_seed": [
+        -0.01888941226756158,
+        0.10266632193797465,
+        -0.013872490869732523
+      ],
+      "mean": 0.02330147293356018,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "clustering_mmd2": {
+      "per_seed": [
+        0.00039812886687973226,
+        -0.18557851856762775,
+        -0.1279952352106115
+      ],
+      "mean": -0.10439187497045317,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "mean_clustering": {
+      "per_seed": [
+        -0.03685173271060316,
+        -0.07737637881979953,
+        0.17431090776103791
+      ],
+      "mean": 0.020027598743545077,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "mean_triangles": {
+      "per_seed": [
+        -3.8166666666666664,
+        -46.75000000000001,
+        12.733333333333329
+      ],
+      "mean": -12.611111111111116,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "mean_nodes": {
+      "per_seed": [
+        -1.7000000000000028,
+        2.0166666666666657,
+        0.7833333333333314
+      ],
+      "mean": 0.36666666666666475,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "mean_density": {
+      "per_seed": [
+        0.007736632994219006,
+        -0.09015638639084217,
+        0.027142790830898933
+      ],
+      "mean": -0.018425654188574742,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "mean_degree": {
+      "per_seed": [
+        -0.1321766934301314,
+        -1.3253613290417308,
+        0.5722853100259875
+      ],
+      "mean": -0.2950842374819582,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    },
+    "node_count_wasserstein": {
+      "per_seed": [
+        -0.5333333333333359,
+        -0.15000000000000213,
+        -0.29999999999999893
+      ],
+      "mean": -0.327777777777779,
+      "definition": "B - C - D + A; nonadditivity on this metric scale"
+    }
+  }
+}

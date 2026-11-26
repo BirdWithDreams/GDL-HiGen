@@ -1,0 +1,273 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/fatihtekin/.cache/fontconfig
+	/Users/fatihtekin/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+INFO  | 2026-11-13 10:57:51,466 | main.py                   | line 47   : Writing log file to exp/smoke/simple/-/-macos-generation/log_exp_26969.txt
+INFO  | 2026-11-13 10:57:51,467 | main.py                   | line 48   : Exp instance g_id = 26969
+INFO  | 2026-11-13 10:57:51,467 | main.py                   | line 49   : Exp comment = None
+INFO  | 2026-11-13 10:57:51,467 | main.py                   | line 50   : Config =
+INFO  | 2026-11-13 10:57:51,468 | main.py                   | line 55   : Use AUTOMATIC MIXED PRECISION (AMP): False
+*** *** Running on CPU *** ***
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+{'_verbose': 3,
+ 'config_save_name': 'exp/smoke/simple/-/-macos-generation/config_test_26969.yaml',
+ 'dataset': {'data_path': 'data/smoke/',
+             'dev_ratio': 0.0,
+             'is_overwrite_precompute': True,
+             'is_sample_subgraph': True,
+             'level_startFromRoot': False,
+             'loader_name': 'higen_data',
+             'max_num_nodes_all': 125,
+             'name': 'simple',
+             'no_self_edge': 'last',
+             'node_order': 'BFSDC',
+             'num_bigraph_batch': 1,
+             'num_levels': 2,
+             'num_subgraph_batch': 5,
+             'train_ratio': 1.0},
+ 'device': 'cpu',
+ 'draw_training': False,
+ 'exp_dir': 'exp/smoke/simple/simple/',
+ 'exp_name': '-macos-generation',
+ 'gpus': [0],
+ 'gt': {'act': 'relu',
+        'attn_dropout': 0.5,
+        'batch_norm': True,
+        'dim_hidden': 16,
+        'dim_inner': 16,
+        'dropout': 0.0,
+        'full_graph': True,
+        'gamma': 1e-05,
+        'layer_norm': False,
+        'layer_type': 'CustomGatedGCN+Transformer',
+        'layers': 8,
+        'layers_pre_mp': 0,
+        'n_heads': 4,
+        'pna_degrees': [],
+        'posenc_EquivStableLapPE_enable': False,
+        'residual': True},
+ 'model': {'LP_model': 'b10_m12_s1',
+           'NLL_avg': 'adv',
+           'context_parent': 'GPSModel',
+           'context_part': 'aug',
+           'dimension_reduce': True,
+           'dist': 'mix_multinomial',
+           'dropout_gps': 0.0,
+           'edge_feat_dim': 12,
+           'edge_weight': 1.0,
+           'embedding_dim': 16,
+           'gen_completion': 'NumEdges',
+           'gnn_aug_bipart': 'GPSModel',
+           'gnn_aug_part': 'GATgran',
+           'has_attention': True,
+           'has_edge_weight': True,
+           'hidden_dim': 16,
+           'hidden_dim_gps': 16,
+           'is_sym': True,
+           'layer_type_gps': 'CustomGatedGCN+Transformer',
+           'layers_gps': 8,
+           'link_attr_type': 'diff',
+           'link_cntx_type': 'cat72',
+           'link_cntx_type_bp': 'cat3',
+           'max_num_nodes': [],
+           'model_selfedge': True,
+           'name': 'model_higen',
+           'node_feat_types': ['SignNet', 'RWSE', 'Cycles'],
+           'num_GNN_layers': 2,
+           'num_GNN_prop': 1,
+           'num_canonical_order': 1,
+           'num_mix_component': 6,
+           'postMixBP': False,
+           'shrd_premb_part': True,
+           'to_joint_aug_bp': 'all',
+           'use_gran_feat': 'only'},
+ 'pgnn': {'act': 'gelu',
+          'dim_hidden': 16,
+          'dim_inner': 16,
+          'dim_out': 16,
+          'dropout': 0.0,
+          'layers': 8,
+          'layers_pre_mp': 0,
+          'norm': 'instance'},
+ 'posenc_Cycles': {'dim_pe': 0,
+                   'enable': True,
+                   'kernel': {'times_func': 'range(3,6)'},
+                   'layers': 0,
+                   'model': 'Identity',
+                   'n_heads': 4,
+                   'pass_as_var': False,
+                   'post_layers': 0,
+                   'raw_norm_type': 'none'},
+ 'posenc_LapPE': {'dim_pe': 16,
+                  'eigen': {'eigvec_norm': 'L2',
+                            'laplacian_norm': 'none',
+                            'max_freqs': 8},
+                  'enable': True,
+                  'layers': 2,
+                  'model': 'DeepSet',
+                  'n_heads': 4,
+                  'pass_as_var': False,
+                  'raw_norm_type': 'none'},
+ 'posenc_RWSE': {'dim_pe': 8,
+                 'enable': True,
+                 'kernel': {'times_func': 'range(1,9)'},
+                 'layers': 1,
+                 'model': 'Linear',
+                 'n_heads': 4,
+                 'pass_as_var': False,
+                 'post_layers': 0,
+                 'raw_norm_type': 'BatchNorm'},
+ 'posenc_SignNet': {'dim_pe': 8,
+                    'eigen': {'eigvec_norm': 'L2',
+                              'laplacian_norm': 'none',
+                              'max_freqs': 8},
+                    'enable': True,
+                    'layers': 2,
+                    'model': 'DeepSet',
+                    'n_heads': 4,
+                    'pass_as_var': False,
+                    'phi_hidden_dim': 64,
+                    'phi_out_dim': 4,
+                    'post_layers': 2,
+                    'raw_norm_type': 'none'},
+ 'posenc_StableLapPE': {'eigen': {'eigvec_norm': 'L2',
+                                  'laplacian_norm': 'none',
+                                  'max_freqs': 8},
+                        'enable': True,
+                        'model': 'none',
+                        'pass_as_var': False,
+                        'raw_norm_type': 'none'},
+ 'run_id': '26969',
+ 'save_dir': 'exp/smoke/simple/-/-macos-generation',
+ 'seed': 1234,
+ 'test': {'batch_size': 1,
+          'better_vis': True,
+          'is_single_plot': False,
+          'is_test_ER': False,
+          'is_vis': True,
+          'num_test_gen': 3,
+          'num_vis': 20,
+          'num_workers': 0,
+          'test_model_dir': 'exp/smoke/simple/-',
+          'test_model_name': 'model_snapshot_0000001.pth',
+          'vis_num_row': 5},
+ 'train': {'batch_size': 2,
+           'display_iter': 1,
+           'is_resume': True,
+           'lr': 0.0005,
+           'lr_decay': 0.3,
+           'lr_decay_epoch': [1000000000],
+           'max_epoch': 1,
+           'momentum': 0.9,
+           'num_workers': 0,
+           'optimizer': 'Adam',
+           'resume_dir': 'exp/smoke/simple/-',
+           'resume_epoch': 1,
+           'resume_model': 'model_snapshot_0000001.pth',
+           'shuffle': True,
+           'snapshot_epoch': 1,
+           'valid_epoch': 50,
+           'wd': 0.0},
+ 'use_amp': False,
+ 'use_gpu': False}
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+device cpu
+part_ls, =, [Data2(edge_index=[2, 12], ord='0', level=1, num_nodes=4, is_part=True, part_id=0, edge_weight=[12], edge_feat=[12, 0], child_part=[4], child_bipart=[12], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), Data2(edge_index=[2, 6], ord='0', level=1, num_nodes=3, is_part=True, part_id=2, edge_weight=[6], edge_feat=[6, 0], child_part=[3], child_bipart=[6], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')]
+biparts_ls, =, [None, Bipart(edge_index=[2, 2], level=1, ord='0', edge_weight=[2], edge_feat=[2, 0], child_bipart=[2], part_left=Data2(edge_index=[2, 12], ord='0', level=1, num_nodes=4, is_part=True, part_id=0, edge_weight=[12], edge_feat=[12, 0], child_part=[4], child_bipart=[12], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), part_right=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')), Bipart(edge_index=[2, 2], level=1, ord='0', edge_weight=[2], edge_feat=[2, 0], child_bipart=[2], part_left=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), part_right=Data2(edge_index=[2, 12], ord='0', level=1, num_nodes=4, is_part=True, part_id=0, edge_weight=[12], edge_feat=[12, 0], child_part=[4], child_bipart=[12], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')), None, Bipart(edge_index=[2, 1], level=1, ord='0', edge_weight=[1], edge_feat=[1, 0], child_bipart=[1], part_left=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), part_right=Data2(edge_index=[2, 6], ord='0', level=1, num_nodes=3, is_part=True, part_id=2, edge_weight=[6], edge_feat=[6, 0], child_part=[3], child_bipart=[6], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')), Bipart(edge_index=[2, 1], level=1, ord='0', edge_weight=[1], edge_feat=[1, 0], child_bipart=[1], part_left=Data2(edge_index=[2, 6], ord='0', level=1, num_nodes=3, is_part=True, part_id=2, edge_weight=[6], edge_feat=[6, 0], child_part=[3], child_bipart=[6], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), part_right=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')), None]
+edge_index, =, tensor([[ 0,  1,  1,  2,  0,  2,  1,  3,  2,  3,  3,  0,  4,  5,  5,  7,  4,  6,
+          6,  7,  7,  8,  9, 10,  9, 10, 10, 11,  0,  2,  7,  5,  7, 10],
+        [ 1,  0,  2,  1,  2,  0,  3,  1,  3,  2,  0,  3,  5,  4,  7,  5,  6,  4,
+          7,  6,  8,  7, 10,  9, 10,  9, 11, 10,  7,  5,  0,  2, 10,  7]])
+node_id_in_part, =, [0, 1, 2, 3, 0, 1, 2, 3, 4, 0, 1, 2]
+part_start_dict, =, {0: 0, 1: 4, 2: 9}
+id, =, sim0
+child_bipart, =, [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+is_part, =, False
+num_nodes, =, 12
+edge_feat, =, tensor([], size=(34, 0))
+part_id_ls, =, [0, 1, 2]
+part_id_of_node, =, [0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2]
+edge_weight, =, tensor([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+ord, =, 0
+level, =, 1
+graph_name, =, {str(self.id)}_{self.graph_name}
+node_attr_keys_extra, =, []
+edge_attr_keys_extra, =, []
+child_part, =, [None, None, None, None, None, None, None, None, None, None, None, None]
+part_ls, =, [Data2(edge_index=[2, 12], ord='0', level=1, num_nodes=4, is_part=True, part_id=0, edge_weight=[12], edge_feat=[12, 0], child_part=[4], child_bipart=[12], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='sim0', graph_name='{str(self.id)}_{self._g_name}'), Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='sim0', graph_name='{str(self.id)}_{self._g_name}')]
+biparts_ls, =, [None, Bipart(edge_index=[2, 2], level=1, ord='0', edge_weight=[2], edge_feat=[2, 0], child_bipart=[2], part_left=Data2(edge_index=[2, 12], ord='0', level=1, num_nodes=4, is_part=True, part_id=0, edge_weight=[12], edge_feat=[12, 0], child_part=[4], child_bipart=[12], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='sim0', graph_name='{str(self.id)}_{self._g_name}'), part_right=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='sim0', graph_name='{str(self.id)}_{self._g_name}'), id='sim0'), Bipart(edge_index=[2, 2], level=1, ord='0', edge_weight=[2], edge_feat=[2, 0], child_bipart=[2], part_left=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=1, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='sim0', graph_name='{str(self.id)}_{self._g_name}'), part_right=Data2(edge_index=[2, 12], ord='0', level=1, num_nodes=4, is_part=True, part_id=0, edge_weight=[12], edge_feat=[12, 0], child_part=[4], child_bipart=[12], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='sim0', graph_name='{str(self.id)}_{self._g_name}'), id='sim0'), None]
+edge_index, =, tensor([[0, 1, 1, 2, 0, 2, 1, 3, 2, 3, 3, 0, 4, 5, 5, 7, 4, 6, 6, 7, 7, 8, 0, 2,
+         7, 5],
+        [1, 0, 2, 1, 2, 0, 3, 1, 3, 2, 0, 3, 5, 4, 7, 5, 6, 4, 7, 6, 8, 7, 7, 5,
+         0, 2]])
+node_id_in_part, =, [0, 1, 2, 3, 0, 1, 2, 3, 4]
+part_start_dict, =, {0: 0, 1: 4}
+id, =, sim1
+child_bipart, =, [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+is_part, =, False
+num_nodes, =, 9
+edge_feat, =, tensor([], size=(26, 0))
+part_id_ls, =, [0, 1]
+part_id_of_node, =, [0, 0, 0, 0, 1, 1, 1, 1, 1]
+edge_weight, =, tensor([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 1])
+ord, =, 0
+level, =, 1
+graph_name, =, {str(self.id)}_{self.graph_name}
+node_attr_keys_extra, =, []
+edge_attr_keys_extra, =, []
+child_part, =, [None, None, None, None, None, None, None, None, None]
+part_ls = [Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=0, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), Data2(edge_index=[2, 6], ord='0', level=1, num_nodes=3, is_part=True, part_id=1, edge_weight=[6], edge_feat=[6, 0], child_part=[3], child_bipart=[6], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')]
+biparts_ls = [None, Bipart(edge_index=[2, 1], level=1, ord='0', edge_weight=[1], edge_feat=[1, 0], child_bipart=[1], part_left=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=0, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), part_right=Data2(edge_index=[2, 6], ord='0', level=1, num_nodes=3, is_part=True, part_id=1, edge_weight=[6], edge_feat=[6, 0], child_part=[3], child_bipart=[6], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')), Bipart(edge_index=[2, 1], level=1, ord='0', edge_weight=[1], edge_feat=[1, 0], child_bipart=[1], part_left=Data2(edge_index=[2, 6], ord='0', level=1, num_nodes=3, is_part=True, part_id=1, edge_weight=[6], edge_feat=[6, 0], child_part=[3], child_bipart=[6], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}'), part_right=Data2(edge_index=[2, 10], ord='0', level=1, num_nodes=5, is_part=True, part_id=0, edge_weight=[10], edge_feat=[10, 0], child_part=[5], child_bipart=[10], node_attr_keys_extra=[0], edge_attr_keys_extra=[0], id='', graph_name='O{self.ord}_L{self.level}_part{self.part_id}')), None]
+edge_index = tensor([[0, 1, 1, 3, 0, 2, 2, 3, 3, 4, 5, 6, 5, 6, 6, 7, 3, 6],
+        [1, 0, 3, 1, 2, 0, 3, 2, 4, 3, 6, 5, 6, 5, 7, 6, 6, 3]])
+node_id_in_part = [0, 1, 2, 3, 4, 0, 1, 2]
+part_start_dict = {0: 0, 1: 5}
+id = sim2
+child_bipart = [None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]
+is_part = False
+num_nodes = 8
+edge_feat = tensor([], size=(18, 0))
+part_id_ls = [0, 1]
+part_id_of_node = [0, 0, 0, 0, 0, 1, 1, 1]
+edge_weight = tensor([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+ord = 0
+level = 1
+graph_name = {str(self.id)}_{self.graph_name}
+node_attr_keys_extra = []
+edge_attr_keys_extra = []
+child_part = [None, None, None, None, None, None, None, None]
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 1646.55it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+INFO  | 2026-11-13 10:57:51,536 | higen_runner.py           | line 121  : Train/val/test = 3/0/0
+INFO  | 2026-11-13 10:57:51,536 | higen_runner.py           | line 140  : LEVEL 0, No Edges vs. Edges in training set = 0.13333333333333333
+INFO  | 2026-11-13 10:57:51,536 | higen_runner.py           | line 140  : LEVEL 1, No Edges vs. Edges in training set = 2.7051282051282053
+INFO  | 2026-11-13 10:57:51,624 | higen_runner.py           | line 298  :  *** *** Model snapshot name: model_snapshot_0000001.pth
+save dir :  exp/smoke/simple/-
+  0%|          | 0/3 [00:00<?, ?it/s]/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+  0%|          | 0/3 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/main.py", line 78, in <module>
+    run_main(config, args, logger)
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/main.py", line 73, in run_main
+    runner.test(compute_metrics=None, save_graphs=True)
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/higen_runner.py", line 323, in test
+    HG_gen_ = model.generate(g_root_gen[batch_indexes[0]: batch_indexes[1]])
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/model_higen.py", line 114, in generate
+    g_l = self.graph_gen_levels[l].generate(g_parent)
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/model_higen.py", line 358, in generate
+    bipart_aug = self.link_pred_bp.get_loss_gen_bipart(
+  File "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/model_higen.py", line 1227, in get_loss_gen_bipart
+    if ('NumLeaf' in self.gen_completion_bipart) and self.is_leaf_level:
+TypeError: argument of type 'NoneType' is not iterable

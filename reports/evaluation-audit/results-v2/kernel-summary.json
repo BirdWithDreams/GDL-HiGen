@@ -1,0 +1,33 @@
+{
+  "total_gram_matrices": 740,
+  "negative_gram_matrices": 632,
+  "minimum_eigenvalue": -0.4136814572714423,
+  "actual_negative_biased_comparisons": [
+    {
+      "id": "ws01-real_real_disjoint_train-18",
+      "dataset": "ws01",
+      "kind": "degree",
+      "value": -6.369119342131135e-05
+    },
+    {
+      "id": "ba-real_train_vs_fixed_test-13",
+      "dataset": "ba",
+      "kind": "degree",
+      "value": -0.00010046561754206706
+    }
+  ],
+  "counterexample_value": -0.15846314545655749,
+  "by_kind": {
+    "degree": {
+      "count": 370,
+      "negative": 317,
+      "minimum": -0.4136814572714423
+    },
+    "clustering": {
+      "count": 370,
+      "negative": 315,
+      "minimum": -0.30563803190437966
+    }
+  },
+  "interpretation": "Negative eigenvalues invalidate a general RKHS/MMD-distance interpretation. Positive historical scores remain reproducible kernel discrepancies. No kernel replacement or clipping performed."
+}

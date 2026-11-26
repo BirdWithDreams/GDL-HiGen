@@ -1,0 +1,108 @@
+{
+  "condition": "ws0",
+  "training_seed": 1101,
+  "epoch": 2,
+  "optimizer_step": 4,
+  "sampling_seed": 501101,
+  "generated_count": 3,
+  "smoke_only": true,
+  "reference_ids": [
+    38,
+    48,
+    33,
+    20,
+    102,
+    103,
+    7,
+    96,
+    27,
+    114,
+    54,
+    2,
+    112,
+    76,
+    69,
+    51,
+    28,
+    29,
+    115,
+    77,
+    56,
+    26,
+    6,
+    1
+  ],
+  "convention": "All outputs; positive-edge binary copy; biased Gaussian-TV MMD2 sigma1; clustering100 bins",
+  "checkpoint_sha256": "4cca77edf7c6c13ead6edb1eecfaba305e7827065cde750db37a78be7d69ab92",
+  "seconds": 0.0844719170127064,
+  "mmd2_degree": 0.45582689513430497,
+  "mmd2_clustering": 0.6815493622879574,
+  "node_count_wasserstein": 19.0,
+  "reference_summary": {
+    "count": 24,
+    "nodes_mean": 30.0,
+    "nodes_std": 0.0,
+    "nodes_min": 30,
+    "nodes_max": 30,
+    "node_count_distribution": {
+      "30": 1.0
+    },
+    "mean_degree": 4.0,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.5
+  },
+  "generated_summary": {
+    "count": 3,
+    "nodes_mean": 11.0,
+    "nodes_std": 0.0,
+    "nodes_min": 11,
+    "nodes_max": 11,
+    "node_count_distribution": {
+      "11": 1.0
+    },
+    "mean_degree": 3.0909090909090913,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.31313131313131315
+  },
+  "density": 0.3090909090909091,
+  "triangles": 7.333333333333333,
+  "transitivity": 0.4952661090173729,
+  "per_graph": [
+    {
+      "nodes": 11,
+      "edges": 17,
+      "density": 0.3090909090909091,
+      "triangles": 6,
+      "transitivity": 0.4186046511627907
+    },
+    {
+      "nodes": 11,
+      "edges": 17,
+      "density": 0.3090909090909091,
+      "triangles": 8,
+      "transitivity": 0.5217391304347826
+    },
+    {
+      "nodes": 11,
+      "edges": 17,
+      "density": 0.3090909090909091,
+      "triangles": 8,
+      "transitivity": 0.5454545454545454
+    }
+  ],
+  "validity": [
+    {
+      "sample": 0,
+      "valid": true
+    },
+    {
+      "sample": 1,
+      "valid": true
+    },
+    {
+      "sample": 2,
+      "valid": true
+    }
+  ],
+  "valid_count": 3
+}

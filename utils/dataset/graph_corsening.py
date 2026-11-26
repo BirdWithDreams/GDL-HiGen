@@ -59,7 +59,7 @@ def get_induced_graph(clusters, G: Graph) -> Graph:
     return nx.from_numpy_array(adj_parent)
 
 
-def best_spectral_partition(G: Graph, k_min, k_max):
+def best_spectral_partition(G: Graph, k_min, k_max, random_state=None):
     """
     Finds the best spectral partition of a graph searching within a given range of cluster sizes.
 
@@ -72,13 +72,14 @@ def best_spectral_partition(G: Graph, k_min, k_max):
         dict: A dictionary representing the best partition found, where the keys are node indices and the values are cluster labels.
 
     """
-    modularity_best = 0
+    modularity_best = -np.inf
     partition_best = None
     modularity_ls = []
     for K in range(k_min, k_max + 1):
         # Perform spectral clustering algorithm
         adj_mat = nx.to_numpy_array(G)
-        sc = SpectralClustering(K, affinity='precomputed', n_init=1000)
+        sc = SpectralClustering(K, affinity='precomputed', n_init=1000,
+                                random_state=random_state)
         sc.fit(adj_mat)
         partition = dict([(i, label) for i, label in enumerate(sc.labels_)])
         modularity_ = community.modularity(partition, G)
@@ -116,7 +117,8 @@ def apply_coarsening_spectral(G: Graph, num_levels, **kwargs):
         if kwargs['coarsening_alg'].lower() == 'sc02':
             k_min = k_max = 2
         # Get the best spectral partition
-        partition = best_spectral_partition(G, k_min=k_min, k_max=k_max)
+        partition = best_spectral_partition(G, k_min=k_min, k_max=k_max,
+                                            random_state=kwargs.get('coarsening_seed'))
 
         nx.set_node_attributes(G, partition, "parent_cluster")
         clusters = dict([(i, None) for i in range(len(G.nodes))])

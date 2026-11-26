@@ -1,0 +1,48 @@
+{
+  "runs": [
+    {
+      "training_seed": 41101,
+      "sampling_seed": 541101,
+      "config": "configs/ba_multiseed/higen_ba_seed41101.yaml",
+      "run_dir": "exp/ba_multiseed/ba120_n30_m2/-seed41101"
+    },
+    {
+      "training_seed": 42202,
+      "sampling_seed": 542202,
+      "config": "configs/ba_multiseed/higen_ba_seed42202.yaml",
+      "run_dir": "exp/ba_multiseed/ba120_n30_m2/-seed42202"
+    },
+    {
+      "training_seed": 43303,
+      "sampling_seed": 543303,
+      "config": "configs/ba_multiseed/higen_ba_seed43303.yaml",
+      "run_dir": "exp/ba_multiseed/ba120_n30_m2/-seed43303"
+    }
+  ],
+  "family": "NetworkX barabasi_albert_graph default star(m+1) initialization",
+  "n": 30,
+  "m": 2,
+  "source_count": 120,
+  "expected_edges": 56,
+  "dataset_seed_base": 241000,
+  "split_seed": 2026,
+  "split_counts": [
+    84,
+    12,
+    24
+  ],
+  "coarsening": "SC0, two levels, K3..7, n_init1000, seed2718+index",
+  "epochs": 30,
+  "optimizer_steps_per_model": 1260,
+  "optimizer_steps_total": 3780,
+  "generated_per_model": 60,
+  "selection": "Final epoch30 only, no validation/test selection",
+  "baseline": "Same model/optimizer/ordering/likelihood/size settings as WS validation",
+  "sampling": "Separate seed set once after model load, continuous RNG, original mode/approximate-mode sampler",
+  "metrics": "Unchanged Gaussian-TV biased MMD2 sigma1, clustering100bins[0,1]; all positive-edge binary projections, all nodes retained",
+  "hub_thresholds": [
+    8,
+    12
+  ],
+  "integration": "Separate six-graph cohort, 4/1/1, one epoch/two steps, three outputs; evaluation on integration validation only"
+}

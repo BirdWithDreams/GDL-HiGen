@@ -1,0 +1,188 @@
+exp_name: higen
+exp_dir: exp/ws_multiseed
+use_gpu: false
+device: cpu
+gpus:
+- 0
+seed: 1101
+dataset:
+  loader_name: higen_data
+  name: ws120_n30_k4_p000
+  num_levels: 2
+  level_startFromRoot: false
+  data_path: data/ws
+  node_order: BFSDC
+  train_ratio: 0.7
+  dev_ratio: 0.1
+  num_subgraph_batch: 5
+  num_bigraph_batch: 1
+  is_sample_subgraph: true
+  is_overwrite_precompute: false
+  max_num_nodes_all: 30
+  no_self_edge: last
+  generator: watts_strogatz
+  ws:
+    n: 30
+    k: 4
+    p: 0.0
+    num_graphs: 120
+    seed: 141000
+  coarsening_alg: SC0
+  coarsening_seed: 2718
+  cache_root: data/ws
+  split_seed: 2026
+  split_shuffle: true
+model:
+  name: model_higen
+  dist: mix_multinomial
+  postMixBP: false
+  link_attr_type: diff
+  link_cntx_type: cat72
+  link_cntx_type_bp: cat3
+  LP_model: b10_m12_s1
+  model_selfedge: true
+  num_mix_component: 6
+  is_sym: true
+  max_num_nodes: []
+  hidden_dim: 16
+  embedding_dim: 16
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  layer_type_gps: CustomGatedGCN+Transformer
+  layers_gps: 8
+  hidden_dim_gps: 16
+  dropout_gps: 0.0
+  num_canonical_order: 1
+  dimension_reduce: true
+  has_attention: true
+  edge_weight: 1.0
+  edge_feat_dim: 12
+  has_edge_weight: true
+  gen_completion: NumEdges
+  context_parent: GPSModel
+  context_part: aug
+  node_feat_types: SignNet+RWSE+Cycles
+  use_gran_feat: only
+  gnn_aug_part: GATgran
+  shrd_premb_part: true
+  gnn_aug_bipart: GPSModel
+  NLL_avg: adv
+  to_joint_aug_bp: all
+posenc_SignNet:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    max_freqs: 8
+    eigvec_norm: L2
+  model: DeepSet
+  dim_pe: 8
+  layers: 2
+  raw_norm_type: none
+  n_heads: 4
+  phi_out_dim: 4
+  phi_hidden_dim: 64
+  post_layers: 2
+  pass_as_var: false
+posenc_LapPE:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: DeepSet
+  dim_pe: 16
+  layers: 2
+  n_heads: 4
+  raw_norm_type: none
+  pass_as_var: false
+posenc_StableLapPE:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: none
+  raw_norm_type: none
+  pass_as_var: false
+posenc_RWSE:
+  enable: true
+  kernel:
+    times_func: range(1,9)
+  model: Linear
+  layers: 1
+  dim_pe: 8
+  raw_norm_type: BatchNorm
+  pass_as_var: false
+posenc_Cycles:
+  enable: true
+  kernel:
+    times_func: range(3,6)
+  model: Identity
+  layers: 0
+  dim_pe: 0
+  raw_norm_type: none
+  pass_as_var: false
+gt:
+  layer_type: CustomGatedGCN+Transformer
+  layers: 8
+  n_heads: 4
+  dim_hidden: 16
+  dim_inner: 16
+  dropout: 0.0
+  attn_dropout: 0.5
+  layer_norm: false
+  batch_norm: true
+  act: relu
+  posenc_EquivStableLapPE_enable: false
+  layers_pre_mp: 0
+pgnn:
+  layers: 4
+  dim_hidden: 8
+  dim_inner: 8
+  dim_out: 8
+  dropout: 0.0
+  norm: instance
+  act: gelu
+  layers_pre_mp: 0
+train:
+  optimizer: Adam
+  lr_decay: 0.3
+  lr_decay_epoch:
+  - 1000000000
+  num_workers: 0
+  max_epoch: 1000
+  batch_size: 2
+  display_iter: 42
+  snapshot_epoch: 30
+  valid_epoch: 50
+  lr: 0.0005
+  wd: 0.0
+  momentum: 0.9
+  shuffle: true
+  is_resume: false
+  resume_epoch: 5000
+  resume_dir: null
+  resume_model: model_snapshot_0000100.pth
+test:
+  batch_size: 1
+  num_workers: 0
+  num_test_gen: 60
+  is_vis: false
+  is_single_plot: false
+  is_test_ER: false
+  num_vis: 3
+  vis_num_row: 5
+  better_vis: true
+  test_model_dir: null
+  test_model_name: model_snapshot_0001000.pth
+  trace_sizes: true
+  sampling_seed: 501101
+extended:
+  cache: data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b
+  seed: 1101
+  early_stopping: false
+  resume_boundary: complete epoch
+  validation_interval: 0
+  validation_seed: 9001101
+  generation_separate_process: true
+  checkpoint_identity: 5badfbc68cb56f19bcab1fc43e5515d45a264d7daa01f28cc31b5dbe06b34968

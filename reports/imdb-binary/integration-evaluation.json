@@ -1,0 +1,255 @@
+{
+  "cache_id": "e36623f1108590df",
+  "split": "dev",
+  "reference_ids": [
+    2
+  ],
+  "reference_count": 1,
+  "generated_count": 3,
+  "convention": "Binary projection of strictly positive edge weights, all nodes retained; weighted artifacts unchanged. Biased MMD squared with Gaussian TV kernel, sigma=1; clustering bins=100 on [0,1]. All reference and generated graphs included, no size matching or filtering.",
+  "mmd2_degree": 0.784483192669793,
+  "mmd2_clustering": 0.46997508970942303,
+  "node_count_wasserstein": 4.0,
+  "reference_summary": {
+    "count": 1,
+    "nodes_mean": 15.0,
+    "nodes_std": 0.0,
+    "nodes_min": 15,
+    "nodes_max": 15,
+    "node_count_distribution": {
+      "15": 1.0
+    },
+    "mean_degree": 14.0,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 1.0
+  },
+  "generated_summary": {
+    "count": 3,
+    "nodes_mean": 19.0,
+    "nodes_std": 0.0,
+    "nodes_min": 19,
+    "nodes_max": 19,
+    "node_count_distribution": {
+      "19": 1.0
+    },
+    "mean_degree": 3.263157894736842,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.4590643274853801
+  },
+  "validity": [
+    {
+      "sample_id": 0,
+      "valid": true,
+      "properties": {
+        "nodes": 19,
+        "edges": 31,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 10,
+        "degree_mean": 3.263157894736842,
+        "degree_std": 2.0734437477465484,
+        "degree_histogram": [
+          0,
+          3,
+          4,
+          7,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "average_clustering": 0.47485380116959075,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 63.0,
+        "max_weight": 16.0
+      }
+    },
+    {
+      "sample_id": 1,
+      "valid": true,
+      "properties": {
+        "nodes": 19,
+        "edges": 31,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 10,
+        "degree_mean": 3.263157894736842,
+        "degree_std": 2.0734437477465484,
+        "degree_histogram": [
+          0,
+          3,
+          4,
+          7,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "average_clustering": 0.47485380116959075,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 63.0,
+        "max_weight": 16.0
+      }
+    },
+    {
+      "sample_id": 2,
+      "valid": true,
+      "properties": {
+        "nodes": 19,
+        "edges": 31,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 10,
+        "degree_mean": 3.263157894736842,
+        "degree_std": 2.022039232873531,
+        "degree_histogram": [
+          0,
+          3,
+          4,
+          6,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "average_clustering": 0.427485380116959,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 63.0,
+        "max_weight": 16.0
+      }
+    }
+  ],
+  "valid_count": 3,
+  "generated": [
+    {
+      "nodes": 19,
+      "edges": 31,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 10,
+      "degree_mean": 3.263157894736842,
+      "degree_std": 2.0734437477465484,
+      "degree_histogram": [
+        0,
+        3,
+        4,
+        7,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "average_clustering": 0.47485380116959075,
+      "community_count": 4,
+      "largest_community_size": 8,
+      "modularity": 0.4464099895941727
+    },
+    {
+      "nodes": 19,
+      "edges": 31,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 10,
+      "degree_mean": 3.263157894736842,
+      "degree_std": 2.0734437477465484,
+      "degree_histogram": [
+        0,
+        3,
+        4,
+        7,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "average_clustering": 0.47485380116959075,
+      "community_count": 4,
+      "largest_community_size": 8,
+      "modularity": 0.4464099895941727
+    },
+    {
+      "nodes": 19,
+      "edges": 31,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 10,
+      "degree_mean": 3.263157894736842,
+      "degree_std": 2.022039232873531,
+      "degree_histogram": [
+        0,
+        3,
+        4,
+        6,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "average_clustering": 0.427485380116959,
+      "community_count": 4,
+      "largest_community_size": 6,
+      "modularity": 0.4443288241415192
+    }
+  ],
+  "reference": [
+    {
+      "nodes": 15,
+      "edges": 105,
+      "connected": true,
+      "components": 1,
+      "degree_min": 14,
+      "degree_max": 14,
+      "degree_mean": 14.0,
+      "degree_std": 0.0,
+      "degree_histogram": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15
+      ],
+      "average_clustering": 1.0,
+      "community_count": 1,
+      "largest_community_size": 15,
+      "modularity": 0.0
+    }
+  ],
+  "seconds": 1.4132120410213247
+}

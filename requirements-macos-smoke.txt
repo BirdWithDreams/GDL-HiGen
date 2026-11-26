@@ -1,0 +1,20 @@
+# Native Apple Silicon CPU environment for configs/higen_smoke.yaml.
+# Install this first, then build torch-scatter==2.1.2 with --no-build-isolation.
+# Run uv with --no-config to bypass the CUDA indexes in pyproject.toml.
+torch==2.8.0
+torch-geometric==2.6.1
+numpy==1.26.4
+scipy==1.15.3
+networkx==3.4.2
+matplotlib==3.10.9
+pyemd==1.0.0
+easydict==1.14
+igraph==1.0.0
+scikit-learn==1.7.2
+performer-pytorch==1.1.4
+yacs==0.1.8
+python-louvain==0.16
+pyyaml==6.0.3
+tensorboardx==2.6.5
+tqdm==4.70.1
+setuptools==80.10.2

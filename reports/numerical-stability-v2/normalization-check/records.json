@@ -1,0 +1,5006 @@
+[
+  {
+    "step": 50,
+    "mode": "ordinary",
+    "validation_loss": 9.084362824757894,
+    "events": [
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -300.8201904296875,
+          "finite_max": 373.4691162109375,
+          "finite_mean": 22.38461081582915
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.488607883453369,
+          "finite_mean": 0.9949497116936578
+        },
+        "probability_sum_max_abs_error": 2.4424906541753444e-14,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5947086413005103,
+          "finite_max": 0.0,
+          "finite_mean": -0.8629118498907101
+        },
+        "padding_dominates_valid_max": 16,
+        "legacy_exponential_underflow_positive_target": 18
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -4.54650354385376,
+          "finite_max": 0.05103456228971481,
+          "finite_mean": -0.833396096589449
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 7.348889350891113,
+          "finite_max": 8.948299407958984,
+          "finite_mean": 8.419753662745158
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6011186108793614,
+          "finite_max": -2.8054014589106386,
+          "finite_mean": -3.4038377339418555
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -266.7200012207031,
+          "finite_max": 334.6058654785156,
+          "finite_mean": 27.101127007533798
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.4
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 2.0,
+          "finite_max": 2.0,
+          "finite_mean": 2.0
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.6932263374328613,
+          "finite_max": 2.4902291297912598,
+          "finite_mean": 1.349279483159383
+        },
+        "probability_sum_max_abs_error": 2.4424906541753444e-14,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5958085320969495,
+          "finite_max": -0.5039435149602127,
+          "finite_mean": -1.0212131193224616
+        },
+        "padding_dominates_valid_max": 14,
+        "legacy_exponential_underflow_positive_target": 18
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -4.54658317565918,
+          "finite_max": 0.05099748447537422,
+          "finite_mean": -0.8334152602025791
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 7.348600387573242,
+          "finite_max": 8.948149681091309,
+          "finite_mean": 8.419726292292276
+        },
+        "probability_sum_max_abs_error": 3.3306690738754696e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.601148631307866,
+          "finite_max": -2.805460005360552,
+          "finite_mean": -3.403828611746114
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -300.7730712890625,
+          "finite_max": 373.9429931640625,
+          "finite_mean": 26.98243564394889
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.490187168121338,
+          "finite_mean": 1.1807729932996962
+        },
+        "probability_sum_max_abs_error": 2.4424906541753444e-14,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5957598379225892,
+          "finite_max": 0.0,
+          "finite_mean": -0.9857235535631771
+        },
+        "padding_dominates_valid_max": 12,
+        "legacy_exponential_underflow_positive_target": 14
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -4.547098159790039,
+          "finite_max": 0.05098537728190422,
+          "finite_mean": -0.8334004569992733
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 7.347752571105957,
+          "finite_max": 8.948204040527344,
+          "finite_mean": 8.4196298122406
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6011188617544008,
+          "finite_max": -2.8054879202726726,
+          "finite_mean": -3.4037964190329997
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -300.7730407714844,
+          "finite_max": 373.6253967285156,
+          "finite_mean": 33.949382614313315
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.75
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.4902291297912598,
+          "finite_mean": 1.5692283312479656
+        },
+        "probability_sum_max_abs_error": 1.9984014443252818e-14,
+        "valid_target_logprob": {
+          "shape": [
+            84
+          ],
+          "count": 84,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5957751615124103,
+          "finite_max": 0.0,
+          "finite_mean": -1.1937664690439336
+        },
+        "padding_dominates_valid_max": 6,
+        "legacy_exponential_underflow_positive_target": 6
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -4.5463666915893555,
+          "finite_max": 0.05098739266395569,
+          "finite_mean": -0.8334050370877203
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 7.347862243652344,
+          "finite_max": 8.948201179504395,
+          "finite_mean": 8.419630988438923
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6011275448615083,
+          "finite_max": -2.8045130263247064,
+          "finite_mean": -3.4037968435034007
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -300.77294921875,
+          "finite_max": 373.8088073730469,
+          "finite_mean": 21.65180494318268
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.488607883453369,
+          "finite_mean": 0.91710775869864
+        },
+        "probability_sum_max_abs_error": 2.4424906541753444e-14,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5947086413005103,
+          "finite_max": 0.0,
+          "finite_mean": -0.8275252022206218
+        },
+        "padding_dominates_valid_max": 16,
+        "legacy_exponential_underflow_positive_target": 18
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -4.54734992980957,
+          "finite_max": 0.05104043707251549,
+          "finite_mean": -0.8333837557019217
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 7.34879207611084,
+          "finite_max": 8.94814682006836,
+          "finite_mean": 8.419656022389729
+        },
+        "probability_sum_max_abs_error": 3.3306690738754696e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6011434689698367,
+          "finite_max": -2.8055402919517656,
+          "finite_mean": -3.4038051468710093
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -300.5345153808594,
+          "finite_max": 373.9429931640625,
+          "finite_mean": 24.578408933686163
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.495626926422119,
+          "finite_mean": 1.0891901828624584
+        },
+        "probability_sum_max_abs_error": 2.708944180085382e-14,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.59724015777212,
+          "finite_max": 0.0,
+          "finite_mean": -0.9159203124564668
+        },
+        "padding_dominates_valid_max": 14,
+        "legacy_exponential_underflow_positive_target": 16
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -4.546549320220947,
+          "finite_max": 0.05106122046709061,
+          "finite_mean": -0.8334024290224382
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 7.348321914672852,
+          "finite_max": 8.948267936706543,
+          "finite_mean": 8.419685777028402
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6010810899732126,
+          "finite_max": -2.805352950205953,
+          "finite_mean": -3.403815093057402
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      }
+    ],
+    "model_unchanged": true,
+    "target_bank_sha256": "f8eb5eb9165b940a0e27c591e3506060d9a74419a542956b7e46072dc0cc11d3"
+  },
+  {
+    "step": 50,
+    "mode": "training_only_calibrated",
+    "validation_loss": 1.0479800303777058,
+    "events": [
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.596912682056427,
+          "finite_max": 8.593362808227539,
+          "finite_mean": 0.7616780809230275
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.300619602203369,
+          "finite_mean": 0.9331585146762706
+        },
+        "probability_sum_max_abs_error": 5.551115123125783e-16,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.717633602404402,
+          "finite_max": 0.0,
+          "finite_mean": -0.8281535843080606
+        },
+        "padding_dominates_valid_max": 9,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.666722297668457,
+          "finite_max": 1.7386642694473267,
+          "finite_mean": -0.6477539669263125
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.288331985473633,
+          "finite_max": 9.038337707519531,
+          "finite_mean": 7.7850441614786785
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.662918032237487,
+          "finite_max": -2.4788080537904826,
+          "finite_mean": -3.192267896685201
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.6486179828643799,
+          "finite_max": 8.297459602355957,
+          "finite_mean": 1.0062202508949365
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.4
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 2.0,
+          "finite_max": 2.0,
+          "finite_mean": 2.0
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.6949009895324707,
+          "finite_max": 2.3206005096435547,
+          "finite_mean": 1.2565523361166318
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.7224829550249172,
+          "finite_max": -0.2640464659196926,
+          "finite_mean": -0.9748497729284824
+        },
+        "padding_dominates_valid_max": 7,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.659572124481201,
+          "finite_max": 1.7372573614120483,
+          "finite_mean": -0.6476270704588387
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.288491249084473,
+          "finite_max": 9.03823184967041,
+          "finite_mean": 7.785082562764486
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6627202479238075,
+          "finite_max": -2.4787845820402037,
+          "finite_mean": -3.19228066752059
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.48779296875,
+          "finite_max": 8.593320846557617,
+          "finite_mean": 1.1365702137489009
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.3283424377441406,
+          "finite_mean": 1.0465312114468328
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.7035465475310225,
+          "finite_max": 0.0,
+          "finite_mean": -0.9051776158810209
+        },
+        "padding_dominates_valid_max": 6,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.659732341766357,
+          "finite_max": 1.7372572422027588,
+          "finite_mean": -0.6476308360756202
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.288490295410156,
+          "finite_max": 9.03823184967041,
+          "finite_mean": 7.785081434249878
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.662719817178897,
+          "finite_max": -2.478808200706482,
+          "finite_mean": -3.1922802863398254
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.6539832353591919,
+          "finite_max": 8.593362808227539,
+          "finite_mean": 1.51206553473603
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.75
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.3283424377441406,
+          "finite_mean": 1.351530094941457
+        },
+        "probability_sum_max_abs_error": 9.992007221626409e-16,
+        "valid_target_logprob": {
+          "shape": [
+            84
+          ],
+          "count": 84,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6397136534654368,
+          "finite_max": 0.0,
+          "finite_mean": -1.0693659992964093
+        },
+        "padding_dominates_valid_max": 3,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.659732341766357,
+          "finite_max": 1.73723566532135,
+          "finite_mean": -0.6476348344644066
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.28848934173584,
+          "finite_max": 9.038208961486816,
+          "finite_mean": 7.785079844792684
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6627182593099623,
+          "finite_max": -2.4788080069538254,
+          "finite_mean": -3.1922797912588163
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.6198672652244568,
+          "finite_max": 8.593362808227539,
+          "finite_mean": 0.7334583280332111
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.300619602203369,
+          "finite_mean": 0.8504957115208661
+        },
+        "probability_sum_max_abs_error": 5.551115123125783e-16,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.7282482991994463,
+          "finite_max": 0.0,
+          "finite_mean": -0.7875563176445326
+        },
+        "padding_dominates_valid_max": 9,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.666722297668457,
+          "finite_max": 1.7386640310287476,
+          "finite_mean": -0.6477539436656689
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.288331985473633,
+          "finite_max": 9.038338661193848,
+          "finite_mean": 7.78504417737325
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.662918039477892,
+          "finite_max": -2.4788082318063958,
+          "finite_mean": -3.19226791352558
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.438318252563477,
+          "finite_max": 4.112634658813477,
+          "finite_mean": -1.5284405020686487
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 5.990386009216309,
+          "finite_mean": 1.8191348910331726
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4980674045771418,
+          "finite_max": 0.0,
+          "finite_mean": -0.8060937682081818
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.6884974241256714,
+          "finite_max": 8.593320846557617,
+          "finite_mean": 0.8516527990944235
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.3006200790405273,
+          "finite_mean": 0.9937272800339593
+        },
+        "probability_sum_max_abs_error": 6.661338147750939e-16,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.7224806911472204,
+          "finite_max": 0.0,
+          "finite_mean": -0.8622234649306625
+        },
+        "padding_dominates_valid_max": 8,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.659731388092041,
+          "finite_max": 1.7372573614120483,
+          "finite_mean": -0.6476309191317005
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.288491249084473,
+          "finite_max": 9.038232803344727,
+          "finite_mean": 7.785081307093303
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.6627198636765006,
+          "finite_max": -2.4788074080198537,
+          "finite_mean": -3.192280233714996
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      }
+    ],
+    "model_unchanged": true,
+    "target_bank_sha256": "f8eb5eb9165b940a0e27c591e3506060d9a74419a542956b7e46072dc0cc11d3"
+  },
+  {
+    "step": 100,
+    "mode": "ordinary",
+    "validation_loss": 17.94072389602661,
+    "events": [
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -295.9541320800781,
+          "finite_max": 143.63592529296875,
+          "finite_mean": -19.04888537663242
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.5567307472229004,
+          "finite_mean": 0.9554862093042444
+        },
+        "probability_sum_max_abs_error": 2.5979218776228663e-14,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6263525136686212,
+          "finite_max": 0.0,
+          "finite_mean": -0.8407130097414267
+        },
+        "padding_dominates_valid_max": 32,
+        "legacy_exponential_underflow_positive_target": 8
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -9.674356460571289,
+          "finite_max": 0.5950338244438171,
+          "finite_mean": -1.2034080376363514
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 8.292154312133789,
+          "finite_max": 12.320670127868652,
+          "finite_mean": 9.127384757995605
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.403757049456759,
+          "finite_max": -2.509315079903293,
+          "finite_mean": -3.63971472787027
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -295.9779968261719,
+          "finite_max": 143.6630401611328,
+          "finite_mean": -25.53634479158209
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.4
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 2.0,
+          "finite_max": 2.0,
+          "finite_mean": 2.0
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.6931443214416504,
+          "finite_max": 2.5567612648010254,
+          "finite_mean": 1.2945046027501423
+        },
+        "probability_sum_max_abs_error": 1.0658141036401503e-14,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6264137282691422,
+          "finite_max": -0.5508581849848504,
+          "finite_mean": -0.9938262818343185
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 12
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -9.673874855041504,
+          "finite_max": 0.5946353077888489,
+          "finite_mean": -1.203406154516981
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 8.292034149169922,
+          "finite_max": 12.321516036987305,
+          "finite_mean": 9.127448987960815
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.403385089096847,
+          "finite_max": -2.50955130729521,
+          "finite_mean": -3.6397361515757387
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -295.9779968261719,
+          "finite_max": 143.6630401611328,
+          "finite_mean": -29.32007776489309
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.5569138526916504,
+          "finite_mean": 1.1085520143862124
+        },
+        "probability_sum_max_abs_error": 1.7319479184152442e-14,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6265181318220812,
+          "finite_max": 0.0,
+          "finite_mean": -0.9423904763087563
+        },
+        "padding_dominates_valid_max": 24,
+        "legacy_exponential_underflow_positive_target": 6
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -9.67457389831543,
+          "finite_max": 0.5944200754165649,
+          "finite_mean": -1.2034092996394503
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 8.292093276977539,
+          "finite_max": 12.321236610412598,
+          "finite_mean": 9.127440277735392
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.403392488326972,
+          "finite_max": -2.509390997638443,
+          "finite_mean": -3.6397332262152013
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -295.9779357910156,
+          "finite_max": 143.66310119628906,
+          "finite_mean": -42.118028045732835
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.75
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.5569138526916504,
+          "finite_mean": 1.4551210800806682
+        },
+        "probability_sum_max_abs_error": 2.5979218776228663e-14,
+        "valid_target_logprob": {
+          "shape": [
+            84
+          ],
+          "count": 84,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.626524279588864,
+          "finite_max": 0.0,
+          "finite_mean": -1.1285610961708525
+        },
+        "padding_dominates_valid_max": 12,
+        "legacy_exponential_underflow_positive_target": 2
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -9.674614906311035,
+          "finite_max": 0.5943078994750977,
+          "finite_mean": -1.2034113119028647
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 8.292112350463867,
+          "finite_max": 12.320634841918945,
+          "finite_mean": 9.12738717397054
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.4033303797713765,
+          "finite_max": -2.5095661274082213,
+          "finite_mean": -3.639715543343612
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -295.9541320800781,
+          "finite_max": 143.6359100341797,
+          "finite_mean": -18.613042522163166
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.5567917823791504,
+          "finite_mean": 0.8779835524382414
+        },
+        "probability_sum_max_abs_error": 1.3322676295501878e-14,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6263648324461997,
+          "finite_max": 0.0,
+          "finite_mean": -0.8040488748119734
+        },
+        "padding_dominates_valid_max": 32,
+        "legacy_exponential_underflow_positive_target": 8
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -9.674641609191895,
+          "finite_max": 0.5948918461799622,
+          "finite_mean": -1.203406425319931
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 8.292078018188477,
+          "finite_max": 12.32027816772461,
+          "finite_mean": 9.127453374862672
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.40359548427605,
+          "finite_max": -2.509583052474752,
+          "finite_mean": -3.639737606766131
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -295.9541931152344,
+          "finite_max": 143.6359100341797,
+          "finite_mean": -23.744342342142396
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.5568833351135254,
+          "finite_mean": 1.0347753277531377
+        },
+        "probability_sum_max_abs_error": 2.653433028854124e-14,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6264873848414254,
+          "finite_max": 0.0,
+          "finite_mean": -0.8853135247497654
+        },
+        "padding_dominates_valid_max": 28,
+        "legacy_exponential_underflow_positive_target": 6
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -9.674718856811523,
+          "finite_max": 0.5945310592651367,
+          "finite_mean": -1.2034079831367341
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 8.292085647583008,
+          "finite_max": 12.321025848388672,
+          "finite_mean": 9.127390416463216
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -6.403271385596586,
+          "finite_max": -2.5095214255953104,
+          "finite_mean": -3.639716624525497
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      }
+    ],
+    "model_unchanged": true,
+    "target_bank_sha256": "f8eb5eb9165b940a0e27c591e3506060d9a74419a542956b7e46072dc0cc11d3"
+  },
+  {
+    "step": 100,
+    "mode": "training_only_calibrated",
+    "validation_loss": 0.7604660590489706,
+    "events": [
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4007774591445923,
+          "finite_max": 7.025336742401123,
+          "finite_mean": 0.4251558454517551
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.351156711578369,
+          "finite_mean": 0.8902316998552393
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5255007444701203,
+          "finite_max": 0.0,
+          "finite_mean": -0.8040072074075711
+        },
+        "padding_dominates_valid_max": 13,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.136884689331055,
+          "finite_max": 2.5908896923065186,
+          "finite_mean": -1.1940615714666718
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.106056213378906,
+          "finite_max": 8.677430152893066,
+          "finite_mean": 7.387110980351766
+        },
+        "probability_sum_max_abs_error": 7.771561172376096e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.570831937184314,
+          "finite_max": -2.1446558346534816,
+          "finite_mean": -3.059623511560056
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5495967864990234,
+          "finite_max": 7.875000476837158,
+          "finite_mean": 0.6083974592149995
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.4
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 2.0,
+          "finite_max": 2.0,
+          "finite_mean": 2.0
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.6931476593017578,
+          "finite_max": 2.307980537414551,
+          "finite_mean": 1.1909470881024997
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5010907469825414,
+          "finite_max": -0.43507360942166784,
+          "finite_mean": -0.9420471179063474
+        },
+        "padding_dominates_valid_max": 9,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.137055397033691,
+          "finite_max": 2.5908868312835693,
+          "finite_mean": -1.1942003030199515
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.106066703796387,
+          "finite_max": 8.677448272705078,
+          "finite_mean": 7.386852486928304
+        },
+        "probability_sum_max_abs_error": 5.551115123125783e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.570747805060712,
+          "finite_max": -2.143915808302315,
+          "finite_mean": -3.059537329024656
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6145762205123901,
+          "finite_max": 7.875000476837158,
+          "finite_mean": 0.7539510048770656
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.3511505126953125,
+          "finite_mean": 0.9904025991757711
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5254952572708491,
+          "finite_max": 0.0,
+          "finite_mean": -0.8715004225012207
+        },
+        "padding_dominates_valid_max": 9,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.137054443359375,
+          "finite_max": 2.5908870697021484,
+          "finite_mean": -1.1941291743779503
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.106067657470703,
+          "finite_max": 8.677448272705078,
+          "finite_mean": 7.3869915246963505
+        },
+        "probability_sum_max_abs_error": 8.881784197001252e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.570818687340549,
+          "finite_max": -2.1439158468724284,
+          "finite_mean": -3.0595836540258152
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            8,
+            6,
+            5
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.8962916135787964,
+          "finite_max": 7.874186038970947,
+          "finite_mean": 1.058115108280132
+        },
+        "target": {
+          "shape": [
+            8,
+            5
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35
+        },
+        "n_trials": {
+          "shape": [
+            8
+          ],
+          "count": 8,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.75
+        },
+        "nll": {
+          "shape": [
+            8,
+            6
+          ],
+          "count": 48,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.351156711578369,
+          "finite_mean": 1.2646233414610226
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            84
+          ],
+          "count": 84,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5255007444701203,
+          "finite_max": 0.0,
+          "finite_mean": -1.0197050066443667
+        },
+        "padding_dominates_valid_max": 4,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.1367769241333,
+          "finite_max": 2.5906925201416016,
+          "finite_mean": -1.1940580933893754
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.10624885559082,
+          "finite_max": 8.677430152893066,
+          "finite_mean": 7.3871302286783855
+        },
+        "probability_sum_max_abs_error": 8.881784197001252e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.570818704852394,
+          "finite_max": -2.1446562429680482,
+          "finite_mean": -3.0596299472079505
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.4007773399353027,
+          "finite_max": 7.025336265563965,
+          "finite_mean": 0.4085188028350886
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.3333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.6666666666666667
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.351156711578369,
+          "finite_mean": 0.8133726870572126
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            90
+          ],
+          "count": 90,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.525500751799254,
+          "finite_max": 0.0,
+          "finite_mean": -0.7652824927992139
+        },
+        "padding_dominates_valid_max": 11,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.136884689331055,
+          "finite_max": 2.5908899307250977,
+          "finite_mean": -1.1940616084162483
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.106055736541748,
+          "finite_max": 8.677430152893066,
+          "finite_mean": 7.387110924720764
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.570831960658458,
+          "finite_max": -2.144655684397487,
+          "finite_mean": -3.059623510079647
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            10,
+            6,
+            4
+          ],
+          "count": 240,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -37.750919342041016,
+          "finite_max": 4.7012834548950195,
+          "finite_mean": -3.625257226917893
+        },
+        "target": {
+          "shape": [
+            10,
+            4
+          ],
+          "count": 40,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 3.0,
+          "finite_mean": 0.75
+        },
+        "n_trials": {
+          "shape": [
+            10
+          ],
+          "count": 10,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 6.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            10,
+            6
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 6.618887901306152,
+          "finite_mean": 1.7581816494464875
+        },
+        "probability_sum_max_abs_error": 1.1102230246251565e-15,
+        "valid_target_logprob": {
+          "shape": [
+            60
+          ],
+          "count": 60,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.6034477523678197,
+          "finite_max": 0.0,
+          "finite_mean": -0.7857760360531801
+        },
+        "padding_dominates_valid_max": 30,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            9,
+            6,
+            5
+          ],
+          "count": 270,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.8552883863449097,
+          "finite_max": 7.025108814239502,
+          "finite_mean": 0.4903439481423616
+        },
+        "target": {
+          "shape": [
+            9,
+            5
+          ],
+          "count": 45,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.35555555555555557
+        },
+        "n_trials": {
+          "shape": [
+            9
+          ],
+          "count": 9,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 1.0,
+          "finite_max": 2.0,
+          "finite_mean": 1.7777777777777777
+        },
+        "nll": {
+          "shape": [
+            9,
+            6
+          ],
+          "count": 54,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -0.0,
+          "finite_max": 2.3511505126953125,
+          "finite_mean": 0.9369844882576553
+        },
+        "probability_sum_max_abs_error": 4.440892098500626e-16,
+        "valid_target_logprob": {
+          "shape": [
+            96
+          ],
+          "count": 96,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -1.5254952572708491,
+          "finite_max": 0.0,
+          "finite_mean": -0.830305664872542
+        },
+        "padding_dominates_valid_max": 11,
+        "legacy_exponential_underflow_positive_target": 0
+      },
+      {
+        "logits": {
+          "shape": [
+            20,
+            6,
+            36
+          ],
+          "count": 4320,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -10.137054443359375,
+          "finite_max": 2.5908868312835693,
+          "finite_mean": -1.1941291591714145
+        },
+        "target": {
+          "shape": [
+            20,
+            36
+          ],
+          "count": 720,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 0.0,
+          "finite_max": 1.0,
+          "finite_mean": 0.08333333333333333
+        },
+        "n_trials": {
+          "shape": [
+            20
+          ],
+          "count": 20,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 3.0,
+          "finite_max": 3.0,
+          "finite_mean": 3.0
+        },
+        "nll": {
+          "shape": [
+            20,
+            6
+          ],
+          "count": 120,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": 6.1060662269592285,
+          "finite_max": 8.677448272705078,
+          "finite_mean": 7.3869914531707765
+        },
+        "probability_sum_max_abs_error": 5.551115123125783e-16,
+        "valid_target_logprob": {
+          "shape": [
+            360
+          ],
+          "count": 360,
+          "nan": 0,
+          "positive_inf": 0,
+          "negative_inf": 0,
+          "finite_min": -3.570818656104764,
+          "finite_max": -2.143916460521219,
+          "finite_mean": -3.0595836449979616
+        },
+        "padding_dominates_valid_max": 0,
+        "legacy_exponential_underflow_positive_target": 0
+      }
+    ],
+    "model_unchanged": true,
+    "target_bank_sha256": "f8eb5eb9165b940a0e27c591e3506060d9a74419a542956b7e46072dc0cc11d3"
+  }
+]

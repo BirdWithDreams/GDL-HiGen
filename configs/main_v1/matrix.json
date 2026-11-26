@@ -1,0 +1,195 @@
+{
+  "version": "higen-main-v1",
+  "jobs": [
+    {
+      "job": "ws0-seed1101",
+      "condition": "ws0",
+      "question": "RQ1",
+      "cohort": "ws0",
+      "training_seed": 1101,
+      "sampling_seed": 501101,
+      "config": "configs/main_v1/ws0-seed1101.yaml",
+      "run_dir": "exp/main-research-v1/ws0/seed1101"
+    },
+    {
+      "job": "ws0-seed2202",
+      "condition": "ws0",
+      "question": "RQ1",
+      "cohort": "ws0",
+      "training_seed": 2202,
+      "sampling_seed": 502202,
+      "config": "configs/main_v1/ws0-seed2202.yaml",
+      "run_dir": "exp/main-research-v1/ws0/seed2202"
+    },
+    {
+      "job": "ws0-seed3303",
+      "condition": "ws0",
+      "question": "RQ1",
+      "cohort": "ws0",
+      "training_seed": 3303,
+      "sampling_seed": 503303,
+      "config": "configs/main_v1/ws0-seed3303.yaml",
+      "run_dir": "exp/main-research-v1/ws0/seed3303"
+    },
+    {
+      "job": "ws01-seed11101",
+      "condition": "ws01",
+      "question": "RQ1",
+      "cohort": "ws01",
+      "training_seed": 11101,
+      "sampling_seed": 511101,
+      "config": "configs/main_v1/ws01-seed11101.yaml",
+      "run_dir": "exp/main-research-v1/ws01/seed11101"
+    },
+    {
+      "job": "ws01-seed12202",
+      "condition": "ws01",
+      "question": "RQ1",
+      "cohort": "ws01",
+      "training_seed": 12202,
+      "sampling_seed": 512202,
+      "config": "configs/main_v1/ws01-seed12202.yaml",
+      "run_dir": "exp/main-research-v1/ws01/seed12202"
+    },
+    {
+      "job": "ws01-seed13303",
+      "condition": "ws01",
+      "question": "RQ1",
+      "cohort": "ws01",
+      "training_seed": 13303,
+      "sampling_seed": 513303,
+      "config": "configs/main_v1/ws01-seed13303.yaml",
+      "run_dir": "exp/main-research-v1/ws01/seed13303"
+    },
+    {
+      "job": "ws1-seed21101",
+      "condition": "ws1",
+      "question": "RQ1",
+      "cohort": "ws1",
+      "training_seed": 21101,
+      "sampling_seed": 521101,
+      "config": "configs/main_v1/ws1-seed21101.yaml",
+      "run_dir": "exp/main-research-v1/ws1/seed21101"
+    },
+    {
+      "job": "ws1-seed22202",
+      "condition": "ws1",
+      "question": "RQ1",
+      "cohort": "ws1",
+      "training_seed": 22202,
+      "sampling_seed": 522202,
+      "config": "configs/main_v1/ws1-seed22202.yaml",
+      "run_dir": "exp/main-research-v1/ws1/seed22202"
+    },
+    {
+      "job": "ws1-seed23303",
+      "condition": "ws1",
+      "question": "RQ1",
+      "cohort": "ws1",
+      "training_seed": 23303,
+      "sampling_seed": 523303,
+      "config": "configs/main_v1/ws1-seed23303.yaml",
+      "run_dir": "exp/main-research-v1/ws1/seed23303"
+    },
+    {
+      "job": "ba-seed41101",
+      "condition": "ba",
+      "question": "RQ1",
+      "cohort": "ba",
+      "training_seed": 41101,
+      "sampling_seed": 541101,
+      "config": "configs/main_v1/ba-seed41101.yaml",
+      "run_dir": "exp/main-research-v1/ba/seed41101"
+    },
+    {
+      "job": "ba-seed42202",
+      "condition": "ba",
+      "question": "RQ1",
+      "cohort": "ba",
+      "training_seed": 42202,
+      "sampling_seed": 542202,
+      "config": "configs/main_v1/ba-seed42202.yaml",
+      "run_dir": "exp/main-research-v1/ba/seed42202"
+    },
+    {
+      "job": "ba-seed43303",
+      "condition": "ba",
+      "question": "RQ1",
+      "cohort": "ba",
+      "training_seed": 43303,
+      "sampling_seed": 543303,
+      "config": "configs/main_v1/ba-seed43303.yaml",
+      "run_dir": "exp/main-research-v1/ba/seed43303"
+    },
+    {
+      "job": "imdb-a-seed51101",
+      "condition": "imdb-a",
+      "question": "RQ2",
+      "cohort": "imdb",
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "config": "configs/main_v1/imdb-a-seed51101.yaml",
+      "run_dir": "exp/main-research-v1/imdb-a/seed51101"
+    },
+    {
+      "job": "imdb-b-seed51101",
+      "condition": "imdb-b",
+      "question": "RQ2",
+      "cohort": "imdb",
+      "training_seed": 51101,
+      "sampling_seed": 551101,
+      "config": "configs/main_v1/imdb-b-seed51101.yaml",
+      "run_dir": "exp/main-research-v1/imdb-b/seed51101"
+    },
+    {
+      "job": "imdb-a-seed52202",
+      "condition": "imdb-a",
+      "question": "RQ2",
+      "cohort": "imdb",
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "config": "configs/main_v1/imdb-a-seed52202.yaml",
+      "run_dir": "exp/main-research-v1/imdb-a/seed52202"
+    },
+    {
+      "job": "imdb-b-seed52202",
+      "condition": "imdb-b",
+      "question": "RQ2",
+      "cohort": "imdb",
+      "training_seed": 52202,
+      "sampling_seed": 552202,
+      "config": "configs/main_v1/imdb-b-seed52202.yaml",
+      "run_dir": "exp/main-research-v1/imdb-b/seed52202"
+    },
+    {
+      "job": "imdb-a-seed53303",
+      "condition": "imdb-a",
+      "question": "RQ2",
+      "cohort": "imdb",
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "config": "configs/main_v1/imdb-a-seed53303.yaml",
+      "run_dir": "exp/main-research-v1/imdb-a/seed53303"
+    },
+    {
+      "job": "imdb-b-seed53303",
+      "condition": "imdb-b",
+      "question": "RQ2",
+      "cohort": "imdb",
+      "training_seed": 53303,
+      "sampling_seed": 553303,
+      "config": "configs/main_v1/imdb-b-seed53303.yaml",
+      "run_dir": "exp/main-research-v1/imdb-b/seed53303"
+    }
+  ],
+  "baseline_seeds": [
+    81001,
+    82002,
+    83003
+  ],
+  "real_real_seeds": [
+    91001,
+    92002,
+    93003
+  ]
+}

@@ -1,0 +1,1591 @@
+{
+  "cache_id": "955b0c33b434de2e",
+  "split": "test",
+  "reference_ids": [
+    26,
+    6,
+    1
+  ],
+  "reference_count": 3,
+  "generated_count": 30,
+  "convention": "Binary projection of strictly positive edge weights, all nodes retained; weighted artifacts unchanged. Biased MMD squared with Gaussian TV kernel, sigma=1; clustering bins=100 on [0,1]. All reference and generated graphs included, no size matching or filtering.",
+  "mmd2_degree": 0.3633371548642368,
+  "mmd2_clustering": 0.39640454255318525,
+  "node_count_wasserstein": 9.0,
+  "reference_summary": {
+    "count": 3,
+    "nodes_mean": 30.0,
+    "nodes_std": 0.0,
+    "nodes_min": 30,
+    "nodes_max": 30,
+    "node_count_distribution": {
+      "30": 1.0
+    },
+    "mean_degree": 4.0,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.3806878306878307
+  },
+  "generated_summary": {
+    "count": 30,
+    "nodes_mean": 39.0,
+    "nodes_std": 0.0,
+    "nodes_min": 39,
+    "nodes_max": 39,
+    "node_count_distribution": {
+      "39": 1.0
+    },
+    "mean_degree": 2.7264957264957257,
+    "connectivity_fraction": 1.0,
+    "mean_clustering": 0.10356125356125356
+  },
+  "validity": [
+    {
+      "sample_id": 0,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.8755574912289166,
+        "degree_histogram": [
+          0,
+          3,
+          12,
+          18,
+          5,
+          1
+        ],
+        "average_clustering": 0.08205128205128205,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 1,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 54,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.769230769230769,
+        "degree_std": 1.0732538223823767,
+        "degree_histogram": [
+          0,
+          3,
+          16,
+          10,
+          7,
+          3
+        ],
+        "average_clustering": 0.10854700854700855,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 2,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 54,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.769230769230769,
+        "degree_std": 0.9990133199373413,
+        "degree_histogram": [
+          0,
+          3,
+          13,
+          16,
+          4,
+          3
+        ],
+        "average_clustering": 0.17521367521367517,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 3,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9857632198328763,
+        "degree_histogram": [
+          0,
+          3,
+          14,
+          16,
+          3,
+          3
+        ],
+        "average_clustering": 0.1,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 4,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.749314830574485,
+        "degree_histogram": [
+          0,
+          2,
+          11,
+          23,
+          2,
+          1
+        ],
+        "average_clustering": 0.10341880341880341,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 5,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.8755574912289166,
+        "degree_histogram": [
+          0,
+          2,
+          15,
+          15,
+          6,
+          1
+        ],
+        "average_clustering": 0.12307692307692307,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 6,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.904368825053764,
+        "degree_histogram": [
+          0,
+          2,
+          15,
+          16,
+          4,
+          2
+        ],
+        "average_clustering": 0.10170940170940172,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 7,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9857632198328762,
+        "degree_histogram": [
+          0,
+          4,
+          12,
+          16,
+          5,
+          2
+        ],
+        "average_clustering": 0.11623931623931624,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 8,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9593993299420362,
+        "degree_histogram": [
+          0,
+          5,
+          9,
+          18,
+          6,
+          1
+        ],
+        "average_clustering": 0.10341880341880341,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 9,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 6,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 1.011440149913642,
+        "degree_histogram": [
+          0,
+          3,
+          14,
+          16,
+          4,
+          1,
+          1
+        ],
+        "average_clustering": 0.06068376068376068,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 10,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 6,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 1.011440149913642,
+        "degree_histogram": [
+          0,
+          4,
+          11,
+          19,
+          3,
+          1,
+          1
+        ],
+        "average_clustering": 0.08632478632478632,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 11,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 54,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.769230769230769,
+        "degree_std": 0.9187934803676368,
+        "degree_histogram": [
+          0,
+          3,
+          11,
+          19,
+          4,
+          2
+        ],
+        "average_clustering": 0.10427350427350429,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 12,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9593993299420364,
+        "degree_histogram": [
+          0,
+          2,
+          16,
+          15,
+          3,
+          3
+        ],
+        "average_clustering": 0.14358974358974358,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 13,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9593993299420362,
+        "degree_histogram": [
+          0,
+          5,
+          9,
+          18,
+          6,
+          1
+        ],
+        "average_clustering": 0.04529914529914529,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 3.0
+      }
+    },
+    {
+      "sample_id": 14,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.932290203215274,
+        "degree_histogram": [
+          0,
+          3,
+          13,
+          17,
+          4,
+          2
+        ],
+        "average_clustering": 0.10341880341880341,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 15,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.932290203215274,
+        "degree_histogram": [
+          0,
+          3,
+          13,
+          17,
+          4,
+          2
+        ],
+        "average_clustering": 0.1205128205128205,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 16,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.845765256536956,
+        "degree_histogram": [
+          0,
+          3,
+          11,
+          20,
+          4,
+          1
+        ],
+        "average_clustering": 0.08632478632478632,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 17,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.904368825053764,
+        "degree_histogram": [
+          0,
+          3,
+          13,
+          16,
+          6,
+          1
+        ],
+        "average_clustering": 0.08205128205128205,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 18,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.8148845426702924,
+        "degree_histogram": [
+          0,
+          1,
+          16,
+          16,
+          5,
+          1
+        ],
+        "average_clustering": 0.08632478632478632,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 19,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9593993299420362,
+        "degree_histogram": [
+          0,
+          4,
+          11,
+          18,
+          4,
+          2
+        ],
+        "average_clustering": 0.08205128205128205,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 20,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.904368825053764,
+        "degree_histogram": [
+          0,
+          3,
+          12,
+          19,
+          3,
+          2
+        ],
+        "average_clustering": 0.10341880341880341,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 21,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 54,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.769230769230769,
+        "degree_std": 0.9990133199373413,
+        "degree_histogram": [
+          0,
+          3,
+          14,
+          13,
+          7,
+          2
+        ],
+        "average_clustering": 0.14273504273504273,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 22,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 54,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.769230769230769,
+        "degree_std": 0.9462893378074838,
+        "degree_histogram": [
+          0,
+          2,
+          14,
+          17,
+          3,
+          3
+        ],
+        "average_clustering": 0.12136752136752137,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 23,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.8755574912289165,
+        "degree_histogram": [
+          0,
+          2,
+          14,
+          18,
+          3,
+          2
+        ],
+        "average_clustering": 0.12307692307692307,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 24,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9857632198328763,
+        "degree_histogram": [
+          0,
+          3,
+          15,
+          13,
+          6,
+          2
+        ],
+        "average_clustering": 0.14529914529914528,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 25,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.904368825053764,
+        "degree_histogram": [
+          0,
+          2,
+          16,
+          13,
+          7,
+          1
+        ],
+        "average_clustering": 0.06068376068376068,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 26,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.9593993299420364,
+        "degree_histogram": [
+          0,
+          4,
+          12,
+          15,
+          7,
+          1
+        ],
+        "average_clustering": 0.11623931623931621,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 27,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.8148845426702924,
+        "degree_histogram": [
+          0,
+          3,
+          10,
+          22,
+          3,
+          1
+        ],
+        "average_clustering": 0.08632478632478632,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 28,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 1.0609313264398565,
+        "degree_histogram": [
+          0,
+          4,
+          14,
+          13,
+          5,
+          3
+        ],
+        "average_clustering": 0.10683760683760685,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    },
+    {
+      "sample_id": 29,
+      "valid": true,
+      "properties": {
+        "nodes": 39,
+        "edges": 53,
+        "connected": true,
+        "components": 1,
+        "degree_min": 1,
+        "degree_max": 5,
+        "degree_mean": 2.717948717948718,
+        "degree_std": 0.8148845426702925,
+        "degree_histogram": [
+          0,
+          2,
+          13,
+          19,
+          4,
+          1
+        ],
+        "average_clustering": 0.08632478632478632,
+        "leaf_self_loops": 0,
+        "hierarchy_weights_match": true,
+        "weight_sum": 60.0,
+        "max_weight": 2.0
+      }
+    }
+  ],
+  "valid_count": 30,
+  "generated": [
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.8755574912289166,
+      "degree_histogram": [
+        0,
+        3,
+        12,
+        18,
+        5,
+        1
+      ],
+      "average_clustering": 0.08205128205128205,
+      "community_count": 7,
+      "largest_community_size": 9,
+      "modularity": 0.5891776432894268
+    },
+    {
+      "nodes": 39,
+      "edges": 54,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.769230769230769,
+      "degree_std": 1.0732538223823767,
+      "degree_histogram": [
+        0,
+        3,
+        16,
+        10,
+        7,
+        3
+      ],
+      "average_clustering": 0.10854700854700855,
+      "community_count": 5,
+      "largest_community_size": 11,
+      "modularity": 0.5663580246913581
+    },
+    {
+      "nodes": 39,
+      "edges": 54,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.769230769230769,
+      "degree_std": 0.9990133199373413,
+      "degree_histogram": [
+        0,
+        3,
+        13,
+        16,
+        4,
+        3
+      ],
+      "average_clustering": 0.17521367521367517,
+      "community_count": 6,
+      "largest_community_size": 10,
+      "modularity": 0.6138545953360768
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9857632198328763,
+      "degree_histogram": [
+        0,
+        3,
+        14,
+        16,
+        3,
+        3
+      ],
+      "average_clustering": 0.1,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.58312566749733
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.749314830574485,
+      "degree_histogram": [
+        0,
+        2,
+        11,
+        23,
+        2,
+        1
+      ],
+      "average_clustering": 0.10341880341880341,
+      "community_count": 6,
+      "largest_community_size": 10,
+      "modularity": 0.5909576361694553
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.8755574912289166,
+      "degree_histogram": [
+        0,
+        2,
+        15,
+        15,
+        6,
+        1
+      ],
+      "average_clustering": 0.12307692307692307,
+      "community_count": 7,
+      "largest_community_size": 7,
+      "modularity": 0.6057315770736917
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.904368825053764,
+      "degree_histogram": [
+        0,
+        2,
+        15,
+        16,
+        4,
+        2
+      ],
+      "average_clustering": 0.10170940170940172,
+      "community_count": 6,
+      "largest_community_size": 8,
+      "modularity": 0.6149875400498398
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9857632198328762,
+      "degree_histogram": [
+        0,
+        4,
+        12,
+        16,
+        5,
+        2
+      ],
+      "average_clustering": 0.11623931623931624,
+      "community_count": 5,
+      "largest_community_size": 9,
+      "modularity": 0.6085795656817372
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9593993299420362,
+      "degree_histogram": [
+        0,
+        5,
+        9,
+        18,
+        6,
+        1
+      ],
+      "average_clustering": 0.10341880341880341,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.6078675685297258
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 6,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 1.011440149913642,
+      "degree_histogram": [
+        0,
+        3,
+        14,
+        16,
+        4,
+        1,
+        1
+      ],
+      "average_clustering": 0.06068376068376068,
+      "community_count": 5,
+      "largest_community_size": 13,
+      "modularity": 0.5884656461374156
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 6,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 1.011440149913642,
+      "degree_histogram": [
+        0,
+        4,
+        11,
+        19,
+        3,
+        1,
+        1
+      ],
+      "average_clustering": 0.08632478632478632,
+      "community_count": 7,
+      "largest_community_size": 8,
+      "modularity": 0.578497686009256
+    },
+    {
+      "nodes": 39,
+      "edges": 54,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.769230769230769,
+      "degree_std": 0.9187934803676368,
+      "degree_histogram": [
+        0,
+        3,
+        11,
+        19,
+        4,
+        2
+      ],
+      "average_clustering": 0.10427350427350429,
+      "community_count": 5,
+      "largest_community_size": 10,
+      "modularity": 0.5937928669410151
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9593993299420364,
+      "degree_histogram": [
+        0,
+        2,
+        16,
+        15,
+        3,
+        3
+      ],
+      "average_clustering": 0.14358974358974358,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.6085795656817372
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9593993299420362,
+      "degree_histogram": [
+        0,
+        5,
+        9,
+        18,
+        6,
+        1
+      ],
+      "average_clustering": 0.04529914529914529,
+      "community_count": 5,
+      "largest_community_size": 9,
+      "modularity": 0.5427198291206835
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.932290203215274,
+      "degree_histogram": [
+        0,
+        3,
+        13,
+        17,
+        4,
+        2
+      ],
+      "average_clustering": 0.10341880341880341,
+      "community_count": 5,
+      "largest_community_size": 12,
+      "modularity": 0.588999644001424
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.932290203215274,
+      "degree_histogram": [
+        0,
+        3,
+        13,
+        17,
+        4,
+        2
+      ],
+      "average_clustering": 0.1205128205128205,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.5820576717693129
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.845765256536956,
+      "degree_histogram": [
+        0,
+        3,
+        11,
+        20,
+        4,
+        1
+      ],
+      "average_clustering": 0.08632478632478632,
+      "community_count": 6,
+      "largest_community_size": 10,
+      "modularity": 0.5350658597365611
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.904368825053764,
+      "degree_histogram": [
+        0,
+        3,
+        13,
+        16,
+        6,
+        1
+      ],
+      "average_clustering": 0.08205128205128205,
+      "community_count": 5,
+      "largest_community_size": 10,
+      "modularity": 0.5594517621929512
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.8148845426702924,
+      "degree_histogram": [
+        0,
+        1,
+        16,
+        16,
+        5,
+        1
+      ],
+      "average_clustering": 0.08632478632478632,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.584193663225347
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9593993299420362,
+      "degree_histogram": [
+        0,
+        4,
+        11,
+        18,
+        4,
+        2
+      ],
+      "average_clustering": 0.08205128205128205,
+      "community_count": 6,
+      "largest_community_size": 8,
+      "modularity": 0.611071555713777
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.904368825053764,
+      "degree_histogram": [
+        0,
+        3,
+        12,
+        19,
+        3,
+        2
+      ],
+      "average_clustering": 0.10341880341880341,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.5950516197935208
+    },
+    {
+      "nodes": 39,
+      "edges": 54,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.769230769230769,
+      "degree_std": 0.9990133199373413,
+      "degree_histogram": [
+        0,
+        3,
+        14,
+        13,
+        7,
+        2
+      ],
+      "average_clustering": 0.14273504273504273,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.592764060356653
+    },
+    {
+      "nodes": 39,
+      "edges": 54,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.769230769230769,
+      "degree_std": 0.9462893378074838,
+      "degree_histogram": [
+        0,
+        2,
+        14,
+        17,
+        3,
+        3
+      ],
+      "average_clustering": 0.12136752136752137,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.5901920438957475
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.8755574912289165,
+      "degree_histogram": [
+        0,
+        2,
+        14,
+        18,
+        3,
+        2
+      ],
+      "average_clustering": 0.12307692307692307,
+      "community_count": 7,
+      "largest_community_size": 8,
+      "modularity": 0.5760056959772161
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9857632198328763,
+      "degree_histogram": [
+        0,
+        3,
+        15,
+        13,
+        6,
+        2
+      ],
+      "average_clustering": 0.14529914529914528,
+      "community_count": 6,
+      "largest_community_size": 8,
+      "modularity": 0.6112495550017799
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.904368825053764,
+      "degree_histogram": [
+        0,
+        2,
+        16,
+        13,
+        7,
+        1
+      ],
+      "average_clustering": 0.06068376068376068,
+      "community_count": 6,
+      "largest_community_size": 9,
+      "modularity": 0.5701317194731221
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.9593993299420364,
+      "degree_histogram": [
+        0,
+        4,
+        12,
+        15,
+        7,
+        1
+      ],
+      "average_clustering": 0.11623931623931621,
+      "community_count": 6,
+      "largest_community_size": 8,
+      "modularity": 0.6294054823780705
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.8148845426702924,
+      "degree_histogram": [
+        0,
+        3,
+        10,
+        22,
+        3,
+        1
+      ],
+      "average_clustering": 0.08632478632478632,
+      "community_count": 6,
+      "largest_community_size": 8,
+      "modularity": 0.6025275898896405
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 1.0609313264398565,
+      "degree_histogram": [
+        0,
+        4,
+        14,
+        13,
+        5,
+        3
+      ],
+      "average_clustering": 0.10683760683760685,
+      "community_count": 5,
+      "largest_community_size": 10,
+      "modularity": 0.605375578497686
+    },
+    {
+      "nodes": 39,
+      "edges": 53,
+      "connected": true,
+      "components": 1,
+      "degree_min": 1,
+      "degree_max": 5,
+      "degree_mean": 2.717948717948718,
+      "degree_std": 0.8148845426702925,
+      "degree_histogram": [
+        0,
+        2,
+        13,
+        19,
+        4,
+        1
+      ],
+      "average_clustering": 0.08632478632478632,
+      "community_count": 6,
+      "largest_community_size": 10,
+      "modularity": 0.5774296902812388
+    }
+  ],
+  "reference": [
+    {
+      "nodes": 30,
+      "edges": 60,
+      "connected": true,
+      "components": 1,
+      "degree_min": 3,
+      "degree_max": 5,
+      "degree_mean": 4.0,
+      "degree_std": 0.5773502691896257,
+      "degree_histogram": [
+        0,
+        0,
+        0,
+        5,
+        20,
+        5
+      ],
+      "average_clustering": 0.39111111111111113,
+      "community_count": 4,
+      "largest_community_size": 10,
+      "modularity": 0.5219444444444444
+    },
+    {
+      "nodes": 30,
+      "edges": 60,
+      "connected": true,
+      "components": 1,
+      "degree_min": 3,
+      "degree_max": 5,
+      "degree_mean": 4.0,
+      "degree_std": 0.5163977794943222,
+      "degree_histogram": [
+        0,
+        0,
+        0,
+        4,
+        22,
+        4
+      ],
+      "average_clustering": 0.4,
+      "community_count": 5,
+      "largest_community_size": 7,
+      "modularity": 0.5629166666666666
+    },
+    {
+      "nodes": 30,
+      "edges": 60,
+      "connected": true,
+      "components": 1,
+      "degree_min": 2,
+      "degree_max": 7,
+      "degree_mean": 4.0,
+      "degree_std": 1.0645812948447542,
+      "degree_histogram": [
+        0,
+        0,
+        2,
+        6,
+        16,
+        3,
+        2,
+        1
+      ],
+      "average_clustering": 0.3509523809523809,
+      "community_count": 4,
+      "largest_community_size": 11,
+      "modularity": 0.5131944444444445
+    }
+  ],
+  "seconds": 0.06499258300755173
+}

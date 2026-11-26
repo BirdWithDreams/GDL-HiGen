@@ -1,0 +1,17 @@
+step,mode,raw_component_nan,raw_component_positive_inf,raw_component_negative_inf,positive_count_probability_sums_below_eps,padding_dominates_valid_max,positive_target_exp_underflow,positive_target_outside_mask,raw_before_sanitization_nan,raw_before_sanitization_positive_inf,raw_before_sanitization_negative_inf
+25,batch_all,0,0,0,0,235,0,0,0,0,0
+25,batch_except_parent_signnet,0,0,0,0,235,0,0,0,0,0
+25,batch_parent_signnet,0,0,0,117,300,0,0,0,0,0
+25,eval,0,0,0,117,300,0,0,0,0,0
+50,batch_all,0,0,0,0,218,0,0,0,0,0
+50,batch_except_parent_signnet,0,0,0,0,222,0,0,0,0,0
+50,batch_parent_signnet,0,0,0,195,351,144,0,0,0,0
+50,eval,0,0,0,195,351,146,0,0,0,0
+75,batch_all,0,0,0,0,188,0,0,0,0,0
+75,batch_except_parent_signnet,0,0,0,0,181,0,0,0,0,0
+75,batch_parent_signnet,0,0,0,135,288,131,0,0,0,0
+75,eval,0,0,0,135,288,133,0,0,0,0
+100,batch_all,0,0,0,0,204,0,0,0,0,0
+100,batch_except_parent_signnet,0,0,0,0,199,0,0,0,0,0
+100,batch_parent_signnet,0,0,0,117,249,24,0,0,0,0
+100,eval,0,0,0,117,249,24,0,0,0,0

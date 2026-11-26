@@ -1,0 +1,22 @@
+{
+  "training_seed": 41101,
+  "sampling_seed": 541101,
+  "argv": [
+    "/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/bin/python",
+    "-u",
+    "-B",
+    "main.py",
+    "-c",
+    "exp/ba_multiseed/ba120_n30_m2/-seed41101/config.yaml",
+    "--gpu",
+    "-1",
+    "--test",
+    "--model_name",
+    "30",
+    "--tag",
+    "replay60"
+  ],
+  "seconds": 7.729569167015143,
+  "byte_identical": true,
+  "weighted_sha256": "67cef3b2570e652dc44315d21d1b5b8e5520bb74c8f6481849ced172317d4d08"
+}

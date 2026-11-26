@@ -1,0 +1,59 @@
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+test_bn_counterfactual_no_buffer_updates_dropout_off_and_restore (__main__.DiagnosticTests) ... ok
+test_existing_checkpoint_hook_parity_and_bank_identity (__main__.DiagnosticTests) ... /Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_0.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/.venv/lib/python3.10/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/native/TensorShape.cpp:4324.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:51: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[0, :]]], edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:52: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:312.)
+  edge_feat = edge_feat.scatter(1, att_idx[[edge_index[1, :]]] + int(edge_feat_dim / 2), edge_weight.unsqueeze(1))
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_1.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_2.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_3.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_4.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_5.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_6.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_7.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_8.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_9.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_10.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/utils/higen_data.py:419: ResourceWarning: unclosed file <_io.BufferedReader name='/Users/fatihtekin/Desktop/MAI/Semester 3/Graph Deep Learning/GDL-HiGen/data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b/ws120_n30_k4_p000/model_higen_dev_BFSDC_precompute/dev_11.p'>
+  HG_ls = pickle.load(open(file_name, 'rb'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_nonfinite_output_is_explicit (__main__.DiagnosticTests) ... ok
+test_original_padding_sensitivity_and_shadow_invariance (__main__.DiagnosticTests) ... ok
+test_restoration_on_exception_and_existing_gradient_recorder (__main__.DiagnosticTests) ... ok
+test_shadow_masks_and_degenerate_zero_count (__main__.DiagnosticTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.610s
+
+OK

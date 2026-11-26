@@ -1,0 +1,2962 @@
+{
+  "train_graphs": 84,
+  "nonisomorphic_count": 14,
+  "nonisomorphic_source_ids": [
+    159,
+    650,
+    596,
+    455,
+    441,
+    240,
+    334,
+    525,
+    189,
+    325,
+    51,
+    371,
+    291,
+    562
+  ],
+  "base": {
+    "communities": 2.9404761904761907,
+    "modularity": 0.2550657378623725,
+    "within_edges": 67.35714285714286,
+    "between_edges": 23.13095238095238,
+    "community_sizes": [
+      1,
+      1,
+      4,
+      9,
+      3,
+      12,
+      4,
+      4,
+      11,
+      5,
+      6,
+      8,
+      4,
+      8,
+      11,
+      3,
+      9,
+      4,
+      4,
+      5,
+      5,
+      7,
+      4,
+      5,
+      5,
+      6,
+      7,
+      1,
+      5,
+      5,
+      18,
+      26,
+      1,
+      3,
+      11,
+      3,
+      4,
+      4,
+      5,
+      10,
+      3,
+      9,
+      5,
+      10,
+      1,
+      11,
+      2,
+      12,
+      5,
+      8,
+      1,
+      4,
+      9,
+      3,
+      9,
+      4,
+      8,
+      3,
+      15,
+      3,
+      6,
+      10,
+      1,
+      1,
+      3,
+      9,
+      5,
+      6,
+      7,
+      5,
+      7,
+      2,
+      13,
+      4,
+      10,
+      7,
+      11,
+      6,
+      9,
+      4,
+      6,
+      7,
+      3,
+      4,
+      4,
+      4,
+      6,
+      5,
+      8,
+      5,
+      8,
+      5,
+      13,
+      4,
+      4,
+      6,
+      7,
+      2,
+      10,
+      4,
+      12,
+      5,
+      9,
+      3,
+      5,
+      7,
+      1,
+      2,
+      27,
+      3,
+      7,
+      9,
+      5,
+      5,
+      5,
+      5,
+      7,
+      4,
+      5,
+      7,
+      9,
+      5,
+      7,
+      1,
+      16,
+      5,
+      6,
+      8,
+      5,
+      7,
+      3,
+      4,
+      5,
+      3,
+      9,
+      16,
+      5,
+      7,
+      4,
+      6,
+      7,
+      10,
+      5,
+      6,
+      9,
+      4,
+      5,
+      7,
+      4,
+      4,
+      6,
+      4,
+      8,
+      1,
+      11,
+      4,
+      8,
+      10,
+      5,
+      10,
+      2,
+      11,
+      6,
+      8,
+      4,
+      9,
+      3,
+      4,
+      4,
+      6,
+      10,
+      7,
+      9,
+      4,
+      5,
+      5,
+      7,
+      4,
+      5,
+      5,
+      7,
+      8,
+      17,
+      4,
+      8,
+      5,
+      7,
+      7,
+      10,
+      3,
+      4,
+      4,
+      4,
+      5,
+      6,
+      8,
+      4,
+      4,
+      7,
+      11,
+      4,
+      5,
+      10,
+      16,
+      5,
+      9,
+      18,
+      6,
+      7,
+      2,
+      5,
+      6,
+      4,
+      4,
+      5,
+      5,
+      6,
+      10,
+      7,
+      7,
+      10,
+      2,
+      5,
+      20,
+      3,
+      4,
+      5,
+      6,
+      9,
+      5,
+      5,
+      7,
+      13,
+      5,
+      6,
+      6,
+      11,
+      4,
+      8,
+      6,
+      8,
+      7,
+      8,
+      3,
+      11,
+      4,
+      8
+    ]
+  },
+  "alt": {
+    "communities": 2.9642857142857144,
+    "modularity": 0.2553109669261609,
+    "within_edges": 66.17857142857143,
+    "between_edges": 24.30952380952381,
+    "community_sizes": [
+      1,
+      1,
+      4,
+      9,
+      4,
+      11,
+      4,
+      4,
+      11,
+      5,
+      6,
+      8,
+      4,
+      8,
+      11,
+      3,
+      9,
+      4,
+      4,
+      5,
+      5,
+      7,
+      4,
+      5,
+      5,
+      6,
+      7,
+      1,
+      4,
+      10,
+      14,
+      26,
+      1,
+      3,
+      11,
+      3,
+      4,
+      4,
+      5,
+      10,
+      5,
+      7,
+      5,
+      10,
+      1,
+      2,
+      9,
+      2,
+      12,
+      5,
+      8,
+      1,
+      4,
+      9,
+      3,
+      9,
+      4,
+      8,
+      1,
+      4,
+      13,
+      3,
+      6,
+      10,
+      1,
+      1,
+      3,
+      9,
+      5,
+      6,
+      7,
+      5,
+      7,
+      2,
+      13,
+      4,
+      10,
+      2,
+      16,
+      6,
+      9,
+      4,
+      6,
+      7,
+      3,
+      4,
+      4,
+      4,
+      6,
+      5,
+      8,
+      5,
+      8,
+      5,
+      13,
+      4,
+      4,
+      6,
+      7,
+      1,
+      11,
+      4,
+      12,
+      5,
+      9,
+      3,
+      5,
+      7,
+      4,
+      6,
+      20,
+      1,
+      8,
+      10,
+      5,
+      5,
+      5,
+      5,
+      7,
+      4,
+      5,
+      7,
+      9,
+      3,
+      9,
+      6,
+      11,
+      5,
+      6,
+      8,
+      3,
+      9,
+      3,
+      4,
+      5,
+      3,
+      9,
+      16,
+      5,
+      7,
+      4,
+      6,
+      7,
+      10,
+      5,
+      6,
+      9,
+      4,
+      5,
+      7,
+      4,
+      4,
+      6,
+      4,
+      8,
+      1,
+      11,
+      4,
+      8,
+      10,
+      5,
+      10,
+      2,
+      11,
+      6,
+      8,
+      4,
+      9,
+      3,
+      4,
+      4,
+      6,
+      10,
+      7,
+      9,
+      4,
+      5,
+      5,
+      7,
+      4,
+      5,
+      5,
+      7,
+      8,
+      17,
+      4,
+      8,
+      5,
+      7,
+      7,
+      10,
+      3,
+      4,
+      4,
+      4,
+      5,
+      6,
+      8,
+      4,
+      4,
+      7,
+      11,
+      2,
+      5,
+      10,
+      18,
+      4,
+      5,
+      23,
+      6,
+      7,
+      2,
+      5,
+      6,
+      4,
+      4,
+      5,
+      5,
+      6,
+      10,
+      7,
+      7,
+      10,
+      2,
+      5,
+      20,
+      3,
+      4,
+      5,
+      6,
+      9,
+      5,
+      5,
+      7,
+      13,
+      5,
+      6,
+      6,
+      11,
+      4,
+      8,
+      6,
+      8,
+      7,
+      8,
+      3,
+      11,
+      4,
+      8
+    ]
+  },
+  "rows": [
+    {
+      "selection_index": 53,
+      "source_id": 277,
+      "nodes": 15,
+      "edges": 73,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          1,
+          1,
+          4,
+          9
+        ],
+        "modularity": 0.11540626759241876,
+        "within_edges": 42,
+        "between_edges": 31
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          1,
+          1,
+          4,
+          9
+        ],
+        "modularity": 0.11540626759241876,
+        "within_edges": 42,
+        "between_edges": 31
+      }
+    },
+    {
+      "selection_index": 42,
+      "source_id": 159,
+      "nodes": 15,
+      "edges": 105,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          3,
+          12
+        ],
+        "modularity": -0.022857142857142885,
+        "within_edges": 69,
+        "between_edges": 36
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          11
+        ],
+        "modularity": -0.027936507936507933,
+        "within_edges": 61,
+        "between_edges": 44
+      }
+    },
+    {
+      "selection_index": 16,
+      "source_id": 272,
+      "nodes": 19,
+      "edges": 106,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          4,
+          4,
+          11
+        ],
+        "modularity": 0.09385012459950158,
+        "within_edges": 67,
+        "between_edges": 39
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          4,
+          11
+        ],
+        "modularity": 0.09385012459950158,
+        "within_edges": 67,
+        "between_edges": 39
+      }
+    },
+    {
+      "selection_index": 61,
+      "source_id": 364,
+      "nodes": 19,
+      "edges": 64,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          8
+        ],
+        "modularity": 0.4368896484375,
+        "within_edges": 53,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          8
+        ],
+        "modularity": 0.4368896484375,
+        "within_edges": 53,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 46,
+      "source_id": 427,
+      "nodes": 23,
+      "edges": 80,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          4,
+          8,
+          11
+        ],
+        "modularity": 0.42242187499999995,
+        "within_edges": 67,
+        "between_edges": 13
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          8,
+          11
+        ],
+        "modularity": 0.42242187499999995,
+        "within_edges": 67,
+        "between_edges": 13
+      }
+    },
+    {
+      "selection_index": 116,
+      "source_id": 188,
+      "nodes": 12,
+      "edges": 42,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": 0.11989795918367338,
+        "within_edges": 39,
+        "between_edges": 3
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": 0.11989795918367338,
+        "within_edges": 39,
+        "between_edges": 3
+      }
+    },
+    {
+      "selection_index": 90,
+      "source_id": 943,
+      "nodes": 25,
+      "edges": 67,
+      "isomorphic": true,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          4,
+          4,
+          5,
+          5,
+          7
+        ],
+        "modularity": 0.4826241924704834,
+        "within_edges": 49,
+        "between_edges": 18
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          4,
+          4,
+          5,
+          5,
+          7
+        ],
+        "modularity": 0.4826241924704834,
+        "within_edges": 49,
+        "between_edges": 18
+      }
+    },
+    {
+      "selection_index": 41,
+      "source_id": 398,
+      "nodes": 27,
+      "edges": 83,
+      "isomorphic": true,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          4,
+          5,
+          5,
+          6,
+          7
+        ],
+        "modularity": 0.5000725794745245,
+        "within_edges": 62,
+        "between_edges": 21
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          4,
+          5,
+          5,
+          6,
+          7
+        ],
+        "modularity": 0.5000725794745245,
+        "within_edges": 62,
+        "between_edges": 21
+      }
+    },
+    {
+      "selection_index": 10,
+      "source_id": 650,
+      "nodes": 55,
+      "edges": 785,
+      "isomorphic": false,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          1,
+          5,
+          5,
+          18,
+          26
+        ],
+        "modularity": 0.30453730374457383,
+        "within_edges": 498,
+        "between_edges": 287
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          1,
+          4,
+          10,
+          14,
+          26
+        ],
+        "modularity": 0.2862006572274738,
+        "within_edges": 467,
+        "between_edges": 318
+      }
+    },
+    {
+      "selection_index": 74,
+      "source_id": 404,
+      "nodes": 15,
+      "edges": 75,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          1,
+          3,
+          11
+        ],
+        "modularity": 0.0748444444444443,
+        "within_edges": 58,
+        "between_edges": 17
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          1,
+          3,
+          11
+        ],
+        "modularity": 0.0748444444444443,
+        "within_edges": 58,
+        "between_edges": 17
+      }
+    },
+    {
+      "selection_index": 105,
+      "source_id": 999,
+      "nodes": 26,
+      "edges": 71,
+      "isomorphic": true,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          3,
+          4,
+          4,
+          5,
+          10
+        ],
+        "modularity": 0.4277921047411228,
+        "within_edges": 55,
+        "between_edges": 16
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          3,
+          4,
+          4,
+          5,
+          10
+        ],
+        "modularity": 0.4277921047411228,
+        "within_edges": 55,
+        "between_edges": 16
+      }
+    },
+    {
+      "selection_index": 71,
+      "source_id": 596,
+      "nodes": 12,
+      "edges": 66,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": -0.03409090909090913,
+        "within_edges": 39,
+        "between_edges": 27
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": -0.0441919191919192,
+        "within_edges": 31,
+        "between_edges": 35
+      }
+    },
+    {
+      "selection_index": 67,
+      "source_id": 169,
+      "nodes": 15,
+      "edges": 61,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          10
+        ],
+        "modularity": 0.23703305563020705,
+        "within_edges": 55,
+        "between_edges": 6
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          10
+        ],
+        "modularity": 0.23703305563020705,
+        "within_edges": 55,
+        "between_edges": 6
+      }
+    },
+    {
+      "selection_index": 34,
+      "source_id": 455,
+      "nodes": 12,
+      "edges": 66,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          1,
+          11
+        ],
+        "modularity": -0.013888888888888864,
+        "within_edges": 55,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          1,
+          2,
+          9
+        ],
+        "modularity": -0.03661616161616166,
+        "within_edges": 37,
+        "between_edges": 29
+      }
+    },
+    {
+      "selection_index": 78,
+      "source_id": 369,
+      "nodes": 14,
+      "edges": 91,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          2,
+          12
+        ],
+        "modularity": -0.018838304552590217,
+        "within_edges": 67,
+        "between_edges": 24
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          2,
+          12
+        ],
+        "modularity": -0.018838304552590217,
+        "within_edges": 67,
+        "between_edges": 24
+      }
+    },
+    {
+      "selection_index": 18,
+      "source_id": 982,
+      "nodes": 13,
+      "edges": 45,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          8
+        ],
+        "modularity": 0.2644444444444445,
+        "within_edges": 38,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          8
+        ],
+        "modularity": 0.2644444444444445,
+        "within_edges": 38,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 117,
+      "source_id": 767,
+      "nodes": 14,
+      "edges": 63,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          1,
+          4,
+          9
+        ],
+        "modularity": 0.12081128747795408,
+        "within_edges": 42,
+        "between_edges": 21
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          1,
+          4,
+          9
+        ],
+        "modularity": 0.12081128747795408,
+        "within_edges": 42,
+        "between_edges": 21
+      }
+    },
+    {
+      "selection_index": 65,
+      "source_id": 487,
+      "nodes": 12,
+      "edges": 51,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": 0.05536332179930793,
+        "within_edges": 39,
+        "between_edges": 12
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": 0.05536332179930793,
+        "within_edges": 39,
+        "between_edges": 12
+      }
+    },
+    {
+      "selection_index": 104,
+      "source_id": 710,
+      "nodes": 12,
+      "edges": 38,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.22714681440443205,
+        "within_edges": 34,
+        "between_edges": 4
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.22714681440443205,
+        "within_edges": 34,
+        "between_edges": 4
+      }
+    },
+    {
+      "selection_index": 52,
+      "source_id": 441,
+      "nodes": 18,
+      "edges": 153,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          3,
+          15
+        ],
+        "modularity": -0.01633986928104572,
+        "within_edges": 108,
+        "between_edges": 45
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          1,
+          4,
+          13
+        ],
+        "modularity": -0.025054466230936837,
+        "within_edges": 84,
+        "between_edges": 69
+      }
+    },
+    {
+      "selection_index": 50,
+      "source_id": 87,
+      "nodes": 19,
+      "edges": 74,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          3,
+          6,
+          10
+        ],
+        "modularity": 0.3160153396639883,
+        "within_edges": 63,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          3,
+          6,
+          10
+        ],
+        "modularity": 0.3160153396639883,
+        "within_edges": 63,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 118,
+      "source_id": 470,
+      "nodes": 14,
+      "edges": 67,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          1,
+          1,
+          3,
+          9
+        ],
+        "modularity": 0.06905769659166848,
+        "within_edges": 39,
+        "between_edges": 28
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          1,
+          1,
+          3,
+          9
+        ],
+        "modularity": 0.06905769659166848,
+        "within_edges": 39,
+        "between_edges": 28
+      }
+    },
+    {
+      "selection_index": 4,
+      "source_id": 800,
+      "nodes": 18,
+      "edges": 57,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          7
+        ],
+        "modularity": 0.4430594028931979,
+        "within_edges": 46,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          7
+        ],
+        "modularity": 0.4430594028931979,
+        "within_edges": 46,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 39,
+      "source_id": 241,
+      "nodes": 12,
+      "edges": 36,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": 0.3144290123456791,
+        "within_edges": 31,
+        "between_edges": 5
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": 0.3144290123456791,
+        "within_edges": 31,
+        "between_edges": 5
+      }
+    },
+    {
+      "selection_index": 119,
+      "source_id": 185,
+      "nodes": 15,
+      "edges": 97,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          2,
+          13
+        ],
+        "modularity": -0.0006376873206504173,
+        "within_edges": 79,
+        "between_edges": 18
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          2,
+          13
+        ],
+        "modularity": -0.0006376873206504173,
+        "within_edges": 79,
+        "between_edges": 18
+      }
+    },
+    {
+      "selection_index": 108,
+      "source_id": 94,
+      "nodes": 14,
+      "edges": 54,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          10
+        ],
+        "modularity": 0.17832647462277088,
+        "within_edges": 50,
+        "between_edges": 4
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          10
+        ],
+        "modularity": 0.17832647462277088,
+        "within_edges": 50,
+        "between_edges": 4
+      }
+    },
+    {
+      "selection_index": 8,
+      "source_id": 240,
+      "nodes": 18,
+      "edges": 153,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          7,
+          11
+        ],
+        "modularity": -0.027959331880900495,
+        "within_edges": 76,
+        "between_edges": 77
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          2,
+          16
+        ],
+        "modularity": -0.011619462599854722,
+        "within_edges": 121,
+        "between_edges": 32
+      }
+    },
+    {
+      "selection_index": 44,
+      "source_id": 658,
+      "nodes": 15,
+      "edges": 57,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          6,
+          9
+        ],
+        "modularity": 0.3268698060941828,
+        "within_edges": 51,
+        "between_edges": 6
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          6,
+          9
+        ],
+        "modularity": 0.3268698060941828,
+        "within_edges": 51,
+        "between_edges": 6
+      }
+    },
+    {
+      "selection_index": 84,
+      "source_id": 593,
+      "nodes": 17,
+      "edges": 52,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          4,
+          6,
+          7
+        ],
+        "modularity": 0.41420118343195267,
+        "within_edges": 42,
+        "between_edges": 10
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          6,
+          7
+        ],
+        "modularity": 0.41420118343195267,
+        "within_edges": 42,
+        "between_edges": 10
+      }
+    },
+    {
+      "selection_index": 110,
+      "source_id": 987,
+      "nodes": 21,
+      "edges": 52,
+      "isomorphic": true,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          3,
+          4,
+          4,
+          4,
+          6
+        ],
+        "modularity": 0.4204881656804734,
+        "within_edges": 36,
+        "between_edges": 16
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          3,
+          4,
+          4,
+          4,
+          6
+        ],
+        "modularity": 0.4204881656804734,
+        "within_edges": 36,
+        "between_edges": 16
+      }
+    },
+    {
+      "selection_index": 75,
+      "source_id": 719,
+      "nodes": 13,
+      "edges": 27,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          8
+        ],
+        "modularity": 0.31207133058984915,
+        "within_edges": 22,
+        "between_edges": 5
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          8
+        ],
+        "modularity": 0.31207133058984915,
+        "within_edges": 22,
+        "between_edges": 5
+      }
+    },
+    {
+      "selection_index": 94,
+      "source_id": 77,
+      "nodes": 13,
+      "edges": 43,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          8
+        ],
+        "modularity": 0.2961060032449973,
+        "within_edges": 38,
+        "between_edges": 5
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          8
+        ],
+        "modularity": 0.2961060032449973,
+        "within_edges": 38,
+        "between_edges": 5
+      }
+    },
+    {
+      "selection_index": 13,
+      "source_id": 16,
+      "nodes": 18,
+      "edges": 123,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          13
+        ],
+        "modularity": 0.06262806530504339,
+        "within_edges": 88,
+        "between_edges": 35
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          13
+        ],
+        "modularity": 0.06262806530504339,
+        "within_edges": 88,
+        "between_edges": 35
+      }
+    },
+    {
+      "selection_index": 92,
+      "source_id": 817,
+      "nodes": 21,
+      "edges": 64,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          4,
+          4,
+          6,
+          7
+        ],
+        "modularity": 0.43017578125,
+        "within_edges": 48,
+        "between_edges": 16
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          4,
+          4,
+          6,
+          7
+        ],
+        "modularity": 0.43017578125,
+        "within_edges": 48,
+        "between_edges": 16
+      }
+    },
+    {
+      "selection_index": 66,
+      "source_id": 334,
+      "nodes": 12,
+      "edges": 66,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          2,
+          10
+        ],
+        "modularity": -0.025252525252525276,
+        "within_edges": 46,
+        "between_edges": 20
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          1,
+          11
+        ],
+        "modularity": -0.013888888888888864,
+        "within_edges": 55,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 109,
+      "source_id": 374,
+      "nodes": 16,
+      "edges": 76,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          12
+        ],
+        "modularity": 0.13573407202216067,
+        "within_edges": 72,
+        "between_edges": 4
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          12
+        ],
+        "modularity": 0.13573407202216067,
+        "within_edges": 72,
+        "between_edges": 4
+      }
+    },
+    {
+      "selection_index": 21,
+      "source_id": 307,
+      "nodes": 14,
+      "edges": 51,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          9
+        ],
+        "modularity": 0.2720107650903498,
+        "within_edges": 46,
+        "between_edges": 5
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          9
+        ],
+        "modularity": 0.2720107650903498,
+        "within_edges": 46,
+        "between_edges": 5
+      }
+    },
+    {
+      "selection_index": 45,
+      "source_id": 922,
+      "nodes": 15,
+      "edges": 42,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          3,
+          5,
+          7
+        ],
+        "modularity": 0.3551587301587301,
+        "within_edges": 34,
+        "between_edges": 8
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          3,
+          5,
+          7
+        ],
+        "modularity": 0.3551587301587301,
+        "within_edges": 34,
+        "between_edges": 8
+      }
+    },
+    {
+      "selection_index": 23,
+      "source_id": 525,
+      "nodes": 30,
+      "edges": 435,
+      "isomorphic": false,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          1,
+          2,
+          27
+        ],
+        "modularity": -0.006360153256705087,
+        "within_edges": 352,
+        "between_edges": 83
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          6,
+          20
+        ],
+        "modularity": -0.017164750957854417,
+        "within_edges": 211,
+        "between_edges": 224
+      }
+    },
+    {
+      "selection_index": 97,
+      "source_id": 189,
+      "nodes": 19,
+      "edges": 91,
+      "isomorphic": false,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          3,
+          7,
+          9
+        ],
+        "modularity": 0.28124622630117135,
+        "within_edges": 60,
+        "between_edges": 31
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          1,
+          8,
+          10
+        ],
+        "modularity": 0.3233908948194663,
+        "within_edges": 73,
+        "between_edges": 18
+      }
+    },
+    {
+      "selection_index": 82,
+      "source_id": 873,
+      "nodes": 27,
+      "edges": 81,
+      "isomorphic": true,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          5,
+          5,
+          5,
+          5,
+          7
+        ],
+        "modularity": 0.5113549763755525,
+        "within_edges": 61,
+        "between_edges": 20
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          5,
+          5,
+          5,
+          5,
+          7
+        ],
+        "modularity": 0.5113549763755525,
+        "within_edges": 61,
+        "between_edges": 20
+      }
+    },
+    {
+      "selection_index": 5,
+      "source_id": 790,
+      "nodes": 25,
+      "edges": 75,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          4,
+          5,
+          7,
+          9
+        ],
+        "modularity": 0.4808,
+        "within_edges": 59,
+        "between_edges": 16
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          4,
+          5,
+          7,
+          9
+        ],
+        "modularity": 0.4808,
+        "within_edges": 59,
+        "between_edges": 16
+      }
+    },
+    {
+      "selection_index": 95,
+      "source_id": 325,
+      "nodes": 12,
+      "edges": 66,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": -0.0441919191919192,
+        "within_edges": 31,
+        "between_edges": 35
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": -0.03409090909090913,
+        "within_edges": 39,
+        "between_edges": 27
+      }
+    },
+    {
+      "selection_index": 85,
+      "source_id": 51,
+      "nodes": 17,
+      "edges": 136,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          1,
+          16
+        ],
+        "modularity": -0.006920415224913548,
+        "within_edges": 120,
+        "between_edges": 16
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          6,
+          11
+        ],
+        "modularity": -0.0285467128027682,
+        "within_edges": 70,
+        "between_edges": 66
+      }
+    },
+    {
+      "selection_index": 19,
+      "source_id": 474,
+      "nodes": 19,
+      "edges": 71,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          8
+        ],
+        "modularity": 0.25233088672882364,
+        "within_edges": 45,
+        "between_edges": 26
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          8
+        ],
+        "modularity": 0.25233088672882364,
+        "within_edges": 45,
+        "between_edges": 26
+      }
+    },
+    {
+      "selection_index": 72,
+      "source_id": 371,
+      "nodes": 12,
+      "edges": 66,
+      "isomorphic": false,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": -0.0441919191919192,
+        "within_edges": 31,
+        "between_edges": 35
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          3,
+          9
+        ],
+        "modularity": -0.03409090909090913,
+        "within_edges": 39,
+        "between_edges": 27
+      }
+    },
+    {
+      "selection_index": 57,
+      "source_id": 688,
+      "nodes": 12,
+      "edges": 26,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          3,
+          4,
+          5
+        ],
+        "modularity": 0.33653846153846156,
+        "within_edges": 19,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          3,
+          4,
+          5
+        ],
+        "modularity": 0.33653846153846156,
+        "within_edges": 19,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 30,
+      "source_id": 625,
+      "nodes": 28,
+      "edges": 130,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          3,
+          9,
+          16
+        ],
+        "modularity": 0.36647928994082846,
+        "within_edges": 115,
+        "between_edges": 15
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          3,
+          9,
+          16
+        ],
+        "modularity": 0.36647928994082846,
+        "within_edges": 115,
+        "between_edges": 15
+      }
+    },
+    {
+      "selection_index": 111,
+      "source_id": 63,
+      "nodes": 12,
+      "edges": 38,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": 0.2738919667590028,
+        "within_edges": 31,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          7
+        ],
+        "modularity": 0.2738919667590028,
+        "within_edges": 31,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 91,
+      "source_id": 820,
+      "nodes": 27,
+      "edges": 93,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "modularity": 0.46103595791420976,
+        "within_edges": 72,
+        "between_edges": 21
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "modularity": 0.46103595791420976,
+        "within_edges": 72,
+        "between_edges": 21
+      }
+    },
+    {
+      "selection_index": 43,
+      "source_id": 804,
+      "nodes": 20,
+      "edges": 59,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          9
+        ],
+        "modularity": 0.4422579718471703,
+        "within_edges": 48,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          5,
+          6,
+          9
+        ],
+        "modularity": 0.4422579718471703,
+        "within_edges": 48,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 83,
+      "source_id": 511,
+      "nodes": 16,
+      "edges": 37,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          4,
+          5,
+          7
+        ],
+        "modularity": 0.3970051132213295,
+        "within_edges": 28,
+        "between_edges": 9
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          5,
+          7
+        ],
+        "modularity": 0.3970051132213295,
+        "within_edges": 28,
+        "between_edges": 9
+      }
+    },
+    {
+      "selection_index": 0,
+      "source_id": 123,
+      "nodes": 14,
+      "edges": 35,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          4,
+          4,
+          6
+        ],
+        "modularity": 0.3722448979591836,
+        "within_edges": 27,
+        "between_edges": 8
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          4,
+          6
+        ],
+        "modularity": 0.3722448979591836,
+        "within_edges": 27,
+        "between_edges": 8
+      }
+    },
+    {
+      "selection_index": 15,
+      "source_id": 530,
+      "nodes": 12,
+      "edges": 38,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.22714681440443205,
+        "within_edges": 34,
+        "between_edges": 4
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.22714681440443205,
+        "within_edges": 34,
+        "between_edges": 4
+      }
+    },
+    {
+      "selection_index": 93,
+      "source_id": 247,
+      "nodes": 12,
+      "edges": 66,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          1,
+          11
+        ],
+        "modularity": -0.013888888888888864,
+        "within_edges": 55,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          1,
+          11
+        ],
+        "modularity": -0.013888888888888864,
+        "within_edges": 55,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 98,
+      "source_id": 393,
+      "nodes": 22,
+      "edges": 99,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          4,
+          8,
+          10
+        ],
+        "modularity": 0.3113967962452811,
+        "within_edges": 75,
+        "between_edges": 24
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          8,
+          10
+        ],
+        "modularity": 0.3113967962452811,
+        "within_edges": 75,
+        "between_edges": 24
+      }
+    },
+    {
+      "selection_index": 59,
+      "source_id": 743,
+      "nodes": 15,
+      "edges": 60,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          5,
+          10
+        ],
+        "modularity": 0.24652777777777773,
+        "within_edges": 55,
+        "between_edges": 5
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          5,
+          10
+        ],
+        "modularity": 0.24652777777777773,
+        "within_edges": 55,
+        "between_edges": 5
+      }
+    },
+    {
+      "selection_index": 62,
+      "source_id": 362,
+      "nodes": 13,
+      "edges": 63,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          2,
+          11
+        ],
+        "modularity": 0.013605442176870644,
+        "within_edges": 53,
+        "between_edges": 10
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          2,
+          11
+        ],
+        "modularity": 0.013605442176870644,
+        "within_edges": 53,
+        "between_edges": 10
+      }
+    },
+    {
+      "selection_index": 80,
+      "source_id": 611,
+      "nodes": 14,
+      "edges": 37,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          6,
+          8
+        ],
+        "modularity": 0.337472607742878,
+        "within_edges": 31,
+        "between_edges": 6
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          6,
+          8
+        ],
+        "modularity": 0.337472607742878,
+        "within_edges": 31,
+        "between_edges": 6
+      }
+    },
+    {
+      "selection_index": 87,
+      "source_id": 25,
+      "nodes": 13,
+      "edges": 44,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          9
+        ],
+        "modularity": 0.10227272727272728,
+        "within_edges": 32,
+        "between_edges": 12
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          9
+        ],
+        "modularity": 0.10227272727272728,
+        "within_edges": 32,
+        "between_edges": 12
+      }
+    },
+    {
+      "selection_index": 107,
+      "source_id": 228,
+      "nodes": 27,
+      "edges": 98,
+      "isomorphic": true,
+      "base": {
+        "communities": 5,
+        "sizes": [
+          3,
+          4,
+          4,
+          6,
+          10
+        ],
+        "modularity": 0.3882757184506455,
+        "within_edges": 75,
+        "between_edges": 23
+      },
+      "alt": {
+        "communities": 5,
+        "sizes": [
+          3,
+          4,
+          4,
+          6,
+          10
+        ],
+        "modularity": 0.3882757184506455,
+        "within_edges": 75,
+        "between_edges": 23
+      }
+    },
+    {
+      "selection_index": 63,
+      "source_id": 373,
+      "nodes": 16,
+      "edges": 48,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          7,
+          9
+        ],
+        "modularity": 0.3539496527777778,
+        "within_edges": 41,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          7,
+          9
+        ],
+        "modularity": 0.3539496527777778,
+        "within_edges": 41,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 86,
+      "source_id": 766,
+      "nodes": 21,
+      "edges": 61,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          4,
+          5,
+          5,
+          7
+        ],
+        "modularity": 0.45861327600107493,
+        "within_edges": 47,
+        "between_edges": 14
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          4,
+          5,
+          5,
+          7
+        ],
+        "modularity": 0.45861327600107493,
+        "within_edges": 47,
+        "between_edges": 14
+      }
+    },
+    {
+      "selection_index": 100,
+      "source_id": 636,
+      "nodes": 46,
+      "edges": 150,
+      "isomorphic": true,
+      "base": {
+        "communities": 6,
+        "sizes": [
+          4,
+          5,
+          5,
+          7,
+          8,
+          17
+        ],
+        "modularity": 0.5448444444444445,
+        "within_edges": 119,
+        "between_edges": 31
+      },
+      "alt": {
+        "communities": 6,
+        "sizes": [
+          4,
+          5,
+          5,
+          7,
+          8,
+          17
+        ],
+        "modularity": 0.5448444444444445,
+        "within_edges": 119,
+        "between_edges": 31
+      }
+    },
+    {
+      "selection_index": 14,
+      "source_id": 821,
+      "nodes": 12,
+      "edges": 39,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.2126890203813281,
+        "within_edges": 34,
+        "between_edges": 5
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.2126890203813281,
+        "within_edges": 34,
+        "between_edges": 5
+      }
+    },
+    {
+      "selection_index": 12,
+      "source_id": 152,
+      "nodes": 29,
+      "edges": 116,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          5,
+          7,
+          7,
+          10
+        ],
+        "modularity": 0.4713510701545779,
+        "within_edges": 93,
+        "between_edges": 23
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          5,
+          7,
+          7,
+          10
+        ],
+        "modularity": 0.4713510701545779,
+        "within_edges": 93,
+        "between_edges": 23
+      }
+    },
+    {
+      "selection_index": 88,
+      "source_id": 672,
+      "nodes": 34,
+      "edges": 102,
+      "isomorphic": true,
+      "base": {
+        "communities": 7,
+        "sizes": [
+          3,
+          4,
+          4,
+          4,
+          5,
+          6,
+          8
+        ],
+        "modularity": 0.4877450980392157,
+        "within_edges": 74,
+        "between_edges": 28
+      },
+      "alt": {
+        "communities": 7,
+        "sizes": [
+          3,
+          4,
+          4,
+          4,
+          5,
+          6,
+          8
+        ],
+        "modularity": 0.4877450980392157,
+        "within_edges": 74,
+        "between_edges": 28
+      }
+    },
+    {
+      "selection_index": 11,
+      "source_id": 400,
+      "nodes": 26,
+      "edges": 90,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          4,
+          4,
+          7,
+          11
+        ],
+        "modularity": 0.43487654320987656,
+        "within_edges": 74,
+        "between_edges": 16
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          4,
+          4,
+          7,
+          11
+        ],
+        "modularity": 0.43487654320987656,
+        "within_edges": 74,
+        "between_edges": 16
+      }
+    },
+    {
+      "selection_index": 22,
+      "source_id": 291,
+      "nodes": 35,
+      "edges": 300,
+      "isomorphic": false,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          4,
+          5,
+          10,
+          16
+        ],
+        "modularity": 0.21899444444444444,
+        "within_edges": 181,
+        "between_edges": 119
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          2,
+          5,
+          10,
+          18
+        ],
+        "modularity": 0.23472777777777776,
+        "within_edges": 209,
+        "between_edges": 91
+      }
+    },
+    {
+      "selection_index": 58,
+      "source_id": 562,
+      "nodes": 32,
+      "edges": 366,
+      "isomorphic": false,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          5,
+          9,
+          18
+        ],
+        "modularity": 0.022817193705395828,
+        "within_edges": 199,
+        "between_edges": 167
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          4,
+          5,
+          23
+        ],
+        "modularity": 0.03502269401893159,
+        "within_edges": 269,
+        "between_edges": 97
+      }
+    },
+    {
+      "selection_index": 32,
+      "source_id": 566,
+      "nodes": 13,
+      "edges": 42,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          6,
+          7
+        ],
+        "modularity": 0.346938775510204,
+        "within_edges": 36,
+        "between_edges": 6
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          6,
+          7
+        ],
+        "modularity": 0.346938775510204,
+        "within_edges": 36,
+        "between_edges": 6
+      }
+    },
+    {
+      "selection_index": 101,
+      "source_id": 542,
+      "nodes": 13,
+      "edges": 33,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          2,
+          5,
+          6
+        ],
+        "modularity": 0.32644628099173556,
+        "within_edges": 26,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          2,
+          5,
+          6
+        ],
+        "modularity": 0.32644628099173556,
+        "within_edges": 26,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 81,
+      "source_id": 128,
+      "nodes": 34,
+      "edges": 107,
+      "isomorphic": true,
+      "base": {
+        "communities": 6,
+        "sizes": [
+          4,
+          4,
+          5,
+          5,
+          6,
+          10
+        ],
+        "modularity": 0.47515066818062707,
+        "within_edges": 76,
+        "between_edges": 31
+      },
+      "alt": {
+        "communities": 6,
+        "sizes": [
+          4,
+          4,
+          5,
+          5,
+          6,
+          10
+        ],
+        "modularity": 0.47515066818062707,
+        "within_edges": 76,
+        "between_edges": 31
+      }
+    },
+    {
+      "selection_index": 55,
+      "source_id": 268,
+      "nodes": 24,
+      "edges": 105,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          7,
+          7,
+          10
+        ],
+        "modularity": 0.44607709750566893,
+        "within_edges": 87,
+        "between_edges": 18
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          7,
+          7,
+          10
+        ],
+        "modularity": 0.44607709750566893,
+        "within_edges": 87,
+        "between_edges": 18
+      }
+    },
+    {
+      "selection_index": 31,
+      "source_id": 100,
+      "nodes": 27,
+      "edges": 212,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          2,
+          5,
+          20
+        ],
+        "modularity": 0.10999243503025986,
+        "within_edges": 201,
+        "between_edges": 11
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          2,
+          5,
+          20
+        ],
+        "modularity": 0.10999243503025986,
+        "within_edges": 201,
+        "between_edges": 11
+      }
+    },
+    {
+      "selection_index": 35,
+      "source_id": 521,
+      "nodes": 12,
+      "edges": 26,
+      "isomorphic": true,
+      "base": {
+        "communities": 3,
+        "sizes": [
+          3,
+          4,
+          5
+        ],
+        "modularity": 0.33653846153846156,
+        "within_edges": 19,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 3,
+        "sizes": [
+          3,
+          4,
+          5
+        ],
+        "modularity": 0.33653846153846156,
+        "within_edges": 19,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 49,
+      "source_id": 60,
+      "nodes": 15,
+      "edges": 57,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          6,
+          9
+        ],
+        "modularity": 0.3268698060941828,
+        "within_edges": 51,
+        "between_edges": 6
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          6,
+          9
+        ],
+        "modularity": 0.3268698060941828,
+        "within_edges": 51,
+        "between_edges": 6
+      }
+    },
+    {
+      "selection_index": 24,
+      "source_id": 644,
+      "nodes": 30,
+      "edges": 88,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          5,
+          5,
+          7,
+          13
+        ],
+        "modularity": 0.4975464876033058,
+        "within_edges": 71,
+        "between_edges": 17
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          5,
+          5,
+          7,
+          13
+        ],
+        "modularity": 0.4975464876033058,
+        "within_edges": 71,
+        "between_edges": 17
+      }
+    },
+    {
+      "selection_index": 9,
+      "source_id": 523,
+      "nodes": 28,
+      "edges": 79,
+      "isomorphic": true,
+      "base": {
+        "communities": 4,
+        "sizes": [
+          5,
+          6,
+          6,
+          11
+        ],
+        "modularity": 0.5068899214869412,
+        "within_edges": 62,
+        "between_edges": 17
+      },
+      "alt": {
+        "communities": 4,
+        "sizes": [
+          5,
+          6,
+          6,
+          11
+        ],
+        "modularity": 0.5068899214869412,
+        "within_edges": 62,
+        "between_edges": 17
+      }
+    },
+    {
+      "selection_index": 37,
+      "source_id": 70,
+      "nodes": 12,
+      "edges": 38,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.22714681440443205,
+        "within_edges": 34,
+        "between_edges": 4
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.22714681440443205,
+        "within_edges": 34,
+        "between_edges": 4
+      }
+    },
+    {
+      "selection_index": 36,
+      "source_id": 420,
+      "nodes": 14,
+      "edges": 49,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          6,
+          8
+        ],
+        "modularity": 0.34235735110370674,
+        "within_edges": 43,
+        "between_edges": 6
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          6,
+          8
+        ],
+        "modularity": 0.34235735110370674,
+        "within_edges": 43,
+        "between_edges": 6
+      }
+    },
+    {
+      "selection_index": 3,
+      "source_id": 968,
+      "nodes": 15,
+      "edges": 56,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          7,
+          8
+        ],
+        "modularity": 0.3671875,
+        "within_edges": 49,
+        "between_edges": 7
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          7,
+          8
+        ],
+        "modularity": 0.3671875,
+        "within_edges": 49,
+        "between_edges": 7
+      }
+    },
+    {
+      "selection_index": 89,
+      "source_id": 888,
+      "nodes": 14,
+      "edges": 70,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          3,
+          11
+        ],
+        "modularity": 0.04071428571428571,
+        "within_edges": 55,
+        "between_edges": 15
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          3,
+          11
+        ],
+        "modularity": 0.04071428571428571,
+        "within_edges": 55,
+        "between_edges": 15
+      }
+    },
+    {
+      "selection_index": 64,
+      "source_id": 490,
+      "nodes": 12,
+      "edges": 47,
+      "isomorphic": true,
+      "base": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.11385242191036668,
+        "within_edges": 34,
+        "between_edges": 13
+      },
+      "alt": {
+        "communities": 2,
+        "sizes": [
+          4,
+          8
+        ],
+        "modularity": 0.11385242191036668,
+        "within_edges": 34,
+        "between_edges": 13
+      }
+    }
+  ]
+}

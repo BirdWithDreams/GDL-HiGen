@@ -1,0 +1,19 @@
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{c c c}
+ & \shortstack{\textbf{Group S: 14 sources}\\Nonisomorphic weighted coarse pairs} & \shortstack{\textbf{Group R: 70 sources}\\Coarse-isomorphic pairs}\\[7pt]
+\textbf{A} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering Offset 2718}} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering Offset 2718}}\\[6pt]
+\textbf{B} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering\textbf{Offset 7001}}} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering\textbf{Offset 7001}}}\\[6pt]
+\textbf{C} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering\textbf{Offset 7001}}} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering Offset 2718}}\\[6pt]
+\textbf{D} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering Offset 2718}} & \fbox{\parbox[c][11mm][c]{.30\linewidth}{\centering\textbf{Offset 7001}}}\\[7pt]
+\multicolumn{3}{c}{$\Downarrow$ Same raw sources, split, model settings and matched seeds $\Downarrow$}\\[4pt]
+\multicolumn{3}{c}{30 epochs / 1,260 updates; 60 outputs per model; common raw test references}
+\end{tabular}
+\caption{Construction of the hierarchy-group intervention. Bold labels indicate the alternative cache. Columns identify source groups; box widths are schematic, not proportional to graph count. C$-$A changes group S; D$-$A changes group R; B changes both. Each swap substitutes a complete archived HG object, so it bundles partition, ordering and training-target differences. A/B were reused; only C/D required new training in the historical experiment. C/D validation and test HGs use A, while B's different held-out HG files are operationally unused by the fixed-checkpoint protocol.}\label{fig:swap-design}
+\end{figure}
+
+\paragraph{Reading the intervention intuitively.}
+Imagine two drawers of training representations: 14 files in drawer S and 70 in drawer R. A takes both drawers from the first preprocessing cache; B takes both from the second. C replaces only drawer S, and D replaces only drawer R. The raw networks inside those files are the same networks. What changes is the way their hierarchy and targets are encoded. If the effect of replacing both drawers equaled the sum of the separate replacements, the interaction contrast would be zero. It need not be zero for a nonlinear metric or a stochastic training pipeline.
+
+This construction identifies responses to groups of complete representation changes. It does not make triangle placement the sole changing variable, nor does it guarantee that a coarse-isomorphic object in drawer R has identical tensors. The final audit explains why that qualification matters.

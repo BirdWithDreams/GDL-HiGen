@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Dataset & Degree $\mmd$ & Clustering $\mmd$ & Generated $n$ & Mean degree\\\midrule
+WS $p=0$ & 0.67228 $\pm$ 0.06899 & 0.76335 $\pm$ 0.03924 & 42.00000 $\pm$ 8.00000 & 2.27692 $\pm$ 0.21867\\
+WS $p=0.1$ & 0.25145 $\pm$ 0.07711 & 0.31488 $\pm$ 0.16243 & 33.66667 $\pm$ 1.15470 & 3.16493 $\pm$ 0.25360\\
+WS $p=1$ & 0.02886 $\pm$ 0.01729 & 0.02676 $\pm$ 0.01395 & 32.33333 $\pm$ 1.15470 & 3.54929 $\pm$ 0.17424\\
+BA & 0.08513 $\pm$ 0.04535 & 0.06115 $\pm$ 0.01325 & 33.33333 $\pm$ 1.52753 & 3.20259 $\pm$ 0.11830\\
+IMDB & 0.24574 $\pm$ 0.07480 & 0.20566 $\pm$ 0.04947 & 22.12222 $\pm$ 2.01552 & 4.37853 $\pm$ 0.76841\\
+\bottomrule\end{tabular}
+\caption{Main structural comparison: mean $\pm$ sample SD across three runs. Each run uses 24 test references and 60 outputs. All 540 WS and 180 BA HGs are valid; IMDB has 178/180 valid HGs.}\label{tab:families}
+\end{table}

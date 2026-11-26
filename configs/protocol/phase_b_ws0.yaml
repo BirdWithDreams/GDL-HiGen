@@ -1,0 +1,55 @@
+# Phase B only; use scripts.development_phase_b.
+schema: 1
+base_config: configs/ws_multiseed/higen_ws_p000_seed1101.yaml
+source_cache: data/ws/ws120_n30_k4_p000/e60ed6fa4d05819b
+input_width: train_max
+model:
+  embedding_dim: 64
+  hidden_dim: 64
+  hidden_dim_gps: 64
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  layers_gps: 8
+  layer_type_gps: CustomGatedGCN+Transformer
+  num_mix_component: 6
+  dist: mix_multinomial
+training:
+  seed: 1101
+  max_updates: 15000
+  batch_size: 2
+  lr: 0.0005
+  weight_decay: 0.0
+  validation_seed: 9000001
+  validation_every_updates: 250
+  checkpoint_every_updates: 250
+  checkpoint_steps:
+  - 5000
+  - 10000
+  - 15000
+  gradient_clip_norm: null
+  schedule:
+    name: constant
+    horizon_updates: 30000
+evaluation:
+  kernel: laplacian_tv
+  bandwidth: 1.0
+  clustering_bins: 100
+  projection: positive_weight_binary
+  baseline_attempts_per_edge: 20
+numerics:
+  likelihood: masked-logsumexp-v2
+  batchnorm_validation: train_only_parent_gps_cumulative_v1
+  nonfinite: fail_before_sanitization
+  calibration_seed: 9100001
+  calibration_passes: 1
+phase_b:
+  condition: ws0
+  stage: B
+  generated_count: 60
+  sampling_seed: 601101
+  reference_split: validation
+  provisional_research_updates: 30000
+continuation:
+  checkpoint: exp/protocol-engineering/lr-phase-a-ws0-a/checkpoints/step_00005000.pt
+  checkpoint_sha256: d2497f35da0436a38ebe409d0b38fe519b1fd4657a9010982eec5f6cd9ba5c08
+  identity_sha256: a2516371fc4e21e898c7bb52c7a11f38abdb6605977bbfa0c412879c723ce165
