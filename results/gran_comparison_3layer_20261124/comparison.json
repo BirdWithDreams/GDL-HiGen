@@ -1,0 +1,1032 @@
+{
+  "models": {
+    "higen": {
+      "bfsdc": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/train_bfsdc/seed_1234",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/bfsdc/seed_1234/eval_0001",
+          "elapsed_training_seconds": null,
+          "training_platform": "macOS-26.6.2-arm64-arm-64bit",
+          "reused_training_and_samples": true,
+          "selected_epoch": 400,
+          "test_mean": {
+            "degree": 0.08153586442973504,
+            "clustering": 0.05737131962148422,
+            "orbit": 0.05829203186669929,
+            "spectral": 0.04078351395571422
+          },
+          "generation_sd": {
+            "degree": 0.004175976001825517,
+            "clustering": 0.0008914107045241996,
+            "orbit": 0.003511673614779293,
+            "spectral": 0.0004140024781285984
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            17,
+            96
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/train_bfsdc/seed_1235",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/bfsdc/seed_1235/eval_0001",
+          "elapsed_training_seconds": null,
+          "training_platform": "macOS-26.6.2-arm64-arm-64bit",
+          "reused_training_and_samples": true,
+          "selected_epoch": 400,
+          "test_mean": {
+            "degree": 0.03882208403209882,
+            "clustering": 0.03347645030241504,
+            "orbit": 0.010039597870986258,
+            "spectral": 0.02850870032971997
+          },
+          "generation_sd": {
+            "degree": 0.0008921973340165838,
+            "clustering": 0.0021692286655962145,
+            "orbit": 0.0022671386412543688,
+            "spectral": 0.0015026919392310202
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            14,
+            98
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/train_bfsdc/seed_1236",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/bfsdc/seed_1236/eval_0001",
+          "elapsed_training_seconds": null,
+          "training_platform": "macOS-26.6.2-arm64-arm-64bit",
+          "reused_training_and_samples": true,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.03185335770323161,
+            "clustering": 0.03762590799081537,
+            "orbit": 0.028731966787639857,
+            "spectral": 0.029156786551993052
+          },
+          "generation_sd": {
+            "degree": 0.002613977107280487,
+            "clustering": 0.0026909561708147287,
+            "orbit": 0.006877475745740744,
+            "spectral": 0.002315495233746177
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            15,
+            90
+          ],
+          "native_graphs_with_isolates": 0
+        }
+      },
+      "order_6578": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6578/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6578/seed_1234/eval_0001",
+          "elapsed_training_seconds": 13058.426038417005,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.02856457757037963,
+            "clustering": 0.03424678149771077,
+            "orbit": 0.012158724197571283,
+            "spectral": 0.023530204738556455
+          },
+          "generation_sd": {
+            "degree": 0.0018948527440821228,
+            "clustering": 0.0010536601533834794,
+            "orbit": 0.002687245466154526,
+            "spectral": 0.001620906760814089
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            15,
+            87
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6578/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6578/seed_1235/eval_0001",
+          "elapsed_training_seconds": 12246.182525415992,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.02963176278618847,
+            "clustering": 0.03518028322876285,
+            "orbit": 0.018197743788190984,
+            "spectral": 0.030503750500061304
+          },
+          "generation_sd": {
+            "degree": 0.003355255827434199,
+            "clustering": 0.0020216344439869874,
+            "orbit": 0.0043883424104447025,
+            "spectral": 0.002679589779614868
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            14,
+            91
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6578/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6578/seed_1236/eval_0001",
+          "elapsed_training_seconds": 12080.753325290978,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 600,
+          "test_mean": {
+            "degree": 0.025163086016123454,
+            "clustering": 0.03285057847625666,
+            "orbit": 0.02311592876102786,
+            "spectral": 0.028637958944953024
+          },
+          "generation_sd": {
+            "degree": 0.0009578907007885899,
+            "clustering": 0.0021088670635657377,
+            "orbit": 0.0038434637010839336,
+            "spectral": 0.0025173979688227566
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            14,
+            89
+          ],
+          "native_graphs_with_isolates": 0
+        }
+      },
+      "order_6579": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6579/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6579/seed_1234/eval_0001",
+          "elapsed_training_seconds": 12081.412366167002,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 600,
+          "test_mean": {
+            "degree": 0.023091869227877055,
+            "clustering": 0.031599518260604045,
+            "orbit": 0.006032990891919517,
+            "spectral": 0.023378903141142215
+          },
+          "generation_sd": {
+            "degree": 0.004480008293936215,
+            "clustering": 0.0008124382568292873,
+            "orbit": 0.0037496603916430237,
+            "spectral": 0.0018624640032697997
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            94
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6579/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6579/seed_1235/eval_0001",
+          "elapsed_training_seconds": 12436.066030333983,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.030302456228497476,
+            "clustering": 0.03628749447494631,
+            "orbit": 0.02468617407024361,
+            "spectral": 0.023226450472487354
+          },
+          "generation_sd": {
+            "degree": 0.00467911291420085,
+            "clustering": 0.001332270689324525,
+            "orbit": 0.000993857260585129,
+            "spectral": 0.002790657959903368
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            13,
+            105
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6579/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6579/seed_1236/eval_0001",
+          "elapsed_training_seconds": 12853.213172584015,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 400,
+          "test_mean": {
+            "degree": 0.03996803720121175,
+            "clustering": 0.03597189450096624,
+            "orbit": 0.026852449342216127,
+            "spectral": 0.03943261447619421
+          },
+          "generation_sd": {
+            "degree": 0.0023912274420288286,
+            "clustering": 0.00196003977648007,
+            "orbit": 0.008903972118491404,
+            "spectral": 0.002485341588023554
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            90
+          ],
+          "native_graphs_with_isolates": 0
+        }
+      },
+      "order_6580": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6580/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6580/seed_1234/eval_0001",
+          "elapsed_training_seconds": 12278.368985167006,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.03437775148964003,
+            "clustering": 0.03622713602119902,
+            "orbit": 0.036219980676435316,
+            "spectral": 0.030073031982456182
+          },
+          "generation_sd": {
+            "degree": 0.002240580012495425,
+            "clustering": 0.001221808979307622,
+            "orbit": 0.009133614851978576,
+            "spectral": 0.003623247294679743
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            91
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6580/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6580/seed_1235/eval_0001",
+          "elapsed_training_seconds": 12406.401285083964,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.03173727688109388,
+            "clustering": 0.03561727863465866,
+            "orbit": 0.019607785713303533,
+            "spectral": 0.02866445415415823
+          },
+          "generation_sd": {
+            "degree": 0.004650712474338401,
+            "clustering": 0.0007908949029685545,
+            "orbit": 0.01251040232172152,
+            "spectral": 0.004088107844151901
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            93
+          ],
+          "native_graphs_with_isolates": 0
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6580/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/higen/order_6580/seed_1236/eval_0001",
+          "elapsed_training_seconds": 12090.930869042,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.03085289529063025,
+            "clustering": 0.03344432057784667,
+            "orbit": 0.012881020436270596,
+            "spectral": 0.02603830578747246
+          },
+          "generation_sd": {
+            "degree": 0.0028363291859083927,
+            "clustering": 0.0006989640745297702,
+            "orbit": 0.003132502208769092,
+            "spectral": 0.0031695069263801825
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            78
+          ],
+          "native_graphs_with_isolates": 0
+        }
+      }
+    },
+    "gran": {
+      "bfsdc": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/bfsdc/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/bfsdc/seed_1234/eval_0001",
+          "elapsed_training_seconds": 1098.1200771669974,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 600,
+          "test_mean": {
+            "degree": 0.003840596413545727,
+            "clustering": 0.021272618926447582,
+            "orbit": 0.010310405239900863,
+            "spectral": 0.008364479728195132
+          },
+          "generation_sd": {
+            "degree": 0.00016871844256026967,
+            "clustering": 0.00043529196610077054,
+            "orbit": 0.003479907215566986,
+            "spectral": 0.00043646330995554436
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 65
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/bfsdc/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/bfsdc/seed_1235/eval_0001",
+          "elapsed_training_seconds": 1093.7568376249983,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.005673473722706213,
+            "clustering": 0.02096864578982411,
+            "orbit": 0.007753404061316897,
+            "spectral": 0.007633621512632989
+          },
+          "generation_sd": {
+            "degree": 0.0006014942061845275,
+            "clustering": 0.0011562424784095431,
+            "orbit": 0.0039256360960653386,
+            "spectral": 0.00016644095711916448
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 66
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/bfsdc/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/bfsdc/seed_1236/eval_0001",
+          "elapsed_training_seconds": 1097.9728427500231,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.0019494479956053319,
+            "clustering": 0.022024598972313347,
+            "orbit": 0.021011332251367348,
+            "spectral": 0.007859123393768227
+          },
+          "generation_sd": {
+            "degree": 0.0005154402285914047,
+            "clustering": 0.0009238222170976156,
+            "orbit": 0.0032976355530230893,
+            "spectral": 0.0010170743471686636
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 63
+        }
+      },
+      "order_6578": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6578/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6578/seed_1234/eval_0001",
+          "elapsed_training_seconds": 1050.1739285000076,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.012012577436937363,
+            "clustering": 0.02688804186397634,
+            "orbit": 0.006043372829105016,
+            "spectral": 0.01722708234186639
+          },
+          "generation_sd": {
+            "degree": 0.0022327447481728063,
+            "clustering": 0.0001419444804789255,
+            "orbit": 0.00354150974450914,
+            "spectral": 0.002785403909829
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 246
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6578/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6578/seed_1235/eval_0001",
+          "elapsed_training_seconds": 1050.8409544170136,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 1000,
+          "test_mean": {
+            "degree": 0.007538117658000869,
+            "clustering": 0.02472027831769448,
+            "orbit": 0.002988927879933619,
+            "spectral": 0.016369503343140874
+          },
+          "generation_sd": {
+            "degree": 0.0014873328600539502,
+            "clustering": 0.0005663746814274861,
+            "orbit": 0.002048088384126347,
+            "spectral": 0.003605135165482198
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 271
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6578/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6578/seed_1236/eval_0001",
+          "elapsed_training_seconds": 1046.5300083340262,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 400,
+          "test_mean": {
+            "degree": 0.006296895095876313,
+            "clustering": 0.025225384318715547,
+            "orbit": 0.00488040044101649,
+            "spectral": 0.013600145359271268
+          },
+          "generation_sd": {
+            "degree": 0.0006995931570658299,
+            "clustering": 0.0011424813910374423,
+            "orbit": 0.003959543138438367,
+            "spectral": 0.0018154217735259907
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 272
+        }
+      },
+      "order_6579": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6579/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6579/seed_1234/eval_0001",
+          "elapsed_training_seconds": 1055.4659600420273,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.008503924288463175,
+            "clustering": 0.026116706359756665,
+            "orbit": 0.0027938267787139814,
+            "spectral": 0.014586736534501451
+          },
+          "generation_sd": {
+            "degree": 0.002458375962509804,
+            "clustering": 0.0006458650006918726,
+            "orbit": 0.0027818151773521013,
+            "spectral": 0.0014452919545098683
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 280
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6579/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6579/seed_1235/eval_0001",
+          "elapsed_training_seconds": 1055.0176295419806,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 600,
+          "test_mean": {
+            "degree": 0.006233800418431838,
+            "clustering": 0.02501199606063753,
+            "orbit": 0.00612964609355419,
+            "spectral": 0.011979970618948732
+          },
+          "generation_sd": {
+            "degree": 0.0012602847038467072,
+            "clustering": 0.0006869526765778686,
+            "orbit": 0.003276337300972646,
+            "spectral": 0.0010301267041518628
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 289
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6579/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6579/seed_1236/eval_0001",
+          "elapsed_training_seconds": 1059.644383499981,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 400,
+          "test_mean": {
+            "degree": 0.006798581257019857,
+            "clustering": 0.026408919989098226,
+            "orbit": 0.007037227933941311,
+            "spectral": 0.014447806963852802
+          },
+          "generation_sd": {
+            "degree": 0.0008423193829014931,
+            "clustering": 0.0004093764789202431,
+            "orbit": 0.0018838744073978618,
+            "spectral": 0.0011381641533942007
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 288
+        }
+      },
+      "order_6580": {
+        "1234": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6580/seed_1234/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6580/seed_1234/eval_0001",
+          "elapsed_training_seconds": 1059.4198360000155,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 400,
+          "test_mean": {
+            "degree": 0.00901588456604463,
+            "clustering": 0.025655411351554042,
+            "orbit": 0.006552276482938435,
+            "spectral": 0.015504668000371868
+          },
+          "generation_sd": {
+            "degree": 0.0016100476239145972,
+            "clustering": 0.0010206856934261543,
+            "orbit": 0.0037174867995707606,
+            "spectral": 0.003920273089225683
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 252
+        },
+        "1235": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6580/seed_1235/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6580/seed_1235/eval_0001",
+          "elapsed_training_seconds": 1048.9053335409844,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.005902517910511588,
+            "clustering": 0.027009181283617675,
+            "orbit": 0.007425781160565211,
+            "spectral": 0.013774205734855846
+          },
+          "generation_sd": {
+            "degree": 0.001803921225443075,
+            "clustering": 0.001644700724793461,
+            "orbit": 0.00428750686532801,
+            "spectral": 0.0019567065880581624
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 248
+        },
+        "1236": {
+          "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6580/seed_1236/train_0001",
+          "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/gran_comparison_study_reuse_20261122/gran/order_6580/seed_1236/eval_0001",
+          "elapsed_training_seconds": 1056.8913966669934,
+          "training_platform": "macOS-27.2.1-arm64-arm-64bit",
+          "reused_training_and_samples": false,
+          "selected_epoch": 800,
+          "test_mean": {
+            "degree": 0.006662902338408087,
+            "clustering": 0.023942815424724755,
+            "orbit": 0.005680121421999103,
+            "spectral": 0.014971339585455082
+          },
+          "generation_sd": {
+            "degree": 0.00036831372169754883,
+            "clustering": 0.0006528959309395431,
+            "orbit": 0.0032351496863012364,
+            "spectral": 0.00043853037036442605
+          },
+          "validation_generations": 12,
+          "test_scoring_passes": 3,
+          "native_self_loops_removed": 0,
+          "native_generated_node_range": [
+            12,
+            125
+          ],
+          "native_graphs_with_isolates": 232
+        }
+      }
+    }
+  },
+  "decision": {
+    "material_mmd": 0.005,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 84217,
+    "percentiles": [
+      2.5,
+      97.5
+    ]
+  },
+  "finding": "inconclusive",
+  "metrics": {
+    "degree": {
+      "mean_difference_in_absolute_change": 0.01828876869171031,
+      "descriptive_bootstrap_range": [
+        0.0006317929644004631,
+        0.045915438967377584
+      ],
+      "finding": "inconclusive",
+      "mean_by_training_seed": {
+        "1234": 0.04685426598350014,
+        "1235": 0.007380247127230327,
+        "1236": 0.0006317929644004631
+      },
+      "mean_by_ordering_seed": {
+        "6578": 0.01815593591113888,
+        "6579": 0.021668504890460624,
+        "6580": 0.015041865273531428
+      },
+      "paired_differences": {
+        "1234": {
+          "6578": 0.044799305835963775,
+          "6579": 0.05378066732694054,
+          "6580": 0.04198282478759611
+        },
+        "1235": {
+          "6578": 0.007325677310615696,
+          "6579": 0.00795930110787572,
+          "6580": 0.0068557629631995675
+        },
+        "1236": {
+          "6578": 0.0023428245868371746,
+          "6579": 0.0032655462365656102,
+          "6580": -0.0037129919302013956
+        }
+      },
+      "signed_shifts": {
+        "higen": {
+          "1234": {
+            "6578": -0.05297128685935541,
+            "6579": -0.05844399520185799,
+            "6580": -0.04715811294009501
+          },
+          "1235": {
+            "6578": -0.009190321245910352,
+            "6579": -0.008519627803601347,
+            "6580": -0.007084807151004943
+          },
+          "1236": {
+            "6578": -0.006690271687108156,
+            "6579": 0.008114679497980136,
+            "6580": -0.00100046241260136
+          }
+        },
+        "gran": {
+          "1234": {
+            "6578": 0.008171981023391636,
+            "6579": 0.004663327874917448,
+            "6580": 0.0051752881524989025
+          },
+          "1235": {
+            "6578": 0.001864643935294656,
+            "6579": 0.0005603266957256254,
+            "6580": 0.00022904418780537571
+          },
+          "1236": {
+            "6578": 0.0043474471002709816,
+            "6579": 0.004849133261414526,
+            "6580": 0.0047134543428027555
+          }
+        }
+      },
+      "models": {
+        "higen": {
+          "mean_absolute_change": 0.022130396088834967,
+          "mean_signed_change": -0.020327133978172714
+        },
+        "gran": {
+          "mean_absolute_change": 0.0038416273971246563,
+          "mean_signed_change": 0.0038416273971246563
+        }
+      }
+    },
+    "clustering": {
+      "mean_difference_in_absolute_change": 0.005458446114379767,
+      "descriptive_bootstrap_range": [
+        -0.0022309737173845517,
+        0.01815016542597619
+      ],
+      "finding": "inconclusive",
+      "mean_by_training_seed": {
+        "1234": 0.018399406762998175,
+        "1235": -0.0023932709537848886,
+        "1236": 0.0003692025339260159
+      },
+      "mean_by_ordering_seed": {
+        "6578": 0.005678619917626213,
+        "6579": 0.005655033434117729,
+        "6580": 0.00504168499139536
+      },
+      "paired_differences": {
+        "1234": {
+          "6578": 0.017509115186244692,
+          "6579": 0.020927713927571093,
+          "6580": 0.01676139117517874
+        },
+        "1235": {
+          "6578": -0.002047799601522564,
+          "6579": -0.0012323060982821557,
+          "6580": -0.003899707161549946
+        },
+        "1236": {
+          "6578": 0.0015745441681565102,
+          "6579": -0.0027303075269357498,
+          "6580": 0.002263370960557287
+        }
+      },
+      "signed_shifts": {
+        "higen": {
+          "1234": {
+            "6578": -0.02312453812377345,
+            "6579": -0.025771801360880177,
+            "6580": -0.0211441836002852
+          },
+          "1235": {
+            "6578": 0.0017038329263478064,
+            "6579": 0.0028110441725312657,
+            "6580": 0.002140828332243619
+          },
+          "1236": {
+            "6578": -0.00477532951455871,
+            "6579": -0.0016540134898491293,
+            "6580": -0.0041815874129686945
+          }
+        },
+        "gran": {
+          "1234": {
+            "6578": 0.005615422937528758,
+            "6579": 0.0048440874333090835,
+            "6580": 0.00438279242510646
+          },
+          "1235": {
+            "6578": 0.00375163252787037,
+            "6579": 0.004043350270813421,
+            "6580": 0.006040535493793565
+          },
+          "1236": {
+            "6578": 0.0032007853464021997,
+            "6579": 0.004384321016784879,
+            "6580": 0.0019182164524114073
+          }
+        }
+      },
+      "models": {
+        "higen": {
+          "mean_absolute_change": 0.009700795437048673,
+          "mean_signed_change": -0.008221749785688074
+        },
+        "gran": {
+          "mean_absolute_change": 0.004242349322668905,
+          "mean_signed_change": 0.004242349322668905
+        }
+      }
+    },
+    "orbit": {
+      "mean_difference_in_absolute_change": 0.01205444088670757,
+      "descriptive_bootstrap_range": [
+        -0.006836684015158901,
+        0.03416924775289347
+      ],
+      "finding": "inconclusive",
+      "mean_by_training_seed": {
+        "1234": 0.03497422006840886,
+        "1235": 0.008552350969627228,
+        "1236": -0.007363248377913384
+      },
+      "mean_by_ordering_seed": {
+        "6578": 0.011581683736804918,
+        "6579": 0.015223564624361743,
+        "6580": 0.00935807429895605
+      },
+      "paired_differences": {
+        "1234": {
+          "6578": 0.04186627525833216,
+          "6579": 0.04474246251359289,
+          "6580": 0.018313922433301544
+        },
+        "1235": {
+          "6578": 0.0033936697358214474,
+          "6579": 0.013022818231494647,
+          "6580": 0.009240564941565589
+        },
+        "1236": {
+          "6578": -0.01051489378373886,
+          "6579": -0.012094586872002308,
+          "6580": 0.0005197355220010157
+        }
+      },
+      "signed_shifts": {
+        "higen": {
+          "1234": {
+            "6578": -0.04613330766912801,
+            "6579": -0.05225904097477977,
+            "6580": -0.022072051190263973
+          },
+          "1235": {
+            "6578": 0.008158145917204726,
+            "6579": 0.014646576199257353,
+            "6580": 0.009568187842317276
+          },
+          "1236": {
+            "6578": -0.005616038026611998,
+            "6579": -0.0018795174454237298,
+            "6580": -0.01585094635136926
+          }
+        },
+        "gran": {
+          "1234": {
+            "6578": -0.004267032410795847,
+            "6579": -0.0075165784611868815,
+            "6580": -0.003758128756962428
+          },
+          "1235": {
+            "6578": -0.004764476181383278,
+            "6579": -0.0016237579677627068,
+            "6580": -0.0003276229007516864
+          },
+          "1236": {
+            "6578": -0.016130931810350857,
+            "6579": -0.013974104317426038,
+            "6580": -0.015331210829368246
+          }
+        }
+      },
+      "models": {
+        "higen": {
+          "mean_absolute_change": 0.01957597906848401,
+          "mean_signed_change": -0.012381999077644154
+        },
+        "gran": {
+          "mean_absolute_change": 0.007521538181776441,
+          "mean_signed_change": -0.007521538181776441
+        }
+      }
+    },
+    "spectral": {
+      "mean_difference_in_absolute_change": 0.0006472008415873926,
+      "descriptive_bootstrap_range": [
+        -0.005930123508925298,
+        0.007714451437611168
+      ],
+      "finding": "inconclusive",
+      "mean_by_training_seed": {
+        "1234": 0.007714451437611169,
+        "1235": -0.003929920435678092,
+        "1236": -0.0018429284771708983
+      },
+      "mean_by_ordering_seed": {
+        "6578": -0.0011907731383810182,
+        "6579": 0.005268466371099714,
+        "6580": -0.0021360907079565187
+      },
+      "paired_differences": {
+        "1234": {
+          "6578": 0.00839070660348651,
+          "6579": 0.011182354008265689,
+          "6580": 0.0035702937010813045
+        },
+        "1235": {
+          "6578": -0.006740831660166553,
+          "6579": 0.0009359007509168746,
+          "6580": -0.005984830397784598
+        },
+        "1236": {
+          "6578": -0.005222194358463012,
+          "6579": 0.0036871443541165796,
+          "6580": -0.003993735427166262
+        }
+      },
+      "signed_shifts": {
+        "higen": {
+          "1234": {
+            "6578": -0.01725330921715777,
+            "6579": -0.017404610814572008,
+            "6580": -0.010710481973258041
+          },
+          "1235": {
+            "6578": 0.001995050170341333,
+            "6579": -0.0052822498572326175,
+            "6580": 0.00015575382443825878
+          },
+          "1236": {
+            "6578": -0.0005188276070400288,
+            "6579": 0.010275827924201154,
+            "6580": -0.0031184807645205925
+          }
+        },
+        "gran": {
+          "1234": {
+            "6578": 0.008862602613671259,
+            "6579": 0.006222256806306319,
+            "6580": 0.0071401882721767364
+          },
+          "1235": {
+            "6578": 0.008735881830507886,
+            "6579": 0.004346349106315743,
+            "6580": 0.006140584222222857
+          },
+          "1236": {
+            "6578": 0.005741021965503041,
+            "6579": 0.006588683570084575,
+            "6580": 0.007112216191686855
+          }
+        }
+      },
+      "models": {
+        "higen": {
+          "mean_absolute_change": 0.0074127324614179785,
+          "mean_signed_change": -0.004651258701644479
+        },
+        "gran": {
+          "mean_absolute_change": 0.006765531619830585,
+          "mean_signed_change": 0.006765531619830585
+        }
+      }
+    }
+  }
+}

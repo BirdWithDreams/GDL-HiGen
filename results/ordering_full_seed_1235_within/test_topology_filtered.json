@@ -1,0 +1,175 @@
+{
+  "analysis": "Secondary test-topology-overlap sensitivity analysis",
+  "excluded_test_ids": [
+    "enz140",
+    "enz223",
+    "enz412"
+  ],
+  "reference_count": 110,
+  "selected_epoch": 800,
+  "selection": "minimum mean of the four validation MMD scores, averaged over generation seeds",
+  "settings": {
+    "requested_graphs": 112,
+    "generation_batch_size": 1,
+    "generation_completion": "NumEdges_None",
+    "is_connected_graph": false,
+    "is_test_ER": false,
+    "hierarchy_levels": 2,
+    "kernel": "gaussian_tv",
+    "metrics": {
+      "degree": {
+        "sigma": 1.0
+      },
+      "clustering": {
+        "sigma": 0.1,
+        "bins": 100
+      },
+      "orbit": {
+        "sigma": 30.0,
+        "histogram_normalization": false
+      },
+      "spectral": {
+        "sigma": 1.0,
+        "bins": 200,
+        "range": [
+          -1e-05,
+          2
+        ]
+      }
+    },
+    "reference_preprocessing": "leaf; add_node_parts=True; add_child_cluster=True",
+    "generated_preprocessing": "last level of saved all-level conversion; add_node_parts=False; add_child_cluster=True",
+    "empty_generated": "excluded",
+    "orbit_self_loops": "removed from copies only for orbit",
+    "source_sha256": {
+      "utils/eval_helper.py": "9887dd4e8e85f5d35f4adbbcfee02688817b6301edd0c6d9f68cf6f5d6b69bb2",
+      "utils/dist_helper.py": "34e7ff3656fcec1c264c489474e11b13931549ea3d0dcafe100df410cc3075d7",
+      "utils/graph_helper.py": "bf78d0cd3a57039ad772a62b03b130299c60dc03ec60d18d069451d99e9f1d4d",
+      "higen_runner.py": "1cc838bdf4ea912447abed611d559703ff0112ec747c77f7642146787e380182",
+      "utils/orca/orca": "6fdb91066f47620488ff8e5bb7f3303e0e38759d5014257a147feefca7f6cfee",
+      "scripts/evaluation_audit.py": "099105a50f4e8fc6811650ed6785df5fd8f741061ab4dc4f4bed82e0b547c784"
+    }
+  },
+  "original_split": {
+    "counts": {
+      "train": 360,
+      "dev": 89,
+      "test": 113
+    },
+    "leaf_structure_fingerprints": {
+      "train": "8ca58ce237548445e2167191d963f815ccdba0776c54dcdf395e71b74862e78f",
+      "dev": "fa75011b20e37c72fafd66df11cd51352d4039a9f2012b933e87e4ed1b8853eb",
+      "test": "99957303af3436b1407247759907ec4352bb6a2a5da9536c35e1904ad0d36822"
+    },
+    "manifest_sha256": "ca5660355b85ce4355e7c2fc529e899903bb2d5570127ae63af1157454b09b39",
+    "overlap": "none by graph ID",
+    "limitation": "ID disjointness does not exclude duplicate content; WL hashes do not prove graph isomorphism or preserve attributes."
+  },
+  "runs": [
+    {
+      "seed": 1234,
+      "scores": {
+        "degree": 0.014789285190886181,
+        "clustering": 0.0276232769477735,
+        "spectral": 0.019692291777047455,
+        "orbit": 0.0154155847000641
+      },
+      "original_scores": {
+        "degree": 0.014991348682649619,
+        "clustering": 0.02719620919637927,
+        "spectral": 0.01957540166043903,
+        "orbit": 0.015875350397017485
+      },
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 222,
+        "succeeded": 222,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 110,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "seed": 1235,
+      "scores": {
+        "degree": 0.014250362579681264,
+        "clustering": 0.02739851414423177,
+        "spectral": 0.020920638449179352,
+        "orbit": 0.004517087432803546
+      },
+      "original_scores": {
+        "degree": 0.014442405920560564,
+        "clustering": 0.026900069935025816,
+        "spectral": 0.02077476779217835,
+        "orbit": 0.0047494271144779
+      },
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 222,
+        "succeeded": 222,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 110,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "seed": 1236,
+      "scores": {
+        "degree": 0.01455253725292871,
+        "clustering": 0.029016855472339176,
+        "spectral": 0.020332734713288225,
+        "orbit": 0.014350042039388722
+      },
+      "original_scores": {
+        "degree": 0.014754164958040272,
+        "clustering": 0.028574861496821015,
+        "spectral": 0.02028374780420461,
+        "orbit": 0.014751997047943721
+      },
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 222,
+        "succeeded": 222,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 110,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    }
+  ]
+}

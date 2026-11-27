@@ -1,0 +1,26 @@
+# Single-order GRAN benchmark for topology-grouped ENZYMES.
+device: cpu
+model:
+  name: GRANMixtureBernoulli
+  num_mix_component: 20
+  is_sym: true
+  block_size: 1
+  sample_stride: 1
+  hidden_dim: 128
+  embedding_dim: 128
+  num_GNN_layers: 3
+  num_GNN_prop: 1
+  num_canonical_order: 1
+  dimension_reduce: true
+  has_attention: true
+  edge_weight: 1.0
+dataset:
+  name: enzyme
+  node_order: supplied
+  num_subgraph_batch: 8
+  num_fwd_pass: 1
+  is_sample_subgraph: true
+  is_overwrite_precompute: false
+train:
+  lr: 0.0005
+  wd: 0.0

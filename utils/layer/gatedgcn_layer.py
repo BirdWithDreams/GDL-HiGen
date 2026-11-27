@@ -5,7 +5,7 @@ import torch_geometric.graphgym.register as register
 import torch_geometric.nn as pyg_nn
 from torch_geometric.graphgym.models.layer import LayerConfig
 from torch_geometric.graphgym.register import register_layer
-from torch_scatter import scatter
+from torch_geometric.utils import scatter
 
 
 class GatedGCNLayer(pyg_nn.conv.MessagePassing):
@@ -225,11 +225,11 @@ class GatedGCNLayer(pyg_nn.conv.MessagePassing):
         dim_size = Bx.shape[0]  # or None ??   <--- Double check this
 
         sum_sigma_x = sigma_ij * Bx_j
-        numerator_eta_xj = scatter(sum_sigma_x, index, 0, None, dim_size,
+        numerator_eta_xj = scatter(sum_sigma_x, index, 0, dim_size,
                                    reduce='sum')
 
         sum_sigma = sigma_ij
-        denominator_eta_xj = scatter(sum_sigma, index, 0, None, dim_size,
+        denominator_eta_xj = scatter(sum_sigma, index, 0, dim_size,
                                      reduce='sum')
 
         out = numerator_eta_xj / (denominator_eta_xj + 1e-6)

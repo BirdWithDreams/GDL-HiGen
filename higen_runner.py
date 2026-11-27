@@ -1,6 +1,6 @@
 
 from __future__ import (division, print_function)
-import os, sys, time
+import os, sys, time, json
 import pickle, lzma
 import networkx as nx
 import numpy as np
@@ -118,6 +118,20 @@ class HiGeN_Runner(object):
             self.num_graphs = self.num_test_gt + self.num_train
             self.num_test_gen = config.test.num_test_gen
 
+            # Optional provenance hook: capture the order actually loaded by this runner.
+            record_path = os.environ.get('HIGEN_LOADED_GRAPH_ORDER')
+            if record_path:
+                loaded = {'device': str(config.device), 'splits': {}}
+                for split, files, graphs in (
+                    ('train', self.file_names_train, self.graphs_train),
+                    ('dev', self.file_names_dev, self.graphs_dev),
+                    ('test', self.file_names_test, self.graphs_test),
+                ):
+                    loaded['splits'][split] = [{'file': os.path.abspath(path), 'id': str(graph[0][-1].id)}
+                                               for path, graph in zip(files, graphs)]
+                with open(record_path, 'x') as record_file:
+                    json.dump(loaded, record_file, indent=2)
+
         logger.info(f'Train/val/test = {self.num_train}/{self.num_dev}/{self.num_test_gt}')
 
         def compute_edge_ratio(G_list):
@@ -181,8 +195,12 @@ class HiGeN_Runner(object):
             raise ValueError("Non-supported optimizer!")
 
         # AUTOMATIC MIXED PRECISION
-        if self.config.use_gpu:
+        if torch.device(self.device).type == 'cuda':
             amp = torch.autocast(device_type='cuda', dtype=torch.bfloat16, enabled=self.use_amp)
+        elif torch.device(self.device).type == 'mps':
+            if self.use_amp:
+                raise ValueError('AMP is not yet supported by this training loop on MPS; omit --amp.')
+            amp = torch.autocast(device_type='mps', enabled=False)
         else:
             amp = torch.autocast(device_type="cpu", dtype=torch.bfloat16, enabled=self.use_amp)
         scaler = torch.cuda.amp.GradScaler(
@@ -253,7 +271,8 @@ class HiGeN_Runner(object):
                     logger.info(
                         "NLL Loss @ EPOCH {:04d} iteration {:07d} = {:04f}".format(epoch + 1, iter_count, train_loss_avg_))
 
-                torch.cuda.empty_cache()  # todo: to remove
+                if torch.device(self.device).type == 'cuda':
+                    torch.cuda.empty_cache()
             lr_scheduler.step()
 
             # to snapshot the model

@@ -1,0 +1,73 @@
+{
+  "epochs": [
+    50
+  ],
+  "seeds": [
+    1234,
+    1235,
+    1236
+  ],
+  "kernel": "gaussian_tv",
+  "selection": "minimum mean of the four validation MMD scores, averaged over generation seeds",
+  "validation": {
+    "50": [
+      {
+        "seed": 1234,
+        "scores": {
+          "degree": 0.08584348422487831,
+          "clustering": 0.06329194235626061,
+          "spectral": 0.047702883411291586,
+          "orbit": 0.15825961096459062
+        }
+      },
+      {
+        "seed": 1235,
+        "scores": {
+          "degree": 0.08159612128249072,
+          "clustering": 0.07817787685505878,
+          "spectral": 0.04508903113093399,
+          "orbit": 0.16287954655385528
+        }
+      },
+      {
+        "seed": 1236,
+        "scores": {
+          "degree": 0.08702002487715976,
+          "clustering": 0.06512588683393424,
+          "spectral": 0.047666548502899087,
+          "orbit": 0.16522297432151434
+        }
+      }
+    ]
+  },
+  "selected_epoch": 50,
+  "test": [
+    {
+      "seed": 1234,
+      "scores": {
+        "degree": 0.08500557907762363,
+        "clustering": 0.060472639255849635,
+        "spectral": 0.044613796814217954,
+        "orbit": 0.169668221742588
+      }
+    },
+    {
+      "seed": 1235,
+      "scores": {
+        "degree": 0.08054498887116801,
+        "clustering": 0.07549505342425242,
+        "spectral": 0.042854088182868066,
+        "orbit": 0.17423962238503798
+      }
+    },
+    {
+      "seed": 1236,
+      "scores": {
+        "degree": 0.08643506413463964,
+        "clustering": 0.06252998670604556,
+        "spectral": 0.04404903156743001,
+        "orbit": 0.17657548111790322
+      }
+    }
+  ]
+}

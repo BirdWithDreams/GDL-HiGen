@@ -1,0 +1,184 @@
+config_save_name: /Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/results/normal_trace_20261116_within_1235/run/trace/config_98458.yaml
+dataset:
+  coarsening_alg: Louvain
+  data_path: /Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/ordering_full_seed_1234/within_community_cache/
+  dev_ratio: 0.2
+  is_overwrite_precompute: false
+  is_sample_subgraph: true
+  level_startFromRoot: false
+  loader_name: higen_data
+  max_num_nodes_all: 125
+  name: enzyme
+  no_self_edge: last
+  node_order: BFSDC
+  num_bigraph_batch: 1
+  num_levels: 2
+  num_subgraph_batch: 50
+  train_ratio: 0.8
+device: cpu
+draw_training: false
+exp_dir: /Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/results/normal_trace_20261116_within_1235/run
+exp_name: trace
+gpus:
+- 0
+gt:
+  act: relu
+  attn_dropout: 0.5
+  batch_norm: true
+  dim_hidden: 128
+  dim_inner: 128
+  dropout: 0.0
+  full_graph: true
+  gamma: 1.0e-05
+  layer_norm: false
+  layer_type: CustomGatedGCN+BiasedTransformer
+  layers: 8
+  layers_pre_mp: 0
+  n_heads: 4
+  pna_degrees: []
+  posenc_EquivStableLapPE_enable: false
+  residual: true
+model:
+  LP_model: b10_m12_s1
+  NLL_avg: adv
+  context_parent: GPSModel
+  context_part: aug
+  dimension_reduce: true
+  dist: mix_multinomial+PartBern
+  dropout_gps: 0.0
+  edge_feat_dim: 64
+  edge_weight: 1.0
+  embedding_dim: 128
+  gen_completion: NumEdges_None
+  gnn_aug_bipart: GPSModel
+  gnn_aug_part: GATgran
+  has_attention: true
+  has_edge_weight: true
+  hidden_dim: 128
+  hidden_dim_gps: 128
+  is_connected_graph: false
+  is_sym: true
+  layer_type_gps: CustomGatedGCN+BiasedTransformer
+  layers_gps: 8
+  link_attr_type: diff
+  link_cntx_type: cat72
+  link_cntx_type_bp: cat32
+  max_num_nodes:
+  - 125
+  model_selfedge: true
+  name: model_higen
+  node_feat_types:
+  - SignNet
+  - RWSE
+  - Cycles
+  node_order: BFSDC
+  num_GNN_layers: 3
+  num_GNN_prop: 1
+  num_canonical_order: 1
+  num_mix_component: 20
+  postMixBP: true
+  shrd_premb_part: true
+  to_joint_aug_bp: all
+  use_gran_feat: only
+pgnn:
+  act: gelu
+  dim_hidden: 128
+  dim_inner: 128
+  dim_out: 128
+  dropout: 0.0
+  layers: 8
+  layers_pre_mp: 0
+  norm: instance
+posenc_Cycles:
+  dim_pe: 0
+  enable: true
+  kernel:
+    times_func: range(3,6)
+  layers: 0
+  model: Identity
+  n_heads: 4
+  pass_as_var: false
+  post_layers: 0
+  raw_norm_type: none
+posenc_LapPE:
+  dim_pe: 16
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: none
+    max_freqs: 8
+  enable: true
+  layers: 2
+  model: DeepSet
+  n_heads: 4
+  pass_as_var: false
+  raw_norm_type: none
+posenc_RWSE:
+  dim_pe: 8
+  enable: true
+  kernel:
+    times_func: range(1,9)
+  layers: 1
+  model: Linear
+  n_heads: 4
+  pass_as_var: false
+  post_layers: 0
+  raw_norm_type: BatchNorm
+posenc_SignNet:
+  dim_pe: 8
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: none
+    max_freqs: 8
+  enable: true
+  layers: 2
+  model: DeepSet
+  n_heads: 4
+  pass_as_var: false
+  phi_hidden_dim: 64
+  phi_out_dim: 4
+  post_layers: 2
+  raw_norm_type: none
+posenc_StableLapPE:
+  eigen:
+    eigvec_norm: L2
+    laplacian_norm: none
+    max_freqs: 8
+  enable: true
+  model: none
+  pass_as_var: false
+  raw_norm_type: none
+run_id: '98458'
+save_dir: /Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/results/normal_trace_20261116_within_1235/run/trace
+seed: 1234
+test:
+  batch_size: 1
+  better_vis: true
+  is_single_plot: false
+  is_test_ER: false
+  is_vis: false
+  num_test_gen: 112
+  num_vis: 20
+  num_workers: 0
+  test_model_dir: null
+  test_model_name: model_snapshot_0001000.pth
+  vis_num_row: 5
+train:
+  batch_size: 8
+  display_iter: 10
+  is_resume: false
+  lr: 0.0005
+  lr_decay: 0.1
+  lr_decay_epoch:
+  - 1000000000
+  max_epoch: 1000
+  momentum: 0.9
+  num_workers: 0
+  optimizer: Adam
+  resume_dir: null
+  resume_epoch: 5000
+  resume_model: model_snapshot_0000100.pth
+  shuffle: true
+  snapshot_epoch: 200
+  valid_epoch: 50
+  wd: 0.0
+use_gpu: false

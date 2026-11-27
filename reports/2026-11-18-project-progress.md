@@ -1,0 +1,19 @@
+# HiGen project progress
+
+18 November 2026
+
+## What we did
+
+- Got HiGen training and evaluation working on macOS and ran the default ENZYMES baseline (BFSDC). For the matched comparison, we trained three baseline models and nine models with nodes shuffled inside their existing communities. Each of the three shuffle seeds used the same three training seeds. We measured degree, clustering, orbit and spectral MMD, averaged three generation runs per model and reported variation across trained models separately. We selected checkpoints on validation scores and also checked epoch 1000. [Paired results](2026-11-11-paired-ordering.md) · [All shuffle seeds](2026-11-13-permutation-seeds.md)
+- Audited the original split, built a new split that keeps duplicate graph shapes together, and added run records for code, data and checkpoints. Two more ways to change generation order passed basic checks. One shuffles whole communities, and the other shuffles both communities and the nodes inside them. Both keep the hierarchy fixed. [Split audit](2026-11-17-confirmatory-ordering-split-audit.md) · [Run records](2026-11-17-provenance-prepare-verification.md) · [Community shuffle](2026-11-17-community-block-diagnostic.md) · [All-level shuffle](2026-11-17-global-ordering-diagnostic.md)
+
+## What we found
+
+- Shuffling inside communities usually improved the match to real graphs on the four MMD measures. With validation-selected checkpoints, clustering and spectral scores improved in all nine matched comparisons, while degree and orbit each improved in eight. All four improved in all nine at epoch 1000. Removing three test graphs whose shapes also appeared in training left every comparison pointing in the same direction. The comparisons reuse three baseline models, and the older runs have incomplete records of the exact code used. [All shuffle seeds](2026-11-13-permutation-seeds.md) · [Split overlap check](2026-11-13-topology-filtered-test.md) · [Project audit](PROJECT_AUDIT.md)
+- The same baseline checkpoint scored worse on shuffled validation graphs using conditional edge loss. That check covers one model and one shuffle seed. The score changed when graphs were batched, so the evaluator scores them one at a time. Full graph likelihood remains open. Generation traces also found communities that exceeded their allotted edge count or hit the node limit before finishing. An exact-budget alternative has only been tested as a prototype. [Conditional loss](2026-11-13-conditional-evaluator.md) · [Generation traces](2026-11-16-normal-generation-cap-traces.md) · [Budget prototype](2026-11-17-bernoulli-row-budget-diagnostic.md)
+
+## What is still open
+
+- Finish matched community-block and all-level training and evaluation. The interrupted block study completed its three baseline runs and still needs the block runs and paired scoring. The all-level study is ready for matched training once its reference study is complete. Rerun the within-community comparison on the new split for a consistent comparison across ordering types. [Changelog](../CHANGELOG.md) · [Follow-up TODO](../TODO_NEXT.md)
+- Test partial shuffles and training-time shuffle augmentation. Measure whether sensitivity varies with shuffle strength, community size or modularity, and whether augmentation helps on unseen orders. Finish the comparison plots and presentation. [Original TODO](../TODO.md) · [Follow-up TODO](../TODO_NEXT.md)
+- Reproduce the paper’s random-order experiment and compare with its published scores. The available dataset has 562 graphs and the paper reports 600. Its exact split, checkpoint rule and randomization procedure are still unclear. The current results cover shuffles inside fixed communities. Testing whether HiGen is less sensitive than GRAN requires a matched comparison. [Baseline limits](2026-11-11-paired-ordering.md#audits-and-limitations) · [All-level shuffle](2026-11-17-global-ordering-diagnostic.md)

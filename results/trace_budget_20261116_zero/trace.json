@@ -1,0 +1,94 @@
+{
+  "config": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/ordering_full_seed_1234/bfsdc.yaml",
+  "config_sha256": "cec3950bdb9a46725fe33031812419993b1f3d73b9a083964abc473a84cc9e91",
+  "checkpoint": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/ordering_full_seed_1234/checkpoints/enzyme/-bfsdc/model_snapshot_0000400.pth",
+  "checkpoint_sha256": "2196d5791598ede4677aff23884f40bdb4632c4201208c0ea8c8074cdcfe897b",
+  "seed": 1234,
+  "zero_root_override": true,
+  "graphs": [
+    {
+      "index": 0,
+      "input_budget": 0.0,
+      "levels": [
+        {
+          "level": 0,
+          "distribution": "mix_multinomial",
+          "completion": "NumEdges",
+          "outer_node_cap": 11,
+          "parts": [
+            {
+              "part": 0,
+              "final_nodes": 1,
+              "completed": true,
+              "stop_observation": "remaining budget exhausted",
+              "steps": [
+                {
+                  "budget": 0.0,
+                  "remaining_before": 0.0,
+                  "weight_before": 0.0,
+                  "nodes": 1,
+                  "part": 0,
+                  "completed": true,
+                  "weight_after": 0.0,
+                  "sampled_row_weight": 0.0,
+                  "cutself_weight": 0.0,
+                  "cutset_weight": 0.0,
+                  "self_weight": 0.0,
+                  "remaining_weight": 0.0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "distribution": "mix_Bernouli",
+          "completion": "NumEdges",
+          "outer_node_cap": 124,
+          "parts": [
+            {
+              "part": 0,
+              "final_nodes": 3,
+              "completed": true,
+              "stop_observation": "budget exceeded",
+              "steps": [
+                {
+                  "budget": 0.0,
+                  "remaining_before": 0.0,
+                  "weight_before": 0.0,
+                  "nodes": 2,
+                  "part": 0,
+                  "completed": false,
+                  "weight_after": 0.0,
+                  "sampled_row_weight": 0.0,
+                  "remaining_weight": 0.0
+                },
+                {
+                  "budget": 0.0,
+                  "remaining_before": 0.0,
+                  "weight_before": 0.0,
+                  "nodes": 3,
+                  "part": 0,
+                  "completed": true,
+                  "weight_after": 2.0,
+                  "sampled_row_weight": 2.0,
+                  "remaining_weight": 0.0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "parent_total": 0.0,
+      "leaf_total": 2.0,
+      "part_budgets": [
+        {
+          "part": 0,
+          "parent_weight": 0.0,
+          "child_weight": 2.0
+        }
+      ],
+      "bipart_budgets": []
+    }
+  ]
+}

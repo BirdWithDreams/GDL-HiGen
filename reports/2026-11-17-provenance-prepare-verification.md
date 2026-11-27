@@ -1,0 +1,16 @@
+# Prepare-only provenance verification
+
+Four one-seed `scripts/train_seeds.py --prepare-only` invocations were used to check the input-record workflow without training. Copies of the records, commands in `runs.json`, the verification script and its output are in `results/provenance_verify_20261117/`. Original working paths in the records point to `/private/tmp/higen_provenance_verify_aQcy3V`; that temporary directory is not a durable archive. The copied records retain their original paths and should not be interpreted as relocated run inputs. The verification script contains those original paths and was run before copying the records.
+
+| Case | Cache | Declared permutation seed | Cache inventory SHA-256 |
+| --- | --- | ---: | --- |
+| base | `data/paper_split/enzyme` | none | `06c32f21178fdf88a5ee23797c6bba2bb4a9cca3dd356678f5e843a43b850441` |
+| seed_changed | same base cache | 5678 | `06c32f21178fdf88a5ee23797c6bba2bb4a9cca3dd356678f5e843a43b850441` |
+| seed_changed_again | same base cache | 5679 | `06c32f21178fdf88a5ee23797c6bba2bb4a9cca3dd356678f5e843a43b850441` |
+| cache_changed | temporary copy, `train_0.p` appended with diagnostic bytes | none | `ba192cec8b345dfaf9eda0400ba01873af67a9e107804585c831a54c1abd31d7` |
+
+The altered cache was used solely for hashing, never loaded or trained on, and may not be a valid graph cache. The two seed-only cases deliberately use the same BFSDC cache: their distinct seed metadata does **not** prove either seed was used to build that cache. The record exposes the cache hash and declared seed as separate fields; it does not generate a single canonical run ID or validate the claimed seed against the cache. The training seed was 1234 in every case; the split manifest records seed 1234. The input configuration and output directory differ across invocations, so only the indicated fields were used for these controlled comparisons.
+
+An independent script, not the provenance helper's hashing function, recomputed hashes for all 92 source archive members against both the ZIP contents and the live source files, all 563 cache entries against their recorded inventory, the canonical inventory digest, copied input configurations and split manifests. It independently checked the ZIP digest with `shasum` and compared the recorded Git HEAD with the current HEAD. All checks passed for all four records. Each archive had SHA-256 `292591c5999eea8f9cbbf021c02bd58597c48dd6ceae037bbbe94c18cd6d989b`; this identifies the archived source at preparation time, not subsequent changes. The modified cache retained the same split-manifest hash. A repeated invocation using an existing output directory exited with an error and preserved it.
+
+These are input-record checks only. No checkpoint was loaded or selected, no graph was generated, and no metrics or training runs were produced. Prepare-only does not exercise the post-run capture, actual loaded graph order, runtime configuration or checkpoint hashes. The helper does not verify that files remain unchanged while a future run executes; source allowlisting and user-supplied seed roles require review for each workflow. Historical results retain their documented provenance limits. Full training remains subject to the outstanding split-policy gate in `TODO_NEXT.md`.

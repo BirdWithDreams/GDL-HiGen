@@ -1,0 +1,18 @@
+# Apple Silicon smoke-training environment (Python 3.10).
+torch==2.8.0
+torch-geometric==2.8.0
+numpy>=1.26.4,<2
+easydict>=1.13
+igraph>=1.0.0
+matplotlib>=3.10.9
+networkx>=3.4.2
+scikit-learn
+performer-pytorch
+yacs
+pyemd
+setuptools<81
+python-louvain>=0.16
+pyyaml>=6.0.3
+scipy>=1.15.3
+tensorboardx>=2.6.5
+tqdm>=4.66.5

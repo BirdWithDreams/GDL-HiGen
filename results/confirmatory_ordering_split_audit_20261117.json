@@ -1,0 +1,85 @@
+{
+  "baseline": {
+    "manifest_sha256": "e61ffa69ce8224d9258ac74c98a79812ebfd3158c5789cc12911905a1e449ae5",
+    "cache_inventory_sha256": "7d170f3f2878fdf5b320bea4c17cf267d03101758ce7b9536516fc529edfb442",
+    "cache_file_count": 562,
+    "counts": {
+      "train": 360,
+      "dev": 89,
+      "test": 113
+    },
+    "path": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/confirmatory_split/enzyme",
+    "source_copies_checked": 562,
+    "cross_split": {
+      "possible_pairs": 82777,
+      "exact_isomorphism_calls": 6,
+      "matches": [],
+      "method": "node and edge counts plus sorted degree sequence; exact NetworkX isomorphism for every candidate; attributes ignored"
+    }
+  },
+  "arms": {
+    "within_5678": {
+      "manifest_sha256": "e61ffa69ce8224d9258ac74c98a79812ebfd3158c5789cc12911905a1e449ae5",
+      "cache_inventory_sha256": "ea079ca4c2c6fc9edf323e275ed7b13ceda1922dbbcd7d9e96097c9378a18f69",
+      "cache_file_count": 562,
+      "counts": {
+        "train": 360,
+        "dev": 89,
+        "test": 113
+      },
+      "path": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/confirmatory_within_5678/enzyme",
+      "same_id_isomorphism_checks": 562,
+      "cross_split": {
+        "possible_pairs": 82777,
+        "exact_isomorphism_calls": 6,
+        "matches": [],
+        "method": "node and edge counts plus sorted degree sequence; exact NetworkX isomorphism for every candidate; attributes ignored"
+      },
+      "permutation_seed": 5678,
+      "permutation_manifest_sha256": "db49222f43672e2d53a591a585f1afbb2e81c6f006a487ed68d28b3f8acd0620"
+    },
+    "within_5679": {
+      "manifest_sha256": "e61ffa69ce8224d9258ac74c98a79812ebfd3158c5789cc12911905a1e449ae5",
+      "cache_inventory_sha256": "b87b2b5c342113f6d3f69256f7c29ee5b9534ad27765dc65fea1115c4bc0004e",
+      "cache_file_count": 562,
+      "counts": {
+        "train": 360,
+        "dev": 89,
+        "test": 113
+      },
+      "path": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/confirmatory_within_5679/enzyme",
+      "same_id_isomorphism_checks": 562,
+      "cross_split": {
+        "possible_pairs": 82777,
+        "exact_isomorphism_calls": 6,
+        "matches": [],
+        "method": "node and edge counts plus sorted degree sequence; exact NetworkX isomorphism for every candidate; attributes ignored"
+      },
+      "permutation_seed": 5679,
+      "permutation_manifest_sha256": "482e07972f965c87b9507e7e82cb75653b6ebdec5b6733c6b7a80d57c27d735a"
+    },
+    "within_5680": {
+      "manifest_sha256": "e61ffa69ce8224d9258ac74c98a79812ebfd3158c5789cc12911905a1e449ae5",
+      "cache_inventory_sha256": "81fc52477e25453e40631c3f0242f6e25bb2260d8863f5723f96f257fe2a8e33",
+      "cache_file_count": 562,
+      "counts": {
+        "train": 360,
+        "dev": 89,
+        "test": 113
+      },
+      "path": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/confirmatory_within_5680/enzyme",
+      "same_id_isomorphism_checks": 562,
+      "cross_split": {
+        "possible_pairs": 82777,
+        "exact_isomorphism_calls": 6,
+        "matches": [],
+        "method": "node and edge counts plus sorted degree sequence; exact NetworkX isomorphism for every candidate; attributes ignored"
+      },
+      "permutation_seed": 5680,
+      "permutation_manifest_sha256": "c63a945a488a34d7be006c4e7993a513d672dc191d418db5566af06e1c461ffb"
+    }
+  },
+  "split_seed": 1234,
+  "source": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/enzyme",
+  "attributes_used": false
+}

@@ -1,0 +1,21 @@
+{
+  "base_config": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/configs/higen_Enz_paper.yaml",
+  "runs": [
+    {
+      "seed": 1234,
+      "config": "/private/tmp/higen_provenance_verify_aQcy3V/seed_changed_again/seed_1234/input.yaml",
+      "command": [
+        "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/.venv/bin/python",
+        "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/main.py",
+        "-c",
+        "/private/tmp/higen_provenance_verify_aQcy3V/seed_changed_again/seed_1234/input.yaml",
+        "--gpu",
+        "-1",
+        "--tag",
+        "seed_1234"
+      ],
+      "model_dir": "/private/tmp/higen_provenance_verify_aQcy3V/seed_changed_again/seed_1234/checkpoints/enzyme/-seed_1234",
+      "status": "prepared"
+    }
+  ]
+}

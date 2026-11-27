@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "seed": 1234,
+  "permutation_seed": 5678,
+  "scope": "single diagnostic training step and one generated graph; not a quality evaluation",
+  "loader": {
+    "graph_id": "enz398",
+    "baseline_file": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/confirmatory_split/enzyme/model_higen_train_BFSDC_precompute/train_0.p",
+    "block_file": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/data/confirmatory_global_5678/enzyme/model_higen_train_BFSDC_precompute/train_0.p",
+    "baseline_parent_targets": [
+      {
+        "self": 16.0,
+        "labels": []
+      },
+      {
+        "self": 5.0,
+        "labels": [
+          5.0
+        ]
+      },
+      {
+        "self": 9.0,
+        "labels": [
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "self": 9.0,
+        "labels": [
+          0.0,
+          1.0,
+          2.0
+        ]
+      }
+    ],
+    "block_parent_targets": [
+      {
+        "self": 16.0,
+        "labels": []
+      },
+      {
+        "self": 9.0,
+        "labels": [
+          0.0
+        ]
+      },
+      {
+        "self": 5.0,
+        "labels": [
+          5.0,
+          3.0
+        ]
+      },
+      {
+        "self": 9.0,
+        "labels": [
+          0.0,
+          2.0,
+          1.0
+        ]
+      }
+    ],
+    "level_sample_counts": [
+      [
+        4,
+        0
+      ],
+      [
+        19,
+        1
+      ]
+    ]
+  },
+  "loss": 1.247427225112915,
+  "parameters_with_gradients": 634,
+  "checkpoint_sha256": "e7858d81953c2c1dc4b305a1a1adcc018b9dd24d19ddc915295cc9394a3b6714",
+  "generated_graphs": 1,
+  "generated_leaf_nodes": 21
+}

@@ -1,0 +1,93 @@
+{
+  "equality": {
+    "budget": 1,
+    "injected_row": [
+      0.0,
+      0.0
+    ],
+    "existing_weight": 1.0,
+    "existing_completed": false
+  },
+  "overshoot": {
+    "budget": 1,
+    "injected_row": [
+      1.0,
+      1.0
+    ],
+    "existing_weight": 3.0,
+    "existing_completed": true
+  },
+  "zero_budget": {
+    "budget": 0,
+    "injected_row": [
+      0.0
+    ],
+    "existing_weight": 0.0,
+    "existing_completed": false
+  },
+  "candidate_generation": {
+    "nodes_before_cleanup": 3,
+    "kept_nodes": [
+      1,
+      2
+    ],
+    "edges": [
+      [
+        1,
+        0
+      ]
+    ],
+    "trace": [
+      {
+        "nodes": 2,
+        "row": [
+          0
+        ],
+        "weight": 0
+      },
+      {
+        "nodes": 3,
+        "row": [
+          0,
+          1
+        ],
+        "weight": 1
+      }
+    ]
+  },
+  "candidate_zero_budget": {
+    "nodes_before_cleanup": 1,
+    "kept_nodes": [
+      0
+    ],
+    "edges": [],
+    "trace": []
+  },
+  "row_distribution": {
+    "probabilities": [
+      0.5,
+      0.5
+    ],
+    "remaining": 1,
+    "candidate_seed": 2026,
+    "draws": 12000,
+    "candidate_counts": {
+      "00": 3930,
+      "01": 4076,
+      "10": 3994,
+      "11": 0
+    },
+    "existing_exact_probabilities": {
+      "00": 0.25,
+      "01": 0.25,
+      "10": 0.25,
+      "11": 0.25
+    },
+    "candidate_exact_probabilities": {
+      "00": 0.3333333333333333,
+      "01": 0.3333333333333333,
+      "10": 0.3333333333333333,
+      "11": 0
+    }
+  }
+}

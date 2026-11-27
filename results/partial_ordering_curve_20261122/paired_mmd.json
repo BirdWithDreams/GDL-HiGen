@@ -1,0 +1,572 @@
+[
+  {
+    "nominal_percent": 0,
+    "realized_percent": 0.0,
+    "training_counts": {
+      "leaf": {
+        "eligible": 11843,
+        "selected": 0,
+        "moved": 0
+      },
+      "parent": {
+        "eligible": 1659,
+        "selected": 0,
+        "moved": 0
+      }
+    },
+    "models": {
+      "1234": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/train_bfsdc/seed_1234",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/resume_evaluations/bfsdc_1234_0001",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "selected_epoch": 400,
+        "test_mean": {
+          "degree": 0.08153586442973504,
+          "clustering": 0.05737131962148422,
+          "orbit": 0.05829203186669929,
+          "spectral": 0.04078351395571422
+        },
+        "generation_sd": {
+          "degree": 0.004175976001825517,
+          "clustering": 0.0008914107045241996,
+          "orbit": 0.003511673614779293,
+          "spectral": 0.0004140024781285984
+        }
+      },
+      "1235": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/train_bfsdc/seed_1235",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/resume_evaluations/bfsdc_1235_0001",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "selected_epoch": 400,
+        "test_mean": {
+          "degree": 0.03882208403209882,
+          "clustering": 0.03347645030241504,
+          "orbit": 0.010039597870986258,
+          "spectral": 0.02850870032971997
+        },
+        "generation_sd": {
+          "degree": 0.0008921973340165838,
+          "clustering": 0.0021692286655962145,
+          "orbit": 0.0022671386412543688,
+          "spectral": 0.0015026919392310202
+        }
+      },
+      "1236": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/train_bfsdc/seed_1236",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/community_block_study_20261117/resume_evaluations/bfsdc_1236_0001",
+        "platform": "macOS-26.6.2-arm64-arm-64bit",
+        "selected_epoch": 1000,
+        "test_mean": {
+          "degree": 0.03185335770323161,
+          "clustering": 0.03762590799081537,
+          "orbit": 0.028731966787639857,
+          "spectral": 0.029156786551993052
+        },
+        "generation_sd": {
+          "degree": 0.002613977107280487,
+          "clustering": 0.0026909561708147287,
+          "orbit": 0.006877475745740744,
+          "spectral": 0.002315495233746177
+        }
+      }
+    },
+    "metrics": {
+      "degree": {
+        "deltas": {
+          "1234": 0.0,
+          "1235": 0.0,
+          "1236": 0.0
+        },
+        "paired_mean": 0.0,
+        "paired_sd": 0.0,
+        "mean_generation_sd": 0.002560716814374196
+      },
+      "clustering": {
+        "deltas": {
+          "1234": 0.0,
+          "1235": 0.0,
+          "1236": 0.0
+        },
+        "paired_mean": 0.0,
+        "paired_sd": 0.0,
+        "mean_generation_sd": 0.0019171985136450477
+      },
+      "orbit": {
+        "deltas": {
+          "1234": 0.0,
+          "1235": 0.0,
+          "1236": 0.0
+        },
+        "paired_mean": 0.0,
+        "paired_sd": 0.0,
+        "mean_generation_sd": 0.004218762667258135
+      },
+      "spectral": {
+        "deltas": {
+          "1234": 0.0,
+          "1235": 0.0,
+          "1236": 0.0
+        },
+        "paired_mean": 0.0,
+        "paired_sd": 0.0,
+        "mean_generation_sd": 0.0014107298837019318
+      }
+    }
+  },
+  {
+    "nominal_percent": 25,
+    "realized_percent": 6.058361724189009,
+    "training_counts": {
+      "leaf": {
+        "eligible": 11843,
+        "selected": 2436,
+        "moved": 810
+      },
+      "parent": {
+        "eligible": 1659,
+        "selected": 305,
+        "moved": 8
+      }
+    },
+    "models": {
+      "1234": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p025/seed_1234/train_0001/seed_1234",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p025/seed_1234/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 600,
+        "test_mean": {
+          "degree": 0.04546082989705069,
+          "clustering": 0.04110516931262165,
+          "orbit": 0.03974993827023798,
+          "spectral": 0.04746817813763101
+        },
+        "generation_sd": {
+          "degree": 0.005366620507389915,
+          "clustering": 0.0008570114775694604,
+          "orbit": 0.003927947836932169,
+          "spectral": 0.005024741995766691
+        }
+      },
+      "1235": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p025/seed_1235/train_0002/seed_1235",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p025/seed_1235/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 600,
+        "test_mean": {
+          "degree": 0.033087944695718775,
+          "clustering": 0.036664063857004416,
+          "orbit": 0.034332805449398984,
+          "spectral": 0.03221910046447437
+        },
+        "generation_sd": {
+          "degree": 0.0025591325597189444,
+          "clustering": 0.0013539150291548793,
+          "orbit": 0.0020623914172002112,
+          "spectral": 0.0038978011850355613
+        }
+      },
+      "1236": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p025/seed_1236/train_0001/seed_1236",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p025/seed_1236/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 600,
+        "test_mean": {
+          "degree": 0.009941569601684389,
+          "clustering": 0.03238864588721647,
+          "orbit": 0.011069834018692104,
+          "spectral": 0.028845690460758282
+        },
+        "generation_sd": {
+          "degree": 0.001656846051313829,
+          "clustering": 0.0009488084887616986,
+          "orbit": 0.0030358782070649165,
+          "spectral": 0.0023343208035263444
+        }
+      }
+    },
+    "metrics": {
+      "degree": {
+        "deltas": {
+          "1234": -0.03607503453268435,
+          "1235": -0.005734139336380048,
+          "1236": -0.021911788101547224
+        },
+        "paired_mean": -0.02124032065687054,
+        "paired_sd": 0.015181588577129397,
+        "mean_generation_sd": 0.003194199706140896
+      },
+      "clustering": {
+        "deltas": {
+          "1234": -0.016266150308862574,
+          "1235": 0.0031876135545893733,
+          "1236": -0.0052372621035989
+        },
+        "paired_mean": -0.006105266285957367,
+        "paired_sd": 0.009755885688095215,
+        "mean_generation_sd": 0.0010532449984953461
+      },
+      "orbit": {
+        "deltas": {
+          "1234": -0.018542093596461307,
+          "1235": 0.024293207578412725,
+          "1236": -0.017662132768947753
+        },
+        "paired_mean": -0.003970339595665445,
+        "paired_sd": 0.024480903923476686,
+        "mean_generation_sd": 0.003008739153732432
+      },
+      "spectral": {
+        "deltas": {
+          "1234": 0.006684664181916787,
+          "1235": 0.0037104001347543977,
+          "1236": -0.00031109609123477003
+        },
+        "paired_mean": 0.003361322741812138,
+        "paired_sd": 0.0035109196401440054,
+        "mean_generation_sd": 0.003752287994776199
+      }
+    }
+  },
+  {
+    "nominal_percent": 50,
+    "realized_percent": 32.07672937342616,
+    "training_counts": {
+      "leaf": {
+        "eligible": 11843,
+        "selected": 5576,
+        "moved": 3950
+      },
+      "parent": {
+        "eligible": 1659,
+        "selected": 738,
+        "moved": 381
+      }
+    },
+    "models": {
+      "1234": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p050/seed_1234/train_0001/seed_1234",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p050/seed_1234/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 800,
+        "test_mean": {
+          "degree": 0.03176514072655667,
+          "clustering": 0.033506724899072304,
+          "orbit": 0.02285841695312681,
+          "spectral": 0.03773693002551667
+        },
+        "generation_sd": {
+          "degree": 0.000993732423733105,
+          "clustering": 0.0013095990954425883,
+          "orbit": 0.008190567458578553,
+          "spectral": 0.0008884714843940447
+        }
+      },
+      "1235": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p050/seed_1235/train_0001/seed_1235",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p050/seed_1235/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 600,
+        "test_mean": {
+          "degree": 0.012964266597463636,
+          "clustering": 0.0280619593311973,
+          "orbit": 0.0088434919373237,
+          "spectral": 0.022898770462647173
+        },
+        "generation_sd": {
+          "degree": 0.0018309408360758694,
+          "clustering": 0.0013169709347177828,
+          "orbit": 0.0018091406465909519,
+          "spectral": 0.0034921999737567095
+        }
+      },
+      "1236": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p050/seed_1236/train_0001/seed_1236",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p050/seed_1236/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 1000,
+        "test_mean": {
+          "degree": 0.011303002677520713,
+          "clustering": 0.029550905616154814,
+          "orbit": 0.012475058796880711,
+          "spectral": 0.020655141405043542
+        },
+        "generation_sd": {
+          "degree": 0.0008226227886312061,
+          "clustering": 0.001104512743779601,
+          "orbit": 0.0024828151120932316,
+          "spectral": 0.0009080311113721449
+        }
+      }
+    },
+    "metrics": {
+      "degree": {
+        "deltas": {
+          "1234": -0.049770723703178366,
+          "1235": -0.025857817434635187,
+          "1236": -0.020550355025710898
+        },
+        "paired_mean": -0.03205963205450815,
+        "paired_sd": 0.015566128768779764,
+        "mean_generation_sd": 0.00121576534948006
+      },
+      "clustering": {
+        "deltas": {
+          "1234": -0.023864594722411918,
+          "1235": -0.005414490971217743,
+          "1236": -0.008075002374660554
+        },
+        "paired_mean": -0.01245136268943007,
+        "paired_sd": 0.009973263222785935,
+        "mean_generation_sd": 0.0012436942579799907
+      },
+      "orbit": {
+        "deltas": {
+          "1234": -0.035433614913572484,
+          "1235": -0.0011961059336625581,
+          "1236": -0.016256907990759146
+        },
+        "paired_mean": -0.017628876279331396,
+        "paired_sd": 0.01715993817080904,
+        "mean_generation_sd": 0.004160841072420912
+      },
+      "spectral": {
+        "deltas": {
+          "1234": -0.0030465839301975564,
+          "1235": -0.005609929867072799,
+          "1236": -0.00850164514694951
+        },
+        "paired_mean": -0.005719386314739955,
+        "paired_sd": 0.0027291773037088963,
+        "mean_generation_sd": 0.001762900856507633
+      }
+    }
+  },
+  {
+    "nominal_percent": 75,
+    "realized_percent": 55.399200118500964,
+    "training_counts": {
+      "leaf": {
+        "eligible": 11843,
+        "selected": 8302,
+        "moved": 6688
+      },
+      "parent": {
+        "eligible": 1659,
+        "selected": 1113,
+        "moved": 792
+      }
+    },
+    "models": {
+      "1234": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p075/seed_1234/train_0001/seed_1234",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p075/seed_1234/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 1000,
+        "test_mean": {
+          "degree": 0.040676729343855765,
+          "clustering": 0.039311239024104175,
+          "orbit": 0.058231858505716515,
+          "spectral": 0.03581639947588614
+        },
+        "generation_sd": {
+          "degree": 0.0014609892559756992,
+          "clustering": 0.0020461542958638,
+          "orbit": 0.007382021448386712,
+          "spectral": 0.0027136433851896657
+        }
+      },
+      "1235": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p075/seed_1235/train_0001/seed_1235",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p075/seed_1235/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 600,
+        "test_mean": {
+          "degree": 0.026698577042421883,
+          "clustering": 0.03191254563381463,
+          "orbit": 0.006074830064351906,
+          "spectral": 0.023185961008130123
+        },
+        "generation_sd": {
+          "degree": 0.001227098284165251,
+          "clustering": 0.0014989173751789795,
+          "orbit": 0.0011588516558508643,
+          "spectral": 0.0008918116661154894
+        }
+      },
+      "1236": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p075/seed_1236/train_0001/seed_1236",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/partial_ordering_study_20261120/p075/seed_1236/eval_0001",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 600,
+        "test_mean": {
+          "degree": 0.04058602379439713,
+          "clustering": 0.034363037467843305,
+          "orbit": 0.025854959950004346,
+          "spectral": 0.03836055720838701
+        },
+        "generation_sd": {
+          "degree": 0.0024421497641921065,
+          "clustering": 0.00033741979259943003,
+          "orbit": 0.004751447932099942,
+          "spectral": 0.002425561438887872
+        }
+      }
+    },
+    "metrics": {
+      "degree": {
+        "deltas": {
+          "1234": -0.040859135085879274,
+          "1235": -0.01212350698967694,
+          "1236": 0.00873266609116552
+        },
+        "paired_mean": -0.014749991994796898,
+        "paired_sd": 0.02490001011259785,
+        "mean_generation_sd": 0.0017100791014443523
+      },
+      "clustering": {
+        "deltas": {
+          "1234": -0.018060080597380047,
+          "1235": -0.001563904668600409,
+          "1236": -0.0032628705229720625
+        },
+        "paired_mean": -0.00762895192965084,
+        "paired_sd": 0.009073475365350468,
+        "mean_generation_sd": 0.00129416382121407
+      },
+      "orbit": {
+        "deltas": {
+          "1234": -6.017336098277509e-05,
+          "1235": -0.0039647678066343514,
+          "1236": -0.002877006837635511
+        },
+        "paired_mean": -0.0023006493350842126,
+        "paired_sd": 0.0020150943958816576,
+        "mean_generation_sd": 0.0044307736787791725
+      },
+      "spectral": {
+        "deltas": {
+          "1234": -0.004967114479828082,
+          "1235": -0.0053227393215898484,
+          "1236": 0.00920377065639396
+        },
+        "paired_mean": -0.00036202771500799005,
+        "paired_sd": 0.008286132458436606,
+        "mean_generation_sd": 0.0020103388300643423
+      }
+    }
+  },
+  {
+    "nominal_percent": 100,
+    "realized_percent": 86.33535772478152,
+    "training_counts": {
+      "leaf": {
+        "eligible": 11843,
+        "selected": 11843,
+        "moved": 10276
+      },
+      "parent": {
+        "eligible": 1659,
+        "selected": 1659,
+        "moved": 1381
+      }
+    },
+    "models": {
+      "1234": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/global_ordering_study_20261117/train_global/seed_1234",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/global_ordering_study_20261117/eval_global_1234",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 400,
+        "test_mean": {
+          "degree": 0.022425101736466207,
+          "clustering": 0.035931611497326085,
+          "orbit": 0.04468816311247411,
+          "spectral": 0.0270636646082237
+        },
+        "generation_sd": {
+          "degree": 0.0008376837093568175,
+          "clustering": 0.0009623378370289746,
+          "orbit": 0.0025305996222011206,
+          "spectral": 0.00035611839629269326
+        }
+      },
+      "1235": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/global_ordering_study_20261117/train_global/seed_1235",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/global_ordering_study_20261117/eval_global_1235",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 400,
+        "test_mean": {
+          "degree": 0.030460209893024004,
+          "clustering": 0.031766913605174515,
+          "orbit": 0.016836518196156502,
+          "spectral": 0.028505147381869305
+        },
+        "generation_sd": {
+          "degree": 0.003739863443705861,
+          "clustering": 0.0008802612350923211,
+          "orbit": 0.0019469489249801639,
+          "spectral": 0.004178846803534839
+        }
+      },
+      "1236": {
+        "training": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/global_ordering_study_20261117/train_global/seed_1236",
+        "evaluation": "/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/global_ordering_study_20261117/eval_global_1236",
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "selected_epoch": 800,
+        "test_mean": {
+          "degree": 0.029239744597705286,
+          "clustering": 0.03548041103097942,
+          "orbit": 0.02060692200433138,
+          "spectral": 0.026897803478702336
+        },
+        "generation_sd": {
+          "degree": 0.000912461427358952,
+          "clustering": 0.0007320639185074776,
+          "orbit": 0.004233860074352985,
+          "spectral": 0.003689107287386931
+        }
+      }
+    },
+    "metrics": {
+      "degree": {
+        "deltas": {
+          "1234": -0.05911076269326883,
+          "1235": -0.00836187413907482,
+          "1236": -0.0026136131055263245
+        },
+        "paired_mean": -0.023362083312623325,
+        "paired_sd": 0.031092389492005833,
+        "mean_generation_sd": 0.0018300028601405435
+      },
+      "clustering": {
+        "deltas": {
+          "1234": -0.021439708124158137,
+          "1235": -0.0017095366972405268,
+          "1236": -0.0021454969598359505
+        },
+        "paired_mean": -0.008431580593744872,
+        "paired_sd": 0.011267477611393874,
+        "mean_generation_sd": 0.0008582209968762578
+      },
+      "orbit": {
+        "deltas": {
+          "1234": -0.01360386875422518,
+          "1235": 0.006796920325170245,
+          "1236": -0.008125044783308479
+        },
+        "paired_mean": -0.004977331070787805,
+        "paired_sd": 0.010558367533737775,
+        "mean_generation_sd": 0.0029038028738447566
+      },
+      "spectral": {
+        "deltas": {
+          "1234": -0.013719849347490525,
+          "1235": -3.552947850666427e-06,
+          "1236": -0.0022589830732907164
+        },
+        "paired_mean": -0.00532746178954397,
+        "paired_sd": 0.007354989323905763,
+        "mean_generation_sd": 0.0027413574957381548
+      }
+    }
+  }
+]

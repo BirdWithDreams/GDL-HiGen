@@ -242,12 +242,12 @@ def get_config(config_file, exp_dir=None, is_test=False,
         config.use_gpu = config.use_gpu and torch.cuda.is_available()
     if (not gpu is None) and 'mps' in config.device:
         if torch.backends.mps.is_available(): # For Apple silicon
-            config.device = torch.device("mps")
+            config.device = "mps"
         else:
             config.use_gpu = False
     if (not gpu is None) and (gpu<0):
         config.use_gpu = False
-    print("*** *** CUDA is AVAILABLE *** ***" if config.use_gpu else "*** *** Running on CPU *** ***")
+    print(f"*** *** Using {config.device if config.use_gpu else 'cpu'} *** ***")
     if not config.use_gpu:
         config.device = 'cpu'
 

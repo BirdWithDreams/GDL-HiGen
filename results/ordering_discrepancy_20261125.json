@@ -1,0 +1,562 @@
+{
+  "source": "saved selected-checkpoint graphs, 3 generation seeds per trained model",
+  "generation_summary": {
+    "higen": {
+      "bfsdc": {
+        "1234": {
+          "epoch": 400,
+          "test_mean": {
+            "degree": 0.08153586442973504,
+            "clustering": 0.05737131962148422,
+            "orbit": 0.05829203186669929,
+            "spectral": 0.04078351395571422
+          },
+          "generation_sd": {
+            "degree": 0.004175976001825517,
+            "clustering": 0.0008914107045241996,
+            "orbit": 0.003511673614779293,
+            "spectral": 0.0004140024781285984
+          },
+          "native_mean_nodes": 41.482142857142854,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 66.72916666666667,
+          "mean_nodes": 41.482142857142854,
+          "disconnected_graphs": 73
+        },
+        "1235": {
+          "epoch": 400,
+          "test_mean": {
+            "degree": 0.03882208403209882,
+            "clustering": 0.03347645030241504,
+            "orbit": 0.010039597870986258,
+            "spectral": 0.02850870032971997
+          },
+          "generation_sd": {
+            "degree": 0.0008921973340165838,
+            "clustering": 0.0021692286655962145,
+            "orbit": 0.0022671386412543688,
+            "spectral": 0.0015026919392310202
+          },
+          "native_mean_nodes": 37.044642857142854,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 67.16964285714286,
+          "mean_nodes": 37.044642857142854,
+          "disconnected_graphs": 43
+        },
+        "1236": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.03185335770323161,
+            "clustering": 0.03762590799081537,
+            "orbit": 0.028731966787639857,
+            "spectral": 0.029156786551993052
+          },
+          "generation_sd": {
+            "degree": 0.002613977107280487,
+            "clustering": 0.0026909561708147287,
+            "orbit": 0.006877475745740744,
+            "spectral": 0.002315495233746177
+          },
+          "native_mean_nodes": 37.69345238095238,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 67.19047619047619,
+          "mean_nodes": 37.69345238095238,
+          "disconnected_graphs": 86
+        }
+      },
+      "order_6578": {
+        "1234": {
+          "epoch": 800,
+          "test_mean": {
+            "degree": 0.02856457757037963,
+            "clustering": 0.03424678149771077,
+            "orbit": 0.012158724197571283,
+            "spectral": 0.023530204738556455
+          },
+          "generation_sd": {
+            "degree": 0.0018948527440821228,
+            "clustering": 0.0010536601533834794,
+            "orbit": 0.002687245466154526,
+            "spectral": 0.001620906760814089
+          },
+          "native_mean_nodes": 37.68154761904762,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 68.07142857142857,
+          "mean_nodes": 37.68154761904762,
+          "disconnected_graphs": 193
+        },
+        "1235": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.02963176278618847,
+            "clustering": 0.03518028322876285,
+            "orbit": 0.018197743788190984,
+            "spectral": 0.030503750500061304
+          },
+          "generation_sd": {
+            "degree": 0.003355255827434199,
+            "clustering": 0.0020216344439869874,
+            "orbit": 0.0043883424104447025,
+            "spectral": 0.002679589779614868
+          },
+          "native_mean_nodes": 37.842261904761905,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 67.67261904761905,
+          "mean_nodes": 37.842261904761905,
+          "disconnected_graphs": 198
+        },
+        "1236": {
+          "epoch": 600,
+          "test_mean": {
+            "degree": 0.025163086016123454,
+            "clustering": 0.03285057847625666,
+            "orbit": 0.02311592876102786,
+            "spectral": 0.028637958944953024
+          },
+          "generation_sd": {
+            "degree": 0.0009578907007885899,
+            "clustering": 0.0021088670635657377,
+            "orbit": 0.0038434637010839336,
+            "spectral": 0.0025173979688227566
+          },
+          "native_mean_nodes": 38.544642857142854,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 68.51190476190476,
+          "mean_nodes": 38.544642857142854,
+          "disconnected_graphs": 191
+        }
+      },
+      "order_6579": {
+        "1234": {
+          "epoch": 600,
+          "test_mean": {
+            "degree": 0.023091869227877055,
+            "clustering": 0.031599518260604045,
+            "orbit": 0.006032990891919517,
+            "spectral": 0.023378903141142215
+          },
+          "generation_sd": {
+            "degree": 0.004480008293936215,
+            "clustering": 0.0008124382568292873,
+            "orbit": 0.0037496603916430237,
+            "spectral": 0.0018624640032697997
+          },
+          "native_mean_nodes": 36.294642857142854,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 67.48809523809524,
+          "mean_nodes": 36.294642857142854,
+          "disconnected_graphs": 136
+        },
+        "1235": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.030302456228497476,
+            "clustering": 0.03628749447494631,
+            "orbit": 0.02468617407024361,
+            "spectral": 0.023226450472487354
+          },
+          "generation_sd": {
+            "degree": 0.00467911291420085,
+            "clustering": 0.001332270689324525,
+            "orbit": 0.000993857260585129,
+            "spectral": 0.002790657959903368
+          },
+          "native_mean_nodes": 38.26488095238095,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 67.96130952380952,
+          "mean_nodes": 38.26488095238095,
+          "disconnected_graphs": 170
+        },
+        "1236": {
+          "epoch": 400,
+          "test_mean": {
+            "degree": 0.03996803720121175,
+            "clustering": 0.03597189450096624,
+            "orbit": 0.026852449342216127,
+            "spectral": 0.03943261447619421
+          },
+          "generation_sd": {
+            "degree": 0.0023912274420288286,
+            "clustering": 0.00196003977648007,
+            "orbit": 0.008903972118491404,
+            "spectral": 0.002485341588023554
+          },
+          "native_mean_nodes": 39.36309523809524,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 68.39880952380952,
+          "mean_nodes": 39.36309523809524,
+          "disconnected_graphs": 240
+        }
+      },
+      "order_6580": {
+        "1234": {
+          "epoch": 800,
+          "test_mean": {
+            "degree": 0.03437775148964003,
+            "clustering": 0.03622713602119902,
+            "orbit": 0.036219980676435316,
+            "spectral": 0.030073031982456182
+          },
+          "generation_sd": {
+            "degree": 0.002240580012495425,
+            "clustering": 0.001221808979307622,
+            "orbit": 0.009133614851978576,
+            "spectral": 0.003623247294679743
+          },
+          "native_mean_nodes": 39.973214285714285,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 68.82142857142857,
+          "mean_nodes": 39.973214285714285,
+          "disconnected_graphs": 230
+        },
+        "1235": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.03173727688109388,
+            "clustering": 0.03561727863465866,
+            "orbit": 0.019607785713303533,
+            "spectral": 0.02866445415415823
+          },
+          "generation_sd": {
+            "degree": 0.004650712474338401,
+            "clustering": 0.0007908949029685545,
+            "orbit": 0.01251040232172152,
+            "spectral": 0.004088107844151901
+          },
+          "native_mean_nodes": 38.601190476190474,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 66.88095238095238,
+          "mean_nodes": 38.601190476190474,
+          "disconnected_graphs": 239
+        },
+        "1236": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.03085289529063025,
+            "clustering": 0.03344432057784667,
+            "orbit": 0.012881020436270596,
+            "spectral": 0.02603830578747246
+          },
+          "generation_sd": {
+            "degree": 0.0028363291859083927,
+            "clustering": 0.0006989640745297702,
+            "orbit": 0.003132502208769092,
+            "spectral": 0.0031695069263801825
+          },
+          "native_mean_nodes": 38.23511904761905,
+          "native_mean_isolates": 0,
+          "native_graphs_with_isolates": 0,
+          "mean_edges": 68.14285714285714,
+          "mean_nodes": 38.23511904761905,
+          "disconnected_graphs": 167
+        }
+      }
+    },
+    "gran": {
+      "bfsdc": {
+        "1234": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.002062189168655119,
+            "clustering": 0.02321848201840671,
+            "orbit": 0.018672364493289278,
+            "spectral": 0.008282543763463638
+          },
+          "generation_sd": {
+            "degree": 0.00025137883101229225,
+            "clustering": 0.0011652933300479095,
+            "orbit": 0.006010604910561444,
+            "spectral": 0.0014533830737077879
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.03571428571428571,
+          "native_graphs_with_isolates": 12,
+          "mean_edges": 68.38690476190476,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 73
+        },
+        "1235": {
+          "epoch": 800,
+          "test_mean": {
+            "degree": 0.004576840047453734,
+            "clustering": 0.02200777333572671,
+            "orbit": 0.006421402512377365,
+            "spectral": 0.008281090190087307
+          },
+          "generation_sd": {
+            "degree": 0.0007477884092803339,
+            "clustering": 0.001222165682363982,
+            "orbit": 0.001109791813813235,
+            "spectral": 0.0009430866650727187
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.08928571428571429,
+          "native_graphs_with_isolates": 30,
+          "mean_edges": 66.95535714285714,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 104
+        },
+        "1236": {
+          "epoch": 600,
+          "test_mean": {
+            "degree": 0.004055261834040517,
+            "clustering": 0.023187088149161168,
+            "orbit": 0.0048931210771085976,
+            "spectral": 0.008607350429920668
+          },
+          "generation_sd": {
+            "degree": 0.0012177228145827871,
+            "clustering": 0.0006868635856550307,
+            "orbit": 0.0016946310073160846,
+            "spectral": 0.0021216654678839165
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.02976190476190476,
+          "native_graphs_with_isolates": 10,
+          "mean_edges": 69.1875,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 58
+        }
+      },
+      "order_6578": {
+        "1234": {
+          "epoch": 800,
+          "test_mean": {
+            "degree": 0.008023993858705225,
+            "clustering": 0.02469793583450617,
+            "orbit": 0.00507322181601122,
+            "spectral": 0.016740827431656797
+          },
+          "generation_sd": {
+            "degree": 0.0015265812668010584,
+            "clustering": 0.0018552128639842441,
+            "orbit": 0.001184560938481414,
+            "spectral": 0.0027301064401697955
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.23214285714285715,
+          "native_graphs_with_isolates": 71,
+          "mean_edges": 67.06547619047619,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 205
+        },
+        "1235": {
+          "epoch": 600,
+          "test_mean": {
+            "degree": 0.0061905024984630535,
+            "clustering": 0.024953005781537117,
+            "orbit": 0.005950095473819639,
+            "spectral": 0.015680323503975524
+          },
+          "generation_sd": {
+            "degree": 0.0021854997443274786,
+            "clustering": 0.0004072573513995661,
+            "orbit": 0.003619879869370748,
+            "spectral": 0.0049305268005307885
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.22023809523809523,
+          "native_graphs_with_isolates": 63,
+          "mean_edges": 67.81845238095238,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 201
+        },
+        "1236": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.005402865505409767,
+            "clustering": 0.024149680313860174,
+            "orbit": 0.0027970664635359466,
+            "spectral": 0.013250965330834807
+          },
+          "generation_sd": {
+            "degree": 0.0008835755182785177,
+            "clustering": 0.00036361288301670183,
+            "orbit": 0.0010115502630280463,
+            "spectral": 0.0009026207939006916
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.23511904761904762,
+          "native_graphs_with_isolates": 68,
+          "mean_edges": 68.08630952380952,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 198
+        }
+      },
+      "order_6579": {
+        "1234": {
+          "epoch": 400,
+          "test_mean": {
+            "degree": 0.004706994203699984,
+            "clustering": 0.025655280227791975,
+            "orbit": 0.003781562808131541,
+            "spectral": 0.012012475253725619
+          },
+          "generation_sd": {
+            "degree": 0.0017544499477551135,
+            "clustering": 0.0008159214322748941,
+            "orbit": 0.0026040530839645812,
+            "spectral": 0.0007761357677827252
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.2916666666666667,
+          "native_graphs_with_isolates": 76,
+          "mean_edges": 69.17261904761905,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 184
+        },
+        "1235": {
+          "epoch": 400,
+          "test_mean": {
+            "degree": 0.004070227269132272,
+            "clustering": 0.025486645321714334,
+            "orbit": 0.007028485966936282,
+            "spectral": 0.01120357736958407
+          },
+          "generation_sd": {
+            "degree": 0.0009895891438943519,
+            "clustering": 0.0014396904829757006,
+            "orbit": 0.0002914955629249082,
+            "spectral": 0.002433998559621566
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.19345238095238096,
+          "native_graphs_with_isolates": 56,
+          "mean_edges": 70.16666666666667,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 195
+        },
+        "1236": {
+          "epoch": 600,
+          "test_mean": {
+            "degree": 0.0062651754851161074,
+            "clustering": 0.025865482998396482,
+            "orbit": 0.005622965375827664,
+            "spectral": 0.012882642935841146
+          },
+          "generation_sd": {
+            "degree": 0.0019464485764076713,
+            "clustering": 0.0021224785719347037,
+            "orbit": 0.0003556759875473679,
+            "spectral": 0.0010823972452402425
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.20535714285714285,
+          "native_graphs_with_isolates": 52,
+          "mean_edges": 68.41964285714286,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 181
+        }
+      },
+      "order_6580": {
+        "1234": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.005710354299383417,
+            "clustering": 0.025929639095575593,
+            "orbit": 0.005291897210832601,
+            "spectral": 0.012943637720497966
+          },
+          "generation_sd": {
+            "degree": 0.0016744207348937013,
+            "clustering": 0.0004762780942222203,
+            "orbit": 0.004253018465835202,
+            "spectral": 0.0032930704133877745
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.28273809523809523,
+          "native_graphs_with_isolates": 68,
+          "mean_edges": 67.04464285714286,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 188
+        },
+        "1235": {
+          "epoch": 600,
+          "test_mean": {
+            "degree": 0.00528144510417065,
+            "clustering": 0.02470840344789317,
+            "orbit": 0.00481304055306427,
+            "spectral": 0.0135403483795411
+          },
+          "generation_sd": {
+            "degree": 0.0006675100241665757,
+            "clustering": 0.000732925456047926,
+            "orbit": 0.0009489122159368619,
+            "spectral": 0.002528725777214901
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.22916666666666666,
+          "native_graphs_with_isolates": 69,
+          "mean_edges": 68.91666666666667,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 203
+        },
+        "1236": {
+          "epoch": 1000,
+          "test_mean": {
+            "degree": 0.0074673941648085345,
+            "clustering": 0.02518554654066337,
+            "orbit": 0.006423507828639948,
+            "spectral": 0.01856778576235607
+          },
+          "generation_sd": {
+            "degree": 0.002114426376142734,
+            "clustering": 0.0017048336345867185,
+            "orbit": 0.0015030435794671235,
+            "spectral": 0.0023135269254330178
+          },
+          "native_mean_nodes": 34.49404761904762,
+          "native_mean_isolates": 0.3630952380952381,
+          "native_graphs_with_isolates": 75,
+          "mean_edges": 67.0922619047619,
+          "mean_nodes": 34.49404761904762,
+          "disconnected_graphs": 224
+        }
+      }
+    }
+  },
+  "ordering_statistics_training": {
+    "bfsdc": {
+      "flat_total": 11483,
+      "flat_zero": 507,
+      "leaf_total": 10184,
+      "leaf_zero": 0,
+      "graphs": 360
+    },
+    "order_6578": {
+      "flat_total": 11483,
+      "flat_zero": 1859,
+      "leaf_total": 10184,
+      "leaf_zero": 1308,
+      "graphs": 360,
+      "mean_normalized_kendall_graphs": 0.507479665344431
+    },
+    "order_6579": {
+      "flat_total": 11483,
+      "flat_zero": 1830,
+      "leaf_total": 10184,
+      "leaf_zero": 1310,
+      "graphs": 360,
+      "mean_normalized_kendall_graphs": 0.5129727304171082
+    },
+    "order_6580": {
+      "flat_total": 11483,
+      "flat_zero": 1849,
+      "leaf_total": 10184,
+      "leaf_zero": 1301,
+      "graphs": 360,
+      "mean_normalized_kendall_graphs": 0.5190048532062141
+    }
+  }
+}

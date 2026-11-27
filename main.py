@@ -4,9 +4,10 @@ import traceback
 from pprint import pprint
 import numpy as np
 import torch
+import yaml
 
 from higen_runner import HiGeN_Runner
-from utils.arg_helper import parse_arguments, get_config
+from utils.arg_helper import parse_arguments, get_config, edict2dict
 from utils.logger import setup_logging
 
 torch.set_printoptions(profile='full')
@@ -36,6 +37,11 @@ def make_config(command_str=command_str):
     torch.backends.cudnn.allow_tf32 = True
 
     config._verbose = 3
+
+    runtime_config_path = os.environ.get('HIGEN_RUNTIME_CONFIG')
+    if runtime_config_path:
+        with open(runtime_config_path, 'x') as runtime_config:
+            yaml.dump(edict2dict(config), runtime_config, default_flow_style=False)
 
     np.random.seed(config.seed)
     torch.manual_seed(config.seed)
