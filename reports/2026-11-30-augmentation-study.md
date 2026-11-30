@@ -1,0 +1,42 @@
+# Training-time augmentation study — 2026-11-30
+
+Study `/Users/mike/Documents/USI/3rd_semester/GDL/GDL-HiGen/exp/augmentation_study_20261129` compares six models on the topology-grouped 360/89/113 ENZYMES split, split seed 1234. Both arms use `configs/higen_Enz_confirmatory_bfsdc.yaml`; the augmented arm adds deterministic, graph-ID-keyed per-epoch within-community resampling with the hierarchy held fixed. Training seeds are 1234–1236; augmentation seeds are 9101–9103; held-out ordering seeds are 7678–7680; generation seeds are 1234–1236. Per-model input and effective configurations are in the recorded training directories. See `results/augmentation_study_summary_20261130.json` for per-model results and source paths.
+
+Each 1,000-epoch model selects from epochs 400, 600, 800 and 1000 by minimum mean validation MMD over degree, clustering, orbit and spectral metrics and three generation seeds. Test metrics use the same saved generation batches, 112 graphs per seed and gaussian_tv. The existing false-connectivity NumEdges_None generator is exploratory.
+
+| MMD metric | Control mean ± model SD | Augmented mean ± model SD | Paired augmented − control ± model SD | Mean generation SD control / augmented |
+| --- | ---: | ---: | ---: | ---: |
+| degree | 0.050737 ± 0.026899 | 0.030320 ± 0.010594 | -0.020417 ± 0.020121 | 0.002561 / 0.002305 |
+| clustering | 0.042825 ± 0.012768 | 0.034333 ± 0.002364 | -0.008491 ± 0.010479 | 0.001917 / 0.000772 |
+| orbit | 0.032355 ± 0.024329 | 0.014339 ± 0.004883 | -0.018015 ± 0.022072 | 0.004219 / 0.002713 |
+| spectral | 0.032816 ± 0.006907 | 0.017869 ± 0.003018 | -0.014948 ± 0.005769 | 0.001411 / 0.002482 |
+
+MMD measures unconditional generation quality; it is not conditioned on held-out input ordering. Generation SDs describe replicates within trained models; model SDs use three independent training seeds.
+
+All three matched model pairs favored augmentation for degree, clustering and spectral MMD. Orbit improved for seeds 1234 and 1236 but worsened for seed 1235. The mean differences are descriptive, with only three independently trained models per arm; in particular, the largest improvement in each metric came from seed 1234. These observations do not show that the generated distribution is robust to a particular held-out input order, because generation is unconditional.
+
+| Held-out order | Control conditional mean ± model SD | Augmented conditional mean ± model SD | Paired augmented − control ± model SD | Absolute graph shift control / augmented | Paired absolute-shift difference ± model SD |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| clean | 214.293838 ± 30.811380 | 149.380225 ± 1.207083 | -64.913612 ± 30.858161 | 0.000000 / 0.000000 | +0.000000 ± 0.000000 |
+| within | 879.499092 ± 90.687033 | 148.026036 ± 1.362335 | -731.473055 ± 91.468989 | 665.205254 / 3.481643 | -661.723611 ± 63.173839 |
+| block | 237.297749 ± 31.875882 | 175.260969 ± 4.520848 | -62.036780 ± 31.984561 | 24.796022 / 27.898655 | +3.102633 ± 3.221047 |
+| partial50 | 667.723882 ± 72.676295 | 158.292593 ± 2.838365 | -509.431289 ± 73.812939 | 453.603361 / 12.053654 | -441.549707 ± 47.720219 |
+| global | 894.100170 ± 91.925273 | 173.875579 ± 4.590948 | -720.224592 ± 93.828218 | 679.806333 / 27.011279 | -652.795054 ± 66.912074 |
+
+Conditional scores average sums across test graphs and ordering seeds; absolute shifts are computed per graph before averaging. Full per-model signed shifts and ordering variability are in the JSON. The score omits root, count, stopping and output-transform probabilities, is not graph NLL, and uses one graph per batch because batch invariance failed. Order seeds may produce identical realized orders for small communities.
+
+For within-community orders, the mean signed change from clean order was +665.21 for the control and −1.35 for the augmented arm. The control increases and the small augmented decreases occurred for all three training-seed pairs. For block orders, both arms' conditional losses increased: mean signed changes were +23.00 and +25.88, respectively. Thus the improvement in this conditional-loss measure was strongest for interventions that changed within-community order, while block-order sensitivity remained. This is an association in the measured proxy, not a demonstration of which model mechanism caused it.
+
+Across models, the mean within-model standard deviation of the three ordering-seed means was 18.03 for the control and 0.18 for the augmented within-community condition. For block ordering, the corresponding values were 1.87 and 2.99. These ordering-seed summaries are separate from the model SDs above and are not additional independent training runs. The paired absolute-shift differences in the table first take absolute differences for each graph and order, then average; a negative value favors the augmented arm on that measure. The clean row compares clean-order scores and has zero shift by definition.
+
+## Inputs and audit
+
+Selected epochs for control seeds 1234, 1235 and 1236 were 400, 400 and 1000; augmented seeds 1234, 1235 and 1236 selected 600, 400 and 600. Each cell has one recorded training attempt, one MMD-evaluation attempt and 13 conditional-evaluation attempts. The six completion receipts point to their source archives, runtime configuration and loaded split IDs, candidate checkpoints, evaluation audits, samples and individual conditional JSON files. Full run data are under `exp/augmentation_study_20261129/`; those files are excluded from Git and need separate retention. The compact summary is `results/augmentation_study_summary_20261130.json`.
+
+The automated analysis checked the frozen code and protocol archive, package/platform identity, input-cache inventories, 24 candidate-checkpoint hashes, validation selection, 72 saved generation batches and 90 evaluation audit entries. All recorded batches had 112 nonempty graphs; the audit entries recorded 18,522 successful ORCA calls and zero failures. It also checked the 78 conditional-result bindings and the 113 test graph IDs in each. An additional review examined all 8,814 graph-level conditional records: captured raw terms were finite and no noninitial prefixes were recorded as omitted. The original evaluator records 4,262 failures among 4,368 graph-pair batch-invariance checks; the reported scores consistently use single-graph forwards. No new training, generation or MMD rescoring was run for this report.
+
+The ordering input preflight checked 562 same-ID isomorphisms per arm and no cross-split topological matches for each of the 12 prepared held-out arms. It verified hierarchy mappings and that sampled loader targets and features changed. Movement fractions and audit hashes are in `results/augmentation_ordering_preflight_20261129.json`; the full input caches and independent audits are under `exp/augmentation_orderings_v2_20261129/`. Across dev and test, the three within-community draws moved 86.3–87.0% of leaf positions, while block moves relocated 81.4–81.9% of parent positions. The all-level orders keep communities contiguous and are not unrestricted global shuffles. The preparation-source files were not archived at cache creation, although source and output inventories, mappings and subsequent independent topology audits were recorded.
+
+All requested runs and scores are present; there were no recorded failed attempts. The graph-pair batching failures are a known evaluator limitation rather than missing work. The model comparisons use one topology-grouped split, three independent model seeds and three held-out ordering seeds; training and augmentation seeds are paired but generation replicates do not increase the number of independent models. Existing generator overshoot and cap behavior can affect generated graphs, and its contribution to these results is unknown. Additional independently trained models and ordering draws, hierarchy-specific controls, and improved generator semantics would be useful follow-up work for the research question in `TODO.md`.
+
+The analysis verified input hashes, graph memberships and split audits, checkpoint hashes and validation selection, saved MMD samples and failure audits, conditional checkpoint bindings, finite graph scores and all 13 conditions per model. It does not establish the cause of any difference. Three trained seeds limit uncertainty; ordering draws and generation replicates are not independent trained models. The hierarchy is fixed and these interventions do not reproduce an unrestricted global shuffle.

@@ -8,6 +8,20 @@ import torch
 from utils.graph_helper import collate_partitions
 
 
+def augmentation_epoch_seed(seed, epoch):
+    """Domain-separated epoch seed; the permutation function also hashes graph ID.
+
+    Epoch numbers are one-based. This stream is independent of loader sampling,
+    training and generation RNGs and does not depend on graph iteration order.
+    """
+    if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed < 2**32:
+        raise ValueError('Augmentation seed must be an integer in [0, 2**32)')
+    if isinstance(epoch, bool) or not isinstance(epoch, int) or epoch < 1:
+        raise ValueError('Augmentation epoch must be a positive integer')
+    digest = hashlib.sha256(f'higen-within-augmentation-v1:{seed}:{epoch}'.encode()).digest()
+    return int.from_bytes(digest, 'big')
+
+
 def permute_within_communities(hg, seed):
     """Return a copied hierarchy and old-to-new leaf indices.
 

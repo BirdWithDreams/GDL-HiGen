@@ -229,6 +229,7 @@ class HiGeN_Runner(object):
         results = defaultdict(list)
         for epoch in range(resume_epoch, self.train_conf.max_epoch):
             model.train()
+            train_dataset.set_epoch(epoch + 1)
             train_iterator = train_loader.__iter__()
 
             for inner_iter in range(len(train_loader) // self.num_gpus):

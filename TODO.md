@@ -15,7 +15,7 @@ TODO — HiGen Permutation Ablations
 - [x] Train additional baseline HiGen runs with default ordering for independent training seeds. The paired false-connectivity BFSDC runs use seeds 1234–1236; older true-connectivity runs are a separate reference.
 - [ ] Train HiGen with global random ordering.
 - [x] Train HiGen with fixed within-community orderings: permutation seeds 5678–5680, each with training seeds 1234–1236 and false connectivity.
-- [ ] Extension: Train with newly sampled within-community permutations during training (data augmentation).
+- [x] Extension: Train with newly sampled within-community permutations during training (data augmentation). Three matched augmented and control models on the topology-grouped split are analyzed in `reports/2026-11-30-augmentation-study.md`; ordering sensitivity is measured with a conditional-loss proxy, not full graph NLL.
 - [ ] Use the same train/validation/test split and ideally 3 training seeds per configuration.
   - Completed for the paired false-connectivity BFSDC and the three within-community permutations; apply the same controls to future configurations.
 - [ ] Evaluate community-block and partial permutations using existing checkpoints where possible.
@@ -37,8 +37,8 @@ TODO — HiGen Permutation Ablations
 - [ ] Comparison: Global vs. within-community vs. community-block permutations.
 - [ ] Compare findings against the paper's claim that HiGen is less ordering-sensitive.
 6. Report & Presentation
-- [ ] Explain why node ordering matters for autoregressive graph generators.
-- [ ] Describe permutation types and controlled experimental setup.
-- [ ] Present reproduction results and new ablations.
-- [ ] Discuss whether HiGen is genuinely permutation-robust and where sensitivity remains.
-- [ ] Summarize limitations and future improvements.
+- [x] Explain why node ordering matters for autoregressive graph generators.
+- [x] Describe permutation types and controlled experimental setup.
+- [x] Present reproduction results and new ablations.
+- [x] Discuss where HiGen remains sensitive and how augmentation changed the measured results.
+- [x] Summarize limitations and future improvements in the [final report](output/pdf/higen-final-report.pdf) and [presentation](output/presentation/higen-final-presentation.pptx).

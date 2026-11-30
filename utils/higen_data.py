@@ -406,6 +406,18 @@ class HigenData(object):
 
         # Paths are read-only; a tuple also works with Windows spawn workers.
         self.file_names = tuple(file_names)
+        self.augmentation_seed = config.dataset.get('within_community_augmentation_seed', None)
+        self.augmentation_epoch = None
+        if self.augmentation_seed is not None:
+            from utils.within_community import augmentation_epoch_seed
+            augmentation_epoch_seed(self.augmentation_seed, 1)
+
+    def set_epoch(self, epoch):
+        """Set the one-based epoch before constructing the training iterator."""
+        if self.augmentation_seed is not None and self.tag == 'train':
+            from utils.within_community import augmentation_epoch_seed
+            augmentation_epoch_seed(self.augmentation_seed, epoch)
+            self.augmentation_epoch = epoch
 
     def __len__(self):
         return self.num_graphs
@@ -417,6 +429,14 @@ class HigenData(object):
 
         file_name = self.file_name_unpack(self.file_names[index])
         HG_ls = pickle.load(open(file_name, 'rb'))
+        if self.augmentation_seed is not None and self.tag == 'train':
+            from utils.within_community import augmentation_epoch_seed, permute_within_communities
+            if self.augmentation_epoch is None:
+                raise RuntimeError('Set augmentation epoch before reading training graphs')
+            if len(HG_ls) != 1:
+                raise ValueError('Within-community augmentation requires one canonical order')
+            epoch_seed = augmentation_epoch_seed(self.augmentation_seed, self.augmentation_epoch)
+            HG_ls = [permute_within_communities(HG_ls[0], epoch_seed)[0]]
 
         data_batch_levels = []
         # to loop over all levels

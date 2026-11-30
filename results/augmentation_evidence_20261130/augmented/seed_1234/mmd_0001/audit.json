@@ -1,0 +1,443 @@
+{
+  "settings": {
+    "requested_graphs": 112,
+    "generation_batch_size": 1,
+    "generation_completion": "NumEdges_None",
+    "is_connected_graph": false,
+    "is_test_ER": false,
+    "hierarchy_levels": 2,
+    "kernel": "gaussian_tv",
+    "metrics": {
+      "degree": {
+        "sigma": 1.0
+      },
+      "clustering": {
+        "sigma": 0.1,
+        "bins": 100
+      },
+      "orbit": {
+        "sigma": 30.0,
+        "histogram_normalization": false
+      },
+      "spectral": {
+        "sigma": 1.0,
+        "bins": 200,
+        "range": [
+          -1e-05,
+          2
+        ]
+      }
+    },
+    "reference_preprocessing": "leaf; add_node_parts=True; add_child_cluster=True",
+    "generated_preprocessing": "last level of saved all-level conversion; add_node_parts=False; add_child_cluster=True",
+    "empty_generated": "excluded",
+    "orbit_self_loops": "removed from copies only for orbit",
+    "source_sha256": {
+      "utils/eval_helper.py": "9887dd4e8e85f5d35f4adbbcfee02688817b6301edd0c6d9f68cf6f5d6b69bb2",
+      "utils/dist_helper.py": "34e7ff3656fcec1c264c489474e11b13931549ea3d0dcafe100df410cc3075d7",
+      "utils/graph_helper.py": "bf78d0cd3a57039ad772a62b03b130299c60dc03ec60d18d069451d99e9f1d4d",
+      "higen_runner.py": "d2b7130ff1f4ab30af13a903e6d07afed1ca8301c546ad5a9e98c96ba003c5ed",
+      "utils/orca/orca": "6fdb91066f47620488ff8e5bb7f3303e0e38759d5014257a147feefca7f6cfee",
+      "scripts/evaluation_audit.py": "9d38683dbf8789fc3dfc4369b71d6f56d2cb5fb27beaef8d05c4129ee86c4628"
+    }
+  },
+  "split": {
+    "counts": {
+      "train": 360,
+      "dev": 89,
+      "test": 113
+    },
+    "leaf_structure_fingerprints": {
+      "train": "665e5a596cc24e58df4aac0948d7dd144ad60bf8819e9fd623fdff0de4ae20de",
+      "dev": "2b9c60e9008258ab4a0998d637d1cfb9e9aa313843c289e07be091564b4751c5",
+      "test": "5d9c9620469c1a1467a1e187e3d84ad4d9a706d4e758db2154f180c32ed9264c"
+    },
+    "manifest_sha256": "e61ffa69ce8224d9258ac74c98a79812ebfd3158c5789cc12911905a1e449ae5",
+    "overlap": "none by graph ID",
+    "limitation": "Exact topology check ignores attributes; it does not prove attribute identity or checkpoint provenance.",
+    "topology_audit": {
+      "method": "node count, edge count and WL hash prefilter; exact networkx.is_isomorphic on every cross-split candidate",
+      "attributes": "ignored",
+      "candidate_pairs_checked": 0,
+      "match_count": 0,
+      "matches": []
+    }
+  },
+  "runs": [
+    {
+      "phase": "validation",
+      "epoch": 400,
+      "seed": 1234,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 400,
+      "seed": 1235,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 400,
+      "seed": 1236,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 600,
+      "seed": 1234,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 600,
+      "seed": 1235,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 600,
+      "seed": 1236,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 800,
+      "seed": 1234,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 800,
+      "seed": 1235,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 800,
+      "seed": 1236,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 1000,
+      "seed": 1234,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 1000,
+      "seed": 1235,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "validation",
+      "epoch": 1000,
+      "seed": 1236,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 201,
+        "succeeded": 201,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 89,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "test",
+      "epoch": 600,
+      "seed": 1234,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 225,
+        "succeeded": 225,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 113,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "test",
+      "epoch": 600,
+      "seed": 1235,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 225,
+        "succeeded": 225,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 113,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    },
+    {
+      "phase": "test",
+      "epoch": 600,
+      "seed": 1236,
+      "generation": {
+        "requested": 112,
+        "returned_records": 112,
+        "none_or_missing_leaf": 0,
+        "empty": 0,
+        "valid_nonempty": 112,
+        "missing_records": 0,
+        "extra_records": 0,
+        "limitation": "Saved records cannot identify exceptions or individual attempts before serialization."
+      },
+      "orbit": {
+        "attempted": 225,
+        "succeeded": 225,
+        "failed": 0,
+        "errors": [],
+        "reference_attempted": 113,
+        "generated_attempted": 112,
+        "reference_failed": 0,
+        "generated_failed": 0
+      }
+    }
+  ]
+}

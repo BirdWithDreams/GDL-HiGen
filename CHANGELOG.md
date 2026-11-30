@@ -1,5 +1,44 @@
 # Change log
 
+## 2026-11-30 — Augmentation evidence retention
+
+- Copied the six augmentation models' score files, evaluation audits, compressed sample batches and training source archives into `results/augmentation_evidence_20261130/` for Git retention. Verified SHA-256 hashes for all 90 copies and recorded them in `manifest.json`. Full run directories, checkpoints and caches still require separate backup. No training or scoring ran.
+
+## 2026-11-30 — Final report and presentation
+
+- Produced an eight-page PDF synthesis and a nine-slide PowerPoint with editable tables and charts under `output/`. They cover the reproduction gap, fixed and partial shuffles, matched GRAN comparisons, augmentation, generator diagnostics, audit limits and remaining research. Updated `TODO.md` and `TODO_NEXT.md` to record delivery.
+- Checked key values against the dated analyses and the local copy of the paper, rendered the report and final slides, and verified PowerPoint package layout, re-import and five embedded chart workbooks. No models were trained or rescored for this synthesis. The PPTX was not opened in Microsoft PowerPoint.
+
+## 2026-11-30 — Training-time augmentation results
+
+- Analyzed six completed, independently trained augmentation-study models on the topology-grouped split. Added `reports/2026-11-30-augmentation-study.md` and `results/augmentation_study_summary_20261130.json`; updated Gate 4 in `TODO_NEXT.md` and the augmentation item in `TODO.md`. Augmented models had lower average unconditional test MMD on all four metrics, and smaller within-community conditional-loss shifts; block-order conditional shifts remained. Conditional edge loss is a proxy rather than graph NLL, and MMD is not conditioned on an input ordering.
+- Verified six source/environment and runtime records, 24 candidate-checkpoint hashes, 72 generated batches, validation selection, 90 evaluation audit entries, 78 conditional outputs and their 8,814 graph records; checked raw-term finiteness, prefix coverage and recorded batch checks. All recorded generated batches were nonempty and ORCA recorded zero failures. A second analysis exactly reproduced the saved summary, seven workflow/analysis tests passed, and `git diff --check` passed. No new training, generation or MMD rescoring ran. Three training seeds, three ordering seeds, known conditional batch dependence, non-archived preparation source and exploratory generator behavior limit interpretation; full artifacts under `exp/` require separate backup.
+
+## 2026-11-29 — Augmentation generation smoke
+
+- Extended `scripts/check_training_augmentation.py` to generate a graph from the reloaded checkpoint after a single augmented CPU training step; the diagnostic produced one nonempty 19-node graph with finite edge weights. This is a functional smoke check, not a model-quality evaluation. Included `protocol.md` and the augmentation README in the study's frozen source archive so later invocations can verify the documented design.
+- No full training, generation study or MMD scoring was run; the end-to-end six-model workflow and scientific results remain pending.
+
+## 2026-11-29 — Augmentation orchestration fixture checks
+
+- Added synthetic six-cell coordinator and analysis collection tests in `experiments/augmentation/test_run_study.py` and `test_analyze.py`. They check both arms and all training seeds, resuming an existing fixture, all 13 held-out conditions and rejection of an incomplete condition.
+- Seven focused orchestration and analysis tests, compilation and whitespace checks passed. Fixtures mock training and scoring; they do not demonstrate real end-to-end execution or provide experimental results. The expected study output directory was absent when checked, and the system process listing was unavailable.
+
+## 2026-11-29 — Matched augmentation study workflow
+
+- Added a user-controlled six-model study runner and post-run analysis under `experiments/augmentation/`, with frozen input/source/environment identity, CPU lock inheritance, separate attempts, checkpoint-bound MMD and held-out conditional-loss outputs, and paired model-level summaries. Documented commands, seed roles and the unconditional MMD limitation in `experiments/augmentation/README.md`, `protocol.md` and `TODO_NEXT.md`.
+- Input preflight passed; focused tests exercised ordering, training provenance and tamper detection, conditional restart, paired summaries and report generation. Single-test-graph conditional diagnostics passed with a previously trained checkpoint on clean and within-community caches. No full study, full held-out evaluation or real end-to-end restart was run; runtime and model findings remain unknown. Input preparation itself was not source-archived at creation.
+
+## 2026-11-29 — Augmentation held-out orderings
+
+- Added held-out cache preparation, loader target checks and hash-bound input preflight under `experiments/augmentation/`. Prepared within-community, block, 50% partial and all-level orders for seeds 7678–7680, while copying the training cache unchanged. Saved the compact movement and audit-hash summary in `results/augmentation_ordering_preflight_20261129.json`; full inputs and audits are in `exp/augmentation_orderings_v2_20261129/` and require separate retention.
+- Independently checked 6,744 same-ID graph isomorphisms across twelve arms, identical split memberships and zero cross-split topology matches. Each arm showed a changed dev loader label and input feature in the sampled check, and the preflight verified all cache and audit hashes. Three focused ordering/loader tests passed. This is input preparation, not a model result; full training, study orchestration and evaluation remain pending. The cache manifests record hashes and mappings but do not archive the preparation source at creation.
+
+## 2026-11-29 — Training-time augmentation preparation
+
+- Added an opt-in, graph-ID-keyed within-community permutation for each training epoch, with independently recorded augmentation seeds in `scripts/train_seeds.py`. The normal loader rebuilds examples after remapping; evaluation tags and cached files remain unchanged. Added a preliminary matched-arm and held-out-order plan in `protocol.md` and updated Gate 4 status in `TODO_NEXT.md`.
+- Four focused loader, permutation and provenance tests passed; a real-cache comparison checked candidate labels and edge features, and a CPU forward/backward/checkpoint diagnostic and two-epoch one-graph training-loop smoke passed. Three prepare-only configurations and seed records were checked. Full training, held-out cache construction and auditing, end-to-end orchestration and evaluation remain open. The held-out teacher-forced loss is a proxy, while unconditional MMD cannot be conditioned on a held-out input order.
+
 ## 2026-11-27 — Repository artifact retention
 
 - Defined a Git retention policy in `README.md`: retain compact results, samples and provenance; exclude new data, full experiment runs, the paper and local machine outputs. Updated `.gitignore` and the paper reference in `AGENTS.md`. Existing tracked data remains tracked, and excluded research artifacts must be backed up separately; no external backup was verified.
