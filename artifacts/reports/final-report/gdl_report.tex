@@ -1,0 +1,421 @@
+\documentclass{gdl}
+
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+
+% Update Group ID / Project ID before final submission
+\def\groupid{GDL-HiGen}
+\def\projectid{HiGen}
+
+\begin{document}
+
+\title{Reproducibility and Critical Extensions of HiGen: Hierarchical Graph Generative Networks}
+
+\author{%
+Andrii Zhuravlov, Michelangelo Bettini, Fatih Tekin\\
+\texttt{\{andrii.zhuravlov, michelangelo.bettini, fatih.tekin\}@usi.ch}
+}
+
+\begin{abstract}
+We present a comprehensive reproducibility study and three structural extensions of \emph{HiGen: Hierarchical Graph Generative Networks}~\citep{karami2024higen}. First, a line-by-line code and mathematical audit confirms that while HiGen's recursive Binomial--Multinomial factorization is algebraically sound, the released implementation diverges from the paper in five material ways: a cross-graph batch parent-lookup indexing bug during training, modal/argmax decoding instead of ancestral sampling, leaf edge-budget overshoot, a second-node prefix matrix mismatch, and a zero-dropping loss reduction. Furthermore, the released evaluation pipeline exhibits severe methodological flaws, including $100\%$ overlap between validation and training sets, per-metric checkpoint selection across hundreds of snapshots, and diagonal self-similarity bias in Total Variation (TV) Maximum Mean Discrepancy (MMD). Under a disjoint split and single-checkpoint selection protocol on Stochastic Block Models (SBM), Bernoulli-leaf HiGen reaches the real-vs-real distributional floor on degree, clustering, and spectral statistics despite severe leaf-level negative log-likelihood (NLL) overfitting, whereas the multinomial-leaf variant (\texttt{HiGen-m}) fails completely due to integer edge-weight stacking on binary graphs. On \texttt{ENZYMES}, sample quality peaks within $75$ epochs before degrading. Second, we extend HiGen across three dimensions: (i) replacing the GraphGPS parent/bipartite backbone with GRIT or attention-free GatedGCN+ reveals that GRIT matches GraphGPS at higher memory cost, while scaling GatedGCN+ to $12$ layers over $96\text{k}$ updates eliminates its degree deficit and late instability but still lags attention on 4-orbit and spectral fidelity; (ii) controlled node-ordering ablations against 7-layer GRAN on a leakage-free topology-grouped \texttt{ENZYMES} split do not reproduce the paper's lower-sensitivity claim under absolute MMD shifts, showing instead that random shuffles regularize a weak canonical BFS baseline; and (iii) evaluating across Watts--Strogatz, Barab\'asi--Albert, and paired \texttt{IMDB-BINARY} hierarchies demonstrates strong sensitivity to topological regime and community coarsening.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Generating realistic graphs from data is a foundational problem in geometric deep learning with applications ranging from molecular design to network synthesis~\citep{you2018graphrnn,liao2019gran,vignac2023digress}. Real-world graphs frequently exhibit multi-scale community structure: dense intra-community connections coupled with sparse inter-community links. Standard one-shot or flat autoregressive generators typically ignore this hierarchy, requiring up to $\mathcal{O}(n^2)$ or $\mathcal{O}(n)$ sequential steps over a global node ordering.
+
+To overcome these limitations, \citet{karami2024higen} introduced \textbf{HiGen} (\emph{Hierarchical Graph Generative Networks}, ICLR 2024), which generates graphs in a coarse-to-fine hierarchy. Conditioned on a parent abstract graph $\mathcal{G}^{l-1}$ whose node self-loops $w_{ii}^{l-1}$ and edge weights $w_{ij}^{l-1}$ prescribe exact integer edge budgets, HiGen generates all level-$l$ communities $\{\mathcal{C}_i^l\}$ in parallel and subsequently predicts all cross-community bipartite subgraphs $\{\mathcal{B}_{ij}^l\}$. By factorizing the multinomial distribution of integer edge weights into a recursive chain of Binomial and Multinomial stick-breaking allocations (Theorems 3.1--3.2), HiGen claims state-of-the-art generation quality, reduced sensitivity to node permutations relative to GRAN~\citep{liao2019gran}, and high scalability.
+
+Following the spirit of the ML Reproducibility Challenge, we approach the published paper and released codebase critically rather than treating code execution as verification. Our contributions are organized into four parts:
+\begin{enumerate}
+    \item \textbf{Code Audit and Evaluation Critique (Sec.~\ref{sec:audit}--\ref{sec:repro}):} We verify HiGen's probabilistic identities to machine precision ($\sim 10^{-5}$), identify and patch five implementation bugs/departures in the authors' repository, and expose critical flaws in the evaluation pipeline (validation-in-training leakage, per-metric checkpoint cherry-picking, and non-PSD TV-MMD self-similarity bias). We evaluate paper-aligned SBM, \texttt{ENZYMES}, \texttt{Protein/DD}, and \texttt{Ego} benchmarks, demonstrate that inference-time generation fixes recover substantial quality on both \texttt{HiGen} and \texttt{HiGen-m}, and resolve the paradox of why generation MMDs plateau while held-out NLL explodes.
+    \item \textbf{Extension I --- Backbone Architecture Ablation (Sec.~\ref{sec:backbone}):} We replace HiGen's GraphGPS~\citep{rampasek2022graphgps} backbone in the parent and bipartite roles with GRIT~\citep{ma2023grit} and attention-free GatedGCN+~\citep{luo2024classic}, paired with a no-mask control, a 20-seed stability analysis, and a depth/dropout tuning screen.
+    \item \textbf{Extension II --- Node Ordering Sensitivity vs.\ GRAN (Sec.~\ref{sec:ordering}):} We test the paper's claim (Section 6 and Appendix E.2, Table 12) that hierarchy renders HiGen less sensitive to node ordering than GRAN. Using a deduplicated topology-grouped \texttt{ENZYMES} split, we evaluate within-community, community-block, all-level, and partial ($0\text{--}100\%$) permutations against 7-layer GRAN under both BFSDC and DFS baselines.
+    \item \textbf{Extension III --- Structural Regimes and Hierarchy Sensitivity (Sec.~\ref{sec:newdatasets}):} We stress-test HiGen across synthetic structural families---Watts--Strogatz~\citep{watts1998collective} ($p \in \{0, 0.1, 1\}$) and Barab\'asi--Albert~\citep{barabasi1999emergence}---and paired spectral decompositions of \texttt{IMDB-BINARY}, decoupling weighted budget conservation from unweighted topological fidelity.
+\end{enumerate}
+
+\section{Related Works}
+
+Autoregressive graph generators construct adjacency matrices sequentially. \textbf{GraphRNN}~\citep{you2018graphrnn} uses hierarchical RNNs at $\mathcal{O}(n^2)$ cost, whereas \textbf{GRAN}~\citep{liao2019gran} generates blocks of rows in $\mathcal{O}(n)$ steps using attentive message passing and a mixture of Bernoulli distributions. Because flat autoregressive models depend heavily on the chosen node permutation $\pi$, one-shot spectral GANs such as \textbf{SPECTRE}~\citep{martinkus2022spectre} and continuous or discrete denoising diffusion models---\textbf{GDSS}~\citep{jo2022gdss}, \textbf{DiGress}~\citep{vignac2023digress}, \textbf{GraphARM}~\citep{kong2023grapharm}, and \textbf{EDGE}~\citep{chen2023edge}---have been proposed to model global structure, at the expense of multi-step iterative reverse diffusion.
+
+For graph representation learning within HiGen, \textbf{GraphGPS}~\citep{rampasek2022graphgps} combines local message-passing (GatedGCN) with global Transformer attention and Laplacian/random-walk encodings. Recent work has questioned whether global Transformer attention is necessary: \textbf{GRIT}~\citep{ma2023grit} introduces learned relative random-walk positional encodings (RRWP) with sparse pair attention, while \textbf{GatedGCN+}~\citep{luo2024classic} demonstrates that enhanced local message passing with residual feed-forward blocks and deeper receptive fields often matches or outperforms Graph Transformers. Finally, \citet{obray2022evaluation} showed that standard graph generation MMD estimators using Gaussian-wrapped Total Variation (TV) or Earth Mover's Distance (EMD) kernels can be non-positive-semidefinite and highly sensitive to sample size and kernel bandwidth.
+
+\section{Methodology and Code Audit}
+\label{sec:audit}
+
+\subsection{Summary of the HiGen Framework}
+
+Given a graph $\mathcal{G} = \mathcal{G}^L$, recursive graph partitioning (e.g., Louvain~\citep{blondel2008louvain} or spectral clustering~\citep{shi2000normalized}) produces a dendrogram $\mathcal{HG} = \{\mathcal{G}^0, \dots, \mathcal{G}^L\}$ of uniform depth $L=2$. Each community $\mathcal{C}_i^l$ at level $l$ collapses into a parent super-node $v_i^{l-1}$ with self-loop weight $w_{ii}^{l-1} = \sum_{e \in \mathcal{E}(\mathcal{C}_i^l)} w_e$, and each cross-community bipartite graph $\mathcal{B}_{ij}^l$ collapses into a parent edge $e_{ij}^{l-1}$ with weight $w_{ij}^{l-1} = \sum_{e \in \mathcal{E}(\mathcal{B}_{ij}^l)} w_e$. Conditioning on $\mathcal{G}^{l-1}$, HiGen factorizes level-$l$ generation as:
+\begin{equation}
+\begin{aligned}
+p(\mathcal{G}^l \mid \mathcal{G}^{l-1}) \approx &\prod_{i \in \mathcal{V}(\mathcal{G}^{l-1})} p(\mathcal{C}_i^l \mid \mathcal{G}^{l-1}) \\
+&\times \prod_{(i,j) \in \mathcal{E}(\mathcal{G}^{l-1})} p(\mathcal{B}_{ij}^l \mid \mathcal{G}^{l-1}, \{\mathcal{C}_k^l\}).
+\end{aligned}
+\label{eq:higen_factor}
+\end{equation}
+Within each community $\mathcal{C}_i^l$, nodes are added autoregressively one row at a time. At step $t$, given remaining edge budget $r_t = w_{ii}^{l-1} - \sum_{s < t} v_s$, Theorem 3.2 of \citet{karami2024higen} factorizes the allocation of candidate edge weights $\mathbf{u}_t$ to preceding nodes into a $K$-component mixture of Binomial-then-Multinomial distributions:
+\begin{equation}
+p(\mathbf{u}_t) = \sum_{k=1}^K \beta_k^l \, \mathrm{Bi}(v_t \mid r_t, \eta_{t,k}^l) \, \mathrm{Mu}(\mathbf{u}_t \mid v_t, \boldsymbol{\lambda}_{t,k}^l),
+\label{eq:comm_mix}
+\end{equation}
+where $v_t = \mathbf{1}^\top \mathbf{u}_t$. To guarantee connected communities, HiGen draws $\hat{v}_t \sim \mathrm{Bi}(r_t - 1, \eta_{t,k}^l)$ and sets $v_t = \hat{v}_t + 1$. At the leaf level ($l=L$), \textbf{HiGen} replaces Eq.~\eqref{eq:comm_mix} with a mixture of Bernoullis over binary edges, whereas \textbf{HiGen-m} retains the multinomial distribution at all levels using a normalized-sigmoid (``multi-hot'') parameterization for $\boldsymbol{\lambda}_{t,k}^L$.
+
+\begin{table*}[t]
+\scriptsize\sf\centering
+\caption{Audit of paper claims versus the released codebase, our fidelity flag corrections, and evaluation protocol defects.}
+\begin{tabular}{p{3.0cm} p{4.3cm} p{4.8cm} p{3.8cm}}
+\toprule
+Component / Issue & Paper Specification~\citep{karami2024higen} & Released Code Behavior & Status \& Empirical Impact \\
+\midrule
+\textbf{Mathematical Core} \newline (Theorems 3.1 \& 3.2) & Recursive Binomial--Multinomial stick-breaking; $K=20$ mixture; connected reserve $v_t = \hat{v}_t + 1$. & Implemented in \texttt{model\_higen.py} and \texttt{utils/loss.py}. & \textbf{Verified correct} to $\sim 10^{-5}$; all generated samples connected. \\
+\midrule
+\textbf{Batch Parent Lookup} \newline (\texttt{fix\_parent\_lookup}) & Each community reads its own parent node embedding $h_{\mathrm{Pa}(\mathcal{C}_i^l)}$. & Indexes concatenated batch features via local \texttt{g\_batch.part\_id} instead of globally offset \texttt{parent\_node\_id}. & \textbf{Fixed (flag).} In batch size $>1$, graphs after the first read another graph's coarse context; fixing drops coarse NLL by $21\%$. \\
+\addlinespace[2pt]
+\textbf{Sampling Law} \newline (\texttt{gen\_sampler: ancestral}) & Algorithm 2 samples mixture $k \sim \mathrm{Cat}(\boldsymbol{\beta})$, count $v \sim \mathrm{Bi}$, and edges $\mathbf{u} \sim \mathrm{Mu}$. & Selects $\arg\max_k \beta_k$, binomial mode, and best-of-50 multinomial draws (\texttt{NumEdges}). & \textbf{Fixed (flag).} Improves 4-orbit MMD at $4.8\text{k}$ updates; late-checkpoint diversity is similar. \\
+\addlinespace[2pt]
+\textbf{Leaf Budget Stopping} \newline (\texttt{leaf\_stop\_inclusive}) & Each community consumes its promised parent budget $w_{ii}^{l-1}$. & Bernoulli leaf stops only when cumulative weight $> w_{ii}^{l-1}$ (strict inequality); \texttt{HiGen-m} stacks integer weights $>1$ on single edges. & \textbf{Fixed (flag for HiGen).} Cuts leaf overshoot from $+12.2$ to $+7.8$ edges/graph. \texttt{HiGen-m} support mismatch causes severe failure. \\
+\addlinespace[2pt]
+\textbf{2nd-Node Prefix Block} \newline (\texttt{fix\_gen\_prefix\_block}) & Generation prefix matches training prefix representation. & Empty prefix yields a $2 \times 1$ block at node $t=2$ in generation vs.\ $2 \times 2$ in training. & \textbf{Fixed (flag).} Improves degree MMD by $22\text{--}36\%$ at $4.8\text{k}$ updates. \\
+\addlinespace[2pt]
+\textbf{Loss Reduction} \newline (\texttt{fix\_loss\_reduction}) & Average over sampled community prefixes scaled by $|\mathcal{C}_i^l|$. & Uses \texttt{count\_nonzero} as a presence mask (dropping exact-zero losses) and \texttt{nan\_to\_num}. & \textbf{Fixed (flag).} Explicit sample counting without dropping valid zeros. \\
+\midrule
+\textbf{Shipped SBM Config} & BFS-DC ordering, width $128$, community-masked attention, $\mathrm{lr}=5\times 10^{-4}$, nonzero Laplacian eigenvectors. & Shipped \texttt{SBM.yaml} uses DFS ordering, width $64$, unmasked attention, $\mathrm{lr}=4\times 10^{-4}$, and includes the trivial zero eigenvector. & \textbf{Fixed (config).} Regenerated Louvain+BFSDC caches and restored \texttt{BiasedTransformer} masking. \\
+\addlinespace[2pt]
+\textbf{Validation Split \& Selection Protocol} & Random $80/20$ train/test split with $20\%$ of training held out for validation. & Unshuffled slice where validation is \textbf{100\% inside training} (\texttt{graphs[:num\_dev]}); best checkpoint selected \textbf{per metric} over $\sim 500$ snapshots. & \textbf{Fixed (protocol).} Disjoint shuffled splits; \texttt{single} rank-sum checkpoint selection + \texttt{final} checkpoint + real-vs-real floor. \\
+\bottomrule
+\end{tabular}
+\label{tab:audit_summary}
+\end{table*}
+
+\subsection{Code Audit and Paper-Fidelity Fixes}
+
+Our line-by-line audit of the authors' repository (\url{https://github.com/Karami-m/HiGen_main}) against the ICLR 2024 paper is summarized in \autoref{tab:audit_summary}. While the core probability formulas match reference implementations to $\sim 10^{-5}$ and hierarchy conservation holds across all shipped graphs, we uncovered five code bugs/departures and severe configuration drift:
+\begin{itemize}
+    \item \textbf{Cross-graph parent lookup bug in batched training:} At \texttt{model\_higen.py:606}, graph-level parent features are indexed via \texttt{parent\_graph.x[g\_batch.part\_id]}. When PyTorch Geometric collates a batch of multiple source graphs, \texttt{parent\_node\_id} is offset globally, whereas \texttt{part\_id} remains $0$-indexed per graph. Consequently, every graph after the first in a minibatch conditions its coarse mixture and binomial heads on the root features of the \emph{first} graph in the batch. A CPU collation test of \texttt{sbm150} ($61$ nodes, $287$ edges) and \texttt{sbm145} ($104$ nodes, $573$ edges) confirmed that \texttt{sbm145} reads $[61, 287, 2]$ instead of $[104, 573, 2]$.
+    \item \textbf{Argmax/modal decoding vs.\ ancestral sampling:} Algorithm 2 specifies categorical mixture sampling and stochastic Binomial/Multinomial draws. The released code instead picks the highest-weight mixture component ($\arg\max_k \beta_k$), modal binomial counts, and the highest-likelihood draw out of $50$ multinomial samples.
+    \item \textbf{Leaf budget overshoot and support mismatch:} In Bernoulli-leaf \texttt{HiGen}, community generation terminates only when cumulative edges strictly exceed $w_{ii}^1$, adding $+7$ to $+12$ extra within-community edges and $6\text{--}11\%$ excess nodes per SBM graph. Worse, in multinomial-leaf \texttt{HiGen-m}, drawing with replacement allocates multiple units of budget (up to weight $9$) onto the same binary edge, starving communities of distinct edges and inflating node counts until hitting the training maximum.
+    \item \textbf{Evaluation leakage and metric defects:} Auditing the shipped \texttt{SBM.zip} and \texttt{enzyme.zip} archives revealed that $40/40$ SBM and $112/112$ \texttt{ENZYMES} validation files are byte-identical to training files. Moreover, the released evaluator selects the best validation checkpoint \emph{independently for each of the four MMD metrics} across $\sim 500$ saved epochs, reporting a composite row that no single model achieves. Finally, the GRAN TV-MMD estimator includes diagonal self-comparisons ($2/n = 0.050$ for $n=40$ test vs.\ $40$ generated graphs), creating an artificial floor around $50 \times 10^{-3}$ for clustering MMD, and its Gaussian-on-TV kernel $k(x,y) = \exp(-\|x-y\|_1^2 / (8\sigma^2))$ is not positive-semidefinite (exhibiting minimum eigenvalues down to $-0.037$ on SBM test graphs)~\citep{obray2022evaluation}.
+\end{itemize}
+
+\begin{table}[t]
+\scriptsize\sf\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Overview of experimental studies across our three project branches. Metrics: GRAN TV-MMD ($\times 10^3$ on SBM, unscaled on \texttt{ENZYMES} ordering), Gaussian EMD on \texttt{ENZYMES} benchmark, and PSD TV-MMD$^2$ + Wasserstein-1 ($W_1$) on synthetic/IMDB regimes.}
+\begin{tabular}{@{}p{1.95cm} p{2.35cm} p{1.75cm} p{1.65cm}@{}}
+\toprule
+Study / Branch & Datasets \& Splits & Leaf \& Width & Seeds \& Budget \\
+\midrule
+\textbf{1. Repro \& Backbones} (\texttt{paper-fixes}) & SBM ($128/32/40$ disjoint \& $160/40^*/40$ released); \texttt{ENZYMES} ($360/90/112$) & Bernoulli \& Multinomial (\texttt{HiGen-m}); $d=128$, $L=8\text{--}16$ & $1$ train $\times$ $3\text{--}20$ gen seeds; $96\text{k}$ (SBM), $45\text{k}$ (\texttt{ENZ}) \\
+\midrule
+\textbf{2. Ordering vs.\ GRAN} (\texttt{permutation}) & \texttt{ENZYMES} topology-grouped ($360/89/113$, $0$ iso-leaks) & Bernoulli leaf (\texttt{PartBern}); $d=128$, $8$L GPS vs.\ $7$L GRAN & $3$ train $\times$ $3$ order $\times$ $3$ gen seeds; $1000$ epochs \\
+\midrule
+\textbf{3. Regimes \& Hierarchy} (\texttt{new-datasets}) & WS ($p \in \{0, 0.1, 1\}$), BA ($n=30$), \texttt{IMDB-B} (SC0 A \& B); $84/12/24$ & Multinomial leaf projected to binary; $d=64$, $K=6$ & $3$ matched train seeds/arm; $15\text{k}$ steps ($270\text{k}$ tot.) \\
+\bottomrule
+\end{tabular}
+\label{tab:exp_matrix}
+\end{table}
+
+\section{Implementation}
+\label{sec:impl}
+
+We built our experimental framework on top of the official HiGen PyTorch/PyG repository, adding configurable fidelity switches (\autoref{tab:audit_summary}), a deterministic step-based trainer with synchronized cross-arm data streams, a repaired C++ ORCA 4-orbit wrapper (which strips self-loops that previously crashed \texttt{Ego} evaluation), and standalone GRIT and GatedGCN+ backbones. \autoref{tab:exp_matrix} summarizes our three experimental suites.
+
+\subsection{Datasets}
+We evaluate across seven datasets: (1) \textbf{SBM} ($200$ SPECTRE graphs, $2\text{--}5$ communities of $20\text{--}40$ nodes, up to $187$ nodes); (2) \textbf{ENZYMES} ($562$ protein tertiary graphs in the author archive vs.\ $587$ stated in the paper, $10\text{--}125$ nodes); (3) \textbf{Protein / DD} ($918$ graphs, $100\text{--}500$ nodes) and (4) \textbf{Ego} ($757$ CiteSeer 3-hop ego networks, $50\text{--}399$ nodes), scored on held-out test splits through epochs $1,600$ and $2,025$ respectively; plus three newly integrated cohorts of $120$ graphs each ($84/12/24$ train/val/test): (5) \textbf{Watts--Strogatz (WS)} ring/small-world/random graphs ($n=30, k=4, p \in \{0, 0.1, 1\}$); (6) \textbf{Barab\'asi--Albert (BA)} scale-free graphs ($n=30, m=2$); and (7) \textbf{IMDB-BINARY} social ego-networks ($12\text{--}62$ nodes) coarsened under two spectral clustering RNG offsets (A: $2718$, B: $7001$). Because the shipped SBM cache contained only DFS orderings, we implemented a deterministic 2-level Louvain coarsener and BFSDC ordering pipeline (achieving median Adjusted Rand Index $1.0$ against shipped partitions). For the ordering study on \texttt{ENZYMES}, an isomorphism audit revealed $3$ test graphs isomorphic to training graphs in the standard split; we therefore constructed a leakage-free \emph{topology-grouped split} ($360/89/113$).
+
+\subsection{Hyperparameters}
+For paper reproduction and backbone ablations, we match Section 5 and Appendix D of \citet{karami2024higen}: $8$ GraphGPS layers (\texttt{CustomGatedGCN+BiasedTransformer} with community-masked bipartite attention), hidden width $128$ (SBM, \texttt{ENZYMES}) or $64$ (\texttt{Protein}, \texttt{Ego}), $K=20$ mixtures, SignNet ($8$ smallest nonzero Laplacian eigenvectors) + $8$-step RWSE encodings, and Adam ($\mathrm{lr}=5\times 10^{-4}$, $\beta=(0.9, 0.999)$). Because the paper omits training budgets and batch sizes, we use $96,000$ optimizer updates ($1,500$ epochs at batch size $2$) on SBM and the author config's $45,000$ updates ($1,000$ epochs at batch size $8$) on \texttt{ENZYMES}. In the GRIT backbone ($9.9\text{M}$ params vs.\ $10.6\text{M}$ for GraphGPS), we use $8$ layers with RRWP length $K=21$. In GatedGCN+ ($8.5\text{M}$ params), we remove global attention and evaluate $8$, $12$, and $16$ layers. For the CPU multi-seed WS/BA/IMDB suite, we use a capacity-controlled width-$64$ model ($K=6$, constant Adam $\mathrm{lr}=10^{-4}$ for $15,000$ updates) with training-calibrated BatchNorm buffers.
+
+\subsection{Experimental Setup and Computational Requirements}
+All GPU experiments ran on the USI \texttt{piz} Slurm cluster using NVIDIA RTX PRO 6000 Blackwell MIG slices (\texttt{1g.24gb} and \texttt{2g.48gb}), tracked online via Weights \& Biases. To ensure strict causal comparisons, all arms within an ablation share a locked step-based data and prefix sampler verified by cryptographic hashes every $64$ updates ($1,500$ barriers per $96\text{k}$ run). A $96\text{k}$-update 3-arm SBM backbone job takes $\sim 24\text{h}$ on one \texttt{1g.24gb} slice (peak VRAM: $2.7\text{ GiB}$ GraphGPS, $4.3\text{ GiB}$ GRIT, $2.6\text{ GiB}$ GatedGCN+). \texttt{Ego2} and \texttt{DD2} require $17.5\text{ GiB}$ and $15.3\text{ GiB}$ VRAM respectively ($\sim 5\text{ days}$ each for $294\text{k}\text{--}354\text{k}$ updates). The CPU suites (\texttt{permutation-ablations} and \texttt{new-datasets}, totaling $>50$ trained models) were executed on Apple Silicon (M-series arm64, PyTorch 2.8), requiring $\sim 120$ CPU-hours.
+
+\section{Results}
+
+\subsection{Paper Reproduction and Protocol Diagnostics}
+\label{sec:repro}
+
+\begin{table}[t]
+\scriptsize\sf\centering
+\caption{SBM reproduction, selection protocol analysis, and factorial fidelity-fix ablation (TV-MMD $\times 10^3$, lower is better; $40$ generated vs.\ $40$ test graphs).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Model / Selection Protocol & Deg.$\downarrow$ & Clus.$\downarrow$ & Orbit$\downarrow$ & Spec.$\downarrow$ \\
+\midrule
+\textbf{Published Paper}~\citep{karami2024higen} & & & & \\
+HiGen (Table 1) & $1.90$ & $49.80$ & $35.20$ & $4.60$ \\
+HiGen-m (Table 1) & $1.70$ & $50.30$ & $60.40$ & $6.80$ \\
+\midrule
+\textbf{Real-vs-Real Floor} ($200$ draws) & & & & \\
+Mean $\pm$ SD & $3.95$ & $49.84$ & $42.23$ & $6.38$ \\
+Lucky $2.5\text{th}$ percentile & $1.24$ & $48.89$ & $28.35$ & $5.03$ \\
+\midrule
+\textbf{96k Updates --- Protocol Comparison} & & & & \\
+Orig.\ (R1), \texttt{final} ($96\text{k}$, indep.\ draw) & $3.48$ & $51.72$ & $40.88$ & $5.99$ \\
+Orig.\ (R1), \texttt{single} (disjoint val rank-sum) & $4.86$ & $50.77$ & $57.13$ & $6.39$ \\
+Orig.\ (R1), \texttt{released} (per-metric overlap) & $2.24$ & $49.39$ & $65.51$ & $8.24$ \\
+Orig.\ (R1), test-set min ($420$ cands) & $1.67$ & $49.24$ & $38.44$ & $5.62$ \\
+Fixed lookup, \texttt{single} ($3\text{-seed} \to 20\text{-seed}$) & $5.9{\to}7.2$ & $51.7{\to}52.0$ & $59.0{\to}67.3$ & $7.4{\to}7.0$ \\
+Fixed lookup, \texttt{final} ($20\text{-seed}$ mean) & $3.78$ & $51.27$ & $62.16$ & $7.55$ \\
+\textbf{HiGen-m} (multinom.\ leaf), \texttt{single} ($32\text{k}$) & $36.91$ & $70.85$ & $171.41$ & $22.74$ \\
+\textbf{HiGen-m} + top-$k$ leaf fix ($32\text{k}$, no retrain) & $10.04$ & $60.16$ & $86.84$ & $14.24$ \\
+\textbf{HiGen-m} (multinom.\ leaf), \texttt{final} ($96\text{k}$) & $105.66$ & $90.28$ & $257.14$ & $53.85$ \\
+\midrule
+\textbf{96k GraphGPS --- Generation-Only Fixes} & & & & \\
+Released generation ($96\text{k}$, $+9.6$ edges) & $4.24$ & $52.77$ & $70.32$ & $7.72$ \\
+Inclusive stop + 2nd-node prefix fix ($96\text{k}$) & $1.46$ & $51.31$ & $59.74$ & $6.76$ \\
+\textbf{All 3 gen.\ fixes} (incl.\ ancestral, $96\text{k}$) & $\mathbf{1.10}$ & $\mathbf{50.54}$ & $\mathbf{50.71}$ & $\mathbf{6.58}$ \\
+\midrule
+\textbf{4.8k Updates --- Factorial Fidelity Fixes} & & & & \\
+Released train + Released gen (\texttt{single}) & $15.28$ & $55.73$ & $105.57$ & $6.94$ \\
+Fixed train + All gen fixes (\texttt{single}) & $\mathbf{8.65}$ & $\mathbf{54.41}$ & $\mathbf{87.25}$ & $\mathbf{6.89}$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:sbm_repro}
+\end{table}
+
+\paragraph{SBM Reproduction and Winner's Curse.}
+\autoref{tab:sbm_repro} presents our SBM reproduction results across selection rules. First, at $96,000$ updates, our trained Bernoulli-leaf HiGen models reach the \emph{real-vs-real reference floor} on degree ($3.48\text{--}3.78$ vs.\ $3.95$), clustering ($51.3\text{--}51.7$ vs.\ $49.8$), and spectral ($5.99\text{--}7.55$ vs.\ $6.38$) MMD. Second, the paper's published row ($1.90 / 49.80 / 35.20 / 4.60$) lies \emph{below} the average real-vs-real floor on three of four metrics and is never achieved by a single honestly validated model (\texttt{single} gives $4.86\text{--}5.93$ degree and $57.1\text{--}59.0$ orbit; even on the authors' exact released split, \texttt{single} scores $4.0 / 51.9 / 60.0 / 4.7$). However, the paper's numbers are statistically plausible outputs of the released code: evaluating $20$ independent 40-graph sampling seeds per checkpoint (\autoref{fig:seed_stability}) reveals coefficients of variation of $20\text{--}37\%$ on degree and $8\text{--}21\%$ on 4-orbit MMD (a single fixed GraphGPS checkpoint spans degree $4.6\text{--}13.2$ and orbit $48.9\text{--}91.3$). Selecting a checkpoint on $3$ seeds induces a clear \textbf{winner's curse} ($59.0 \to 67.3$ orbit when re-evaluated over $20$ seeds), and taking per-metric minima across resampled candidates reproduces paper-level numbers ($1.67 / 49.24 / 38.44 / 5.62$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/seed-stability.png}
+\caption{Distribution of test MMD ($\times 10^3$) across $20$ independent 40-graph sampling seeds for fixed SBM checkpoints vs.\ the real-vs-real floor. Single-draw variance spans the gap between competing models.}
+\label{fig:seed_stability}
+\end{figure}
+
+\paragraph{Failure and Without-Replacement Repair of HiGen-m.}
+In stark contrast to the paper's Table 1, \textbf{HiGen-m fails catastrophically on SBM} (\autoref{tab:sbm_repro}, $36.9 / 70.9 / 171.4 / 22.7$ at \texttt{single} $32\text{k}$ and $105.7 / 90.3 / 257.1 / 53.9$ at \texttt{final} $96\text{k}$). Sample inspection isolates the exact mechanism: because the multinomial leaf allocates budget with replacement, $\sim 5\%$ of leaf edges receive integer counts between $2$ and $9$. Those repeated allocations consume the parent community budget $w_{ii}^1$ without creating distinct binary edges, leaving communities $27\text{--}31$ binary edges short while the generation loop keeps adding nodes ($133\text{--}165$ nodes vs.\ $105$ real), collapsing intra-community density from $0.30$ to $0.13$. To verify this causal diagnosis directly, we patched only the leaf sampler at inference time (zero retraining) to allocate distinct binary edges without replacement: stochastic without-replacement sampling eliminates the edge deficit completely ($-26.8 \to 0.00$) and cuts 4-orbit MMD from $171.4 \to 105.4$, while deterministic top-$k$ binary allocation (\autoref{tab:sbm_repro}) slashes degree MMD by $73\%$ ($36.9 \to 10.0$), 4-orbit by $49\%$ ($171.4 \to 86.8$), and spectral by $37\%$ ($22.7 \to 14.2$).
+
+\paragraph{Fidelity Fixes at 4.8k and 96k Updates.}
+At $4,800$ updates (\autoref{tab:sbm_repro}, bottom), enabling all five fidelity fixes reduces degree MMD by $43\%$ ($15.28 \to 8.65$) and orbit MMD by $17\%$ ($105.6 \to 87.3$). Crucially, applying the three \emph{generation-only} fixes (\texttt{leaf\_stop\_inclusive}, \texttt{fix\_gen\_prefix\_block}, and \texttt{gen\_sampler: ancestral}) directly to the trained $96\text{k}$ GraphGPS checkpoint cuts leaf budget overshoot from $+9.6$ to $+7.6$ edges and improves \emph{every} metric simultaneously: degree MMD drops $74\%$ ($4.24 \to \mathbf{1.10}$, beating the paper's $1.90$), clustering $52.77 \to 50.54$, 4-orbit $70.32 \to 50.71$ ($-28\%$), and spectral $7.72 \to 6.58$ (with identical gains at step $60.8\text{k}$: $6.01 \to 3.40$ degree, $62.89 \to 51.55$ orbit). However, a structural diagnostic shows that generated SBM graphs still contain $10\text{--}41\%$ fewer inter-community edges than real graphs, originating at the \emph{coarse parent level} ($22.9\text{--}26.1$ promised cross-edges vs.\ $29.4$ real), as the bipartite stage conserves $100\%$ of its assigned budget.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/likelihood-overfitting.png}
+\caption{Per-graph NLL decomposition on SBM across training and held-out splits. Overfitting is entirely confined to the within-community leaf model, while the between-community predictor remains invariant in attention arms.}
+\label{fig:likelihood}
+\end{figure}
+
+\paragraph{Resolving the NLL Overfitting vs.\ Generation Quality Paradox.}
+Across all disjoint-split SBM runs, training NLL drops to $\sim 0.21$ while held-out validation NLL rises from $1.04$ at $3.2\text{k}$ updates to $3.8\text{--}7.6$ at $96\text{k}$ updates---yet generation MMDs simultaneously improve and plateau (Spearman $\rho = -0.87$ between validation NLL and degree/orbit MMD). Adding weight decay ($10^{-4}$) or $10\times$ more training data ($1,280$ graphs) suppresses NLL overfitting ($3.97 \to 1.13$) but \emph{worsens} degree MMD ($3.4 \to 15.3\text{--}23.7$). Our local checkpoint audit (\autoref{fig:likelihood}) explains why:
+\begin{enumerate}
+    \item Overfitting is $100\%$ localized to the within-community leaf Bernoulli model (train $0.12$ vs.\ test $7.09$), where the $20$-component mixture collapses to $1.03$ effective components by step $4,800$ and $21.2\%$ of held-out candidate edges are mispredicted with $>99\%$ confidence. Adding a mixture-usage and entropy penalty restores $19.7$ active components but shrinks inter-expert diversity by $4.2\times$ without improving scratch MMDs.
+    \item High teacher-forced NLL penalizes exact edge placement on fixed held-out prefixes, whereas free-running generation conditions on its own generated prefixes. An isomorphism audit of $12,432$ generated graphs confirmed \textbf{zero memorized copies} of training graphs and high structural coverage ($0.75\text{--}0.88$)~\citep{naeem2020reliable}. The primary distributional flaw is within-community \emph{degree over-dispersion} ($1.4\text{--}1.6\times$ binomial variance vs.\ $0.92\times$ real), which strongly correlates with degree MMD fluctuations ($r = 0.72\text{--}0.84$).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/enzyme-dynamics.png}
+\caption{\texttt{ENZYMES} test-set Gaussian EMD dynamics ($1,000$ epochs / $45\text{k}$ updates). Quality peaks at steps $1,125\text{--}3,375$ ($25\text{--}75$ epochs) before degrading sharply as validation NLL rises.}
+\label{fig:enzyme_dynamics}
+\end{figure}
+
+\begin{table}[t]
+\scriptsize\sf\centering
+\caption{Multi-dataset test-set reproduction across \texttt{ENZYMES} (Gaussian EMD), \texttt{Protein/DD} (TV-MMD $\times 10^3$), and \texttt{Ego} (Gaussian EMD \& TV-MMD $\times 10^3$; $3$ sampling seeds).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Dataset / Model & Step & Deg.$\downarrow$ & Clus.$\downarrow$ & Orbit$\downarrow$ & Spec.$\downarrow$ \\
+\midrule
+\textbf{ENZYMES (Gaussian EMD)} & & & & & \\
+Paper HiGen (Table 1) & --- & $0.0120$ & $0.0380$ & $0.00072$ & --- \\
+Our Real-vs-Real Floor & --- & $0.0064$ & $0.0110$ & $0.00505$ & $0.0200$ \\
+Control, \texttt{single} (val EMD) & $1,125$ & $0.210$ & $0.348$ & $0.0117$ & $0.0208$ \\
+Penalty, \texttt{single} (val TV/NLL) & $2,250$ & $\mathbf{0.082}$ & $0.276$ & $\mathbf{0.0069}$ & $0.0207$ \\
+Control, \texttt{final} ($1000$ ep) & $45,000$ & $0.443$ & $0.482$ & $0.0186$ & $0.0216$ \\
+\midrule
+\textbf{Protein / DD (TV-MMD $\times 10^3$)} & & & & & \\
+Paper HiGen (Table 1) & --- & $1.20$ & $43.50$ & $23.40$ & $2.50$ \\
+Our Real-vs-Real Floor & --- & $0.14$ & $11.58$ & $2.08$ & $0.87$ \\
+Ours, \texttt{min-NLL} ($75$ ep) & $8,850$ & $\mathbf{1.79}$ & $\mathbf{70.61}$ & $23.41$ & $\mathbf{2.66}$ \\
+Ours, \texttt{single} (val TV) & $26,550$ & $2.66$ & $81.37$ & $\mathbf{13.46}$ & $3.63$ \\
+Ours, \texttt{latest} ($1600$ ep) & $188,800$ & $9.01$ & $135.87$ & $31.35$ & $7.43$ \\
+\midrule
+\textbf{Ego (Gaussian EMD / Table 1)} & & & & & \\
+Paper HiGen (Table 1) & --- & $0.0472$ & $0.0031$ & $0.0387$ & --- \\
+Our Real-vs-Real Floor & --- & $0.0067$ & $0.0042$ & $0.0136$ & $0.0143$ \\
+Ours, \texttt{single} ($400$ ep) & $39,200$ & $\mathbf{0.0234}$ & $0.0175$ & $\mathbf{0.0275}$ & $0.0320$ \\
+\textbf{Ego (TV-MMD $\times 10^3$ / Table 9)} & & & & & \\
+Paper HiGen (Table 9) & --- & $1.90$ & $49.00$ & $29.00$ & $4.00$ \\
+Ours, \texttt{single} ($400$ ep) & $39,200$ & $2.58$ & $\mathbf{48.70}$ & $\mathbf{27.97}$ & $9.14$ \\
+Ours, \texttt{latest} ($2025$ ep) & $198,450$ & $6.73$ & $58.93$ & $46.38$ & $15.06$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:enzyme_repro}
+\end{table}
+
+\paragraph{ENZYMES, Protein, and Ego Benchmarks.}
+\autoref{tab:enzyme_repro} summarizes our test-set reproductions across the remaining three Table 1 benchmarks. A universal pattern emerges: \textbf{training for the authors' configured $1,000\text{--}3,000$ epochs severely degrades generation quality} as leaf-level validation NLL diverges. On \texttt{ENZYMES} (\autoref{fig:enzyme_dynamics}), quality peaks within $25\text{--}75$ epochs (steps $1,125\text{--}3,375$) before jumping to a poor plateau; moreover, our real-vs-real Gaussian EMD floor ($0.0064 / 0.0110 / 0.0051$) is $4\text{--}14\times$ higher than the paper's Table 6 ``Training set'' floor ($0.0011 / 0.0025 / 0.00037$), indicating an undocumented kernel scaling difference. On \textbf{Protein/DD} ($64$ evaluations scored up to epoch $1,600$), early checkpoints match or beat the paper on 4-orbit ($13.46$ vs.\ $23.40$) and nearly match degree and spectral ($1.79$ vs.\ $1.20$; $2.66$ vs.\ $2.50$ at step $8,850$), before degrading $3\text{--}5\times$ by step $188,800$. On \textbf{Ego} ($32$ key evaluations scored up to epoch $2,025$), our single validation-selected checkpoint (step $39,200$) \textbf{outperforms the paper's Table 1 EMD on degree ($0.0234$ vs.\ $0.0472$) and orbit ($0.0275$ vs.\ $0.0387$)} and matches Table 9 TV-MMD on clustering ($48.7$ vs.\ $49.0$) and orbit ($28.0$ vs.\ $29.0$), again degrading significantly if trained further.
+
+\subsection{Extension I: Backbone Architecture Ablation}
+\label{sec:backbone}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/backbone-dynamics.png}
+\caption{Training loss, level-wise NLL, and validation/test MMD dynamics across $96,000$ updates on SBM (disjoint local split) for GraphGPS, GRIT, and GatedGCN+. Stars ($\star$) mark validation-selected \texttt{single} checkpoints.}
+\label{fig:backbone_dynamics}
+\end{figure}
+
+\begin{table}[t]
+\scriptsize\sf\centering
+\caption{SBM backbone comparison across splits, attention-mask control, and $32\text{k}$-update depth/dropout tuning screen (test TV-MMD $\times 10^3$).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Backbone Arm \& Setting & Step/Win & Deg.$\downarrow$ & Clus.$\downarrow$ & Orbit$\downarrow$ & Spec.$\downarrow$ \\
+\midrule
+\textbf{Local Split (\texttt{single}, 3 seeds)} & & & & & \\
+GraphGPS ($8$L, mask, $10.6\text{M}$) & $60.8\text{k}$ & $5.9{\pm}1.2$ & $51.7{\pm}0.1$ & $59.0{\pm}9.3$ & $7.4{\pm}1.2$ \\
+GRIT ($8$L, mask, $9.9\text{M}$) & $64.0\text{k}$ & $4.6{\pm}1.3$ & $\mathbf{50.5{\pm}0.5}$ & $\mathbf{58.2{\pm}11.4}$ & $6.9{\pm}0.8$ \\
+GatedGCN+ ($8$L, no attn, $8.5\text{M}$) & $25.6\text{k}$ & $8.3{\pm}2.2$ & $52.8{\pm}0.9$ & $81.1{\pm}12.6$ & $9.1{\pm}0.8$ \\
+\textbf{GatedGCN+ ($12$L, no attn, $10.8\text{M}$)} & $70.4\text{k}$ & $\mathbf{3.4{\pm}0.8}$ & $52.9{\pm}0.5$ & $79.8{\pm}7.3$ & $7.7{\pm}0.5$ \\
+GraphGPS No-Mask ($8$L) & $96.0\text{k}$ & $5.5{\pm}1.5$ & $51.7{\pm}0.7$ & $60.6{\pm}8.4$ & $\mathbf{6.5{\pm}0.7}$ \\
+\midrule
+\textbf{Local Split (Mean $48\text{k--}96\text{k}$)} & & & & & \\
+GraphGPS ($8$L, masked) & $16$ evals & $8.1$ & $52.3$ & $64.3$ & $7.8$ \\
+GraphGPS ($8$L, no-mask) & $16$ evals & $14.5$ & $53.0$ & $\mathbf{62.2}$ & $11.5$ \\
+GRIT ($8$L, masked) & $16$ evals & $6.1$ & $\mathbf{52.1}$ & $67.0$ & $\mathbf{7.3}$ \\
+GatedGCN+ ($8$L, no attn) & $16$ evals & $11.3$ & $55.1$ & $99.5$ & $11.0$ \\
+\textbf{GatedGCN+ ($12$L, no attn)} & $16$ evals & $\mathbf{5.9}$ & $54.4$ & $91.2$ & $9.5$ \\
+\midrule
+\textbf{Released Split (Mean $48\text{k--}96\text{k}$)} & & & & & \\
+GraphGPS ($8$L, masked) & $16$ evals & $\mathbf{7.0}$ & $\mathbf{52.1}$ & $\mathbf{75.3}$ & $6.5$ \\
+GRIT ($8$L, masked) & $16$ evals & $7.8$ & $53.1$ & $77.7$ & $\mathbf{6.4}$ \\
+GatedGCN+ ($8$L, no attn) & $16$ evals & $12.0$ & $53.0$ & $97.2$ & $10.4$ \\
+\midrule
+\textbf{Tuning (Mean $19.2\text{k--}32\text{k}$)} & & & & & \\
+GraphGPS ($8$L baseline) & $5$ evals & $6.5$ & $52.3$ & $69.5$ & $7.0$ \\
+GRIT ($8$L baseline) & $5$ evals & $6.8$ & $53.1$ & $72.6$ & $7.4$ \\
+GRIT ($12$L / $\mathrm{do}{=}0.1$ / $\mathrm{ado}{=}0.2$) & $\mathrm{do}{=}0.1$ & $6.3$ & $52.8$ & $70.5$ & $7.4$ \\
+GatedGCN+ ($8$L baseline) & $5$ evals & $7.9$ & $55.1$ & $105.0$ & $8.9$ \\
+\textbf{GatedGCN+ ($12$ layers)} & $5$ evals & $\mathbf{6.6}$ & $53.8$ & $\mathbf{82.8}$ & $\mathbf{7.7}$ \\
+GatedGCN+ ($16$L, $\mathrm{do}=0.2$) & $5$ evals & $10.4$ & $\mathbf{53.0}$ & $77.8$ & $7.5$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:backbone_results}
+\end{table}
+
+We next investigate whether replacing GraphGPS in the parent ($\mathrm{GNN}^{l-1}$) and bipartite ($\mathrm{GNN}_{\mathrm{bp}}^l$) modules with a state-of-the-art Graph Transformer (\textbf{GRIT}) or a modernized message-passing network without global attention (\textbf{GatedGCN+}) improves hierarchical generation (\autoref{fig:backbone_dynamics} and \autoref{tab:backbone_results}).
+\begin{enumerate}
+    \item \textbf{GRIT matches GraphGPS at higher memory cost:} On both the local disjoint split and the authors' released split, GRIT and GraphGPS achieve statistically indistinguishable late-training averages ($6.1 / 52.1 / 67.0 / 7.3$ vs.\ $8.1 / 52.3 / 64.3 / 7.8$ locally; $7.8 / 53.1 / 77.7 / 6.4$ vs.\ $7.0 / 52.1 / 75.3 / 6.5$ on the released split). Over $20$ sampling seeds (\autoref{fig:seed_stability}), GRIT wins at the validation-selected checkpoint ($p < 10^{-3}$ on degree) but GraphGPS wins at the $96\text{k}$ final checkpoint ($p < 10^{-10}$ on degree). Why does swapping the bipartite backbone fail to differentiate them? As shown in \autoref{fig:likelihood}, both attention backbones converge to an identical, pair-agnostic uniform bipartite log-likelihood ($0.2779$ train / $0.2758$ val, matching the analytical uniform multinomial NLL $m \log M - \log(m!)$ to within $10^{-4}$), whereas GatedGCN+ overfits pair-specific bipartite scores ($0.11$ train vs.\ $1.86$ test) and under-allocates cross-community density ($p_{\mathrm{out}} = 0.0042$ vs.\ $0.0108$ real).
+    \item \textbf{Global attention vs.\ community mask:} Because 8-layer GatedGCN+ lacks both global attention and the bipartite community attention mask, we ran a 96k-update \textbf{GraphGPS no-mask control}. Without the mask, GraphGPS retains the exact pair-agnostic bipartite NLL ($0.278$) and the strong 4-orbit fit of masked GraphGPS ($62.2$ vs.\ $64.3$ late mean, vs.\ $99.5$ for 8-layer GatedGCN+). However, removing the mask causes intermittent node-count instability ($3/30$ evaluations spike to $\sim 150$ nodes and degree MMD $\sim 49$). Thus, \emph{global attention drives 4-orbit and bipartite fidelity, while the community mask stabilizes node-count control}.
+    \item \textbf{Depth recovers degree and stability, but global attention still wins on 4-orbit:} In a 6-configuration tuning screen to $32,000$ updates (\autoref{tab:backbone_results}, bottom), tuning GRIT (12 layers, dropout $0.1$, attention dropout $0.2$) yields no gain over its 8-layer default. Conversely, increasing \textbf{GatedGCN+ from 8 to 12 layers} ($10.8\text{M}$ params, matched to GraphGPS's $10.6\text{M}$) improved its $32\text{k}$ composite MMD ratio by $13\%$ ($0.87\times$). Continuing 12-layer GatedGCN+ to the full $96,000$ updates on the identical data stream (\autoref{tab:backbone_results}, top/middle) confirms a nuanced picture: depth completely eliminates the degree-MMD deficit (achieving the best \texttt{single} degree $3.4$ and best $48\text{k--}96\text{k}$ mean $5.9$, vs.\ GraphGPS $8.1$ and 8-layer GatedGCN+ $11.3$) and sharply curtails bipartite overfitting (val bipartite NLL $0.44$ vs.\ $1.86$ at 8 layers), while preventing late collapse ($96\text{k}$ final 4-orbit $79.0$ vs.\ $109.0$ at 8 layers). However, its $48\text{k--}96\text{k}$ 4-orbit ($91.2$) and spectral ($9.5$) means still lag the attention backbones ($64.3\text{--}67.0$ and $7.3\text{--}7.8$), showing that message-passing depth substitutes for attention on local degree statistics and training stability, whereas global attention retains a persistent edge on higher-order motif (4-orbit) and global spectral structure.
+\end{enumerate}
+
+\subsection{Extension II: Node Ordering Sensitivity vs.\ GRAN}
+\label{sec:ordering}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partial-ordering-paired-mmd.png}
+\caption{Partial node-ordering perturbation curve ($0\%$ to $100\%$ nominal strength) on the leakage-free topology-grouped \texttt{ENZYMES} split ($3$ matched training seeds per arm). Moderate shuffling ($50\%$ nominal / $32.1\%$ realized) outperforms canonical BFSDC ($0\%$) across all four metrics.}
+\label{fig:partial_ordering}
+\end{figure}
+
+\begin{table}[t]
+\scriptsize\sf\centering
+\caption{Node-ordering sensitivity on \texttt{ENZYMES} (topology-grouped split, Gaussian TV-MMD, $3$ train $\times$ $3$ order $\times$ $3$ gen seeds). Top: HiGen ordering ablations. Bottom: Matched all-level shifts ($\Delta = \mathrm{Permuted} - \mathrm{Baseline}$) for HiGen vs.\ 7-layer GRAN.}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Experiment / Ordering Arm & Deg.$\downarrow$ & Clus.$\downarrow$ & Orbit$\downarrow$ & Spec.$\downarrow$ \\
+\midrule
+\textbf{HiGen Ordering Ablations (Test MMD)} & & & & \\
+Canonical BFSDC ($0\%$ shuffle) & $0.0507$ & $0.0428$ & $0.0324$ & $0.0328$ \\
+Community-Block Shuffle (parent only) & $0.0493$ & $0.0447$ & $0.0400$ & $0.0333$ \\
+Partial All-Level $25\%$ ($6.1\%$ realized) & $0.0295$ & $0.0367$ & $0.0284$ & $0.0362$ \\
+\textbf{Partial All-Level $50\%$ ($32.1\%$ realized)} & $\mathbf{0.0187}$ & $\mathbf{0.0304}$ & $\mathbf{0.0147}$ & $\mathbf{0.0271}$ \\
+Partial All-Level $75\%$ ($55.4\%$ realized) & $0.0360$ & $0.0352$ & $0.0301$ & $0.0325$ \\
+Full All-Level $100\%$ ($86.3\%$ realized) & $0.0274$ & $0.0344$ & $0.0274$ & $0.0275$ \\
+\midrule
+\textbf{HiGen vs.\ 7-Layer GRAN ($3 \times 3$ Grid)} & & & & \\
+HiGen Mean \emph{Signed} $\Delta$ (vs.\ BFSDC) & $-0.0203$ & $-0.0082$ & $-0.0124$ & $-0.0047$ \\
+GRAN Mean \emph{Signed} $\Delta$ (vs.\ BFSDC) & $+0.0023$ & $+0.0024$ & $-0.0048$ & $+0.0057$ \\
+GRAN Mean \emph{Signed} $\Delta$ (vs.\ DFS) & $+0.0020$ & $+0.0031$ & $-0.0024$ & $+0.0063$ \\
+\addlinespace[2pt]
+HiGen Mean \emph{Absolute} $|\Delta|$ (vs.\ BFSDC) & $0.0221$ & $0.0097$ & $0.0196$ & $0.0074$ \\
+GRAN Mean \emph{Absolute} $|\Delta|$ (vs.\ BFSDC) & $\mathbf{0.0025}$ & $\mathbf{0.0024}$ & $\mathbf{0.0054}$ & $\mathbf{0.0057}$ \\
+GRAN Mean \emph{Absolute} $|\Delta|$ (vs.\ DFS) & $\mathbf{0.0020}$ & $\mathbf{0.0031}$ & $\mathbf{0.0025}$ & $\mathbf{0.0063}$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:ordering_results}
+\end{table}
+
+Section 6 and Appendix E.2 (Table 12) of \citet{karami2024higen} argue that partitioning a graph into communities restricts permutation sensitivity from $n!$ to $\prod_{l,i} n_i^l!$, making HiGen substantially less sensitive to node ordering than GRAN. We tested this claim rigorously on the leakage-free topology-grouped \texttt{ENZYMES} split ($360/89/113$) across $15$ partial/all-level HiGen models, $6$ community-block models, and a $27$-model comparison against 7-layer GRAN (\autoref{tab:ordering_results} and \autoref{fig:partial_ordering}):
+\begin{itemize}
+    \item \textbf{Absolute vs.\ signed sensitivity discrepancy:} Under our predeclared sensitivity metric---the mean absolute shift $|\Delta| = |\mathrm{MMD}(\pi_{\mathrm{perm}}) - \mathrm{MMD}(\pi_{\mathrm{base}})|$ across the $3 \times 3$ grid of training seeds ($1234\text{--}1236$) and all-level ordering seeds ($6578\text{--}6580$)---\textbf{HiGen exhibits larger absolute changes than 7-layer GRAN on all four metrics}, whether GRAN uses a matched BFSDC baseline or its paper-default DFS baseline ($|\Delta|_{\mathrm{orbit}} = 0.0196$ for HiGen vs.\ $0.0054$ GRAN-BFSDC and $0.0025$ GRAN-DFS). Thus, the paper's lower-sensitivity claim is not reproduced in absolute magnitude.
+    \item \textbf{Why does HiGen shift more? Shuffling improves HiGen's baseline:} Inspecting \emph{signed} shifts ($\Delta$) reveals a striking phenomenon: permuting the node ordering \emph{degrades} GRAN on degree, clustering, and spectral MMD ($\Delta > 0$, matching the paper's narrative), whereas permuting within-community or all-level orderings \emph{improves} HiGen across all four metrics ($\Delta < 0$, e.g., degree $-0.0203$). Across the partial-ordering curve (\autoref{fig:partial_ordering}), replacing $50\%$ nominal ($32.1\%$ realized) of BFSDC node positions reduces test MMD from $0.0507 \to 0.0187$ (degree) and $0.0324 \to 0.0147$ (orbit). Direct prefix inspection shows that randomizing within-community order introduces $12.8\%$ non-initial nodes with no preceding neighbor inside their community (vs.\ $0.0\%$ under BFSDC), acting as a structural regularizer against the poor local optima of deterministic BFSDC ordering.
+\end{itemize}
+
+\subsection{Extension III: Structural Regimes and Hierarchy Sensitivity}
+\label{sec:newdatasets}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/01-rq1-mmd-baselines.pdf}
+\caption{RQ1: Held-out Degree and Clustering PSD TV-MMD$^2$ at $15,000$ updates across synthetic topological regimes (WS $p \in \{0, 0.1, 1\}$ and BA; $3$ training seeds per condition) compared against simple training-fitted Erd\H{o}s--R\'enyi and degree-matched baselines.}
+\label{fig:rq1_baselines}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/03-rq2-paired-results.pdf}
+\caption{RQ2: Paired sensitivity to stochastic hierarchical coarsening on \texttt{IMDB-BINARY} (SC0 offset A=$2718$ vs.\ B=$7001$) across three matched training seeds at $15,000$ updates.}
+\label{fig:rq2_imdb}
+\end{figure}
+
+\begin{table}[t]
+\scriptsize\sf\centering
+\caption{Terminal $15\text{k}$-update results across synthetic topological families and paired \texttt{IMDB-BINARY} coarsening offsets ($3$ seeds $\times$ $60$ graphs/arm; PSD TV-MMD$^2$ and 1-Wasserstein $W_1$).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Cond. & Deg.\ MMD$^2\downarrow$ & Clus.\ MMD$^2\downarrow$ & Node $W_1\downarrow$ & Nodes & Bin/Wgt E & Uniq$/60\uparrow$ \\
+\midrule
+WS $0$ & $1.11{\pm}0.05$ & $1.17{\pm}0.12$ & $16.0{\pm}6.9$ & $42.0$ & $50.8/60.0$ & $43.7{\pm}21.5$ \\
+WS $0.1$ & $0.52{\pm}0.12$ & $0.43{\pm}0.10$ & $\mathbf{0.7{\pm}1.2}$ & $30.7$ & $50.4/60.0$ & $7.7{\pm}5.7$ \\
+WS $1.0$ & $\mathbf{0.22{\pm}0.04}$ & $\mathbf{0.12{\pm}0.05}$ & $4.3{\pm}0.6$ & $34.3$ & $53.6/60.0$ & $\mathbf{60.0{\pm}0.0}$ \\
+BA & $0.33{\pm}0.17$ & $0.32{\pm}0.01$ & $3.3{\pm}1.2$ & $33.3$ & $48.9/56.0$ & $44.3{\pm}23.8$ \\
+\midrule
+IMDB A & $0.32{\pm}0.21$ & $0.58{\pm}0.17$ & $14.2{\pm}10.2$ & $34.2$ & $61.2/74.0$ & $56.7{\pm}4.2$ \\
+IMDB B & $\mathbf{0.12{\pm}0.05}$ & $\mathbf{0.40{\pm}0.03}$ & $\mathbf{6.0{\pm}3.4}$ & $23.9$ & $69.1/76.8$ & $\mathbf{58.7{\pm}2.3}$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:newdatasets_results}
+\end{table}
+
+Finally, we examine how graph topological structure (RQ1) and stochastic hierarchical decomposition of identical source graphs (RQ2) affect HiGen in a controlled $18$-model study ($15,000$ updates per model, width $64$, multinomial leaf projected to binary graphs, evaluated with guaranteed positive-semidefinite TV-MMD$^2$ and empirical 1-Wasserstein distances $W_1$; \autoref{tab:newdatasets_results}, \autoref{fig:rq1_baselines}, and \autoref{fig:rq2_imdb}):
+\begin{enumerate}
+    \item \textbf{Topological regime dependence and hidden diversity collapse (RQ1):} Across Watts--Strogatz and Barab\'asi--Albert cohorts ($n=30$), the strict ring lattice (WS $p=0$) is consistently hardest to learn (degree/clustering PSD-MMD$^2$ $1.11 / 1.17$, generated size drifting to $42.0 \pm 13.9$ nodes with only $2.4$ triangles/graph vs.\ $30$ real), whereas fully rewired random graphs (WS $p=1$) achieve the lowest discrepancies ($0.215 / 0.124$). However, comparing against simple training-fitted Erd\H{o}s--R\'enyi and configuration-model baselines (\autoref{fig:rq1_baselines}) reveals that both baselines outperform HiGen even on WS $p=1$ and BA. Furthermore, small-world graphs (WS $p=0.1$) expose a critical diagnostic blind spot: HiGen matches the target node count almost perfectly ($30.7 \pm 1.2$ nodes, $W_1 = 0.67$) and conserves $100\%$ of the weighted edge budget ($60.0$ mass), yet suffers \textbf{severe mode collapse}, producing only $3$, $6$, and $14$ unique isomorphism classes out of $60$ generated samples across the three seeds.
+    \item \textbf{Weighted budget conservation vs.\ binary topology:} Across all four synthetic families, every generated hierarchy conserves $100\%$ of its requested root edge mass ($60.0$ for WS, $56.0$ for BA), yet unweighted binary edge counts fall short ($48.9\text{--}53.6$ edges) because the multinomial decoder allocates integer weights $>1$ to single edges. This independently confirms our SBM \texttt{HiGen-m} finding (Sec.~\ref{sec:repro}) across four additional graph families.
+    \item \textbf{Sensitivity to hierarchical decomposition (RQ2):} On \texttt{IMDB-BINARY}, changing only the spectral clustering RNG offset from $2718$ (IMDB A) to $7001$ (IMDB B) alters $14/84$ training coarse graphs and reorders tensor representations in $43/70$ coarse-isomorphic pairs. Across all three matched training seeds (\autoref{fig:rq2_imdb}), IMDB B achieves lower final clustering PSD-MMD$^2$ ($\Delta_{\mathrm{B-A}} = -0.322, -0.014, -0.213$; mean $-0.183 \pm 0.156$) and nearly doubles generated triangle counts ($88.6$ vs.\ $47.3$ triangles/graph, closer to the dense real ego-networks), even though IMDB A achieves lower validation NLL in all three pairs.
+\end{enumerate}
+
+\section{Discussion and Conclusion}
+
+Our investigation demonstrates why running released code at face value is insufficient for reproducibility in graph generation. While HiGen's hierarchical Binomial--Multinomial stick-breaking formulation is theoretically elegant and produces valid, non-memorized SBM community graphs near the real-vs-real floor, our audit uncovered five concrete implementation bugs (most notably cross-graph parent context mixing in batched training and integer edge stacking in multinomial leaves) alongside field-wide evaluation weaknesses: $100\%$ validation-train overlap, per-metric cherry-picking across hundreds of checkpoints, high 40-graph sampling variance, and non-PSD TV-MMD diagonal bias.
+
+Our three research extensions yield clear takeaways for hierarchical graph generation:
+\begin{itemize}
+    \item \textbf{Backbones:} Global attention in the parent and bipartite GNNs prevents inter-community overfitting and improves 4-orbit fidelity, while community attention masking stabilizes node-count generation. However, advanced Graph Transformers (GRIT) offer no advantage over GraphGPS, and increasing local GNN depth (12-layer GatedGCN+) recovers most of the global-attention benefit at lower memory cost.
+    \item \textbf{Node Ordering:} Contrary to the paper's unconditional sensitivity claim, HiGen exhibits larger absolute MMD shifts under node permutations than 7-layer GRAN on \texttt{ENZYMES} because partial and within-community permutations regularize and substantially \emph{improve} HiGen over its deterministic BFSDC ordering.
+    \item \textbf{Topology and Coarsening:} Hierarchical generation quality depends strongly on the compatibility between the graph family and community partitioning; weighted budget conservation does not guarantee binary topological diversity or motif recovery.
+\end{itemize}
+\textbf{Recommendations for future benchmarks:} Graph generation studies should enforce (1) topology-deduplicated disjoint train/validation/test splits, (2) single-checkpoint validation selection reported alongside the final checkpoint and real-vs-real reference floors across $\ge 10$ sampling seeds, (3) positive-semidefinite kernels with explicit diversity/isomorphism audits, and (4) cardinality-constrained binary leaf distributions in place of multinomial sampling with replacement.
+
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
+\clearpage
+
+\end{document}
