@@ -1,0 +1,307 @@
+{
+  "real_vs_real": {
+    "degree": {
+      "mean": 0.0063759002214193285,
+      "q2.5": 0.0017797361336902018,
+      "q97.5": 0.011876761809601549,
+      "validation_vs_test": 0.005120695486586557
+    },
+    "clustering": {
+      "mean": 0.010968762228225131,
+      "q2.5": 0.005207448571790898,
+      "q97.5": 0.02169995617788864,
+      "validation_vs_test": 0.011246086845137837
+    },
+    "orbits": {
+      "mean": 0.00505003494648264,
+      "q2.5": 0.0006097427112840781,
+      "q97.5": 0.012669809273150373,
+      "validation_vs_test": 0.005332494445471347
+    },
+    "spectral": {
+      "mean": 0.019967643621469522,
+      "q2.5": 0.01966694805084679,
+      "q97.5": 0.020295077955809614,
+      "validation_vs_test": 0.020049017951806906
+    }
+  },
+  "paper": {
+    "HiGen": {
+      "degree": 0.012,
+      "clustering": 0.038,
+      "orbits": 0.00072
+    },
+    "HiGen-m": {
+      "degree": 0.027,
+      "clustering": 0.157,
+      "orbits": 0.0012
+    },
+    "Training set (paper Table 6)": {
+      "degree": 0.0011,
+      "clustering": 0.0025,
+      "orbits": 0.00037
+    }
+  },
+  "arms": {
+    "control": {
+      "selection": {
+        "single_emd": 1125,
+        "single_tv": 1125,
+        "final": 45000,
+        "min_validation_nll": 3375,
+        "released_emd": {
+          "degree": 1125,
+          "clustering": 1125,
+          "orbits": 1125,
+          "spectral": 1125
+        },
+        "released_emd_test": {
+          "degree": 0.20981081679932342,
+          "clustering": 0.34767553157781544,
+          "orbits": 0.011665599789054534,
+          "spectral": 0.020761039996542146
+        }
+      },
+      "rules": {
+        "single_emd": {
+          "step": 1125,
+          "test_emd": {
+            "degree": 0.20981081679932342,
+            "clustering": 0.34767553157781544,
+            "orbits": 0.011665599789054534,
+            "spectral": 0.020761039996542146
+          },
+          "test_emd_std": {
+            "degree": 0.03613253301366625,
+            "clustering": 0.04095594270021511,
+            "orbits": 0.002989167250572693,
+            "spectral": 0.00017300077680025577
+          },
+          "ratio_to_reference": {
+            "degree": 32.90685385798239,
+            "clustering": 31.69687922336094,
+            "orbits": 2.310003774761925,
+            "spectral": 1.0397341013347992
+          },
+          "validation_nll": 0.7149911264578501
+        },
+        "single_tv": {
+          "step": 1125,
+          "test_emd": {
+            "degree": 0.20981081679932342,
+            "clustering": 0.34767553157781544,
+            "orbits": 0.011665599789054534,
+            "spectral": 0.020761039996542146
+          },
+          "test_emd_std": {
+            "degree": 0.03613253301366625,
+            "clustering": 0.04095594270021511,
+            "orbits": 0.002989167250572693,
+            "spectral": 0.00017300077680025577
+          },
+          "ratio_to_reference": {
+            "degree": 32.90685385798239,
+            "clustering": 31.69687922336094,
+            "orbits": 2.310003774761925,
+            "spectral": 1.0397341013347992
+          },
+          "validation_nll": 0.7149911264578501
+        },
+        "final": {
+          "step": 45000,
+          "test_emd": {
+            "degree": 0.4428695851034828,
+            "clustering": 0.48169780352844227,
+            "orbits": 0.01855588441088833,
+            "spectral": 0.021571476311478325
+          },
+          "test_emd_std": {
+            "degree": 0.016651928274014238,
+            "clustering": 0.03633276108551803,
+            "orbits": 0.0015736008196535706,
+            "spectral": 0.0006621067698050494
+          },
+          "ratio_to_reference": {
+            "degree": 69.45993031943908,
+            "clustering": 43.915420309588235,
+            "orbits": 3.674407129363044,
+            "spectral": 1.0803215802732145
+          },
+          "validation_nll": 1.738528162240982
+        },
+        "min_validation_nll": {
+          "step": 3375,
+          "test_emd": {
+            "degree": 0.44002852922199504,
+            "clustering": 0.39859460889952486,
+            "orbits": 0.023959776844971453,
+            "spectral": 0.020932257448289786
+          },
+          "test_emd_std": {
+            "degree": 0.026953807804998273,
+            "clustering": 0.022363151893009588,
+            "orbits": 0.003529929572907549,
+            "spectral": 0.00018581468443331088
+          },
+          "ratio_to_reference": {
+            "degree": 69.01433741760172,
+            "clustering": 36.33906913159717,
+            "orbits": 4.744477434093697,
+            "spectral": 1.048308846306887
+          },
+          "validation_nll": 0.6941215889321433
+        }
+      },
+      "released": {
+        "steps": {
+          "degree": 1125,
+          "clustering": 1125,
+          "orbits": 1125,
+          "spectral": 1125
+        },
+        "test_emd": {
+          "degree": 0.20981081679932342,
+          "clustering": 0.34767553157781544,
+          "orbits": 0.011665599789054534,
+          "spectral": 0.020761039996542146
+        }
+      },
+      "best_test_over_all_steps": {
+        "degree": 0.20981081679932342,
+        "clustering": 0.34767553157781544,
+        "orbits": 0.011665599789054534,
+        "spectral": 0.020761039996542146
+      }
+    },
+    "penalty": {
+      "selection": {
+        "single_emd": 3375,
+        "single_tv": 2250,
+        "final": 45000,
+        "min_validation_nll": 2250,
+        "released_emd": {
+          "degree": 3375,
+          "clustering": 3375,
+          "orbits": 3375,
+          "spectral": 1125
+        },
+        "released_emd_test": {
+          "degree": 0.09054888105778836,
+          "clustering": 0.22391615515149174,
+          "orbits": 0.012660510223495347,
+          "spectral": 0.02060862170056985
+        }
+      },
+      "rules": {
+        "single_emd": {
+          "step": 3375,
+          "test_emd": {
+            "degree": 0.09054888105778836,
+            "clustering": 0.22391615515149174,
+            "orbits": 0.012660510223495347,
+            "spectral": 0.020640783231117853
+          },
+          "test_emd_std": {
+            "degree": 0.005900935787620786,
+            "clustering": 0.0017036554258701836,
+            "orbits": 0.002850904137831069,
+            "spectral": 8.566448631487915e-05
+          },
+          "ratio_to_reference": {
+            "degree": 14.201740603404772,
+            "clustering": 20.413985688859615,
+            "orbits": 2.50701437864572,
+            "spectral": 1.0337115196168947
+          },
+          "validation_nll": 0.717921656039026
+        },
+        "single_tv": {
+          "step": 2250,
+          "test_emd": {
+            "degree": 0.08179226236803176,
+            "clustering": 0.27560309912287617,
+            "orbits": 0.006934230701466593,
+            "spectral": 0.020742999895448828
+          },
+          "test_emd_std": {
+            "degree": 0.007085485314082016,
+            "clustering": 0.031463400721299634,
+            "orbits": 0.0011463409118294462,
+            "spectral": 0.00017209294913174864
+          },
+          "ratio_to_reference": {
+            "degree": 12.828347296473865,
+            "clustering": 25.12618045577526,
+            "orbits": 1.373105488368214,
+            "spectral": 1.0388306346346061
+          },
+          "validation_nll": 0.7097195121977065
+        },
+        "final": {
+          "step": 45000,
+          "test_emd": {
+            "degree": 0.5732882705721359,
+            "clustering": 0.5261683340763318,
+            "orbits": 0.04560883350057199,
+            "spectral": 0.020910442827832883
+          },
+          "test_emd_std": {
+            "degree": 0.019079412698932374,
+            "clustering": 0.008603450785814303,
+            "orbits": 0.001112337782892024,
+            "spectral": 2.8734265967630847e-05
+          },
+          "ratio_to_reference": {
+            "degree": 89.9148748668023,
+            "clustering": 47.96970917305331,
+            "orbits": 9.03138968025135,
+            "spectral": 1.0472163478193115
+          },
+          "validation_nll": 1.7024997966157065
+        },
+        "min_validation_nll": {
+          "step": 2250,
+          "test_emd": {
+            "degree": 0.08179226236803176,
+            "clustering": 0.27560309912287617,
+            "orbits": 0.006934230701466593,
+            "spectral": 0.020742999895448828
+          },
+          "test_emd_std": {
+            "degree": 0.007085485314082016,
+            "clustering": 0.031463400721299634,
+            "orbits": 0.0011463409118294462,
+            "spectral": 0.00017209294913174864
+          },
+          "ratio_to_reference": {
+            "degree": 12.828347296473865,
+            "clustering": 25.12618045577526,
+            "orbits": 1.373105488368214,
+            "spectral": 1.0388306346346061
+          },
+          "validation_nll": 0.7097195121977065
+        }
+      },
+      "released": {
+        "steps": {
+          "degree": 3375,
+          "clustering": 3375,
+          "orbits": 3375,
+          "spectral": 1125
+        },
+        "test_emd": {
+          "degree": 0.09054888105778836,
+          "clustering": 0.22391615515149174,
+          "orbits": 0.012660510223495347,
+          "spectral": 0.02060862170056985
+        }
+      },
+      "best_test_over_all_steps": {
+        "degree": 0.08179226236803176,
+        "clustering": 0.22391615515149174,
+        "orbits": 0.006934230701466593,
+        "spectral": 0.02060862170056985
+      }
+    }
+  }
+}

@@ -4,6 +4,13 @@ configs/paper_candidate_SBM_higen.yaml
 configs/ablation_backbone/SBM_higen_grit.yaml
 configs/ablation_backbone/SBM_higen_gatedgcnplus.yaml
 configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml
+configs/ablation_backbone/SBM_higen_m.yaml
+configs/ablation_backbone/tuning/SBM_gatedgcnplus_do02.yaml
+configs/ablation_backbone/tuning/SBM_gatedgcnplus_l12.yaml
+configs/ablation_backbone/tuning/SBM_gatedgcnplus_l16_do02.yaml
+configs/ablation_backbone/tuning/SBM_grit_attn02.yaml
+configs/ablation_backbone/tuning/SBM_grit_do01.yaml
+configs/ablation_backbone/tuning/SBM_grit_l12.yaml
 utils/GGM_metrics/__init__.py
 utils/GGM_metrics/evaluator.py
 utils/GGM_metrics/gin.py
@@ -71,4 +78,9 @@ scripts/agent/exp/backbone-ablation/launch.sbatch
 scripts/agent/exp/backbone-ablation/launch_paper_split.sbatch
 scripts/agent/exp/backbone-ablation/prepare_paper_split.py
 scripts/agent/exp/backbone-ablation/launch_nomask.sbatch
+scripts/agent/exp/backbone-ablation/launch_higen_m.sbatch
+scripts/agent/exp/backbone-ablation/analysis/generate_local.py
+scripts/agent/exp/backbone-ablation/analysis/seed_stability.py
+scripts/agent/exp/backbone-ablation/launch_tuning.sbatch
+scripts/agent/exp/backbone-ablation/prepare_tuning_configs.py
 scripts/agent/exp/backbone-ablation/deployment_manifest.json

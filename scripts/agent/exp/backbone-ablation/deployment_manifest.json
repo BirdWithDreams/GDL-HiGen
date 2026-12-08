@@ -6,6 +6,13 @@
     "configs/ablation_backbone/SBM_higen_grit.yaml": "b722a62f2451cc35fdf03c14da0586b6c7f0e849036222d009e4a6cdb6e7b43c",
     "configs/ablation_backbone/SBM_higen_gatedgcnplus.yaml": "0621ee086befccfcca7f32aa930f519054fd5154d91140ea0034cebc840165e9",
     "configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml": "2a661ae8d9b2940a3e81838d10d4d4b1d42c84892e58b9bfca38fc0c8059cdf7",
+    "configs/ablation_backbone/SBM_higen_m.yaml": "d2081acbd589dd945ff12c53ff0fbc3bc4d6f34a7a7b3065c9859e994eba5a8b",
+    "configs/ablation_backbone/tuning/SBM_gatedgcnplus_do02.yaml": "8fbbf718e3a6ed10df29c33546255bd349e7ee6b27eda6a2efbc5572a6b2fad5",
+    "configs/ablation_backbone/tuning/SBM_gatedgcnplus_l12.yaml": "cb4dc4ca8ac7ce49d0d61eb881a6ba85726d2e61f449e912fb5c04b3ff3d7cff",
+    "configs/ablation_backbone/tuning/SBM_gatedgcnplus_l16_do02.yaml": "02dc41c974d1d8867ae3427937a4a3607946ad89e78a923601f7a77720f61c39",
+    "configs/ablation_backbone/tuning/SBM_grit_attn02.yaml": "894b43d88131a149cfd7737cf1bda9ebfa30d8f319dd9c62ba5e9b705cdbd922",
+    "configs/ablation_backbone/tuning/SBM_grit_do01.yaml": "ed9d863382b82e6b1795d6fb407e982046b36340a010378e25f8f5921afb92f7",
+    "configs/ablation_backbone/tuning/SBM_grit_l12.yaml": "0d0fcd7be5ca58eb9ea1ed1613a812571cd4871bc9961747a0703707fce33b82",
     "utils/GGM_metrics/__init__.py": "5c91af679f0d6a6cbcb00056c4f199caadca7d3fd58fd4e6f7b1ba18f2a2ce0b",
     "utils/GGM_metrics/evaluator.py": "c46a96f8bb492b023d47926c98da4255c0155c61ae5b45026530d71b448cc8cb",
     "utils/GGM_metrics/gin.py": "49b093c94504d8557f064e2c9c89c191c3a969add1c1e0df319373b1b3012e25",
@@ -67,11 +74,16 @@
     "utils/transform/transforms.py": "a40b52cbc1a2dfed47474d515915335f8d6ca2bd616c36b3dfd1bb43d0a6d1d9",
     "utils/vis_helper.py": "a6bbb9b141a1e92b2825017fe8fbba19b692234a3d63e03a3876d6e6b67bbb69",
     "utils/wandb_logging.py": "c49ed8446c8ce7689ae11c4d744e8dcea7991288523b3ca35ad82217959b3768",
-    "scripts/agent/exp/backbone-ablation/run_backbone.py": "ce68358c7418d0a49c734d3f0d650e24c1a231587b1f93280670911194a35398",
-    "scripts/agent/exp/backbone-ablation/launch_all.py": "58adbd668b02ce918507c7ea4d4fb0fe19474174ab6e8885a3f49e57edd07730",
+    "scripts/agent/exp/backbone-ablation/run_backbone.py": "fe0928b357a134f58c0bbe38990a384ac4597a6af849f67fc00bf6de736b09b0",
+    "scripts/agent/exp/backbone-ablation/launch_all.py": "b62cb977948bb13553c85089b1447950bd4c340e18b3410ae92be76b706abf3c",
     "scripts/agent/exp/backbone-ablation/launch.sbatch": "a178001802a2feadae9f0bfd501e037cc2258cc5739038c7fe7f7f17cb514af3",
     "scripts/agent/exp/backbone-ablation/launch_paper_split.sbatch": "3c4a4983fe479c82b66bca2b01543d71067cd77f026de50cbe2032e66e70f5ec",
     "scripts/agent/exp/backbone-ablation/prepare_paper_split.py": "d930f2e066c9d46bf80e52b0650b3dda83ce96039bc55cf32e8c11b105f7c422",
-    "scripts/agent/exp/backbone-ablation/launch_nomask.sbatch": "eecafaa8b775db886bcd8726b635074ec90e0b38aa6dd9e8f4b438958f5b263c"
+    "scripts/agent/exp/backbone-ablation/launch_nomask.sbatch": "eecafaa8b775db886bcd8726b635074ec90e0b38aa6dd9e8f4b438958f5b263c",
+    "scripts/agent/exp/backbone-ablation/launch_higen_m.sbatch": "92c046b5eabe50994eb1f71c76d080ec66267983a19b21dc548c0e9d9e775bd3",
+    "scripts/agent/exp/backbone-ablation/analysis/generate_local.py": "63d6e7cb7c7e6d0989577f7c7cc45cf67551bd26e831f2d874e721dc5103f32b",
+    "scripts/agent/exp/backbone-ablation/analysis/seed_stability.py": "68a5e17af01cddb06891ea0246f4f901214dd93d31ed03e7d4ae2b86a822bfdf",
+    "scripts/agent/exp/backbone-ablation/launch_tuning.sbatch": "b6ec94a188bb5a847e0fb85146d59df4637413542a72dd339b4ae56b40e17d9a",
+    "scripts/agent/exp/backbone-ablation/prepare_tuning_configs.py": "74f47e72089c6f1eee530f934d20b20144b2a66b811a0431321c82c035ad0f20"
   }
 }

@@ -6,7 +6,8 @@ class MemoryMonitor:
         self.directory=Path(directory);self.stop=threading.Event();self.lock=threading.Lock()
         self.device=torch.cuda.current_device();free,total=torch.cuda.mem_get_info(self.device)
         self.total=total;self.minimum_free=free;self.samples=0;self.error=None
-        assert 20*1024**3<total<26*1024**3,('Expected24GB MIG slice',total)
+        # 2026-11-24: also accept a 2g (48GB) slice; Ego2 exceeds the 24GB 1g slice (allocator assert on MIG).
+        assert 20*1024**3<total<26*1024**3 or 44*1024**3<total<50*1024**3,('Expected 24GB or 48GB MIG slice',total)
         self.thread=threading.Thread(target=self.sample,daemon=True);self.thread.start()
     def sample(self):
         torch.cuda.set_device(self.device)

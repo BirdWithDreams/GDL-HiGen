@@ -23,9 +23,13 @@ parser.add_argument('--run-prefix', default='backbone')
 parser.add_argument('--data-manifest', help='manifest.json of the data collection; every listed file hash is verified')
 parser.add_argument('--arms', nargs='+', default=['graphgps', 'grit', 'gatedgcnplus'])
 parser.add_argument('--reference-matching', help='matching/ folder of an earlier job to compare data streams with')
+parser.add_argument('--steps', type=int, default=96000, help='optimizer steps (a multiple of 3,200)')
+parser.add_argument('--complete-name', default='complete.json',
+                    help='group completion marker; distinct names let several groups share results/')
 options = parser.parse_args()
 DATA = options.data
-STEPS = 96000
+STEPS = options.steps
+assert STEPS % 3200 == 0 and 0 < STEPS <= 96000, STEPS
 ARMS = options.arms
 SCRIPT = 'scripts/agent/exp/backbone-ablation/run_backbone.py'
 
@@ -45,7 +49,7 @@ if options.data_manifest:
 print('SOURCE_AND_WANDB_VERIFIED', torch.cuda.get_device_name(), len(manifest['files']), flush=True)
 output = root / 'results'
 output.mkdir(exist_ok=True)
-if all((output / arm / 'complete.json').exists() for arm in ARMS):
+if (output / options.complete_name).exists():
     print('ALREADY_COMPLETE', flush=True)
     sys.exit(0)
 processes, handles = {}, []
@@ -76,7 +80,7 @@ try:
             raise RuntimeError(f'Peer failure; saved checkpoints retained: {failures}')
         time.sleep(2)
     assert all(p.returncode == 0 for p in processes.values())
-    (output / 'complete.json').write_text(json.dumps({'steps': STEPS, 'arms': ARMS, 'split': options.split_name}))
+    (output / options.complete_name).write_text(json.dumps({'steps': STEPS, 'arms': ARMS, 'split': options.split_name}))
     print('BACKBONE_ABLATION_COMPLETE', flush=True)
 finally:
     stop()

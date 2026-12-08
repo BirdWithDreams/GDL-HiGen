@@ -1,0 +1,76 @@
+{
+  "n_evals": 30,
+  "single": {
+    "step": 70400,
+    "test": {
+      "degree": 3.39,
+      "clustering": 52.87,
+      "4orbits": 79.76,
+      "spectral": 7.71
+    },
+    "test_std": {
+      "degree": 0.78,
+      "clustering": 0.53,
+      "4orbits": 7.29,
+      "spectral": 0.52
+    },
+    "val": {
+      "degree": 4.08,
+      "clustering": 58.35,
+      "4orbits": 70.7,
+      "spectral": 10.49
+    },
+    "val_nll": 4.603,
+    "val_bipart_nll": 0.4345
+  },
+  "final": {
+    "step": 96000,
+    "test": {
+      "degree": 3.82,
+      "clustering": 53.07,
+      "4orbits": 79.04,
+      "spectral": 10.81
+    },
+    "test_std": {
+      "degree": 0.76,
+      "clustering": 0.26,
+      "4orbits": 0.55,
+      "spectral": 0.58
+    },
+    "val_nll": 4.498,
+    "val_bipart_nll": 0.4424
+  },
+  "late_48k_96k_mean": {
+    "n": 16,
+    "test": {
+      "degree": 5.91,
+      "clustering": 54.43,
+      "4orbits": 91.15,
+      "spectral": 9.53
+    },
+    "val": {
+      "degree": 7.38,
+      "clustering": 60.52,
+      "4orbits": 93.87,
+      "spectral": 10.34
+    }
+  },
+  "released": {
+    "degree": {
+      "step": 70400,
+      "test": 3.39
+    },
+    "clustering": {
+      "step": 25600,
+      "test": 51.55
+    },
+    "4orbits": {
+      "step": 28800,
+      "test": 65.67
+    },
+    "spectral": {
+      "step": 19200,
+      "test": 6.69
+    }
+  }
+}

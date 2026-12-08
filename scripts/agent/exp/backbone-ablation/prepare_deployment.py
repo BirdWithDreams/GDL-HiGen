@@ -14,8 +14,12 @@ CODE = ['higen_runner.py', 'model_higen.py']
 CONFIGS = ['configs/paper_candidate_SBM_higen.yaml',
            'configs/ablation_backbone/SBM_higen_grit.yaml',
            'configs/ablation_backbone/SBM_higen_gatedgcnplus.yaml',
-           'configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml']
-STAGE_FILES = ['run_backbone.py', 'launch_all.py', 'launch.sbatch', 'launch_paper_split.sbatch', 'prepare_paper_split.py', 'launch_nomask.sbatch']
+           'configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml',
+           'configs/ablation_backbone/SBM_higen_m.yaml'] + sorted(
+    f'configs/ablation_backbone/tuning/{p.name}' for p in (Path(__file__).resolve().parents[4] / 'configs/ablation_backbone/tuning').glob('*.yaml'))
+STAGE_FILES = ['run_backbone.py', 'launch_all.py', 'launch.sbatch', 'launch_paper_split.sbatch', 'prepare_paper_split.py', 'launch_nomask.sbatch', 'launch_higen_m.sbatch',
+               'analysis/generate_local.py', 'analysis/seed_stability.py',
+               'launch_tuning.sbatch', 'prepare_tuning_configs.py']
 
 
 def main():

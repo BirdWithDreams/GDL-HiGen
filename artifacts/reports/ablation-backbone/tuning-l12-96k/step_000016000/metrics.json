@@ -1,0 +1,2944 @@
+{
+  "optimizer_step": 16000,
+  "phase": "gatedgcnplus_l12",
+  "scalars": {
+    "train/eval_nll": 0.6631537103676237,
+    "train/eval_level_0/community_nll": 0.041076825618802104,
+    "train/eval_level_0/bipart_nll": 0.0,
+    "train/eval_level_1/community_nll": 1.0050734085962176,
+    "train/eval_level_1/bipart_nll": 0.28015718297683634,
+    "train/eval_leaf_community_nll": 1.0050734085962176,
+    "train/eval_leaf_bipart_nll": 0.28015718297683634,
+    "train/eval_graph_nll_p50": 0.5754482448101044,
+    "train/eval_graph_nll_p90": 1.1527297973632813,
+    "train/eval_graph_nll_p95": 1.3423661172389978,
+    "train/eval_graph_nll_p100": 1.6817480325698853,
+    "train/eval_graph_nll_ci95_low": 0.6837739680777304,
+    "train/eval_graph_nll_ci95_high": 0.6837739680777304,
+    "validation/nll": 2.895052995532751,
+    "validation/level_0/community_nll": 0.06319029876613058,
+    "validation/level_0/bipart_nll": 0.0,
+    "validation/level_1/community_nll": 5.4419062957167625,
+    "validation/level_1/bipart_nll": 0.28500938252545893,
+    "validation/leaf_community_nll": 5.4419062957167625,
+    "validation/leaf_bipart_nll": 0.28500938252545893,
+    "validation/graph_nll_p50": 2.5946305990219116,
+    "validation/graph_nll_p90": 4.1664222240448,
+    "validation/graph_nll_p95": 4.533051896095276,
+    "validation/graph_nll_p100": 5.207274913787842,
+    "validation/graph_nll_ci95_low": 2.9339878149330616,
+    "validation/graph_nll_ci95_high": 2.9339878149330616,
+    "validation/mmd_degree": 0.009894534508064398,
+    "validation/mmd_degree_x1000": 9.894534508064398,
+    "validation/mmd_degree_std_x1000": 2.465476227253832,
+    "validation/mmd_clustering": 0.05890334663459009,
+    "validation/mmd_clustering_x1000": 58.90334663459009,
+    "validation/mmd_clustering_std_x1000": 0.6196639424106991,
+    "validation/mmd_4orbits": 0.08531564794789305,
+    "validation/mmd_4orbits_x1000": 85.31564794789305,
+    "validation/mmd_4orbits_std_x1000": 9.208789168493302,
+    "validation/mmd_spectral": 0.008283567530042482,
+    "validation/mmd_spectral_x1000": 8.283567530042482,
+    "validation/mmd_spectral_std_x1000": 1.4861169054421597,
+    "test/mmd_degree": 0.006746656410130687,
+    "test/mmd_degree_x1000": 6.746656410130687,
+    "test/mmd_degree_std_x1000": 1.6871052436874785,
+    "test/mmd_clustering": 0.051977325652718176,
+    "test/mmd_clustering_x1000": 51.97732565271818,
+    "test/mmd_clustering_std_x1000": 0.21118104182760414,
+    "test/mmd_4orbits": 0.06611631278247478,
+    "test/mmd_4orbits_x1000": 66.11631278247478,
+    "test/mmd_4orbits_std_x1000": 5.960928787537945,
+    "test/mmd_spectral": 0.008561845758811396,
+    "test/mmd_spectral_x1000": 8.561845758811396,
+    "test/mmd_spectral_std_x1000": 0.964734253871049,
+    "generation/nodes_mean": 116.9,
+    "generation/edges_mean": 536.2833333333333,
+    "generation/mean_degree_mean": 9.02538281148934,
+    "generation/clustering_mean": 0.2961021214447816,
+    "generation/communities_mean": 3.558333333333333,
+    "generation/within_density_mean": 0.26711093875758724,
+    "generation/between_density_mean": 0.0054603882028179855,
+    "generation/within_budget_error_mean": 10.2,
+    "timing/evaluation_seconds": 280.7659182045609
+  },
+  "losses_by_graph": {
+    "train": [
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_0.p",
+        "nll": 0.23811252415180206,
+        "level_0/community_nll": 0.022994376718997955,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3319685459136963,
+        "level_1/bipart_nll": 0.12126211822032928,
+        "leaf_community_nll": 0.3319685459136963,
+        "leaf_bipart_nll": 0.12126211822032928
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_1.p",
+        "nll": 0.8807236552238464,
+        "level_0/community_nll": 0.030023688450455666,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5042749643325806,
+        "level_1/bipart_nll": 0.22714863717556,
+        "leaf_community_nll": 1.5042749643325806,
+        "leaf_bipart_nll": 0.22714863717556
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_10.p",
+        "nll": 0.138227641582489,
+        "level_0/community_nll": 0.02357519418001175,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.16910026967525482,
+        "level_1/bipart_nll": 0.08377981930971146,
+        "leaf_community_nll": 0.16910026967525482,
+        "leaf_bipart_nll": 0.08377981930971146
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_100.p",
+        "nll": 0.18888582289218903,
+        "level_0/community_nll": 0.024108273908495903,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.24010083079338074,
+        "level_1/bipart_nll": 0.11356256157159805,
+        "leaf_community_nll": 0.24010083079338074,
+        "leaf_bipart_nll": 0.11356256157159805
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_101.p",
+        "nll": 0.8893606662750244,
+        "level_0/community_nll": 0.04350551590323448,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.462517499923706,
+        "level_1/bipart_nll": 0.2726982831954956,
+        "leaf_community_nll": 1.462517499923706,
+        "leaf_bipart_nll": 0.2726982831954956
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_102.p",
+        "nll": 0.7022008299827576,
+        "level_0/community_nll": 0.030951088294386864,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.2359644174575806,
+        "level_1/bipart_nll": 0.13748608529567719,
+        "leaf_community_nll": 1.2359644174575806,
+        "leaf_bipart_nll": 0.13748608529567719
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_103.p",
+        "nll": 0.25451308488845825,
+        "level_0/community_nll": 0.01977703347802162,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4443925619125366,
+        "level_1/bipart_nll": 0.04485654830932617,
+        "leaf_community_nll": 0.4443925619125366,
+        "leaf_bipart_nll": 0.04485654830932617
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_104.p",
+        "nll": 0.8941871523857117,
+        "level_0/community_nll": 0.0510861910879612,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.3796216249465942,
+        "level_1/bipart_nll": 0.3576665222644806,
+        "leaf_community_nll": 1.3796216249465942,
+        "leaf_bipart_nll": 0.3576665222644806
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_105.p",
+        "nll": 0.2898901104927063,
+        "level_0/community_nll": 0.035229675471782684,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3814529478549957,
+        "level_1/bipart_nll": 0.1630975604057312,
+        "leaf_community_nll": 0.3814529478549957,
+        "leaf_bipart_nll": 0.1630975604057312
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_106.p",
+        "nll": 0.41595566272735596,
+        "level_0/community_nll": 0.036580298095941544,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6488416194915771,
+        "level_1/bipart_nll": 0.14648936688899994,
+        "leaf_community_nll": 0.6488416194915771,
+        "leaf_bipart_nll": 0.14648936688899994
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_107.p",
+        "nll": 0.4033598303794861,
+        "level_0/community_nll": 0.03791613131761551,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6369522213935852,
+        "level_1/bipart_nll": 0.13185130059719086,
+        "leaf_community_nll": 0.6369522213935852,
+        "leaf_bipart_nll": 0.13185130059719086
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_108.p",
+        "nll": 0.4306526184082031,
+        "level_0/community_nll": 0.012095848098397255,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.7905132174491882,
+        "level_1/bipart_nll": 0.05869612842798233,
+        "leaf_community_nll": 0.7905132174491882,
+        "leaf_bipart_nll": 0.05869612842798233
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_109.p",
+        "nll": 1.1515564918518066,
+        "level_0/community_nll": 0.048555437475442886,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.8687304258346558,
+        "level_1/bipart_nll": 0.38582706451416016,
+        "leaf_community_nll": 1.8687304258346558,
+        "leaf_bipart_nll": 0.38582706451416016
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_11.p",
+        "nll": 0.7480603456497192,
+        "level_0/community_nll": 0.029328860342502594,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.3392863273620605,
+        "level_1/bipart_nll": 0.12750555574893951,
+        "leaf_community_nll": 1.3392863273620605,
+        "leaf_bipart_nll": 0.12750555574893951
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_110.p",
+        "nll": 1.4305983781814575,
+        "level_0/community_nll": 0.04303770884871483,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.4965922832489014,
+        "level_1/bipart_nll": 0.3215668499469757,
+        "leaf_community_nll": 2.4965922832489014,
+        "leaf_bipart_nll": 0.3215668499469757
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_111.p",
+        "nll": 1.0660147666931152,
+        "level_0/community_nll": 0.05876845493912697,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.6929229497909546,
+        "level_1/bipart_nll": 0.38033804297447205,
+        "leaf_community_nll": 1.6929229497909546,
+        "leaf_bipart_nll": 0.38033804297447205
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_112.p",
+        "nll": 0.42546147108078003,
+        "level_0/community_nll": 0.05258715897798538,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6210154891014099,
+        "level_1/bipart_nll": 0.17732030153274536,
+        "leaf_community_nll": 0.6210154891014099,
+        "leaf_bipart_nll": 0.17732030153274536
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_113.p",
+        "nll": 1.0398014783859253,
+        "level_0/community_nll": 0.04931025579571724,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5979315042495728,
+        "level_1/bipart_nll": 0.4323612451553345,
+        "leaf_community_nll": 1.5979315042495728,
+        "leaf_bipart_nll": 0.4323612451553345
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_114.p",
+        "nll": 1.1244701147079468,
+        "level_0/community_nll": 0.04538773000240326,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.8630900382995605,
+        "level_1/bipart_nll": 0.3404623568058014,
+        "leaf_community_nll": 1.8630900382995605,
+        "leaf_bipart_nll": 0.3404623568058014
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_115.p",
+        "nll": 0.35180267691612244,
+        "level_0/community_nll": 0.01612824760377407,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6020894050598145,
+        "level_1/bipart_nll": 0.0853876993060112,
+        "leaf_community_nll": 0.6020894050598145,
+        "leaf_bipart_nll": 0.0853876993060112
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_116.p",
+        "nll": 0.24437002837657928,
+        "level_0/community_nll": 0.01711682416498661,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4019300937652588,
+        "level_1/bipart_nll": 0.06969316303730011,
+        "leaf_community_nll": 0.4019300937652588,
+        "leaf_bipart_nll": 0.06969316303730011
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_117.p",
+        "nll": 0.360634446144104,
+        "level_0/community_nll": 0.04173749312758446,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.44816675782203674,
+        "level_1/bipart_nll": 0.2313646525144577,
+        "leaf_community_nll": 0.44816675782203674,
+        "leaf_bipart_nll": 0.2313646525144577
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_118.p",
+        "nll": 1.1816388368606567,
+        "level_0/community_nll": 0.04601629823446274,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.100419282913208,
+        "level_1/bipart_nll": 0.2168421894311905,
+        "leaf_community_nll": 2.100419282913208,
+        "leaf_bipart_nll": 0.2168421894311905
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_119.p",
+        "nll": 0.3215391933917999,
+        "level_0/community_nll": 0.04588623717427254,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4081663191318512,
+        "level_1/bipart_nll": 0.1890258640050888,
+        "leaf_community_nll": 0.4081663191318512,
+        "leaf_bipart_nll": 0.1890258640050888
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_12.p",
+        "nll": 0.5433841943740845,
+        "level_0/community_nll": 0.05747528374195099,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6753368973731995,
+        "level_1/bipart_nll": 0.3539561629295349,
+        "leaf_community_nll": 0.6753368973731995,
+        "leaf_bipart_nll": 0.3539561629295349
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_120.p",
+        "nll": 0.507598340511322,
+        "level_0/community_nll": 0.03835994005203247,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.7485085129737854,
+        "level_1/bipart_nll": 0.22832822799682617,
+        "leaf_community_nll": 0.7485085129737854,
+        "leaf_bipart_nll": 0.22832822799682617
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_121.p",
+        "nll": 1.1554675102233887,
+        "level_0/community_nll": 0.05302102491259575,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.8983433246612549,
+        "level_1/bipart_nll": 0.3595706820487976,
+        "leaf_community_nll": 1.8983433246612549,
+        "leaf_bipart_nll": 0.3595706820487976
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_122.p",
+        "nll": 0.23396612703800201,
+        "level_0/community_nll": 0.04541989415884018,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.22977088391780853,
+        "level_1/bipart_nll": 0.1927414834499359,
+        "leaf_community_nll": 0.22977088391780853,
+        "leaf_bipart_nll": 0.1927414834499359
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_123.p",
+        "nll": 0.5571171641349792,
+        "level_0/community_nll": 0.06487596035003662,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.7479778528213501,
+        "level_1/bipart_nll": 0.301380455493927,
+        "leaf_community_nll": 0.7479778528213501,
+        "leaf_bipart_nll": 0.301380455493927
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_124.p",
+        "nll": 0.35167545080184937,
+        "level_0/community_nll": 0.01917724311351776,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.579064130783081,
+        "level_1/bipart_nll": 0.10510949790477753,
+        "leaf_community_nll": 0.579064130783081,
+        "leaf_bipart_nll": 0.10510949790477753
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_125.p",
+        "nll": 0.15644417703151703,
+        "level_0/community_nll": 0.018820641562342644,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.24930152297019958,
+        "level_1/bipart_nll": 0.04476619511842728,
+        "leaf_community_nll": 0.24930152297019958,
+        "leaf_bipart_nll": 0.04476619511842728
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_126.p",
+        "nll": 0.3166353404521942,
+        "level_0/community_nll": 0.050548866391181946,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3519601821899414,
+        "level_1/bipart_nll": 0.23076164722442627,
+        "leaf_community_nll": 0.3519601821899414,
+        "leaf_bipart_nll": 0.23076164722442627
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_127.p",
+        "nll": 0.38628536462783813,
+        "level_0/community_nll": 0.0482730008661747,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.12542839348316193,
+        "level_1/bipart_nll": 0.5988693237304688,
+        "leaf_community_nll": 0.12542839348316193,
+        "leaf_bipart_nll": 0.5988693237304688
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_13.p",
+        "nll": 0.5741881132125854,
+        "level_0/community_nll": 0.05738215148448944,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.8406162858009338,
+        "level_1/bipart_nll": 0.250377893447876,
+        "leaf_community_nll": 0.8406162858009338,
+        "leaf_bipart_nll": 0.250377893447876
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_14.p",
+        "nll": 1.0512129068374634,
+        "level_0/community_nll": 0.041275497525930405,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.7369579076766968,
+        "level_1/bipart_nll": 0.3241923749446869,
+        "leaf_community_nll": 1.7369579076766968,
+        "leaf_bipart_nll": 0.3241923749446869
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_15.p",
+        "nll": 0.6032131910324097,
+        "level_0/community_nll": 0.029662961140275,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.9847040772438049,
+        "level_1/bipart_nll": 0.19205935299396515,
+        "leaf_community_nll": 0.9847040772438049,
+        "leaf_bipart_nll": 0.19205935299396515
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_16.p",
+        "nll": 0.4642914831638336,
+        "level_0/community_nll": 0.07299596816301346,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3109074532985687,
+        "level_1/bipart_nll": 0.5446795225143433,
+        "leaf_community_nll": 0.3109074532985687,
+        "leaf_bipart_nll": 0.5446795225143433
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_17.p",
+        "nll": 1.1389639377593994,
+        "level_0/community_nll": 0.0432683490216732,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.9328590631484985,
+        "level_1/bipart_nll": 0.30180028080940247,
+        "leaf_community_nll": 1.9328590631484985,
+        "leaf_bipart_nll": 0.30180028080940247
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_18.p",
+        "nll": 0.9396073222160339,
+        "level_0/community_nll": 0.04746198281645775,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.450528860092163,
+        "level_1/bipart_nll": 0.38122376799583435,
+        "leaf_community_nll": 1.450528860092163,
+        "leaf_bipart_nll": 0.38122376799583435
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_19.p",
+        "nll": 0.27313706278800964,
+        "level_0/community_nll": 0.038308124989271164,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.34282317757606506,
+        "level_1/bipart_nll": 0.16514280438423157,
+        "leaf_community_nll": 0.34282317757606506,
+        "leaf_bipart_nll": 0.16514280438423157
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_2.p",
+        "nll": 1.0010684728622437,
+        "level_0/community_nll": 0.04834873974323273,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5699878931045532,
+        "level_1/bipart_nll": 0.38380032777786255,
+        "leaf_community_nll": 1.5699878931045532,
+        "leaf_bipart_nll": 0.38380032777786255
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_20.p",
+        "nll": 0.8952933549880981,
+        "level_0/community_nll": 0.0629134476184845,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.2528008222579956,
+        "level_1/bipart_nll": 0.4748724102973938,
+        "leaf_community_nll": 1.2528008222579956,
+        "leaf_bipart_nll": 0.4748724102973938
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_21.p",
+        "nll": 0.20130446553230286,
+        "level_0/community_nll": 0.03515084832906723,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3003132939338684,
+        "level_1/bipart_nll": 0.06714478880167007,
+        "leaf_community_nll": 0.3003132939338684,
+        "leaf_bipart_nll": 0.06714478880167007
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_22.p",
+        "nll": 0.3297276794910431,
+        "level_0/community_nll": 0.043981365859508514,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.5298812389373779,
+        "level_1/bipart_nll": 0.08559272438287735,
+        "leaf_community_nll": 0.5298812389373779,
+        "leaf_bipart_nll": 0.08559272438287735
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_23.p",
+        "nll": 1.0430048704147339,
+        "level_0/community_nll": 0.04408351704478264,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5987188816070557,
+        "level_1/bipart_nll": 0.44320717453956604,
+        "leaf_community_nll": 1.5987188816070557,
+        "leaf_bipart_nll": 0.44320717453956604
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_24.p",
+        "nll": 1.0853065252304077,
+        "level_0/community_nll": 0.04726574569940567,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.806955099105835,
+        "level_1/bipart_nll": 0.31639212369918823,
+        "leaf_community_nll": 1.806955099105835,
+        "leaf_bipart_nll": 0.31639212369918823
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_25.p",
+        "nll": 0.4996674954891205,
+        "level_0/community_nll": 0.0649067759513855,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.7272407412528992,
+        "level_1/bipart_nll": 0.2071875035762787,
+        "leaf_community_nll": 0.7272407412528992,
+        "leaf_bipart_nll": 0.2071875035762787
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_26.p",
+        "nll": 0.712862491607666,
+        "level_0/community_nll": 0.052620477974414825,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.128878116607666,
+        "level_1/bipart_nll": 0.244226336479187,
+        "leaf_community_nll": 1.128878116607666,
+        "leaf_bipart_nll": 0.244226336479187
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_27.p",
+        "nll": 0.294826477766037,
+        "level_0/community_nll": 0.018953271210193634,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.43080949783325195,
+        "level_1/bipart_nll": 0.1398901641368866,
+        "leaf_community_nll": 0.43080949783325195,
+        "leaf_bipart_nll": 0.1398901641368866
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_28.p",
+        "nll": 0.353325217962265,
+        "level_0/community_nll": 0.01855260692536831,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.5556519627571106,
+        "level_1/bipart_nll": 0.13244585692882538,
+        "leaf_community_nll": 0.5556519627571106,
+        "leaf_bipart_nll": 0.13244585692882538
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_29.p",
+        "nll": 0.378981351852417,
+        "level_0/community_nll": 0.01488286629319191,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6558305621147156,
+        "level_1/bipart_nll": 0.08724929392337799,
+        "leaf_community_nll": 0.6558305621147156,
+        "leaf_bipart_nll": 0.08724929392337799
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_3.p",
+        "nll": 0.6464424729347229,
+        "level_0/community_nll": 0.08149891346693039,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.2157452255487442,
+        "level_1/bipart_nll": 0.9956408143043518,
+        "leaf_community_nll": 0.2157452255487442,
+        "leaf_bipart_nll": 0.9956408143043518
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_30.p",
+        "nll": 0.7483446598052979,
+        "level_0/community_nll": 0.08049862831830978,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4186890423297882,
+        "level_1/bipart_nll": 0.9975016713142395,
+        "leaf_community_nll": 0.4186890423297882,
+        "leaf_bipart_nll": 0.9975016713142395
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_31.p",
+        "nll": 0.471626877784729,
+        "level_0/community_nll": 0.08142983913421631,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.25922611355781555,
+        "level_1/bipart_nll": 0.6025978326797485,
+        "leaf_community_nll": 0.25922611355781555,
+        "leaf_bipart_nll": 0.6025978326797485
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_32.p",
+        "nll": 0.4747166335582733,
+        "level_0/community_nll": 0.03307586908340454,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.788872241973877,
+        "level_1/bipart_nll": 0.12748514115810394,
+        "leaf_community_nll": 0.788872241973877,
+        "leaf_bipart_nll": 0.12748514115810394
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_33.p",
+        "nll": 0.49347609281539917,
+        "level_0/community_nll": 0.046676404774188995,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.23207320272922516,
+        "level_1/bipart_nll": 0.708202600479126,
+        "leaf_community_nll": 0.23207320272922516,
+        "leaf_bipart_nll": 0.708202600479126
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_34.p",
+        "nll": 0.5718379616737366,
+        "level_0/community_nll": 0.046263888478279114,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.9388905167579651,
+        "level_1/bipart_nll": 0.15852145850658417,
+        "leaf_community_nll": 0.9388905167579651,
+        "leaf_bipart_nll": 0.15852145850658417
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_35.p",
+        "nll": 1.1265164613723755,
+        "level_0/community_nll": 0.03484298661351204,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.8991533517837524,
+        "level_1/bipart_nll": 0.319036602973938,
+        "leaf_community_nll": 1.8991533517837524,
+        "leaf_bipart_nll": 0.319036602973938
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_36.p",
+        "nll": 0.5060562491416931,
+        "level_0/community_nll": 0.03676794096827507,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.8014962673187256,
+        "level_1/bipart_nll": 0.1738482564687729,
+        "leaf_community_nll": 0.8014962673187256,
+        "leaf_bipart_nll": 0.1738482564687729
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_37.p",
+        "nll": 0.2568434774875641,
+        "level_0/community_nll": 0.024491019546985626,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3787223994731903,
+        "level_1/bipart_nll": 0.11047353595495224,
+        "leaf_community_nll": 0.3787223994731903,
+        "leaf_bipart_nll": 0.11047353595495224
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_38.p",
+        "nll": 0.6139869689941406,
+        "level_0/community_nll": 0.05323146656155586,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.8396838307380676,
+        "level_1/bipart_nll": 0.33505862951278687,
+        "leaf_community_nll": 0.8396838307380676,
+        "leaf_bipart_nll": 0.33505862951278687
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_39.p",
+        "nll": 0.461698979139328,
+        "level_0/community_nll": 0.05310337245464325,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.662947952747345,
+        "level_1/bipart_nll": 0.2073465883731842,
+        "leaf_community_nll": 0.662947952747345,
+        "leaf_bipart_nll": 0.2073465883731842
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_4.p",
+        "nll": 0.8453309535980225,
+        "level_0/community_nll": 0.05708330124616623,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.3096100091934204,
+        "level_1/bipart_nll": 0.32396867871284485,
+        "leaf_community_nll": 1.3096100091934204,
+        "leaf_bipart_nll": 0.32396867871284485
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_40.p",
+        "nll": 0.45077940821647644,
+        "level_0/community_nll": 0.05479629710316658,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.21034754812717438,
+        "level_1/bipart_nll": 0.6364150047302246,
+        "leaf_community_nll": 0.21034754812717438,
+        "leaf_bipart_nll": 0.6364150047302246
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_41.p",
+        "nll": 0.6320117115974426,
+        "level_0/community_nll": 0.08085288107395172,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.2182125747203827,
+        "level_1/bipart_nll": 0.9649580121040344,
+        "leaf_community_nll": 0.2182125747203827,
+        "leaf_bipart_nll": 0.9649580121040344
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_42.p",
+        "nll": 0.320516973733902,
+        "level_0/community_nll": 0.04829014837741852,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.41625845432281494,
+        "level_1/bipart_nll": 0.17648537456989288,
+        "leaf_community_nll": 0.41625845432281494,
+        "leaf_bipart_nll": 0.17648537456989288
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_43.p",
+        "nll": 1.378889799118042,
+        "level_0/community_nll": 0.04154685139656067,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.344911813735962,
+        "level_1/bipart_nll": 0.3713209629058838,
+        "leaf_community_nll": 2.344911813735962,
+        "leaf_bipart_nll": 0.3713209629058838
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_44.p",
+        "nll": 1.1661523580551147,
+        "level_0/community_nll": 0.04166312888264656,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.8795534372329712,
+        "level_1/bipart_nll": 0.4110880196094513,
+        "leaf_community_nll": 1.8795534372329712,
+        "leaf_bipart_nll": 0.4110880196094513
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_45.p",
+        "nll": 0.5718133449554443,
+        "level_0/community_nll": 0.014225400984287262,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.0334008932113647,
+        "level_1/bipart_nll": 0.09600043296813965,
+        "leaf_community_nll": 1.0334008932113647,
+        "leaf_bipart_nll": 0.09600043296813965
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_46.p",
+        "nll": 1.025909662246704,
+        "level_0/community_nll": 0.05392678827047348,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.6858142614364624,
+        "level_1/bipart_nll": 0.3120783865451813,
+        "leaf_community_nll": 1.6858142614364624,
+        "leaf_bipart_nll": 0.3120783865451813
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_47.p",
+        "nll": 1.1822476387023926,
+        "level_0/community_nll": 0.03199309855699539,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.038722038269043,
+        "level_1/bipart_nll": 0.29377999901771545,
+        "leaf_community_nll": 2.038722038269043,
+        "leaf_bipart_nll": 0.29377999901771545
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_48.p",
+        "nll": 0.6565518975257874,
+        "level_0/community_nll": 0.024784991517663002,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.1441478729248047,
+        "level_1/bipart_nll": 0.1441708505153656,
+        "leaf_community_nll": 1.1441478729248047,
+        "leaf_bipart_nll": 0.1441708505153656
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_49.p",
+        "nll": 1.4977482557296753,
+        "level_0/community_nll": 0.05703629553318024,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.5921707153320312,
+        "level_1/bipart_nll": 0.3462894856929779,
+        "leaf_community_nll": 2.5921707153320312,
+        "leaf_bipart_nll": 0.3462894856929779
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_5.p",
+        "nll": 0.8716773986816406,
+        "level_0/community_nll": 0.02169203944504261,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5246273279190063,
+        "level_1/bipart_nll": 0.19703543186187744,
+        "leaf_community_nll": 1.5246273279190063,
+        "leaf_bipart_nll": 0.19703543186187744
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_50.p",
+        "nll": 0.9327065944671631,
+        "level_0/community_nll": 0.044376324862241745,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.4998241662979126,
+        "level_1/bipart_nll": 0.3212125897407532,
+        "leaf_community_nll": 1.4998241662979126,
+        "leaf_bipart_nll": 0.3212125897407532
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_51.p",
+        "nll": 0.36434274911880493,
+        "level_0/community_nll": 0.04682134464383125,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4770612418651581,
+        "level_1/bipart_nll": 0.20480290055274963,
+        "leaf_community_nll": 0.4770612418651581,
+        "leaf_bipart_nll": 0.20480290055274963
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_52.p",
+        "nll": 0.8965355157852173,
+        "level_0/community_nll": 0.041216831654310226,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.4599226713180542,
+        "level_1/bipart_nll": 0.2919315695762634,
+        "leaf_community_nll": 1.4599226713180542,
+        "leaf_bipart_nll": 0.2919315695762634
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_53.p",
+        "nll": 0.6461824178695679,
+        "level_0/community_nll": 0.033099908381700516,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.1227551698684692,
+        "level_1/bipart_nll": 0.13650983572006226,
+        "leaf_community_nll": 1.1227551698684692,
+        "leaf_bipart_nll": 0.13650983572006226
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_54.p",
+        "nll": 0.340200811624527,
+        "level_0/community_nll": 0.041205182671546936,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.5129430890083313,
+        "level_1/bipart_nll": 0.12625336647033691,
+        "leaf_community_nll": 0.5129430890083313,
+        "leaf_bipart_nll": 0.12625336647033691
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_55.p",
+        "nll": 1.2594939470291138,
+        "level_0/community_nll": 0.05370216444134712,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.051731586456299,
+        "level_1/bipart_nll": 0.4135541319847107,
+        "leaf_community_nll": 2.051731586456299,
+        "leaf_bipart_nll": 0.4135541319847107
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_56.p",
+        "nll": 0.40610259771347046,
+        "level_0/community_nll": 0.036884061992168427,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6334123015403748,
+        "level_1/bipart_nll": 0.14190879464149475,
+        "leaf_community_nll": 0.6334123015403748,
+        "leaf_bipart_nll": 0.14190879464149475
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_57.p",
+        "nll": 0.46284347772598267,
+        "level_0/community_nll": 0.03926945850253105,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.7450181841850281,
+        "level_1/bipart_nll": 0.1413993239402771,
+        "leaf_community_nll": 0.7450181841850281,
+        "leaf_bipart_nll": 0.1413993239402771
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_58.p",
+        "nll": 1.1497056484222412,
+        "level_0/community_nll": 0.04827287793159485,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.8549892902374268,
+        "level_1/bipart_nll": 0.3961491882801056,
+        "leaf_community_nll": 1.8549892902374268,
+        "leaf_bipart_nll": 0.3961491882801056
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_59.p",
+        "nll": 1.6162205934524536,
+        "level_0/community_nll": 0.03394939750432968,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.8020853996276855,
+        "level_1/bipart_nll": 0.396406352519989,
+        "leaf_community_nll": 2.8020853996276855,
+        "leaf_bipart_nll": 0.396406352519989
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_6.p",
+        "nll": 0.20099501311779022,
+        "level_0/community_nll": 0.018008464947342873,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.27921062707901,
+        "level_1/bipart_nll": 0.10477092862129211,
+        "leaf_community_nll": 0.27921062707901,
+        "leaf_bipart_nll": 0.10477092862129211
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_60.p",
+        "nll": 0.17082534730434418,
+        "level_0/community_nll": 0.0285784974694252,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.24433688819408417,
+        "level_1/bipart_nll": 0.06873533129692078,
+        "leaf_community_nll": 0.24433688819408417,
+        "leaf_bipart_nll": 0.06873533129692078
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_61.p",
+        "nll": 0.4403074383735657,
+        "level_0/community_nll": 0.03776836767792702,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6513163447380066,
+        "level_1/bipart_nll": 0.19153013825416565,
+        "leaf_community_nll": 0.6513163447380066,
+        "leaf_bipart_nll": 0.19153013825416565
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_62.p",
+        "nll": 0.9685312509536743,
+        "level_0/community_nll": 0.05886649712920189,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5238298177719116,
+        "level_1/bipart_nll": 0.3543662428855896,
+        "leaf_community_nll": 1.5238298177719116,
+        "leaf_bipart_nll": 0.3543662428855896
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_63.p",
+        "nll": 0.41109031438827515,
+        "level_0/community_nll": 0.038627494126558304,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.5177287459373474,
+        "level_1/bipart_nll": 0.26582440733909607,
+        "leaf_community_nll": 0.5177287459373474,
+        "leaf_bipart_nll": 0.26582440733909607
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_64.p",
+        "nll": 0.20023447275161743,
+        "level_0/community_nll": 0.015901578590273857,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.3054618239402771,
+        "level_1/bipart_nll": 0.07910554856061935,
+        "leaf_community_nll": 0.3054618239402771,
+        "leaf_bipart_nll": 0.07910554856061935
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_65.p",
+        "nll": 0.06715336441993713,
+        "level_0/community_nll": 0.01914340630173683,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.09163619577884674,
+        "level_1/bipart_nll": 0.023527126759290695,
+        "leaf_community_nll": 0.09163619577884674,
+        "leaf_bipart_nll": 0.023527126759290695
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_66.p",
+        "nll": 0.7996172904968262,
+        "level_0/community_nll": 0.040409620851278305,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.289544939994812,
+        "level_1/bipart_nll": 0.2692801058292389,
+        "leaf_community_nll": 1.289544939994812,
+        "leaf_bipart_nll": 0.2692801058292389
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_67.p",
+        "nll": 0.9890622496604919,
+        "level_0/community_nll": 0.04753315448760986,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.6016901731491089,
+        "level_1/bipart_nll": 0.32890117168426514,
+        "leaf_community_nll": 1.6016901731491089,
+        "leaf_bipart_nll": 0.32890117168426514
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_68.p",
+        "nll": 1.4105068445205688,
+        "level_0/community_nll": 0.03654118999838829,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.3510332107543945,
+        "level_1/bipart_nll": 0.4334392845630646,
+        "leaf_community_nll": 2.3510332107543945,
+        "leaf_bipart_nll": 0.4334392845630646
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_69.p",
+        "nll": 1.3715394735336304,
+        "level_0/community_nll": 0.03779133781790733,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.340118646621704,
+        "level_1/bipart_nll": 0.3651690185070038,
+        "leaf_community_nll": 2.340118646621704,
+        "leaf_bipart_nll": 0.3651690185070038
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_7.p",
+        "nll": 0.1105598583817482,
+        "level_0/community_nll": 0.02091415785253048,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.14878800511360168,
+        "level_1/bipart_nll": 0.05141755938529968,
+        "leaf_community_nll": 0.14878800511360168,
+        "leaf_bipart_nll": 0.05141755938529968
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_70.p",
+        "nll": 0.8616538047790527,
+        "level_0/community_nll": 0.05377303436398506,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.2946412563323975,
+        "level_1/bipart_nll": 0.37489333748817444,
+        "leaf_community_nll": 1.2946412563323975,
+        "leaf_bipart_nll": 0.37489333748817444
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_71.p",
+        "nll": 0.5332287549972534,
+        "level_0/community_nll": 0.03449751064181328,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.7506783604621887,
+        "level_1/bipart_nll": 0.28128165006637573,
+        "leaf_community_nll": 0.7506783604621887,
+        "leaf_bipart_nll": 0.28128165006637573
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_72.p",
+        "nll": 0.32586750388145447,
+        "level_0/community_nll": 0.02105427160859108,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4796541631221771,
+        "level_1/bipart_nll": 0.15102657675743103,
+        "leaf_community_nll": 0.4796541631221771,
+        "leaf_bipart_nll": 0.15102657675743103
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_73.p",
+        "nll": 0.5767083764076233,
+        "level_0/community_nll": 0.04250439256429672,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.9431326389312744,
+        "level_1/bipart_nll": 0.16777971386909485,
+        "leaf_community_nll": 0.9431326389312744,
+        "leaf_bipart_nll": 0.16777971386909485
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_74.p",
+        "nll": 0.6251748204231262,
+        "level_0/community_nll": 0.0301884226500988,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.021714687347412,
+        "level_1/bipart_nll": 0.19844651222229004,
+        "leaf_community_nll": 1.021714687347412,
+        "leaf_bipart_nll": 0.19844651222229004
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_75.p",
+        "nll": 0.25761929154396057,
+        "level_0/community_nll": 0.014931880868971348,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.41166311502456665,
+        "level_1/bipart_nll": 0.08864358812570572,
+        "leaf_community_nll": 0.41166311502456665,
+        "leaf_bipart_nll": 0.08864358812570572
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_76.p",
+        "nll": 0.761465311050415,
+        "level_0/community_nll": 0.03873734548687935,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.1797504425048828,
+        "level_1/bipart_nll": 0.3044428527355194,
+        "leaf_community_nll": 1.1797504425048828,
+        "leaf_bipart_nll": 0.3044428527355194
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_77.p",
+        "nll": 1.0611056089401245,
+        "level_0/community_nll": 0.04981723055243492,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.6935629844665527,
+        "level_1/bipart_nll": 0.3788308799266815,
+        "leaf_community_nll": 1.6935629844665527,
+        "leaf_bipart_nll": 0.3788308799266815
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_78.p",
+        "nll": 0.25565263628959656,
+        "level_0/community_nll": 0.029406839981675148,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.38351699709892273,
+        "level_1/bipart_nll": 0.09838145226240158,
+        "leaf_community_nll": 0.38351699709892273,
+        "leaf_bipart_nll": 0.09838145226240158
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_79.p",
+        "nll": 0.820314884185791,
+        "level_0/community_nll": 0.06083107367157936,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.14542604982852936,
+        "level_1/bipart_nll": 1.4343726634979248,
+        "leaf_community_nll": 0.14542604982852936,
+        "leaf_bipart_nll": 1.4343726634979248
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_8.p",
+        "nll": 0.9999896883964539,
+        "level_0/community_nll": 0.03938954696059227,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.5806012153625488,
+        "level_1/bipart_nll": 0.37998872995376587,
+        "leaf_community_nll": 1.5806012153625488,
+        "leaf_bipart_nll": 0.37998872995376587
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_80.p",
+        "nll": 0.348029762506485,
+        "level_0/community_nll": 0.045087505131959915,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.38087841868400574,
+        "level_1/bipart_nll": 0.2700936198234558,
+        "leaf_community_nll": 0.38087841868400574,
+        "leaf_bipart_nll": 0.2700936198234558
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_81.p",
+        "nll": 0.16591031849384308,
+        "level_0/community_nll": 0.018147427588701248,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.24431249499320984,
+        "level_1/bipart_nll": 0.06936071813106537,
+        "leaf_community_nll": 0.24431249499320984,
+        "leaf_bipart_nll": 0.06936071813106537
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_82.p",
+        "nll": 0.7471693158149719,
+        "level_0/community_nll": 0.031126873567700386,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.1924256086349487,
+        "level_1/bipart_nll": 0.2707861363887787,
+        "leaf_community_nll": 1.1924256086349487,
+        "leaf_bipart_nll": 0.2707861363887787
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_83.p",
+        "nll": 0.663667619228363,
+        "level_0/community_nll": 0.08455036580562592,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.30272549390792847,
+        "level_1/bipart_nll": 0.9400593638420105,
+        "leaf_community_nll": 0.30272549390792847,
+        "leaf_bipart_nll": 0.9400593638420105
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_84.p",
+        "nll": 0.8550612330436707,
+        "level_0/community_nll": 0.0522078238427639,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.3278019428253174,
+        "level_1/bipart_nll": 0.3301127552986145,
+        "leaf_community_nll": 1.3278019428253174,
+        "leaf_bipart_nll": 0.3301127552986145
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_85.p",
+        "nll": 1.288187026977539,
+        "level_0/community_nll": 0.043140120804309845,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.2663588523864746,
+        "level_1/bipart_nll": 0.26687511801719666,
+        "leaf_community_nll": 2.2663588523864746,
+        "leaf_bipart_nll": 0.26687511801719666
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_86.p",
+        "nll": 0.3372040390968323,
+        "level_0/community_nll": 0.03660081326961517,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.5015844106674194,
+        "level_1/bipart_nll": 0.13622283935546875,
+        "leaf_community_nll": 0.5015844106674194,
+        "leaf_bipart_nll": 0.13622283935546875
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_87.p",
+        "nll": 0.4285518229007721,
+        "level_0/community_nll": 0.03401416540145874,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.6089224815368652,
+        "level_1/bipart_nll": 0.2141670137643814,
+        "leaf_community_nll": 0.6089224815368652,
+        "leaf_bipart_nll": 0.2141670137643814
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_88.p",
+        "nll": 0.3473820090293884,
+        "level_0/community_nll": 0.0398244708776474,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.47088727355003357,
+        "level_1/bipart_nll": 0.1840522587299347,
+        "leaf_community_nll": 0.47088727355003357,
+        "leaf_bipart_nll": 0.1840522587299347
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_89.p",
+        "nll": 0.4977113902568817,
+        "level_0/community_nll": 0.03229113668203354,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.8886258006095886,
+        "level_1/bipart_nll": 0.07450588792562485,
+        "leaf_community_nll": 0.8886258006095886,
+        "leaf_bipart_nll": 0.07450588792562485
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_9.p",
+        "nll": 0.8845869302749634,
+        "level_0/community_nll": 0.041964828968048096,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.393487572669983,
+        "level_1/bipart_nll": 0.33372142910957336,
+        "leaf_community_nll": 1.393487572669983,
+        "leaf_bipart_nll": 0.33372142910957336
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_90.p",
+        "nll": 0.9608431458473206,
+        "level_0/community_nll": 0.0548914410173893,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.4571101665496826,
+        "level_1/bipart_nll": 0.4096846580505371,
+        "leaf_community_nll": 1.4571101665496826,
+        "leaf_bipart_nll": 0.4096846580505371
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_91.p",
+        "nll": 0.7256080508232117,
+        "level_0/community_nll": 0.03155795857310295,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.2704757452011108,
+        "level_1/bipart_nll": 0.14918242394924164,
+        "leaf_community_nll": 1.2704757452011108,
+        "leaf_bipart_nll": 0.14918242394924164
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_92.p",
+        "nll": 1.6817480325698853,
+        "level_0/community_nll": 0.03926541283726692,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.8587117195129395,
+        "level_1/bipart_nll": 0.46551886200904846,
+        "leaf_community_nll": 2.8587117195129395,
+        "leaf_bipart_nll": 0.46551886200904846
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_93.p",
+        "nll": 0.8822931051254272,
+        "level_0/community_nll": 0.047686345875263214,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.3630034923553467,
+        "level_1/bipart_nll": 0.3538963496685028,
+        "leaf_community_nll": 1.3630034923553467,
+        "leaf_bipart_nll": 0.3538963496685028
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_94.p",
+        "nll": 0.23663023114204407,
+        "level_0/community_nll": 0.04402148351073265,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.2225257009267807,
+        "level_1/bipart_nll": 0.2067132592201233,
+        "leaf_community_nll": 0.2225257009267807,
+        "leaf_bipart_nll": 0.2067132592201233
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_95.p",
+        "nll": 0.5176289677619934,
+        "level_0/community_nll": 0.048894334584474564,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.8004870414733887,
+        "level_1/bipart_nll": 0.18587660789489746,
+        "leaf_community_nll": 0.8004870414733887,
+        "leaf_bipart_nll": 0.18587660789489746
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_96.p",
+        "nll": 0.9276919364929199,
+        "level_0/community_nll": 0.04304090514779091,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.505366325378418,
+        "level_1/bipart_nll": 0.30697664618492126,
+        "leaf_community_nll": 1.505366325378418,
+        "leaf_bipart_nll": 0.30697664618492126
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_97.p",
+        "nll": 0.29219433665275574,
+        "level_0/community_nll": 0.03891472890973091,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 0.4406067430973053,
+        "level_1/bipart_nll": 0.10486716777086258,
+        "leaf_community_nll": 0.4406067430973053,
+        "leaf_bipart_nll": 0.10486716777086258
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_98.p",
+        "nll": 0.8853709101676941,
+        "level_0/community_nll": 0.034521713852882385,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.4550316333770752,
+        "level_1/bipart_nll": 0.2811885476112366,
+        "leaf_community_nll": 1.4550316333770752,
+        "leaf_bipart_nll": 0.2811885476112366
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_train_BFSDC_precompute/train_99.p",
+        "nll": 0.7249166369438171,
+        "level_0/community_nll": 0.042608827352523804,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 1.0478116273880005,
+        "level_1/bipart_nll": 0.35941281914711,
+        "leaf_community_nll": 1.0478116273880005,
+        "leaf_bipart_nll": 0.35941281914711
+      }
+    ],
+    "validation": [
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_0.p",
+        "nll": 2.414226531982422,
+        "level_0/community_nll": 0.06640421599149704,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.383885860443115,
+        "level_1/bipart_nll": 0.37816300988197327,
+        "leaf_community_nll": 4.383885860443115,
+        "leaf_bipart_nll": 0.37816300988197327
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_1.p",
+        "nll": 2.0298190116882324,
+        "level_0/community_nll": 0.543157696723938,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.0951755046844482,
+        "level_1/bipart_nll": 1.4213049411773682,
+        "leaf_community_nll": 2.0951755046844482,
+        "leaf_bipart_nll": 1.4213049411773682
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_10.p",
+        "nll": 2.305067300796509,
+        "level_0/community_nll": 0.045855600386857986,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.1644816398620605,
+        "level_1/bipart_nll": 0.3997974097728729,
+        "leaf_community_nll": 4.1644816398620605,
+        "leaf_bipart_nll": 0.3997974097728729
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_11.p",
+        "nll": 2.589914321899414,
+        "level_0/community_nll": 0.012282396666705608,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 5.0835747718811035,
+        "level_1/bipart_nll": 0.08397148549556732,
+        "leaf_community_nll": 5.0835747718811035,
+        "leaf_bipart_nll": 0.08397148549556732
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_12.p",
+        "nll": 3.467111587524414,
+        "level_0/community_nll": 0.0565376952290535,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 6.63646936416626,
+        "level_1/bipart_nll": 0.24121613800525665,
+        "leaf_community_nll": 6.63646936416626,
+        "leaf_bipart_nll": 0.24121613800525665
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_13.p",
+        "nll": 2.564729928970337,
+        "level_0/community_nll": 0.08683466166257858,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.653768062591553,
+        "level_1/bipart_nll": 0.3888571560382843,
+        "leaf_community_nll": 4.653768062591553,
+        "leaf_bipart_nll": 0.3888571560382843
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_14.p",
+        "nll": 3.0080575942993164,
+        "level_0/community_nll": 0.06549767404794693,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 5.621349811553955,
+        "level_1/bipart_nll": 0.3292674124240875,
+        "leaf_community_nll": 5.621349811553955,
+        "leaf_bipart_nll": 0.3292674124240875
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_15.p",
+        "nll": 2.6593754291534424,
+        "level_0/community_nll": 0.0365266427397728,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.980803489685059,
+        "level_1/bipart_nll": 0.3014207184314728,
+        "leaf_community_nll": 4.980803489685059,
+        "leaf_bipart_nll": 0.3014207184314728
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_16.p",
+        "nll": 2.599346876144409,
+        "level_0/community_nll": 0.044083122164011,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.810111999511719,
+        "level_1/bipart_nll": 0.34449881315231323,
+        "leaf_community_nll": 4.810111999511719,
+        "leaf_bipart_nll": 0.34449881315231323
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_17.p",
+        "nll": 3.6732306480407715,
+        "level_0/community_nll": 0.08036216348409653,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 6.590005397796631,
+        "level_1/bipart_nll": 0.6760933995246887,
+        "leaf_community_nll": 6.590005397796631,
+        "leaf_bipart_nll": 0.6760933995246887
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_18.p",
+        "nll": 2.588322162628174,
+        "level_0/community_nll": 0.055086854845285416,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.827657222747803,
+        "level_1/bipart_nll": 0.293899804353714,
+        "leaf_community_nll": 4.827657222747803,
+        "leaf_bipart_nll": 0.293899804353714
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_19.p",
+        "nll": 1.5870542526245117,
+        "level_0/community_nll": 0.03728057071566582,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.920363187789917,
+        "level_1/bipart_nll": 0.21646487712860107,
+        "leaf_community_nll": 2.920363187789917,
+        "leaf_bipart_nll": 0.21646487712860107
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_2.p",
+        "nll": 4.365915298461914,
+        "level_0/community_nll": 0.06426018476486206,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 8.355303764343262,
+        "level_1/bipart_nll": 0.31226643919944763,
+        "leaf_community_nll": 8.355303764343262,
+        "leaf_bipart_nll": 0.31226643919944763
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_20.p",
+        "nll": 4.737329959869385,
+        "level_0/community_nll": 0.04052996262907982,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 9.299978256225586,
+        "level_1/bipart_nll": 0.1341518759727478,
+        "leaf_community_nll": 9.299978256225586,
+        "leaf_bipart_nll": 0.1341518759727478
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_21.p",
+        "nll": 1.3652395009994507,
+        "level_0/community_nll": 0.04813779145479202,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.4467031955718994,
+        "level_1/bipart_nll": 0.2356378436088562,
+        "leaf_community_nll": 2.4467031955718994,
+        "leaf_bipart_nll": 0.2356378436088562
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_22.p",
+        "nll": 4.174335956573486,
+        "level_0/community_nll": 0.06476272642612457,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 7.959320068359375,
+        "level_1/bipart_nll": 0.3245886266231537,
+        "leaf_community_nll": 7.959320068359375,
+        "leaf_bipart_nll": 0.3245886266231537
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_23.p",
+        "nll": 2.1327855587005615,
+        "level_0/community_nll": 0.04266422241926193,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.0680766105651855,
+        "level_1/bipart_nll": 0.1548304706811905,
+        "leaf_community_nll": 4.0680766105651855,
+        "leaf_bipart_nll": 0.1548304706811905
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_24.p",
+        "nll": 2.989758014678955,
+        "level_0/community_nll": 0.02316283993422985,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 5.785137176513672,
+        "level_1/bipart_nll": 0.17121589183807373,
+        "leaf_community_nll": 5.785137176513672,
+        "leaf_bipart_nll": 0.17121589183807373
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_25.p",
+        "nll": 2.5260815620422363,
+        "level_0/community_nll": 0.036197125911712646,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.827663898468018,
+        "level_1/bipart_nll": 0.18830224871635437,
+        "leaf_community_nll": 4.827663898468018,
+        "leaf_bipart_nll": 0.18830224871635437
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_26.p",
+        "nll": 2.838533878326416,
+        "level_0/community_nll": 0.03665405511856079,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 5.527637004852295,
+        "level_1/bipart_nll": 0.11277678608894348,
+        "leaf_community_nll": 5.527637004852295,
+        "leaf_bipart_nll": 0.11277678608894348
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_27.p",
+        "nll": 2.1851816177368164,
+        "level_0/community_nll": 0.04074730724096298,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.079831123352051,
+        "level_1/bipart_nll": 0.24978475272655487,
+        "leaf_community_nll": 4.079831123352051,
+        "leaf_bipart_nll": 0.24978475272655487
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_28.p",
+        "nll": 5.207274913787842,
+        "level_0/community_nll": 0.06757201999425888,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 10.208267211914062,
+        "level_1/bipart_nll": 0.1387113481760025,
+        "leaf_community_nll": 10.208267211914062,
+        "leaf_bipart_nll": 0.1387113481760025
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_29.p",
+        "nll": 3.4209542274475098,
+        "level_0/community_nll": 0.027905942872166634,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 6.714207172393799,
+        "level_1/bipart_nll": 0.09979552775621414,
+        "leaf_community_nll": 6.714207172393799,
+        "leaf_bipart_nll": 0.09979552775621414
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_3.p",
+        "nll": 3.433300733566284,
+        "level_0/community_nll": 0.042907893657684326,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 6.7094197273254395,
+        "level_1/bipart_nll": 0.11427388340234756,
+        "leaf_community_nll": 6.7094197273254395,
+        "leaf_bipart_nll": 0.11427388340234756
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_30.p",
+        "nll": 2.428962469100952,
+        "level_0/community_nll": 0.03190506622195244,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.694077968597412,
+        "level_1/bipart_nll": 0.13194166123867035,
+        "leaf_community_nll": 4.694077968597412,
+        "leaf_bipart_nll": 0.13194166123867035
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_31.p",
+        "nll": 4.095198631286621,
+        "level_0/community_nll": 0.04474053159356117,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 8.048418045043945,
+        "level_1/bipart_nll": 0.09723863005638123,
+        "leaf_community_nll": 8.048418045043945,
+        "leaf_bipart_nll": 0.09723863005638123
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_4.p",
+        "nll": 2.507506847381592,
+        "level_0/community_nll": 0.027443820610642433,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.768819808959961,
+        "level_1/bipart_nll": 0.21875005960464478,
+        "leaf_community_nll": 4.768819808959961,
+        "leaf_bipart_nll": 0.21875005960464478
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_5.p",
+        "nll": 2.5617246627807617,
+        "level_0/community_nll": 0.06813409924507141,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.591991424560547,
+        "level_1/bipart_nll": 0.4633236229419708,
+        "leaf_community_nll": 4.591991424560547,
+        "leaf_bipart_nll": 0.4633236229419708
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_6.p",
+        "nll": 3.7872073650360107,
+        "level_0/community_nll": 0.05302414670586586,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 7.239078521728516,
+        "level_1/bipart_nll": 0.2823121249675751,
+        "leaf_community_nll": 7.239078521728516,
+        "leaf_bipart_nll": 0.2823121249675751
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_7.p",
+        "nll": 1.3152709007263184,
+        "level_0/community_nll": 0.046927016228437424,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 2.374316692352295,
+        "level_1/bipart_nll": 0.20929820835590363,
+        "leaf_community_nll": 2.374316692352295,
+        "leaf_bipart_nll": 0.20929820835590363
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_8.p",
+        "nll": 2.4122424125671387,
+        "level_0/community_nll": 0.036432042717933655,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 4.665477275848389,
+        "level_1/bipart_nll": 0.12257511168718338,
+        "leaf_community_nll": 4.665477275848389,
+        "leaf_bipart_nll": 0.12257511168718338
+      },
+      {
+        "file": "/home/zhuraa/projects/GDL-HiGen/data/scaling-v1/small/SBM/model_higen_dev_BFSDC_precompute/dev_9.p",
+        "nll": 2.67063570022583,
+        "level_0/community_nll": 0.048071470111608505,
+        "level_0/bipart_nll": 0.0,
+        "level_1/community_nll": 5.00963020324707,
+        "level_1/bipart_nll": 0.28356996178627014,
+        "leaf_community_nll": 5.00963020324707,
+        "leaf_bipart_nll": 0.28356996178627014
+      }
+    ]
+  },
+  "replicates": [
+    {
+      "seed": 1234,
+      "scores": {
+        "validation": {
+          "mmd_degree": 0.00765839776520405,
+          "mmd_clustering": 0.058187838232764515,
+          "mmd_4orbits": 0.08630989634919917,
+          "mmd_spectral": 0.009973584173953443
+        },
+        "test": {
+          "mmd_degree": 0.005275182649915555,
+          "mmd_clustering": 0.05173347523087764,
+          "mmd_4orbits": 0.05923348721567935,
+          "mmd_spectral": 0.009562775422660375
+        }
+      },
+      "bootstrap": {
+        "validation": {},
+        "test": {}
+      }
+    },
+    {
+      "seed": 2345,
+      "scores": {
+        "validation": {
+          "mmd_degree": 0.009486712196130842,
+          "mmd_clustering": 0.05925671943028026,
+          "mmd_4orbits": 0.093986969664468,
+          "mmd_spectral": 0.007180826276316665
+        },
+        "test": {
+          "mmd_degree": 0.0063767722733312215,
+          "mmd_clustering": 0.052099652427502224,
+          "mmd_4orbits": 0.06950570467680785,
+          "mmd_spectral": 0.008484839350598739
+        }
+      },
+      "bootstrap": {
+        "validation": {},
+        "test": {}
+      }
+    },
+    {
+      "seed": 3456,
+      "scores": {
+        "validation": {
+          "mmd_degree": 0.0125384935628583,
+          "mmd_clustering": 0.0592654822407255,
+          "mmd_4orbits": 0.075650077830012,
+          "mmd_spectral": 0.007696292139857341
+        },
+        "test": {
+          "mmd_degree": 0.008588014307145286,
+          "mmd_clustering": 0.05209884929977466,
+          "mmd_4orbits": 0.06960974645493712,
+          "mmd_spectral": 0.007637922503175076
+        }
+      },
+      "bootstrap": {
+        "validation": {},
+        "test": {}
+      }
+    }
+  ],
+  "generated_statistics": [
+    {
+      "nodes": 132,
+      "edges": 641,
+      "mean_degree": 9.712121212121213,
+      "clustering": 0.30715865850435226,
+      "communities": 4,
+      "within_density": 0.2764412165229233,
+      "between_density": 0.004966630451652957,
+      "within_budget_error": 19.0
+    },
+    {
+      "nodes": 205,
+      "edges": 1151,
+      "mean_degree": 11.229268292682926,
+      "clustering": 0.25311990043370697,
+      "communities": 5,
+      "within_density": 0.2602275478092472,
+      "between_density": 0.004529471363013291,
+      "within_budget_error": 22.0
+    },
+    {
+      "nodes": 196,
+      "edges": 907,
+      "mean_degree": 9.255102040816327,
+      "clustering": 0.24352354832428433,
+      "communities": 5,
+      "within_density": 0.21970671468999228,
+      "between_density": 0.0034815739341785457,
+      "within_budget_error": 14.0
+    },
+    {
+      "nodes": 62,
+      "edges": 254,
+      "mean_degree": 8.193548387096774,
+      "clustering": 0.3230479198221133,
+      "communities": 2,
+      "within_density": 0.2628272251308901,
+      "between_density": 0.003205128205128205,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 161,
+      "edges": 807,
+      "mean_degree": 10.024844720496894,
+      "clustering": 0.3163053233712202,
+      "communities": 5,
+      "within_density": 0.2940038684719536,
+      "between_density": 0.004565322972316659,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 104,
+      "edges": 485,
+      "mean_degree": 9.326923076923077,
+      "clustering": 0.292299645113559,
+      "communities": 3,
+      "within_density": 0.2637423653525819,
+      "between_density": 0.0028129395218002813,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 99,
+      "edges": 351,
+      "mean_degree": 7.090909090909091,
+      "clustering": 0.2855722279964703,
+      "communities": 4,
+      "within_density": 0.2829226847918437,
+      "between_density": 0.004899292324442025,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 178,
+      "edges": 877,
+      "mean_degree": 9.853932584269662,
+      "clustering": 0.2764393775386226,
+      "communities": 5,
+      "within_density": 0.26147515036403923,
+      "between_density": 0.004049547403525489,
+      "within_budget_error": 13.0
+    },
+    {
+      "nodes": 152,
+      "edges": 649,
+      "mean_degree": 8.539473684210526,
+      "clustering": 0.287334503946346,
+      "communities": 5,
+      "within_density": 0.26784140969162995,
+      "between_density": 0.004453617206169889,
+      "within_budget_error": 13.0
+    },
+    {
+      "nodes": 73,
+      "edges": 395,
+      "mean_degree": 10.821917808219178,
+      "clustering": 0.3439310398617406,
+      "communities": 2,
+      "within_density": 0.2996918335901387,
+      "between_density": 0.004511278195488722,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 86,
+      "edges": 344,
+      "mean_degree": 8.0,
+      "clustering": 0.3117867274844017,
+      "communities": 3,
+      "within_density": 0.2795341098169717,
+      "between_density": 0.003261312678353037,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 45,
+      "edges": 210,
+      "mean_degree": 9.333333333333334,
+      "clustering": 0.29430390597057265,
+      "communities": 3,
+      "within_density": 0.36477987421383645,
+      "between_density": 0.13988095238095238,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 159,
+      "edges": 646,
+      "mean_degree": 8.125786163522013,
+      "clustering": 0.270205963518949,
+      "communities": 5,
+      "within_density": 0.2423030787684926,
+      "between_density": 0.003976143141153081,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 67,
+      "edges": 268,
+      "mean_degree": 8.0,
+      "clustering": 0.27252869557522763,
+      "communities": 2,
+      "within_density": 0.23895401262398558,
+      "between_density": 0.0027223230490018148,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 89,
+      "edges": 390,
+      "mean_degree": 8.764044943820224,
+      "clustering": 0.3265010968553947,
+      "communities": 3,
+      "within_density": 0.2768895348837209,
+      "between_density": 0.003543307086614173,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 64,
+      "edges": 270,
+      "mean_degree": 8.4375,
+      "clustering": 0.30316055472305464,
+      "communities": 2,
+      "within_density": 0.26673326673326675,
+      "between_density": 0.002955665024630542,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 59,
+      "edges": 266,
+      "mean_degree": 9.016949152542374,
+      "clustering": 0.3460314638280738,
+      "communities": 2,
+      "within_density": 0.3083235638921454,
+      "between_density": 0.0034965034965034965,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 130,
+      "edges": 559,
+      "mean_degree": 8.6,
+      "clustering": 0.2988226039922873,
+      "communities": 4,
+      "within_density": 0.25517573423206547,
+      "between_density": 0.004597336715282181,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 157,
+      "edges": 654,
+      "mean_degree": 8.331210191082803,
+      "clustering": 0.2868930359844558,
+      "communities": 5,
+      "within_density": 0.25174251742517423,
+      "between_density": 0.004078719282145407,
+      "within_budget_error": 18.0
+    },
+    {
+      "nodes": 155,
+      "edges": 677,
+      "mean_degree": 8.735483870967743,
+      "clustering": 0.2944392482912407,
+      "communities": 5,
+      "within_density": 0.26569037656903766,
+      "between_density": 0.004400209533787323,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 102,
+      "edges": 465,
+      "mean_degree": 9.117647058823529,
+      "clustering": 0.27870204902849227,
+      "communities": 3,
+      "within_density": 0.26057142857142856,
+      "between_density": 0.0026462805057336078,
+      "within_budget_error": 8.0
+    },
+    {
+      "nodes": 189,
+      "edges": 1018,
+      "mean_degree": 10.772486772486772,
+      "clustering": 0.28002777704728654,
+      "communities": 5,
+      "within_density": 0.2708155726058539,
+      "between_density": 0.0045623640064575,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 181,
+      "edges": 896,
+      "mean_degree": 9.900552486187845,
+      "clustering": 0.26497950253453745,
+      "communities": 5,
+      "within_density": 0.2571690054911531,
+      "between_density": 0.004073163233937903,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 174,
+      "edges": 862,
+      "mean_degree": 9.908045977011493,
+      "clustering": 0.26649488835620994,
+      "communities": 5,
+      "within_density": 0.267258382642998,
+      "between_density": 0.004080273128486968,
+      "within_budget_error": 20.0
+    },
+    {
+      "nodes": 152,
+      "edges": 644,
+      "mean_degree": 8.473684210526315,
+      "clustering": 0.2657682294485699,
+      "communities": 5,
+      "within_density": 0.2649384885764499,
+      "between_density": 0.0044565217391304346,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 101,
+      "edges": 415,
+      "mean_degree": 8.217821782178218,
+      "clustering": 0.27669010955802475,
+      "communities": 3,
+      "within_density": 0.23607888631090487,
+      "between_density": 0.0024052916416115455,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 117,
+      "edges": 611,
+      "mean_degree": 10.444444444444445,
+      "clustering": 0.2929119986355836,
+      "communities": 3,
+      "within_density": 0.26523297491039427,
+      "between_density": 0.00417215634606939,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 122,
+      "edges": 538,
+      "mean_degree": 8.819672131147541,
+      "clustering": 0.3036377891368247,
+      "communities": 4,
+      "within_density": 0.2789934354485777,
+      "between_density": 0.0050423194669547994,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 154,
+      "edges": 682,
+      "mean_degree": 8.857142857142858,
+      "clustering": 0.28852779013257085,
+      "communities": 5,
+      "within_density": 0.26981450252951095,
+      "between_density": 0.004463811244553088,
+      "within_budget_error": 17.0
+    },
+    {
+      "nodes": 141,
+      "edges": 763,
+      "mean_degree": 10.822695035460994,
+      "clustering": 0.2867044809369739,
+      "communities": 4,
+      "within_density": 0.29085760517799353,
+      "between_density": 0.005947553392808867,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 137,
+      "edges": 627,
+      "mean_degree": 9.153284671532846,
+      "clustering": 0.29360707884413567,
+      "communities": 4,
+      "within_density": 0.24740124740124741,
+      "between_density": 0.004630299522500362,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 80,
+      "edges": 412,
+      "mean_degree": 10.3,
+      "clustering": 0.2732186155347919,
+      "communities": 2,
+      "within_density": 0.2607303010890455,
+      "between_density": 0.0031269543464665416,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 180,
+      "edges": 899,
+      "mean_degree": 9.988888888888889,
+      "clustering": 0.2705268603849615,
+      "communities": 5,
+      "within_density": 0.26314152410575425,
+      "between_density": 0.004110120201628539,
+      "within_budget_error": 18.0
+    },
+    {
+      "nodes": 102,
+      "edges": 455,
+      "mean_degree": 8.92156862745098,
+      "clustering": 0.3086246782181037,
+      "communities": 3,
+      "within_density": 0.2552947910704064,
+      "between_density": 0.0026439482961222094,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 171,
+      "edges": 807,
+      "mean_degree": 9.43859649122807,
+      "clustering": 0.256552444039544,
+      "communities": 5,
+      "within_density": 0.2604523646333105,
+      "between_density": 0.004045794955668417,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 146,
+      "edges": 577,
+      "mean_degree": 7.904109589041096,
+      "clustering": 0.28274993428095746,
+      "communities": 5,
+      "within_density": 0.2599520383693046,
+      "between_density": 0.00411764705882353,
+      "within_budget_error": 14.0
+    },
+    {
+      "nodes": 126,
+      "edges": 560,
+      "mean_degree": 8.88888888888889,
+      "clustering": 0.2946789762265952,
+      "communities": 4,
+      "within_density": 0.2742768595041322,
+      "between_density": 0.004882976932143459,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 178,
+      "edges": 911,
+      "mean_degree": 10.235955056179776,
+      "clustering": 0.28053992377426507,
+      "communities": 5,
+      "within_density": 0.2708333333333333,
+      "between_density": 0.004211362733412793,
+      "within_budget_error": 18.0
+    },
+    {
+      "nodes": 60,
+      "edges": 230,
+      "mean_degree": 7.666666666666667,
+      "clustering": 0.30401413401413396,
+      "communities": 3,
+      "within_density": 0.3188908145580589,
+      "between_density": 0.038558256496227995,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 179,
+      "edges": 946,
+      "mean_degree": 10.569832402234637,
+      "clustering": 0.28031428572618894,
+      "communities": 5,
+      "within_density": 0.2776389756402249,
+      "between_density": 0.00447796370492576,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 95,
+      "edges": 414,
+      "mean_degree": 8.715789473684211,
+      "clustering": 0.29344412725217667,
+      "communities": 3,
+      "within_density": 0.25909380982769625,
+      "between_density": 0.0027605244996549345,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 153,
+      "edges": 644,
+      "mean_degree": 8.418300653594772,
+      "clustering": 0.27179418735146277,
+      "communities": 5,
+      "within_density": 0.260475161987041,
+      "between_density": 0.004402448190701171,
+      "within_budget_error": 11.0
+    },
+    {
+      "nodes": 153,
+      "edges": 654,
+      "mean_degree": 8.549019607843137,
+      "clustering": 0.25545946428299354,
+      "communities": 5,
+      "within_density": 0.2618539085860743,
+      "between_density": 0.004414773339076128,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 94,
+      "edges": 419,
+      "mean_degree": 8.914893617021276,
+      "clustering": 0.3165567447322599,
+      "communities": 3,
+      "within_density": 0.27864406779661016,
+      "between_density": 0.0027624309392265192,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 61,
+      "edges": 269,
+      "mean_degree": 8.819672131147541,
+      "clustering": 0.3244811199729232,
+      "communities": 2,
+      "within_density": 0.2823779193205945,
+      "between_density": 0.0033783783783783786,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 88,
+      "edges": 356,
+      "mean_degree": 8.090909090909092,
+      "clustering": 0.31529338746127367,
+      "communities": 3,
+      "within_density": 0.26754047802621433,
+      "between_density": 0.0035559067562228367,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 116,
+      "edges": 533,
+      "mean_degree": 9.189655172413794,
+      "clustering": 0.25132346102173675,
+      "communities": 3,
+      "within_density": 0.23433979269941416,
+      "between_density": 0.0029206919793304874,
+      "within_budget_error": 14.0
+    },
+    {
+      "nodes": 55,
+      "edges": 213,
+      "mean_degree": 7.745454545454545,
+      "clustering": 0.3309675173311536,
+      "communities": 2,
+      "within_density": 0.2870748299319728,
+      "between_density": 0.0026666666666666666,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 61,
+      "edges": 266,
+      "mean_degree": 8.721311475409836,
+      "clustering": 0.3572427572427571,
+      "communities": 2,
+      "within_density": 0.2902869757174393,
+      "between_density": 0.003246753246753247,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 61,
+      "edges": 229,
+      "mean_degree": 7.508196721311475,
+      "clustering": 0.3117162436834567,
+      "communities": 3,
+      "within_density": 0.3016393442622951,
+      "between_density": 0.036885245901639344,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 154,
+      "edges": 653,
+      "mean_degree": 8.480519480519481,
+      "clustering": 0.28576357551418863,
+      "communities": 5,
+      "within_density": 0.25660377358490566,
+      "between_density": 0.004363558961260111,
+      "within_budget_error": 14.0
+    },
+    {
+      "nodes": 65,
+      "edges": 267,
+      "mean_degree": 8.215384615384615,
+      "clustering": 0.3329636175790021,
+      "communities": 2,
+      "within_density": 0.2548262548262548,
+      "between_density": 0.0028735632183908046,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 81,
+      "edges": 320,
+      "mean_degree": 7.901234567901234,
+      "clustering": 0.309510242843576,
+      "communities": 3,
+      "within_density": 0.28862164662349676,
+      "between_density": 0.0037054191755442334,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 66,
+      "edges": 296,
+      "mean_degree": 8.969696969696969,
+      "clustering": 0.28538254674618313,
+      "communities": 2,
+      "within_density": 0.27641509433962264,
+      "between_density": 0.0027649769585253456,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 75,
+      "edges": 369,
+      "mean_degree": 9.84,
+      "clustering": 0.33468393812356634,
+      "communities": 2,
+      "within_density": 0.2658875091307524,
+      "between_density": 0.0035561877667140826,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 64,
+      "edges": 290,
+      "mean_degree": 9.0625,
+      "clustering": 0.3427838526873453,
+      "communities": 2,
+      "within_density": 0.28714859437751006,
+      "between_density": 0.00392156862745098,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 87,
+      "edges": 315,
+      "mean_degree": 7.241379310344827,
+      "clustering": 0.23754475365652536,
+      "communities": 2,
+      "within_density": 0.1515298688683827,
+      "between_density": 0.0017835909631391202,
+      "within_budget_error": 32.0
+    },
+    {
+      "nodes": 154,
+      "edges": 643,
+      "mean_degree": 8.35064935064935,
+      "clustering": 0.2678895675221718,
+      "communities": 5,
+      "within_density": 0.2524109014675052,
+      "between_density": 0.004363558961260111,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 179,
+      "edges": 955,
+      "mean_degree": 10.670391061452515,
+      "clustering": 0.29152610148894526,
+      "communities": 5,
+      "within_density": 0.2816813048933501,
+      "between_density": 0.004473044024170133,
+      "within_budget_error": 24.0
+    },
+    {
+      "nodes": 171,
+      "edges": 767,
+      "mean_degree": 8.970760233918128,
+      "clustering": 0.253967875748333,
+      "communities": 5,
+      "within_density": 0.24011956160743939,
+      "between_density": 0.0038181187087816732,
+      "within_budget_error": 14.0
+    },
+    {
+      "nodes": 91,
+      "edges": 351,
+      "mean_degree": 7.714285714285714,
+      "clustering": 0.33293452579166855,
+      "communities": 4,
+      "within_density": 0.3340020060180542,
+      "between_density": 0.005810200129115558,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 79,
+      "edges": 397,
+      "mean_degree": 10.050632911392405,
+      "clustering": 0.2708144942106613,
+      "communities": 2,
+      "within_density": 0.25605762933857235,
+      "between_density": 0.003861003861003861,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 107,
+      "edges": 492,
+      "mean_degree": 9.19626168224299,
+      "clustering": 0.287696282849056,
+      "communities": 3,
+      "within_density": 0.2522239665096808,
+      "between_density": 0.0026595744680851063,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 78,
+      "edges": 301,
+      "mean_degree": 7.717948717948718,
+      "clustering": 0.34536357517126737,
+      "communities": 3,
+      "within_density": 0.2965587044534413,
+      "between_density": 0.003970223325062035,
+      "within_budget_error": 11.0
+    },
+    {
+      "nodes": 98,
+      "edges": 463,
+      "mean_degree": 9.448979591836734,
+      "clustering": 0.31535411945944564,
+      "communities": 3,
+      "within_density": 0.2848180677540778,
+      "between_density": 0.002849002849002849,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 133,
+      "edges": 485,
+      "mean_degree": 7.293233082706767,
+      "clustering": 0.3065936986989619,
+      "communities": 5,
+      "within_density": 0.26352128883774456,
+      "between_density": 0.0038352272727272727,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 140,
+      "edges": 655,
+      "mean_degree": 9.357142857142858,
+      "clustering": 0.28940047132826885,
+      "communities": 4,
+      "within_density": 0.25577557755775576,
+      "between_density": 0.004790583082398029,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 170,
+      "edges": 795,
+      "mean_degree": 9.352941176470589,
+      "clustering": 0.28364789432627724,
+      "communities": 5,
+      "within_density": 0.26168876482903003,
+      "between_density": 0.003913383772501957,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 106,
+      "edges": 513,
+      "mean_degree": 9.679245283018869,
+      "clustering": 0.31481699536711494,
+      "communities": 3,
+      "within_density": 0.2673056443024494,
+      "between_density": 0.0029834553837808516,
+      "within_budget_error": 13.0
+    },
+    {
+      "nodes": 67,
+      "edges": 289,
+      "mean_degree": 8.626865671641792,
+      "clustering": 0.33806074181403395,
+      "communities": 2,
+      "within_density": 0.259763851044505,
+      "between_density": 0.002702702702702703,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 100,
+      "edges": 450,
+      "mean_degree": 9.0,
+      "clustering": 0.2826655131074634,
+      "communities": 3,
+      "within_density": 0.26454709058188364,
+      "between_density": 0.0027413950654888823,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 71,
+      "edges": 339,
+      "mean_degree": 9.549295774647888,
+      "clustering": 0.28658682751474807,
+      "communities": 2,
+      "within_density": 0.27132412672623885,
+      "between_density": 0.003987240829346092,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 153,
+      "edges": 648,
+      "mean_degree": 8.470588235294118,
+      "clustering": 0.2865070370002685,
+      "communities": 5,
+      "within_density": 0.26208981001727116,
+      "between_density": 0.004402920962199313,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 148,
+      "edges": 643,
+      "mean_degree": 8.68918918918919,
+      "clustering": 0.28932616568065483,
+      "communities": 5,
+      "within_density": 0.27488584474885847,
+      "between_density": 0.004719152854511971,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 146,
+      "edges": 767,
+      "mean_degree": 10.506849315068493,
+      "clustering": 0.30441753838049285,
+      "communities": 4,
+      "within_density": 0.2763761467889908,
+      "between_density": 0.005521395407202911,
+      "within_budget_error": 14.0
+    },
+    {
+      "nodes": 82,
+      "edges": 394,
+      "mean_degree": 9.609756097560975,
+      "clustering": 0.24752202582754557,
+      "communities": 2,
+      "within_density": 0.23529411764705882,
+      "between_density": 0.0035885167464114833,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 145,
+      "edges": 658,
+      "mean_degree": 9.075862068965517,
+      "clustering": 0.2884682366255977,
+      "communities": 4,
+      "within_density": 0.2380588460068781,
+      "between_density": 0.004473986961523712,
+      "within_budget_error": 15.0
+    },
+    {
+      "nodes": 191,
+      "edges": 991,
+      "mean_degree": 10.37696335078534,
+      "clustering": 0.2535830302717955,
+      "communities": 5,
+      "within_density": 0.2555708390646492,
+      "between_density": 0.0042729152308752585,
+      "within_budget_error": 20.0
+    },
+    {
+      "nodes": 182,
+      "edges": 963,
+      "mean_degree": 10.582417582417582,
+      "clustering": 0.2970461639048438,
+      "communities": 5,
+      "within_density": 0.27443837279902855,
+      "between_density": 0.00447749867192836,
+      "within_budget_error": 20.0
+    },
+    {
+      "nodes": 185,
+      "edges": 983,
+      "mean_degree": 10.627027027027028,
+      "clustering": 0.2698832261370959,
+      "communities": 5,
+      "within_density": 0.26900584795321636,
+      "between_density": 0.00463235294117647,
+      "within_budget_error": 11.0
+    },
+    {
+      "nodes": 81,
+      "edges": 295,
+      "mean_degree": 7.283950617283951,
+      "clustering": 0.28543952618026674,
+      "communities": 3,
+      "within_density": 0.26948356807511736,
+      "between_density": 0.0036781609195402297,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 79,
+      "edges": 372,
+      "mean_degree": 9.417721518987342,
+      "clustering": 0.2869250402943625,
+      "communities": 2,
+      "within_density": 0.24034053700065489,
+      "between_density": 0.0032175032175032173,
+      "within_budget_error": 8.0
+    },
+    {
+      "nodes": 183,
+      "edges": 896,
+      "mean_degree": 9.792349726775956,
+      "clustering": 0.25267849780360574,
+      "communities": 5,
+      "within_density": 0.2541403191809696,
+      "between_density": 0.0039003900390039005,
+      "within_budget_error": 22.0
+    },
+    {
+      "nodes": 184,
+      "edges": 865,
+      "mean_degree": 9.402173913043478,
+      "clustering": 0.24759537913142032,
+      "communities": 5,
+      "within_density": 0.24106351550960117,
+      "between_density": 0.0036428518325775034,
+      "within_budget_error": 23.0
+    },
+    {
+      "nodes": 63,
+      "edges": 282,
+      "mean_degree": 8.952380952380953,
+      "clustering": 0.36589837437176365,
+      "communities": 2,
+      "within_density": 0.2867420349434738,
+      "between_density": 0.003061224489795918,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 82,
+      "edges": 436,
+      "mean_degree": 10.634146341463415,
+      "clustering": 0.3195854187972664,
+      "communities": 2,
+      "within_density": 0.2621654501216545,
+      "between_density": 0.0029815146094215863,
+      "within_budget_error": 4.0
+    },
+    {
+      "nodes": 173,
+      "edges": 798,
+      "mean_degree": 9.22543352601156,
+      "clustering": 0.2633034031810852,
+      "communities": 5,
+      "within_density": 0.24664264657713725,
+      "between_density": 0.0038054968287526427,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 74,
+      "edges": 369,
+      "mean_degree": 9.972972972972974,
+      "clustering": 0.35589748809563043,
+      "communities": 2,
+      "within_density": 0.2730682670667667,
+      "between_density": 0.003654970760233918,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 78,
+      "edges": 277,
+      "mean_degree": 7.102564102564102,
+      "clustering": 0.3155578040193424,
+      "communities": 3,
+      "within_density": 0.27561475409836067,
+      "between_density": 0.003946719289590528,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 174,
+      "edges": 854,
+      "mean_degree": 9.816091954022989,
+      "clustering": 0.2553559715711418,
+      "communities": 5,
+      "within_density": 0.26550131926121373,
+      "between_density": 0.004076878276062901,
+      "within_budget_error": 12.0
+    },
+    {
+      "nodes": 103,
+      "edges": 458,
+      "mean_degree": 8.893203883495145,
+      "clustering": 0.2971316095275336,
+      "communities": 3,
+      "within_density": 0.25774971297359356,
+      "between_density": 0.002563372258615779,
+      "within_budget_error": 8.0
+    },
+    {
+      "nodes": 167,
+      "edges": 748,
+      "mean_degree": 8.95808383233533,
+      "clustering": 0.26387746539292933,
+      "communities": 5,
+      "within_density": 0.24045020463847203,
+      "between_density": 0.003934486229298198,
+      "within_budget_error": 13.0
+    },
+    {
+      "nodes": 121,
+      "edges": 616,
+      "mean_degree": 10.181818181818182,
+      "clustering": 0.29056354828493597,
+      "communities": 3,
+      "within_density": 0.24989535370447885,
+      "between_density": 0.00390063641962636,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 173,
+      "edges": 816,
+      "mean_degree": 9.433526011560694,
+      "clustering": 0.2627481569038326,
+      "communities": 5,
+      "within_density": 0.2539630118890357,
+      "between_density": 0.003966244725738396,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 118,
+      "edges": 600,
+      "mean_degree": 10.169491525423728,
+      "clustering": 0.2896273348633374,
+      "communities": 3,
+      "within_density": 0.2553657468243539,
+      "between_density": 0.00367965367965368,
+      "within_budget_error": 13.0
+    },
+    {
+      "nodes": 52,
+      "edges": 201,
+      "mean_degree": 7.730769230769231,
+      "clustering": 0.38163236336313233,
+      "communities": 2,
+      "within_density": 0.30568356374807987,
+      "between_density": 0.002962962962962963,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 106,
+      "edges": 490,
+      "mean_degree": 9.245283018867925,
+      "clustering": 0.29664227898134654,
+      "communities": 3,
+      "within_density": 0.2575107296137339,
+      "between_density": 0.0027019724398811133,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 68,
+      "edges": 305,
+      "mean_degree": 8.970588235294118,
+      "clustering": 0.3025570705524265,
+      "communities": 2,
+      "within_density": 0.2661361626878868,
+      "between_density": 0.0034873583260680036,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 77,
+      "edges": 439,
+      "mean_degree": 11.402597402597403,
+      "clustering": 0.3418910486981734,
+      "communities": 2,
+      "within_density": 0.30055401662049863,
+      "between_density": 0.0033738191632928477,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 153,
+      "edges": 646,
+      "mean_degree": 8.444444444444445,
+      "clustering": 0.292959074500081,
+      "communities": 5,
+      "within_density": 0.2592116538131962,
+      "between_density": 0.0044114482461803314,
+      "within_budget_error": 13.0
+    },
+    {
+      "nodes": 57,
+      "edges": 204,
+      "mean_degree": 7.157894736842105,
+      "clustering": 0.326025826025826,
+      "communities": 2,
+      "within_density": 0.2537688442211055,
+      "between_density": 0.0025,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 176,
+      "edges": 842,
+      "mean_degree": 9.568181818181818,
+      "clustering": 0.2555390252807048,
+      "communities": 5,
+      "within_density": 0.2551413881748072,
+      "between_density": 0.00390625,
+      "within_budget_error": 9.0
+    },
+    {
+      "nodes": 54,
+      "edges": 216,
+      "mean_degree": 8.0,
+      "clustering": 0.33353758623366464,
+      "communities": 2,
+      "within_density": 0.3009845288326301,
+      "between_density": 0.002777777777777778,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 72,
+      "edges": 339,
+      "mean_degree": 9.416666666666666,
+      "clustering": 0.2967253425586758,
+      "communities": 2,
+      "within_density": 0.26424050632911394,
+      "between_density": 0.003869969040247678,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 149,
+      "edges": 653,
+      "mean_degree": 8.765100671140939,
+      "clustering": 0.30923180395098454,
+      "communities": 5,
+      "within_density": 0.27236315086782376,
+      "between_density": 0.004670235789953297,
+      "within_budget_error": 17.0
+    },
+    {
+      "nodes": 102,
+      "edges": 490,
+      "mean_degree": 9.607843137254902,
+      "clustering": 0.31516020453372473,
+      "communities": 3,
+      "within_density": 0.27475672581568406,
+      "between_density": 0.002937720329024677,
+      "within_budget_error": 7.0
+    },
+    {
+      "nodes": 64,
+      "edges": 303,
+      "mean_degree": 9.46875,
+      "clustering": 0.351795679166035,
+      "communities": 2,
+      "within_density": 0.3002008032128514,
+      "between_density": 0.00392156862745098,
+      "within_budget_error": 5.0
+    },
+    {
+      "nodes": 88,
+      "edges": 344,
+      "mean_degree": 7.818181818181818,
+      "clustering": 0.32430201631404837,
+      "communities": 3,
+      "within_density": 0.2594887683965918,
+      "between_density": 0.0035474970437524636,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 96,
+      "edges": 455,
+      "mean_degree": 9.479166666666666,
+      "clustering": 0.3161221836587169,
+      "communities": 3,
+      "within_density": 0.28867313915857606,
+      "between_density": 0.0029850746268656717,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 131,
+      "edges": 479,
+      "mean_degree": 7.312977099236641,
+      "clustering": 0.2963767360713925,
+      "communities": 5,
+      "within_density": 0.2634032634032634,
+      "between_density": 0.003971172231210472,
+      "within_budget_error": 6.0
+    },
+    {
+      "nodes": 121,
+      "edges": 540,
+      "mean_degree": 8.925619834710744,
+      "clustering": 0.2987127629568076,
+      "communities": 4,
+      "within_density": 0.2696747114375656,
+      "between_density": 0.004856182293612252,
+      "within_budget_error": 10.0
+    },
+    {
+      "nodes": 185,
+      "edges": 942,
+      "mean_degree": 10.183783783783785,
+      "clustering": 0.2736125822099709,
+      "communities": 5,
+      "within_density": 0.2600646488392595,
+      "between_density": 0.004185944040537563,
+      "within_budget_error": 11.0
+    },
+    {
+      "nodes": 104,
+      "edges": 491,
+      "mean_degree": 9.442307692307692,
+      "clustering": 0.28203212377643777,
+      "communities": 3,
+      "within_density": 0.26722222222222225,
+      "between_density": 0.00281214848143982,
+      "within_budget_error": 8.0
+    },
+    {
+      "nodes": 66,
+      "edges": 299,
+      "mean_degree": 9.06060606060606,
+      "clustering": 0.3257371416462325,
+      "communities": 2,
+      "within_density": 0.2783018867924528,
+      "between_density": 0.003686635944700461,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 81,
+      "edges": 276,
+      "mean_degree": 6.814814814814815,
+      "clustering": 0.2905919868882831,
+      "communities": 3,
+      "within_density": 0.25140712945590993,
+      "between_density": 0.0036798528058877645,
+      "within_budget_error": 8.0
+    },
+    {
+      "nodes": 169,
+      "edges": 772,
+      "mean_degree": 9.136094674556213,
+      "clustering": 0.2661311857883388,
+      "communities": 5,
+      "within_density": 0.25086147484493454,
+      "between_density": 0.003895873915353285,
+      "within_budget_error": 19.0
+    },
+    {
+      "nodes": 64,
+      "edges": 260,
+      "mean_degree": 8.125,
+      "clustering": 0.31416838369963374,
+      "communities": 2,
+      "within_density": 0.2590725806451613,
+      "between_density": 0.0029296875,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 78,
+      "edges": 280,
+      "mean_degree": 7.17948717948718,
+      "clustering": 0.3350239859855243,
+      "communities": 3,
+      "within_density": 0.27364185110663986,
+      "between_density": 0.003982080637132902,
+      "within_budget_error": 3.0
+    },
+    {
+      "nodes": 96,
+      "edges": 413,
+      "mean_degree": 8.604166666666666,
+      "clustering": 0.2910796064530583,
+      "communities": 3,
+      "within_density": 0.25763358778625955,
+      "between_density": 0.002677376171352075,
+      "within_budget_error": 8.0
+    },
+    {
+      "nodes": 96,
+      "edges": 425,
+      "mean_degree": 8.854166666666666,
+      "clustering": 0.31882092295800385,
+      "communities": 3,
+      "within_density": 0.26990291262135924,
+      "between_density": 0.0026533996683250414,
+      "within_budget_error": 10.0
+    }
+  ],
+  "reference_counts": {
+    "validation": 32,
+    "test": 40
+  },
+  "generated_per_seed": 40,
+  "normalized_objective": "Unchanged repository objective, evaluated per source graph and averaged."
+}

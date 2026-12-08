@@ -40,11 +40,27 @@ ARMS = {'graphgps': 'configs/paper_candidate_SBM_higen.yaml',
         'grit': 'configs/ablation_backbone/SBM_higen_grit.yaml',
         'gatedgcnplus': 'configs/ablation_backbone/SBM_higen_gatedgcnplus.yaml',
         # Control added after job 75398: GraphGPS with the community attention mask disabled.
-        'graphgps_nomask': 'configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml'}
+        'graphgps_nomask': 'configs/ablation_backbone/SBM_higen_graphgps_nomask.yaml',
+        # Added 2026-11-24: the paper's HiGen-m variant (multinomial leaves, normalised sigmoid), GraphGPS backbone.
+        'higen_m': 'configs/ablation_backbone/SBM_higen_m.yaml'}
+# Tuning screen (2026-11-24, docs/ablation-backbone/TUNING_PLAN.md): base arm and overridden keys. Values follow
+# the GRIT and GNN+ papers' settings for the SBM-generated PATTERN/CLUSTER benchmarks.
+TUNING = {'grit_l12': ('grit', {'model.layers_gps': 12}),
+          'grit_do01': ('grit', {'model.dropout_gps': 0.1}),
+          'grit_attn02': ('grit', {'gt.attn_dropout': 0.2}),
+          'gatedgcnplus_l12': ('gatedgcnplus', {'model.layers_gps': 12}),
+          'gatedgcnplus_do02': ('gatedgcnplus', {'model.dropout_gps': 0.2}),
+          'gatedgcnplus_l16_do02': ('gatedgcnplus', {'model.layers_gps': 16, 'model.dropout_gps': 0.2})}
+ARMS.update({arm: f'configs/ablation_backbone/tuning/SBM_{arm}.yaml' for arm in TUNING})
 ORIGINAL_ARMS = ['graphgps', 'grit', 'gatedgcnplus']
 # The only keys an arm's YAML may change relative to the GraphGPS baseline.
 ALLOWED_DIFFERENCES = {'exp_name', 'exp_dir', 'test.test_model_dir', 'grit', 'model.context_parent',
                        'model.gnn_aug_bipart', 'model.mask_bipart_attention', 'model.layer_type_gps', 'gt.layer_type'}
+# Extra keys allowed for one arm only: HiGen-m changes the leaf distribution, not the backbone.
+ARM_ALLOWED_DIFFERENCES = {'higen_m': {'model.dist', 'model.LP_model'},
+                           **{arm: set(overrides) for arm, (_, overrides) in TUNING.items()}}
+# Expected (dist, LP_model) per arm; every other arm keeps the Bernoulli-leaf HiGen baseline.
+EXPECTED_LEAF = {'higen_m': ('mix_multinomial', 'b10_m142_s1')}
 SPLITS = ('validation', 'test')
 METRIC_KEYS = ('degree', 'clustering', '4orbits', 'spectral')
 STOP = False
@@ -130,11 +146,11 @@ def flatten(value, prefix=''):
     return out
 
 
-def config_differences(raw, baseline):
+def config_differences(raw, baseline, extra=()):
     a, b = flatten(raw), flatten(baseline)
     changed = {k for k in set(a) | set(b) if a.get(k) != b.get(k)}
-    return sorted(changed), sorted(k for k in changed if not any(k == p or k.startswith(p + '.')
-                                                                for p in ALLOWED_DIFFERENCES))
+    allowed = ALLOWED_DIFFERENCES | set(extra)
+    return sorted(changed), sorted(k for k in changed if not any(k == p or k.startswith(p + '.') for p in allowed))
 
 
 class AblationEvaluator(SBMEvaluator):
@@ -200,7 +216,7 @@ def run(args):
 
     baseline = yaml.safe_load(Path(ARMS['graphgps']).read_text())
     raw = yaml.safe_load(Path(ARMS[args.arm]).read_text())
-    changed, unexpected = config_differences(raw, baseline)
+    changed, unexpected = config_differences(raw, baseline, ARM_ALLOWED_DIFFERENCES.get(args.arm, ()))
     assert not unexpected, ('Arm config changes more than the backbone', unexpected)
     raw['seed'] = 1234
     raw['dataset'].update(data_path=str(args.data), max_num_nodes_all=201)
@@ -224,14 +240,23 @@ def run(args):
     runner.stat_HG_pmf.compute_stat_of_degree(runner.graphs_train)
     config.model.stat_HG_pmf = runner.stat_HG_pmf
     config.model.max_num_nodes = [6, 201]
-    assert config.gt.layers == 8 and config.gt.dim_hidden == 128 and config.model.num_mix_component == 20
+    overrides = TUNING.get(args.arm, (None, {}))[1]
+    expected_depth = (overrides.get('model.layers_gps', 8), overrides.get('model.dropout_gps', 0.0),
+                      overrides.get('gt.attn_dropout', 0.5))
+    assert (config.gt.layers, config.gt.dropout, config.gt.attn_dropout) == expected_depth, \
+        ((config.gt.layers, config.gt.dropout, config.gt.attn_dropout), expected_depth)
+    assert config.gt.dim_hidden == 128 and config.model.num_mix_component == 20
     assert config.train.lr == .0005 and config.train.optimizer == 'Adam' and not config.train.lr_decay_epoch
-    assert config.model.LP_model == 'b10_m12_s1' and config.model.link_cntx_type == 'cat72'
+    assert (config.model.dist, config.model.LP_model) == EXPECTED_LEAF.get(
+        args.arm, ('mix_multinomial+PartBern', 'b10_m12_s1')), (config.model.dist, config.model.LP_model)
+    assert config.model.link_cntx_type == 'cat72'
     assert config.dataset.holdout_validation and not config.dataset.is_overwrite_precompute
     expected_backbone = {'graphgps': ('GPSModel_indv', 'GPSModel', 'CustomGatedGCN+BiasedTransformer', True),
                          'grit': ('GRIT_indv', 'GRIT', 'CustomGatedGCN+BiasedTransformer', True),
                          'gatedgcnplus': ('GPSModel_indv', 'GPSModel', 'CustomGatedGCN+None', False),
-                         'graphgps_nomask': ('GPSModel_indv', 'GPSModel', 'CustomGatedGCN+BiasedTransformer', False)}[args.arm]
+                         'graphgps_nomask': ('GPSModel_indv', 'GPSModel', 'CustomGatedGCN+BiasedTransformer', False),
+                         'higen_m': ('GPSModel_indv', 'GPSModel', 'CustomGatedGCN+BiasedTransformer', True)}
+    expected_backbone = expected_backbone[TUNING[args.arm][0] if args.arm in TUNING else args.arm]
     assert (config.model.context_parent, config.model.gnn_aug_bipart, config.gt.layer_type,
             config.model.mask_bipart_attention) == expected_backbone, expected_backbone
     ids = {tag: {g[0].leaf_graph().id for g in getattr(runner, f'graphs_{tag}')} for tag in ('train', 'dev', 'test')}

@@ -33,6 +33,7 @@ OUT = ROOT / 'artifacts' / 'reports' / 'ablation-backbone'
 PAPER = EXP / 'final-20261124' / 'backbone-ablation-papersplit-20261122' / 'source' / 'results'
 NOMASK = EXP / 'final-20261124' / 'backbone-ablation-nomask-20261122' / 'source' / 'results'
 LOCAL = EXP / 'analysis-20261122' / 'piz'
+HIGENM = EXP / 'final-20261129' / 'backbone-ablation-higenm-20261124' / 'source' / 'results'
 STATS = [m for m, _ in MMDS]
 GENERATION = ['generation/nodes_mean', 'generation/edges_mean', 'generation/communities_mean',
               'generation/within_budget_error_mean', 'generation/within_density_mean',
@@ -53,6 +54,12 @@ COMPARISONS = {
                  ('grit', 'GRIT', '#eb6834', '-', LOCAL / 'grit'),
                  ('gatedgcnplus', 'GatedGCN+', '#1baf7a', '-', LOCAL / 'gatedgcnplus'),
                  ('graphgps_nomask', 'GraphGPS, no mask', '#8a3fd1', 'dash', NOMASK / 'graphgps_nomask')],
+    },
+    'higen-m': {
+        'title': 'SBM HiGen vs HiGen-m (multinomial leaves) on the disjoint split (128/32/40), GraphGPS backbone, '
+                 'seed 1234, identical data stream (job 76478 vs 75398)',
+        'arms': [('graphgps', 'HiGen (Bernoulli leaves)', '#2a78d6', '-', LOCAL / 'graphgps'),
+                 ('higen_m', 'HiGen-m (multinomial leaves)', '#c2410c', 'dash', HIGENM / 'higen_m')],
     },
 }
 

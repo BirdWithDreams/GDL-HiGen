@@ -191,6 +191,82 @@ every 3,200 updates and the same selection rules. W&B uses the same group
    (44,864–50,688 and 67,264–79,936). Analyses keep the last row per step, which belongs to the
    trajectory of the checkpoints on disk. Values are identical, except for GRIT's from 46,080 to 50,688.
 
+### Fourth: HiGen-m arm `higen_m` (job 76478, 2026-11-24)
+
+Status: **running.** Job 76478 (`normal`, `blas`, 1g slice, 8 CPUs, 28 GB, 3-day limit) was submitted on
+2026-11-24 at 10:52 UTC and started at once (`SOURCE_AND_WANDB_VERIFIED`, 77 files). The same job runs the
+generation-seed stability analysis described below as a second process. That process cannot stop
+training. Receipt: `/home/zhuraa/projects/GDL-HiGen/exp/backbone-ablation-higenm-20261124/submission.json`.
+Logs: `.../logs/76478.{out,err}` and `.../seed-stability/run.log`.
+
+**What:** the paper's HiGen-m variant on SBM with the GraphGPS backbone. Everything else is identical to
+the GraphGPS baseline of job 75398: data stream, split, seed, 96,000 updates, evaluation and selection.
+
+Paper (arXiv 2305.19337v3, Section 5, "Model Architecture"):
+- **HiGen** models leaf community edges with a mixture of Bernoulli (sigmoid), because leaf edges are
+  binary.
+- **HiGen-m** uses a mixture of multinomials at all levels. At the leaf it uses the normalised sigmoid
+  `sigmoid(z_i) / Σ_j sigmoid(z_j)`, which the paper reports as slightly better than softmax. Higher
+  levels use softmax in both variants.
+- Paper SBM row for HiGen-m (Table 1): 0.0017 / 0.0503 / 0.0604 / 0.0068 (×1000: 1.7 / 50.3 / 60.4 / 6.8).
+  The same table gives HiGen 1.9 / 49.8 / 35.2 / 4.6.
+
+Implementation mapping:
+- `configs/ablation_backbone/SBM_higen_m.yaml` is `configs/paper_candidate_SBM_higen_m.yaml` renamed.
+  Relative to the baseline it changes only `model.dist: mix_multinomial` (instead of
+  `mix_multinomial+PartBern`) and `model.LP_model: b10_m142_s1` (instead of `b10_m12_s1`).
+- In `model_higen.py`, `Link_Prediction_Model.forward` handles `m142` at the leaf level with
+  `is_logit_mn='logitsigm'`, which is `softmax(logsigmoid(z))`, the normalised sigmoid. Other levels keep
+  the `m12` softmax.
+- `run_backbone.py` allows these two keys for this arm only (`ARM_ALLOWED_DIFFERENCES`). It asserts
+  `(dist, LP_model)` per arm (`EXPECTED_LEAF`) and the GraphGPS backbone with the mask.
+- The shared settings of the ablation are unchanged:
+  - `fix_parent_lookup=True`;
+  - `fix_loss_reduction=False`, `fix_gen_prefix_block=False`;
+  - `gen_sampler='released'`;
+  - `leaf_stop_inclusive=False`, which applies only to Bernoulli leaves.
+
+Known caveat (`docs/higen-paper-vs-code.md` §4.2b): the multinomial leaf can put several units of budget
+on one edge, while SBM graphs are simple. Evaluation projects graphs to simple graphs, as for all arms. The
+generation statistics record the effect on edge counts.
+
+Design: like the no-mask arm, it runs alone with `--reference-matching` against job 75398's recorded data
+stream. Launcher: `launch_higen_m.sbatch`. W&B group `sbm-backbone-ablation-seed1234-20261117`, run name
+`backbone-higen_m-seed1234`. Deployed to `/home/zhuraa/projects/GDL-HiGen/exp/backbone-ablation-higenm-20261124/source`.
+All 75 manifest hashes were verified on Piz (`exp/ablation_backbone/receipts/transfer-higenm-1`).
+
+Code identity: all model and utility files are byte-identical to job 75398's after normalising line
+endings. The hashes differ only because the Windows working copy now has CRLF. Batch scripts were
+converted back to LF, and `.gitattributes` now forces LF for `*.sbatch` and `*.sh`.
+
+Local check (`exp/ablation_backbone/higenm-prep-20261124/`, W&B off, 128 updates): `data_streams_sha256`
+equals job 75398's records at steps 0, 64 and 128. `data_sha256` differs only because of the local data
+path, as in the no-mask check.
+
+### Fifth: tuning screen for GRIT and GatedGCN+ (jobs 76481, 76482, 2026-11-24)
+
+Six configurations, 32,000 updates each, on `filler` QoS. Design, paper evidence, checks and running
+record: [TUNING_PLAN.md](TUNING_PLAN.md).
+
+### Generation-seed stability (in job 76478, 2026-11-24)
+
+`scripts/agent/exp/backbone-ablation/analysis/seed_stability.py` regenerates 20 sampling seeds × 40 graphs
+for each checkpoint:
+- the selected and final checkpoints of the three 75398 arms: GraphGPS 60.8k and 96k, GRIT 64k and 96k,
+  GatedGCN+ 25.6k and 96k;
+- the no-mask control at 96k, which is both its selected and its final checkpoint.
+
+It uses exactly the evaluator's procedure (roots from `stat_HG_pmf.sample2`, TV MMD against test and
+validation) and adds a real-vs-real reference: 200 random 40-graph training subsets against test. It runs
+on Piz, on the same GPU type as the training-time evaluations, so the first three seeds (1234, 2345, 3456)
+should reproduce the logged values. Output: `/home/zhuraa/projects/GDL-HiGen/exp/backbone-ablation-higenm-20261124/seed-stability/`.
+
+A first local attempt on an RTX 3060 Ti was stopped after 10 seeds, because long generation runs on Piz.
+Its first three seeds did not reproduce the server's graphs: test degree MMD at GraphGPS 60.8k was
+9.3 / 7.1 / 5.5 locally against 6.9 / 4.6 / 6.3 on Piz. The evaluator code is identical, so autoregressive
+sampling diverges across GPUs from small numerical differences. The server values lie inside the local
+spread. No W&B run is created; the results are analysis only.
+
 The local smoke check below only shows that the arms train and generate.
 
 Deployment record: no `rsync` was available on the local Windows host, so the 70 listed files went

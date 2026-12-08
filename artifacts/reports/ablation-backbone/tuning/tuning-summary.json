@@ -1,0 +1,186 @@
+{
+  "grit": {
+    "base_window_validation": {
+      "degree": 7.978597510767675,
+      "clustering": 59.29646173047356,
+      "4orbits": 78.75787630668187,
+      "spectral": 8.60873429935111
+    },
+    "base_window_test": {
+      "degree": 6.75519617553455,
+      "clustering": 53.08293913150193,
+      "4orbits": 72.57443287083429,
+      "spectral": 7.425128328026725
+    },
+    "noise_relative": 0.04648453674980538,
+    "variants": {
+      "grit_l12": {
+        "validation_window": {
+          "degree": 17.412899155796456,
+          "clustering": 61.71345604994311,
+          "4orbits": 85.29178707775498,
+          "spectral": 13.18567271467496
+        },
+        "test_window": {
+          "degree": 16.012966720675767,
+          "clustering": 55.20629625463916,
+          "4orbits": 79.3190130403689,
+          "spectral": 12.607370947209057
+        },
+        "ratio": {
+          "degree": 2.1824511303266685,
+          "clustering": 1.040761189604462,
+          "4orbits": 1.0829619979293268,
+          "spectral": 1.531662176595326
+        },
+        "score": 1.4594591236139458,
+        "test_score": 1.550333417384959,
+        "beats_noise": false,
+        "nodes_window": 120.80166666666666,
+        "validation_nll_32k": 3.2995609417557716
+      },
+      "grit_do01": {
+        "validation_window": {
+          "degree": 7.873705287551891,
+          "clustering": 59.67293077525526,
+          "4orbits": 81.98792067684516,
+          "spectral": 8.88002306881172
+        },
+        "test_window": {
+          "degree": 6.254994905964365,
+          "clustering": 52.801256825968665,
+          "4orbits": 70.493680671529,
+          "spectral": 7.429406410098252
+        },
+        "ratio": {
+          "degree": 0.986853300586447,
+          "clustering": 1.0063489293255456,
+          "4orbits": 1.041012334532556,
+          "spectral": 1.0315132004342449
+        },
+        "score": 1.0164319412196983,
+        "test_score": 0.9731380551652786,
+        "beats_noise": false,
+        "nodes_window": 114.60999999999999,
+        "validation_nll_32k": 3.3509266674518585
+      },
+      "grit_attn02": {
+        "validation_window": {
+          "degree": 8.783742774016412,
+          "clustering": 59.78347382197857,
+          "4orbits": 77.12666141010095,
+          "spectral": 9.255667937760686
+        },
+        "test_window": {
+          "degree": 7.597276167043338,
+          "clustering": 52.616645624045745,
+          "4orbits": 61.574998120050125,
+          "spectral": 7.827643279920887
+        },
+        "ratio": {
+          "degree": 1.100913131933543,
+          "clustering": 1.0082131728823664,
+          "4orbits": 0.9792882315639265,
+          "spectral": 1.0751485196213268
+        },
+        "score": 1.0408907640002907,
+        "test_score": 1.004630369216375,
+        "beats_noise": false,
+        "nodes_window": 116.65166666666667,
+        "validation_nll_32k": 3.127787970006466
+      }
+    }
+  },
+  "gatedgcnplus": {
+    "base_window_validation": {
+      "degree": 9.669371671191158,
+      "clustering": 61.263747686150715,
+      "4orbits": 113.98010335081612,
+      "spectral": 9.888581761665288
+    },
+    "base_window_test": {
+      "degree": 7.909215347035969,
+      "clustering": 55.07584885943798,
+      "4orbits": 105.01912918276142,
+      "spectral": 8.916777503548506
+    },
+    "noise_relative": 0.03874671916284611,
+    "variants": {
+      "gatedgcnplus_l12": {
+        "validation_window": {
+          "degree": 8.24549038022074,
+          "clustering": 59.9195298110082,
+          "4orbits": 86.77618227660608,
+          "spectral": 8.670433085264452
+        },
+        "test_window": {
+          "degree": 6.619885756832774,
+          "clustering": 53.75124319590649,
+          "4orbits": 82.78380994953505,
+          "spectral": 7.648900382651677
+        },
+        "ratio": {
+          "degree": 0.8527431420168989,
+          "clustering": 0.9780585105235672,
+          "4orbits": 0.7613274573854363,
+          "spectral": 0.8768126000511834
+        },
+        "score": 0.8672354274942715,
+        "test_score": 0.8647542194288864,
+        "beats_noise": true,
+        "nodes_window": 111.57000000000001,
+        "validation_nll_32k": 4.369851164519787
+      },
+      "gatedgcnplus_do02": {
+        "validation_window": {
+          "degree": 22.420744393813717,
+          "clustering": 61.040686687524236,
+          "4orbits": 92.50913383739454,
+          "spectral": 11.861852794324568
+        },
+        "test_window": {
+          "degree": 18.371412709612414,
+          "clustering": 53.68651426488701,
+          "4orbits": 73.93111160236245,
+          "spectral": 10.15272185586554
+        },
+        "ratio": {
+          "degree": 2.3187385030005507,
+          "clustering": 0.9963590050062037,
+          "4orbits": 0.8116252847452095,
+          "spectral": 1.1995504593296675
+        },
+        "score": 1.3315683130204081,
+        "test_score": 1.2850365852689838,
+        "beats_noise": false,
+        "nodes_window": 121.995,
+        "validation_nll_32k": 3.973683901131153
+      },
+      "gatedgcnplus_l16_do02": {
+        "validation_window": {
+          "degree": 10.7621654594682,
+          "clustering": 59.6394484519776,
+          "4orbits": 78.52766568695922,
+          "spectral": 8.62195168092
+        },
+        "test_window": {
+          "degree": 10.400595185245143,
+          "clustering": 53.03940248542865,
+          "4orbits": 77.75055716335986,
+          "spectral": 7.495117850865481
+        },
+        "ratio": {
+          "degree": 1.1130160082203586,
+          "clustering": 0.9734867797756306,
+          "4orbits": 0.6889594181649507,
+          "spectral": 0.8719098338595341
+        },
+        "score": 0.9118430100051185,
+        "test_score": 0.9647329802250839,
+        "beats_noise": true,
+        "nodes_window": 110.20833333333333,
+        "validation_nll_32k": 2.1913157738745213
+      }
+    }
+  }
+}

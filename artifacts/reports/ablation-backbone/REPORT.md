@@ -75,6 +75,12 @@ Robustness to the selection rule (test MMD ×1000):
    3 of 30 evaluations have about 150-node graphs. The attention component matters; GRIT's sparse
    relative-encoding attention works about as well as GraphGPS's Transformer. The released-split
    comparison below repeats this ordering.
+   **Update 2026-11-29 (tuning screen, below):** most of the GatedGCN+ deficit is a depth effect, not an
+   attention effect. With 12 message-passing layers instead of 8 (the GNN+ setting for the SBM-like
+   PATTERN benchmark), its test 4-orbit MMD over 19.2k–32k drops from 105 to 83 (GraphGPS: 69), and
+   spectral drops from 8.9 to 7.7 (GraphGPS: 7.0). The remaining gap is 4-orbit only. This is a 32k-update
+   screen with one seed; full-length runs would confirm it. Revised reading: attention is not essential;
+   it substitutes for depth.
 3. **All arms overfit heavily, so checkpoint selection matters.** NLL on the training graphs falls
    to about 0.2. Validation NLL is lowest at the first evaluation (step 3,200, about 1.03 for every
    arm) and rises to 3.1 (GraphGPS), 3.8 (GRIT) and 5.8 (GatedGCN+) at 96k. The rise is almost all
@@ -146,6 +152,112 @@ consequence: GRIT's 48,000 evaluation was reused from the first attempt, so it b
 first-attempt trajectory, not to the `step_000048000.pth` now on disk. No selection rule picks
 that step.
 
+## HiGen-m on SBM (job 76478, 2026-11-29)
+
+HiGen-m is the paper's variant with multinomial leaves and a normalised sigmoid. Here it uses the
+GraphGPS backbone and is otherwise identical to the GraphGPS arm of job 75398: same data stream, verified
+at all 1,501 barriers, same split, same 96,000 updates and same selection. W&B
+`backbone-higen_m-seed1234`.
+
+| Test MMD ×1000 | Step | Degree | Clustering | 4-orbit | Spectral |
+|---|---|---|---|---|---|
+| HiGen (GraphGPS), `single` | 60,800 | 5.9 | 51.7 | 59.0 | 7.4 |
+| **HiGen-m, `single`** | 32,000 | **38.0** | **69.8** | **176.2** | **23.2** |
+| HiGen-m, `final` | 96,000 | 107.0 | 90.6 | 263.5 | 52.7 |
+| HiGen-m, mean over 48k–96k | | 145 ± 85 | 126 ± 81 | 205 ± 43 | 107 ± 82 |
+| Paper HiGen-m (Table 1) | | 1.7 | 50.3 | 60.4 | 6.8 |
+
+**HiGen-m is not reproduced, and it is far worse than HiGen.** The mechanism is visible in the samples:
+- **Wasted budget:** about 5% of leaf edges get a multinomial count above 1 (up to 9) on a binary-edge
+  dataset. Budget the coarse level assigned to a community is spent on repeated edges, so communities end up
+  25–74 distinct edges short (HiGen overshoots by 9–22).
+- **Too many nodes:** HiGen-m keeps adding nodes. For the same roots, graphs have 164–190 nodes against 111
+  for HiGen (real graphs about 105), and within-community density falls to 0.11 (HiGen 0.28).
+
+This is the defect listed in `docs/higen-paper-vs-code.md` §4.2b. The paper's HiGen-m row is close to its
+HiGen row, so the released configuration probably differs from what the authors ran.
+Plot: [higen-m-dynamics-final.png](higen-m-dynamics-final.png); selection:
+[checkpoint-selection-higen-m.json](checkpoint-selection-higen-m.json).
+
+## Generation-seed stability (job 76478, 2026-11-29)
+
+**Setup:** 20 sampling seeds × 40 graphs for each of seven fixed checkpoints, scored against the 40 test
+graphs. The three training-time seeds reproduce the logged values exactly (difference 0.0) on Piz.
+Summary: [seed-stability/summary.json](seed-stability/summary.json); plot:
+[seed-stability/seed-stability.png](seed-stability/seed-stability.png).
+
+| Test MMD ×1000, 20 seeds: mean ± std [min, max] | Degree | Clustering | 4-orbit | Spectral |
+|---|---|---|---|---|
+| GraphGPS selected (60.8k) | 7.2 ± 1.7 [4.6, 13.2] | 52.0 ± 0.7 | 67.3 ± 10.4 [48.9, 91.3] | 7.0 ± 0.8 |
+| GraphGPS final (96k) | 3.8 ± 1.2 | 51.3 ± 0.9 | 62.2 ± 12.9 | 7.6 ± 1.1 |
+| GRIT selected (64k) | 4.7 ± 1.1 | 50.9 ± 0.8 | 63.4 ± 9.8 | 6.8 ± 0.8 |
+| GRIT final (96k) | 7.6 ± 1.5 | 52.5 ± 0.8 | 60.1 ± 6.7 | 7.4 ± 0.9 |
+| GatedGCN+ selected (25.6k) | 7.9 ± 3.0 | 53.0 ± 0.6 | 83.1 ± 11.6 | 9.4 ± 1.2 |
+| GatedGCN+ final (96k) | 15.7 ± 3.4 | 54.8 ± 0.8 | 110.1 ± 9.3 | 11.1 ± 1.4 |
+| No-mask (96k) | 5.4 ± 1.5 | 51.5 ± 0.7 | 57.7 ± 8.4 | 6.7 ± 0.7 |
+| Real vs real (200 training subsets) | 4.0 ± 1.9 | 49.8 ± 0.6 | 42.2 ± 8.3 | 6.4 ± 0.8 |
+
+Findings:
+1. **One 40-graph sample is a noisy measurement.** At a fixed checkpoint, the coefficient of variation is
+   20–37% for degree, 8–21% for 4-orbit, 11–15% for spectral and 1–2% for clustering. A single GraphGPS
+   seed can give degree anywhere from 4.6 to 13.2 and 4-orbit from 49 to 91.
+2. **Selection suffers a winner's curse.** The checkpoint chosen on three seeds looks better than it is.
+   With 20 seeds, GraphGPS's selected checkpoint scores 7.2 / 52.0 / 67.3 / 7.0, against the 5.9 / 51.7 /
+   59.0 / 7.4 it was selected on.
+3. **How much of the step-to-step wobble is sampling noise:** about 10–25% of the variance for degree and
+   clustering, and about half for 4-orbit. The rest is real change between checkpoints.
+4. **GRIT vs GraphGPS stays a tie.** At the selected checkpoints GRIT is better on degree and clustering
+   (p < 0.001 over seeds), but at the final checkpoints it is worse on both (p < 0.001). Which arm "wins"
+   depends on the checkpoint, not on the backbone.
+5. **GatedGCN+ (75398 setting) is worse on 4-orbit and spectral at both checkpoints** (p < 0.001).
+6. **The best final checkpoints match real data on degree** (GraphGPS 3.8 vs real 4.0) but stay
+   15–20 points above it on 4-orbit.
+
+These tests use 20 sampling seeds of one trained model. They say nothing about training-seed variance.
+
+## Tuning screen for GRIT and GatedGCN+ (jobs 76481, 76482, 2026-11-29)
+
+**Setup:** six configurations from the GRIT and GNN+ papers' settings for the SBM-like PATTERN and
+CLUSTER benchmarks. Each ran 32,000 updates on job 75398's data stream (501 of 501 barriers verified).
+- **Score:** each validation MMD averaged over 19.2k–32k, divided by the 75398 base arm over the same
+  steps, then averaged over the four metrics. Below 1 is better.
+- **Noise yardstick:** about ±4–5% of the score.
+
+Design: [docs/ablation-backbone/TUNING_PLAN.md](../../../docs/ablation-backbone/TUNING_PLAN.md).
+
+| Configuration | Score (validation) | Same on test | Validation NLL at 32k | Notes |
+|---|---|---|---|---|
+| `grit_l12` (12 layers) | 1.46 | 1.55 | 3.30 | degree ×2.2, spectral ×1.5 |
+| `grit_do01` (dropout 0.1) | 1.02 | 0.97 | 3.35 | within noise |
+| `grit_attn02` (attention dropout 0.2) | 1.04 | 1.01 | 3.13 | within noise |
+| **`gatedgcnplus_l12`** (12 layers) | **0.87** | **0.87** | 4.37 | 4-orbit ×0.76, degree ×0.85 |
+| `gatedgcnplus_do02` (dropout 0.2) | 1.33 | 1.29 | 3.97 | degree ×2.3, 4-orbit ×0.81 |
+| `gatedgcnplus_l16_do02` (16 layers, dropout 0.2) | 0.91 | 0.97 | **2.19** | 4-orbit ×0.69, degree ×1.11 |
+
+Absolute test MMD ×1000, mean over 19.2k–32k:
+
+| Arm | Degree | Clustering | 4-orbit | Spectral |
+|---|---|---|---|---|
+| GraphGPS | 6.5 | 52.3 | 69.5 | 7.0 |
+| GRIT | 6.8 | 53.1 | 72.6 | 7.4 |
+| GatedGCN+ (75398 setting) | 7.9 | 55.1 | 105.0 | 8.9 |
+| GatedGCN+ 12 layers | 6.6 | 53.8 | 82.8 | 7.7 |
+| GatedGCN+ 16 layers, dropout 0.2 | 10.4 | 53.0 | 77.8 | 7.5 |
+
+Findings:
+1. **GRIT's defaults are already as good as anything in this grid.** Dropout changes nothing beyond noise,
+   and 12 layers hurt.
+2. **Depth fixes most of the GatedGCN+ deficit.** At 12 layers it nearly matches GraphGPS on degree and
+   spectral and closes about 60% of the 4-orbit gap. 16 layers with dropout narrows 4-orbit further but
+   worsens degree.
+3. **Dropout cuts likelihood overfitting but not MMD.** Validation NLL at 32k falls from about 4 to 2.2 with
+   16 layers and dropout 0.2, yet the sample-based scores do not improve correspondingly. Dropout at 8 layers
+   doubles degree MMD.
+4. **Next step (not run):** continue `gatedgcnplus_l12` (and possibly `gatedgcnplus_l16_do02`) to
+   96,000 updates. The runner resumes from the 32k state.
+
+Plot: [tuning/tuning-dynamics.png](tuning/tuning-dynamics.png); scores: [tuning/tuning-summary.json](tuning/tuning-summary.json).
+
 ## Cost
 
 | Arm | Peak GPU memory | Relative speed |
@@ -173,6 +285,10 @@ The bipartite backbone swap does not affect the likelihood in the attention arms
 over-dispersion and community density drive the MMD noise.
 
 ## Files
+
+- HiGen-m, seed stability and tuning (2026-11-29): results downloaded without checkpoints to
+  `exp/ablation_backbone/final-20261129/`. Scripts: `final_results.py` (comparison `higen-m`),
+  `analysis/seed_stability_summary.py` and `tuning_summary.py`.
 
 - Plot and selection: [metric-dynamics-final.png](metric-dynamics-final.png), [checkpoint-selection-final.json](checkpoint-selection-final.json)
 - Released split and mask control, built from the per-step `metrics.json` files by
