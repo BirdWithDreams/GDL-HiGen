@@ -11,3 +11,15 @@ data/paper_prepare_smoke/
 data/paper_louvain_smoke/
 utils/orca/orca.exe
 utils/orca/orca.obj
+
+# Temporary files produced when compiling the final LaTeX report
+/artifacts/reports/final-report/*.aux
+/artifacts/reports/final-report/*.blg
+/artifacts/reports/final-report/*.fdb_latexmk
+/artifacts/reports/final-report/*.fls
+/artifacts/reports/final-report/*.log
+/artifacts/reports/final-report/*.out
+/artifacts/reports/final-report/*.synctex.gz
+/artifacts/reports/final-report/*.toc
+/artifacts/reports/final-report/*.lof
+/artifacts/reports/final-report/*.lot
