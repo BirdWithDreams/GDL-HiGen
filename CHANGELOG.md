@@ -1,5 +1,11 @@
 # Change log
 
+## 2026-12-08 — Three-page contribution to the course report
+
+- Wrote the ENZYMES ordering contribution in the supplied GDL LaTeX layout. Added `report/higen-ordering-contribution.tex` and `output/pdf/higen-ordering-contribution.pdf` alongside the earlier full synthesis. The contribution covers the reproduction gap, fixed and partial shuffles, matched GRAN comparisons, training-time augmentation and generation diagnostics.
+- Reviewed all dated reports and the project audit. Checked the paper's dataset count and Table 12 against the published version, and checked both figures and both tables against the saved result files. Compiled and visually inspected all three A4 pages, including references. This synthesis uses existing experiments, with their recorded provenance and comparability limits. No training, generation or rescoring ran.
+- Copyedited the three-page contribution to remove repeated terms and explanations, including the split audit and the definition of the sensitivity measure. Rebuilt the PDF, visually checked all three pages, and verified both figures and both numerical tables against the saved results.
+
 ## 2026-11-30 — Augmentation evidence retention
 
 - Copied the six augmentation models' score files, evaluation audits, compressed sample batches and training source archives into `results/augmentation_evidence_20261130/` for Git retention. Verified SHA-256 hashes for all 90 copies and recorded them in `manifest.json`. Full run directories, checkpoints and caches still require separate backup. No training or scoring ran.
