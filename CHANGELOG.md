@@ -1,5 +1,21 @@
 # Change log
 
+## 2026-12-08 — Completeness pass on the ordering section of the group report
+
+- Checked Extension II of `final-report/gdl_report.tex` against every dated ordering report (11 November to 30 November) and the three-page contribution. Added findings the reports support that the section had left out: the block shuffle raised mean clustering, orbit and spectral MMD; the leaf-only results used the legacy split; all 36 comparisons held at epoch 1,000; every paired fit improved at the 32.1% partial strength; the three-layer GRAN comparison was inconclusive; GRAN's absolute MMDs were much lower than HiGen's (BFSDC degree 0.0036 versus 0.0507), with the weak HiGen seed-1234 fit quantified; augmentation's paired MMD changes and its all-level conditional-loss shift (679.81 to 27.01); counts of leaf-budget overruns and disconnected samples, plus the difference in isolate handling between the two generators; non-uniform rotation draws; and the gap to Table 12. The DFS result now says "inconclusive on every metric", replacing the ambiguous "crossed the margin". The abstract now says the claimed lower ordering sensitivity was not reproduced.
+- Compressed the section's wording and set the partial-shuffle figure to 90% column width, so the report keeps all 17 references within eight pages. Rebuilt and visually inspected pages 6–8 of `final-report/gdl_report.pdf`. No experiments were run.
+- Corrected the compute sentence in Sec. 4.3 (Experimental Setup and Computational Requirements). It previously credited both CPU suites with about 120 CPU-hours. It now reports that `permutation-ablations` trained 76 models (49 HiGen, 27 GRAN) in about 205 hours of per-run training time, and that `new-datasets` trained 18 models in about 120 CPU-hours. The 205-hour figure sums 40 completed 1,000-epoch HiGen runs (162 h, first-to-last timestamps in their `log_exp_*.txt` files under `exp/`), 9 GRAN-study HiGen fits (31.0 h) and 27 GRAN fits (12.3 h) from `elapsed_training_seconds` in the study `training.json` files. It excludes sampling, scoring, smoke runs and interrupted attempts. Runs sometimes overlapped, so this is summed per-run wall-clock time, not machine time. Per the user, the 120-hour figure belongs to `new-datasets`; it was not checked on this branch. The report still fits eight pages.
+
+## 2026-12-08 — Eight-page group report
+
+- Tightened title, float and bibliography spacing in `final-report/gdl_report.tex` to include the references within eight pages. Preserved the GDL page geometry, body text size, report content and bibliography.
+- Rebuilt `final-report/gdl_report.pdf`, inspected all eight pages and verified that page 8 contains all 17 references. The existing audit-table width warning remains. No experiments were run.
+
+## 2026-12-08 — Ordering contribution in the group report
+
+- Rewrote Extension II in `final-report/gdl_report.tex` and aligned the ordering-related abstract, introduction, dataset description and conclusion. Kept the partial-shuffle figure, condensed the matched GRAN table, added the augmentation results and qualified the conclusions by the seed counts, decoding protocol and baseline choice.
+- Cross-checked the table, partial-shuffle values, orbit bootstrap interval and augmentation results against the saved summaries. Rebuilt and inspected `final-report/gdl_report.pdf`: the main text ends on page 8 and references continue onto page 9, as in the supplied draft. No experiments were run.
+
 ## 2026-12-08 — Three-page contribution to the course report
 
 - Wrote the ENZYMES ordering contribution in the supplied GDL LaTeX layout. Added `report/higen-ordering-contribution.tex` and `output/pdf/higen-ordering-contribution.pdf` alongside the earlier full synthesis. The contribution covers the reproduction gap, fixed and partial shuffles, matched GRAN comparisons, training-time augmentation and generation diagnostics.
