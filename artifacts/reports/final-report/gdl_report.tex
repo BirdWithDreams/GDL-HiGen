@@ -5,6 +5,7 @@
 \usepackage{microtype}
 \usepackage{tikz}
 \newcommand{\ds}[1]{\textit{#1}}
+\hypersetup{hidelinks}
 
 \def\groupid{GDL-HiGen}
 \def\projectid{HiGen}
@@ -145,7 +146,7 @@ We started from the authors' code and added switches for each correction in \aut
 
 For the reproduction and the backbone study, we follow the paper: 8 GraphGPS layers, hidden size 128 for \ds{SBM} and \ds{ENZYMES} and 64 for \ds{Protein} and \ds{Ego}, $K=20$ mixture components, Laplacian and random-walk positional encodings, and Adam with learning rate $5\times10^{-4}$. The paper does not give the training length or batch size. We train \ds{SBM} for 96k updates with batch size 2 and use the authors' setting of 1,000 epochs with batch size 8 for \ds{ENZYMES}. GRIT has 8 layers and 9.9M parameters, close to the 10.6M of GraphGPS. GatedGCN+ has 8 layers and 8.5M parameters, or 12 layers and 10.8M parameters.
 
-The ordering study uses the same GraphGPS model with the Bernoulli leaf, trained for 1,000 epochs with three training seeds. GRAN uses its default 7-layer model. The WS, BA and \ds{IMDB} study was run on CPUs with small graphs. It uses a smaller model with hidden size 64 and $K=6$ and the Multinomial leaf, trained for 15k updates with three training seeds per condition. Its absolute numbers are therefore not comparable with the \ds{SBM} results.
+The ordering study uses the same GraphGPS model with the Bernoulli leaf, trained for 1,000 epochs with three training seeds. GRAN uses 7 layers and hidden size 128, as reported for \ds{ENZYMES}. This study departs from the protocol above. It selects among epochs 400, 600, 800 and 1,000 by the mean validation MMD, generates three sets of 112 graphs, and scores them with the TV-based kernel without scaling. The WS, BA and \ds{IMDB} study was run on CPUs with small graphs. It uses a smaller model with hidden size 64 and $K=6$ and the Multinomial leaf, trained for 15k updates with three training seeds per condition. Its absolute numbers are therefore not comparable with the \ds{SBM} results.
 
 \subsection{Computational Requirements}
 
@@ -326,7 +327,7 @@ The paper claims that the hierarchy makes HiGen less sensitive to node ordering 
 
 \begin{table}[t]
 \small\sf\centering
-\caption{Change in test MMD on \ds{ENZYMES} when the node order is shuffled, relative to the breadth-first order. Mean over nine pairs of training seed and ordering.}
+\caption{Change in test MMD on \ds{ENZYMES} when the node order is shuffled, relative to the breadth-first order, with 7-layer GRAN. TV-based MMD, mean over nine pairs of training seed and ordering.}
 \label{tab:ordering}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrr@{}}
@@ -343,11 +344,11 @@ Spectral   & $-0.0047$ & $+0.0057$ & $0.0074$ & $0.0057$\\
 \end{tabular}
 \end{table}
 
-The results in \autoref{tab:ordering} do not reproduce the claim. Shuffling changed HiGen's scores more than GRAN's on all four metrics. Surprisingly, the changes for HiGen were improvements. However, HiGen's baseline was unstable. Its breadth-first degree MMD varied ten times more across training seeds than across sampling sets, and one weak breadth-first model caused most of the degree difference. GRAN's absolute scores were also much lower. A bootstrap over seeds supported lower sensitivity for GRAN only on the orbit metric. Because the two models also differ in architecture and sampling, this study cannot isolate the effect of the hierarchy.
+The results in \autoref{tab:ordering} do not reproduce the claim. Shuffling changed HiGen's scores more than GRAN's on all four metrics. Surprisingly, the average changes for HiGen were improvements, although in a separate test, shuffling only the order of communities made three of the four scores worse. However, HiGen's baseline was unstable. Its breadth-first degree MMD varied ten times more across training seeds than across sampling sets, and one weak breadth-first model caused most of the degree difference. GRAN's absolute scores were also much lower. A bootstrap over seeds supported lower sensitivity for GRAN only on the orbit metric, and only by a very small margin. Because the two models also differ in architecture and sampling, this study cannot isolate the effect of the hierarchy.
 
-Shuffled orders also have a cost. After shuffling, about 13\% of nodes have no earlier neighbor in their community, so we had to disable the rule that keeps communities connected. The share of disconnected samples rose from 20\% to more than 50\% for both models. A lower MMD can therefore come with worse connectivity.
+Shuffled orders also have a cost. After shuffling, about 13\% of nodes have no earlier neighbor in their community, so we disabled the rule that keeps communities connected in all models of this study, including the breadth-first ones. Shuffling then raised the share of disconnected samples from 20\% to 54--63\% for HiGen and from 23\% to 56--61\% for GRAN, which also keeps isolated nodes that HiGen removes. A lower MMD can therefore come with worse connectivity.
 
-Finally, we tested whether training with random orders helps. We trained HiGen with a new random order inside each community at every epoch. This improved degree, clustering and spectral MMD in all three pairs of models. It also made the model much more robust to new orders inside communities. The change in edge loss under such shuffles fell from 665 to 3.5. Shuffling the order of communities still changed the loss as much as before, because the parent order was kept fixed during training.
+Finally, we tested whether training with random orders helps. We trained HiGen with a new random order inside each community at every epoch. This improved degree, clustering and spectral MMD in all three pairs of models. It also made the model much more robust to new orders inside communities. The change in the teacher-forced edge loss under such shuffles fell from 665 to 3.5. Shuffling the order of communities still changed the loss as much as before. The parent order was kept fixed during training, but we did not test whether this is the cause.\footnote{Ordering study records: \url{https://github.com/BirdWithDreams/GDL-HiGen/tree/01944a1/reports}}
 
 \subsection{RQ5: Does HiGen Work Beyond Community Graphs?}
 \label{sec:regimes}
@@ -378,7 +379,7 @@ Our results answer the five research questions as follows:
     \item[RQ5] Only partly. Quality depends strongly on the graph type and the partition. Simple baselines beat HiGen on random and scale-free graphs, and MMD can hide a loss of diversity.
 \end{itemize}
 
-The same lesson appears in each part of the study. Differences between methods are often smaller than the differences between two samples of the same model. In the backbone study, the winner depends on the checkpoint. In the ordering study, the variation between training seeds is larger than the effect we want to measure. Without repeated sampling and seeds, such differences can easily be read as real effects.
+The same lesson appears in each part of the study. Differences between methods are often smaller than the differences between two samples of the same model. In the backbone study, the winner depends on the checkpoint. In the ordering study, HiGen's variation between training seeds is about as large as the effect we want to measure. Without repeated sampling and seeds, such differences can easily be read as real effects.
 
 A second lesson is that likelihood and sample quality disagree for this model. HiGen overfits at the leaf level, yet its samples improve, and it does not copy training graphs. NLL is therefore not useful for choosing checkpoints. MMD in turn misses some failures, such as the loss of diversity on small-world graphs.
 
