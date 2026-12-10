@@ -21,7 +21,6 @@ This fork is a university reproducibility study of HiGen. Its final report is
 *Reproducibility and Critical Extensions of HiGen: Hierarchical Graph Generative Networks*.
 It is a copy of the report compiled on `andrii/paper-fixes`, where its LaTeX source,
 figures and supporting reports are kept under `artifacts/reports/final-report/`.
-The LaTeX template under [`report/`](report/) is the course template and is separate from the final report.
 
 The work is split across three branches. They are **not merged** into `main`, because their
 changes to shared model, data and evaluation code would alter each other's results.
@@ -40,7 +39,7 @@ git checkout paper-fixes-final   # or permutation-final, synthetic-experiments-v
 ```
 
 Each tag carries its own environment files (`pyproject.toml` / `uv.lock`) and configs.
-`main` itself contains the released HiGen code, the Windows/CUDA smoke setup, the report template and the final report PDF.
+`main` itself contains the released HiGen code, the Windows/CUDA smoke setup and the final report PDF.
 
 ## Usage
 **TRAIN**
