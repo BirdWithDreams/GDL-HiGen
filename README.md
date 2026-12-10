@@ -31,7 +31,7 @@ To reproduce a result, check out its tag, not `main`:
 | Tag | Branch | Commit | Contents |
 | --- | --- | --- | --- |
 | `paper-fixes-final` | `andrii/paper-fixes` | `0ecbea4` | Paper-fidelity fixes (all behind config switches whose defaults keep the released behaviour), reproduction tooling and protocols, backbone ablation (GraphGPS/GRIT/GatedGCN+), final report |
-| `permutation-final` | `permutation-ablations` | `cae4f2e` | Node-ordering and permutation-sensitivity experiments (within-community augmentation, confirmatory orderings), their results and audits |
+| `permutation-final` | `permutation-ablations` | `dc7fa31` | Node-ordering and permutation-sensitivity experiments (within-community augmentation, confirmatory orderings), their results and audits, and the ordering-contribution write-up |
 | `synthetic-experiments-v1` | `new-datasets` | `be7b139` | New datasets (Watts–Strogatz, Barabási–Albert, IMDB-B), with a separate train/dev/test split, hierarchy cache and provenance records. Includes all raw results (about 200 MB) and a research summary in `reports/final-research-report/` |
 
 ```bash
