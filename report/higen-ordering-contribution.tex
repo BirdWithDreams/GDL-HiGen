@@ -1,0 +1,182 @@
+\documentclass{gdl}
+\usepackage[T1]{fontenc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{linkblue}{HTML}{164C76}
+\hypersetup{colorlinks=true,allcolors=linkblue,pdftitle={Node ordering in HiGen on ENZYMES}}
+\def\groupid{}
+\def\projectid{}
+\newcommand{\evidence}[2]{\href{https://github.com/BirdWithDreams/GDL-HiGen/blob/01944a1/#1}{#2}}
+\raggedbottom
+
+\begin{document}
+\pagestyle{plain}
+\twocolumn[
+{\sffamily\bfseries\LARGE Node ordering in HiGen on ENZYMES\par}
+\vspace{0.7em}
+\noindent
+On ENZYMES, shuffling the training order improved HiGen's average score on all four structural metrics in a matched comparison with GRAN. HiGen also showed larger absolute changes. Only one metric met the threshold for lower GRAN sensitivity, and that result depended on the baseline. Resampling node order within communities during training substantially reduced conditional edge-loss shifts on held-out leaf shuffles. Sensitivity to community-block order persisted.
+\vspace{1.4em}
+]
+
+\section{Experimental design}
+
+\paragraph{Why order matters.}
+An autoregressive model predicts a new node's edges to nodes already present. Moving a node earlier changes which neighbors are available at that step. HiGen first generates a coarse graph whose weights summarize edges within and between communities. It uses that information to build each community separately before predicting the links between them \citep{karami}. Decomposition shortens the sequences without removing dependence on which nodes or communities come first. GRAN generates adjacency blocks along one graph-wide sequence and can train on multiple orders \citep{liao}. We supplied both models with one fixed order per graph.
+
+\paragraph{Interventions.}
+Our reference is BFSDC, a breadth-first ordering that prioritizes nodes by edge weight to earlier nodes and self-edge weight. We permuted nodes \emph{within} leaf communities, moved whole community \emph{blocks} without changing their internal order, or combined both changes (\emph{all-level}). Partial shuffles applied the same endpoint permutation to nested subsets of positions. The scripts preserved Louvain membership, kept communities contiguous, and remapped adjacency and parent--child links while checking edge-weight totals. The loader then rebuilt features and candidate-edge targets. For groups with at least two elements, full shuffles replaced an identity draw with a rotation, favoring some permutations over others.
+
+\paragraph{Data and evaluation.}
+The authors supplied 562 cached graphs. The paper reports 587. The legacy and topology-grouped splits each use 360 training, 89 validation and 113 test graphs, with different memberships. The second uses seed 1234 and keeps isomorphic graphs together. These are graphs with the same undirected leaf structure after renaming nodes. Ignoring attributes, the audit confirmed that no such pair crossed a split boundary and that each reordered graph matched its original.
+
+Local models trained for 1,000 epochs on macOS arm64 CPUs with batch size 8. HiGen retained two levels, eight GraphGPS layers, width 128, 20 mixture components and Adam at \(5\times 10^{-4}\). The matched HiGen runs disabled the connected-prefix constraint because valid reordered prefixes can have no earlier neighbor. In the GRAN study, this affected about 13\% of noninitial within-community training positions versus 0\% under BFSDC. The experiments used each model's sampler, with \texttt{NumEdges\_None} and Bernoulli leaf edges for HiGen and one node per block for GRAN. The shared evaluator removed self-loops and kept the vertices it received, including GRAN's sampled isolates.
+
+\newpage
+Maximum mean discrepancy (MMD) compares distributions of graph summaries. We use a Gaussian kernel based on total variation for degree, clustering (local triangle density), orbit counts (roles in small subgraph patterns) and spectral statistics. Lower values indicate a closer match to the reference. For each model, we selected the checkpoint with the lowest average \emph{validation} MMD across the four metrics and three sampling replicates, considering epochs 400, 600, 800 and 1000. We scored the selected 112-graph batches on the test split and averaged replicate scores before comparing fits. Training and sampling each used seeds 1234--1236 in separate roles. The matched study reused the three BFSDC HiGen checkpoints and rescored their saved samples. New HiGen fits averaged 3.44 hours and seven-layer GRAN fits 34.9 minutes per model, excluding sampling and scoring.
+
+\section{Reproduction and leaf ordering}
+
+The provisional connected-prefix HiGen reference (one fit, epoch 800) yielded degree, clustering, orbit and spectral MMDs of \(0.03088,\ 0.04335,\ 0.03002,\ 0.03313\). The default row \((\pi_1)\) in the paper's Table 12 reports \(0.00183\), \(0.0221\), \(0.000675\) and \(0.00708\) \citep{karami}. The local all-level means on the grouped split also exceeded the published random-order scores on all four metrics. Reproducing the experiment exactly would require the original split IDs, shuffle procedure, partition policy and checkpoint rule. The ordering table leaves \(\pi_3\) undefined and lists orbit and spectral scores in the opposite order from Table 9 for the unlabeled GRAN baseline.
+
+On the legacy split, leaf shuffles (seeds 5678--5680) lowered clustering and spectral MMD in nine of nine matched comparisons, and degree and orbit in eight. All 36 paired comparisons favored shuffling at the secondary epoch-1000 check. Excluding three test graphs isomorphic to training examples left every selected-checkpoint comparison pointing in the same direction. These comparisons share three BFSDC fits, and the exact training source is incompletely archived. \evidence{reports/2026-11-13-permutation-seeds.md}{Leaf-order results}
+
+\clearpage
+\section{Ordering at both hierarchy levels}
+
+On the topology-grouped split, block shuffling (seed 5678) slightly lowered mean degree MMD (\(-0.00139\)), while raising clustering (\(+0.00183\)), orbit (\(+0.00769\)) and spectral MMD (\(+0.00050\)). Degree changes ranged from \(-0.04598\) to \(+0.04806\) across three paired models, so the small mean reflects cancellation. Combining block and leaf shuffles at the same fixed seed lowered all four means. The earlier leaf-only runs used the legacy split, leaving the separate contributions of leaf order and block order unresolved on the grouped split.
+
+The partial-shuffle study had a nonmonotonic response (Figure~\ref{fig:partial}). At 32.08\% realized movement (50\% nominal), every paired fit improved on all four metrics. The means rose at 55.40\% and fell again at 86.34\%. That pattern appeared across three training seeds on one nested permutation. The reordered arms used the same macOS version, while BFSDC used an earlier version.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth,height=5.1cm,
+  xmin=-3,xmax=90,ymin=0.01,ymax=0.055,
+  xtick={0,20,40,60,80},ytick={0.01,0.02,0.03,0.04,0.05},
+  scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=2},
+  xlabel={Training positions moved (\%)},ylabel={Mean test MMD},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,at={(0.5,1.04)},anchor=south,draw=none,legend columns=2},
+  ymajorgrids,grid style={gray!25},axis line style={gray!75},
+  every axis plot/.append style={thick,mark size=1.9pt}
+]
+\addplot[color=blue!64!black,mark=*] coordinates {(0,0.050737) (6.06,0.029497) (32.08,0.018677) (55.40,0.035987) (86.34,0.027375)};
+\addlegendentry{Degree}
+\addplot[color=orange!72!black,mark=square*,dashed] coordinates {(0,0.042825) (6.06,0.036719) (32.08,0.030373) (55.40,0.035196) (86.34,0.034393)};
+\addlegendentry{Clustering}
+\addplot[color=teal!72!black,mark=triangle*,densely dotted] coordinates {(0,0.032355) (6.06,0.028384) (32.08,0.014726) (55.40,0.030054) (86.34,0.027377)};
+\addlegendentry{Orbit}
+\addplot[color=violet!80!black,mark=diamond*,dashdotted] coordinates {(0,0.032816) (6.06,0.036178) (32.08,0.027097) (55.40,0.032454) (86.34,0.027489)};
+\addlegendentry{Spectral}
+\end{axis}
+\end{tikzpicture}
+\caption{Partial shuffles on the topology-grouped split. Realized movement pools local leaf positions and parent positions. Each point averages three trained models. At 32.08\%, the paired degree improvement was \(0.03206\) (model SD \(0.01557\)). The mean within-model generation SD was \(0.00122\). \evidence{results/partial_ordering_curve_20261122/paired_mmd.json}{Data}}
+\label{fig:partial}
+\end{figure}
+
+\newpage
+\section{Matched comparison with GRAN}
+
+Both models used BFSDC and the same flat leaf sequences for three fixed all-level orderings (seeds 6578--6580). HiGen also used the corresponding parent order. The primary comparison covered 24 fits across two model families, four orders and three training seeds. GRAN used the paper's ENZYMES settings of seven layers and width 128. For each training seed, the three shuffled fits were compared with the same BFSDC reference within each family.
+
+For each metric, we subtracted the BFSDC score from the shuffled score. Negative values indicate improvement. Taking the magnitude measures sensitivity in either direction. To compare these magnitudes across models, we formed a descriptive 95\% bootstrap range by resampling training and ordering seeds separately, preserving the pairs and their shared baselines. The prespecified rule favors the less sensitive model if the entire range exceeds the practical margin of 0.005 MMD in its direction.
+
+\begin{table}[!ht]
+\caption{Mean test MMD shift from shared BFSDC. Each entry averages nine seed pairs after averaging generation replicates within each model. \evidence{results/gran_comparison_7layer_20261125/comparison.json}{Data}}
+\label{tab:gran}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Signed shift} & \multicolumn{2}{c}{Absolute shift}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Metric & HiGen & GRAN & HiGen & GRAN\\
+\midrule
+Degree     & $-$.02033 & $+$.00234 & .02213 & .00245\\
+Clustering & $-$.00822 & $+$.00238 & .00970 & .00238\\
+Orbit      & $-$.01238 & $-$.00480 & .01958 & .00543\\
+Spectral   & $-$.00465 & $+$.00570 & .00741 & .00570\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+HiGen's larger absolute shifts coincided with average improvements in all four scores (Table~\ref{tab:gran}). Only orbit met the decision rule for lower GRAN sensitivity. The HiGen-minus-GRAN absolute difference was \(+0.01414\) with range \([0.005088,\,0.027812]\), whose lower bound clears the margin by just \(0.000088\). Degree, clustering and spectral were inconclusive. One weak HiGen BFSDC fit (seed 1234, degree MMD \(0.08154\) versus \(0.03882\) and \(0.03185\) for the other fits) contributed most of the degree difference. The study retained all fits.
+
+Both the three-layer GRAN comparison and a post hoc check with a seven-layer depth-first search (DFS) GRAN baseline were inconclusive on all four metrics. DFS matches the baseline traversal described in the paper, and its orbit range crossed the margin. Both checks reuse the HiGen fits. The architectures and samplers differ, so isolating the effect of hierarchy would require varying it within a common architecture.
+
+\clearpage
+\section{Training with within-community shuffles}
+
+We trained three BFSDC controls and three augmented HiGen models on the grouped split. Augmentation used the graph ID, epoch and augmentation seed (9101--9103) to draw a within-community order for each training graph. The hierarchy and parent order stayed fixed. Evaluation used the clean order and 12 held-out conditions (four shuffle types at seeds 7678--7680).
+
+\paragraph{Generated graph quality.}
+The paired mean changes in unconditional MMD (augmented minus control) were \(-0.02042,\ -0.00849,\ -0.01802,\ -0.01495\) for degree, clustering, orbit and spectral. The corresponding paired model SDs were \(0.02012,\ 0.01048,\ 0.02207,\ 0.00577\). Degree, clustering and spectral improved in all three pairs, and orbit in two. Generation had no held-out input order, so these MMD scores measure sample quality across training protocols.
+
+\paragraph{Sensitivity to held-out order.}
+Teacher forcing supplies the observed partial graph at each step. We sum the within-part negative log probabilities and half the directed joint cross-part term, following the implementation's convention for directed edge copies. The factor of one half lacks a likelihood justification for the joint term. Full graph likelihood remains unresolved because the conditional loss omits root and count probabilities, stopping and sampling transformations. We evaluated one graph at a time because 4,262 of 4,368 batch checks exceeded the equivalence tolerance.
+
+\begin{table}[!ht]
+\caption{Conditional edge loss. The absolute per-graph shift is taken relative to the same graph in clean order before averaging across test graphs, ordering seeds and models. \evidence{results/augmentation_study_summary_20261130.json}{Data}}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Held-out order & Control & Augmented\\
+\midrule
+Clean mean loss & 214.29 & 149.38\\
+\midrule
+Within-community shift & 665.21 & 3.48\\
+Block shift & 24.80 & 27.90\\
+Partial (50\% nominal) shift & 453.60 & 12.05\\
+All-level shift & 679.81 & 27.01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For leaf shuffles, the paired change in mean absolute loss shift was \(-661.72\) with a model SD of 63.17. The mean signed block-order penalty persisted (\(+23.00\) control, \(+25.88\) augmented). This pattern is consistent with the scope of the training intervention, which varied the prefixes inside communities while keeping the coarse sequence fixed.
+
+\newpage
+\section{Limits and conclusion}
+
+In traces from 48 legacy generations (one checkpoint per arm), 199 of 202 leaf communities exceeded their parent edge budgets and three remained incomplete at the node cap. The Bernoulli sampler keeps the full adjacency row and requires the accumulated weight to exceed the budget. Reaching it exactly can trigger another step. An exact-budget alternative was tested only on synthetic examples. In the matched GRAN study, all test references were connected, while both generators returned more disconnected samples after reordering (Figure~\ref{fig:connectivity}). Lower MMD on selected summaries can therefore coincide with worse connectivity. The effects of budget overruns, cap exhaustion and isolate handling on the measured ordering differences remain unknown.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\columnwidth,height=4cm, bar width=8pt,
+  ymin=0,ymax=700,ytick={0,200,400,600},
+  symbolic x coords={BFSDC,6578,6579,6580},xtick=data,enlarge x limits=0.19,
+  ylabel={Disconnected graphs},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,at={(0.5,1.04)},anchor=south,draw=none,legend columns=2},
+  ymajorgrids,grid style={gray!25},axis line style={gray!75}
+]
+\addplot[fill=blue!43!white,draw=blue!58!black] coordinates {(BFSDC,202) (6578,582) (6579,546) (6580,636)};
+\addlegendentry{HiGen}
+\addplot[fill=orange!50!white,draw=orange!75!black] coordinates {(BFSDC,235) (6578,604) (6579,560) (6580,615)};
+\addlegendentry{Seven-layer GRAN}
+\end{axis}
+\end{tikzpicture}
+\caption{Disconnected graphs among 1,008 selected samples per model family and ordering. Each arm pools three trained models and three sampling replicates per model. \evidence{results/ordering_discrepancy_20261125.json}{Data}}
+\label{fig:connectivity}
+\end{figure}
+
+Audits verified 96 candidate checkpoints and 288 sample hashes in the seven-layer comparison, along with validation selection. For augmentation, they verified 24 checkpoints and checked 8,814 conditional records for finite scores and coverage of noninitial prefixes. Both studies recorded zero ORCA orbit-counting failures. Archived BFSDC and newer comparison runs used different macOS versions, and some full checkpoints and caches live outside Git. The saved audits document returned samples and cannot estimate unrecorded attempts.
+
+HiGen's sensitivity depends on where the order changes and how it is measured. To test the hierarchy's contribution, future comparisons should vary the hierarchy within one architecture and directly audit generation on the grouped split. More independent seeds and datasets would help determine whether sensitivity varies with community size and modularity.
+
+\begin{thebibliography}{3}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem[Karami(2024)]{karami}
+M.~Karami. \emph{HiGen: Hierarchical Graph Generative Networks}. ICLR, 2024. \href{https://proceedings.iclr.cc/paper_files/paper/2024/file/a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf}{Paper}
+\bibitem[Liao et~al.(2019)]{liao}
+R.~Liao et~al. \emph{Efficient Graph Generation with Graph Recurrent Attention Networks}. NeurIPS, 2019. \href{https://papers.nips.cc/paper_files/paper/2019/hash/d0921d442ee91b896ad95059d13df618-Abstract.html}{Paper}
+\bibitem[Project records(2026)]{records}
+GDL-HiGen project records, November 2026. \evidence{protocol.md}{Protocol}, \href{https://github.com/BirdWithDreams/GDL-HiGen/tree/01944a1/reports}{dated analyses} and \href{https://github.com/BirdWithDreams/GDL-HiGen/tree/01944a1/results}{result files} at commit \texttt{01944a1}.
+\end{thebibliography}
+
+\end{document}
