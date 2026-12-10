@@ -14,6 +14,34 @@ Empirical studies demonstrate the effectiveness and scalability of our proposed 
 This implementation adapts and used the codes of the [GraphGPS model](https://github.com/rampasek/GraphGPS) in this work.
 Additionally, the structure-based metrics from [GRAN](https://github.com/lrjconan/GRAN) and the GNN-based metrics from [GGM-metrics](https://github.com/uoguelph-mlrg/GGM-metrics) are employed for evaluating the generated graph samples.
 
+## Reproducibility project (GDL course)
+
+This fork is a university reproducibility study of HiGen. Its final report is
+**[`gdl_final_report.pdf`](gdl_final_report.pdf)** in this directory:
+*Reproducibility and Critical Extensions of HiGen: Hierarchical Graph Generative Networks*.
+It is a copy of the report compiled on `andrii/paper-fixes`, where its LaTeX source,
+figures and supporting reports are kept under `artifacts/reports/final-report/`.
+The LaTeX template under [`report/`](report/) is the course template and is separate from the final report.
+
+The work is split across three branches. They are **not merged** into `main`, because their
+changes to shared model, data and evaluation code would alter each other's results.
+Each branch's final commit is frozen with a tag, so it can be reproduced exactly.
+To reproduce a result, check out its tag, not `main`:
+
+| Tag | Branch | Commit | Contents |
+| --- | --- | --- | --- |
+| `paper-fixes-final` | `andrii/paper-fixes` | `0ecbea4` | Paper-fidelity fixes (all behind config switches whose defaults keep the released behaviour), reproduction tooling and protocols, backbone ablation (GraphGPS/GRIT/GatedGCN+), final report |
+| `permutation-final` | `permutation-ablations` | `cae4f2e` | Node-ordering and permutation-sensitivity experiments (within-community augmentation, confirmatory orderings), their results and audits |
+| `synthetic-experiments-v1` | `new-datasets` | `be7b139` | New datasets (Watts–Strogatz, Barabási–Albert, IMDB-B), with a separate train/dev/test split, hierarchy cache and provenance records. Includes all raw results (about 200 MB) and a research summary in `reports/final-research-report/` |
+
+```bash
+git fetch --tags
+git checkout paper-fixes-final   # or permutation-final, synthetic-experiments-v1
+```
+
+Each tag carries its own environment files (`pyproject.toml` / `uv.lock`) and configs.
+`main` itself contains the released HiGen code, the Windows/CUDA smoke setup, the report template and the final report PDF.
+
 ## Usage
 **TRAIN**
 To train the model, simply run:
