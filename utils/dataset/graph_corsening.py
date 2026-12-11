@@ -25,10 +25,41 @@ def get_coarsened_graphs(G: Graph, num_levels: int, **kwargs) -> List[Graph]:
     if kwargs['coarsening_alg'].lower()[0:2] == 'sc':
         # Apply spectral clustering based coarsening
         abs_graph_ls = apply_coarsening_spectral(G2, num_levels=num_levels, **kwargs)
+    elif kwargs['coarsening_alg'].lower() == 'louvain':
+        abs_graph_ls = apply_coarsening_louvain(G2, num_levels=num_levels, **kwargs)
     else:
         raise ValueError("not implemented")
 
     return abs_graph_ls
+
+
+def apply_coarsening_louvain(G: Graph, num_levels: int, **kwargs) -> List[Graph]:
+    """Collapse the final Louvain partition into a two-level weighted graph.
+
+    The released converter supports at most two levels. The paper does not
+    specify a Louvain seed or which intermediate dendrogram level to retain;
+    here we use python-louvain's final partition and expose a deterministic seed.
+    """
+    if num_levels != 2:
+        raise ValueError('Louvain preprocessing currently supports exactly two levels')
+    if G.number_of_nodes() == 0 or G.number_of_edges() == 0:
+        raise ValueError('Louvain preprocessing requires a nonempty graph with edges')
+    if nx.number_of_selfloops(G):
+        raise ValueError('Louvain preprocessing requires loop-free input graphs')
+    if any(not np.isfinite(d.get('weight', 1)) or d.get('weight', 1) <= 0 or
+           float(d.get('weight', 1)) != int(d.get('weight', 1))
+           for _, _, d in G.edges(data=True)):
+        raise ValueError('Louvain input edge weights must be positive integers')
+    raw = community.best_partition(G, weight='weight', random_state=kwargs.get('louvain_seed', 1234))
+    groups = sorted((sorted(nodes) for nodes in get_clusters(raw).values()), key=lambda nodes: nodes[0])
+    clusters = {i: nodes for i, nodes in enumerate(groups)}
+    partition = {node: i for i, nodes in clusters.items() for node in nodes}
+    nx.set_node_attributes(G, partition, 'parent_cluster')
+    nx.set_node_attributes(G, {node: None for node in G}, 'child_nodes')
+    parent = community.induced_graph(partition, G, weight='weight')
+    nx.set_node_attributes(parent, clusters, 'child_nodes')
+    nx.set_node_attributes(parent, {node: None for node in parent}, 'parent_cluster')
+    return [G, parent]
 
 
 def get_clusters(partition):
@@ -59,7 +90,7 @@ def get_induced_graph(clusters, G: Graph) -> Graph:
     return nx.from_numpy_array(adj_parent)
 
 
-def best_spectral_partition(G: Graph, k_min, k_max):
+def best_spectral_partition(G: Graph, k_min, k_max, random_state=None):
     """
     Finds the best spectral partition of a graph searching within a given range of cluster sizes.
 
@@ -72,13 +103,14 @@ def best_spectral_partition(G: Graph, k_min, k_max):
         dict: A dictionary representing the best partition found, where the keys are node indices and the values are cluster labels.
 
     """
-    modularity_best = 0
+    modularity_best = -np.inf
     partition_best = None
     modularity_ls = []
     for K in range(k_min, k_max + 1):
         # Perform spectral clustering algorithm
         adj_mat = nx.to_numpy_array(G)
-        sc = SpectralClustering(K, affinity='precomputed', n_init=1000)
+        sc = SpectralClustering(K, affinity='precomputed', n_init=1000,
+                                random_state=random_state)
         sc.fit(adj_mat)
         partition = dict([(i, label) for i, label in enumerate(sc.labels_)])
         modularity_ = community.modularity(partition, G)
@@ -116,7 +148,8 @@ def apply_coarsening_spectral(G: Graph, num_levels, **kwargs):
         if kwargs['coarsening_alg'].lower() == 'sc02':
             k_min = k_max = 2
         # Get the best spectral partition
-        partition = best_spectral_partition(G, k_min=k_min, k_max=k_max)
+        partition = best_spectral_partition(G, k_min=k_min, k_max=k_max,
+                                            random_state=kwargs.get('coarsening_seed'))
 
         nx.set_node_attributes(G, partition, "parent_cluster")
         clusters = dict([(i, None) for i in range(len(G.nodes))])

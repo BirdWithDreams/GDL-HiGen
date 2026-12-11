@@ -52,7 +52,12 @@ def parse_arguments(command_str=None):
     parser.add_argument("--gpu", type=int, default=0, help="gpu id")
     parser.add_argument('--model_name', type=str, default="")
     parser.add_argument('--draw_training', help="draw training data at test time", action='store_true')
+    parser.add_argument('--prepare_data', help="precompute and save dataset splits without training", action='store_true')
     parser.add_argument('--amp', help="To train/test with automatic mixed precision", action='store_true')
+    parser.add_argument('--seed', type=int, default=None, help="Override config random seed (scopes output directory by seed)")
+    parser.add_argument('--ordering_seed', type=int, default=None, help="Override dataset ordering permutation seed")
+    parser.add_argument('--eval_only', help="Skip training and run evaluation on existing checkpoints", action='store_true')
+    parser.add_argument('--checkpoint', type=str, default=None, help="Checkpoint file path or epoch/step for --eval_only")
 
     if command_str:
         args = parser.parse_args(command_str.split(' '))  # To be for debug ONLY
@@ -76,6 +81,8 @@ pe_encoder_setting_dict = {
     # 'GraphormerBias': ''
 }
 def update_config_with_defaults(config):
+    if config.model.get('name') == 'GRANMixtureBernoulli' or 'node_feat_types' not in config.model:
+        return config
     if type(config.model.node_feat_types) == str:
         config.model.node_feat_types = config.model.node_feat_types.split('+')
 
@@ -196,10 +203,18 @@ def update_config_with_defaults(config):
 
 def get_config(config_file, exp_dir=None, is_test=False,
                tag=None, gpu=None, hp_txt='', subdir=None,
-               test_model_name=None, draw_training=False):
+               test_model_name=None, draw_training=False,
+               seed=None, ordering_seed=None):
     """ To construct hyperparameters
     """
     config = edict(yaml.safe_load(open(config_file, 'r')))
+    if seed is not None:
+        config.seed = int(seed)
+        if config.get('dataset') and config.dataset.get('within_community_augmentation_seed') == 'match_seed':
+            config.dataset.within_community_augmentation_seed = int(seed)
+    if ordering_seed is not None and config.get('dataset'):
+        config.dataset.ordering_seed = int(ordering_seed)
+
     hp = HParams(**config.model).update_config(hp_txt)
     config.model.update(hp.dict_)
 
@@ -210,8 +225,17 @@ def get_config(config_file, exp_dir=None, is_test=False,
 
     # to create hyperparameters
     config.run_id = str(os.getpid())
-    config.exp_name = '_'.join([time.strftime('%Y-%b-%d-%H-%M-%S'), config.run_id]) if (tag is None) or tag == '' else tag
+    tag_parts = []
+    if tag:
+        tag_parts.append(tag)
+    if ordering_seed is not None:
+        tag_parts.append(f'ord_{int(ordering_seed)}')
+    if seed is not None:
+        tag_parts.append(f'seed_{int(seed)}')
+    resolved_tag = '_'.join(tag_parts)
+    config.exp_name = '_'.join([time.strftime('%Y-%b-%d-%H-%M-%S'), config.run_id]) if not resolved_tag else resolved_tag
 
+    subdir = '' if subdir is None else subdir
     if exp_dir is not None:
         config.exp_dir = exp_dir
     else:
@@ -219,15 +243,14 @@ def get_config(config_file, exp_dir=None, is_test=False,
 
     config = update_config_with_defaults(config)
 
-    if config.train.is_resume and not is_test:
-        if config.train.is_resume and not is_test:
-            if config.train.resume_dir is None:
-                config.train.resume_dir = config.save_dir
+    if config.train.get('is_resume', False) and not is_test:
+        if config.train.resume_dir is None:
+            config.train.resume_dir = os.path.join(config.exp_dir, config.exp_name)
         config.save_dir = config.train.resume_dir
         config.config_save_name = os.path.join(config.save_dir, f'config_resume_{config.run_id}.yaml')
 
     elif is_test:
-        config.save_dir = os.path.join(config.test.test_model_dir, tag)
+        config.save_dir = os.path.join(config.test.test_model_dir, resolved_tag)
         config.config_save_name = os.path.join(config.save_dir, f'config_test_{config.run_id}.yaml' if not platform == "win32" else f'conf_{config.run_id}.yaml')
     else:
         config.save_dir = os.path.join(config.exp_dir, config.exp_name)
@@ -237,17 +260,17 @@ def get_config(config_file, exp_dir=None, is_test=False,
     make_dir(config.exp_dir)
     make_dir(config.save_dir)
 
-    if (not gpu is None) and 'cuda' in config.device:
+    if (not gpu is None) and 'cuda' in str(config.device):
         config.device = 'cuda:{}'.format(gpu)
         config.use_gpu = config.use_gpu and torch.cuda.is_available()
-    if (not gpu is None) and 'mps' in config.device:
+    if (not gpu is None) and 'mps' in str(config.device):
         if torch.backends.mps.is_available(): # For Apple silicon
-            config.device = torch.device("mps")
+            config.device = "mps"
         else:
             config.use_gpu = False
     if (not gpu is None) and (gpu<0):
         config.use_gpu = False
-    print("*** *** CUDA is AVAILABLE *** ***" if config.use_gpu else "*** *** Running on CPU *** ***")
+    print(f"*** *** Using {config.device if config.use_gpu else 'cpu'} *** ***")
     if not config.use_gpu:
         config.device = 'cpu'
 

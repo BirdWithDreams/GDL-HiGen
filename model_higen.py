@@ -10,6 +10,7 @@ from utils.higen_data import *
 from utils.nn import *
 from utils.loss import *
 from utils.gnn_model import Node_Pre_Embedding, GATgran_module, GNN_Module
+from utils.attention import bipart_attention_mask
 
 EPS = 10 * np.finfo(np.float32).eps
 
@@ -75,7 +76,7 @@ class Graph_Gen_MultiLevels(nn.Module):
             model_list.append(higen_model_)
         self.graph_gen_levels = nn.ModuleList(model_list)
 
-    def forward(self, inp_ls):
+    def forward(self, inp_ls, return_components=False):
         """
         :param inp_ls:
         :return: the loss of the generative model on HG in all levels
@@ -83,17 +84,25 @@ class Graph_Gen_MultiLevels(nn.Module):
 
         loss_ls = []
         loss_pbp_ls = []
+        components = {}
         for l in range(self.num_levels):
             out = edict()
             g_batch, bp_batch, parent_batch = inp_ls[l]
             loss_, loss_p_, loss_bp_ = self.graph_gen_levels[l].forward(g_batch, bp_batch, parent_batch)
             loss_ls += [loss_] if not (loss_ is None) else []
+            if return_components and loss_ is not None:
+                components[f'level_{l}/community_nll'] = loss_p_.detach()
+                components[f'level_{l}/bipart_nll'] = loss_bp_.detach()
+                if l == self.num_levels - 1:
+                    components['leaf_community_nll'] = loss_p_.detach()
+                    components['leaf_bipart_nll'] = loss_bp_.detach()
             loss_pbp_ls.append("l={}: ({:.3f}, {:.3f})".format(l, loss_p_.item(), loss_bp_.item()) if not (loss_ is None)
                                else "(inf , inf )")
 
         if self._verbose > 1:
             self.logger.info(f"Loss details (Part, Bipart): {loss_pbp_ls}")
-        return torch.stack(loss_ls, dim=0).mean(dim=0)
+        total = torch.stack(loss_ls, dim=0).mean(dim=0)
+        return (total, components) if return_components else total
 
     def generate(self, g_root_batch):
         """
@@ -180,25 +189,26 @@ class Conditional_Graph_Gen(nn.Module):
         ## add parent node feature + PE/SE feature
         loss_adj_bp = torch.tensor(0., device=self.device)
         if not bp_batch is None:
-            if "BiasedTransformer" in self.config.gt.layer_type:
-                # BiasedTransformer requires `batch.attn_bias`.
-                bp_batch.attn_bias = pyg.utils.to_dense_adj(
-                    torch.cat([bp_batch.edge_index, bp_batch.edge_index_dense, bp_batch.edge_index_aug], dim=1),
-                    batch=bp_batch.batch)
-                mask_ = torch.eye(bp_batch.attn_bias.shape[1]).repeat(bp_batch.attn_bias.shape[0], 1, 1).bool()
-                bp_batch.attn_bias[mask_] = 1.
-                # bp_batch.attn_bias += torch.eye(bp_batch.attn_bias.shape[1]).unsqueeze(0)
-                bp_batch.attn_bias = ~bp_batch.attn_bias.type(torch.bool)
-
-            bp_batch = self.gnn_aug_bipart(bp_batch, G_parent=parent_batch, parent_features=['x'])
+            bp_batch = self.get_bipart_embeddings(bp_batch, parent_batch)
             loss_adj_bp = self.link_pred_bp.get_loss_gen_bipart(
                 bp_batch,
                 parent_graph=parent_batch,
                 part_graph_dict=None)
 
-            del bp_batch.attn_bias
-
         return (loss_adj_g + loss_adj_bp, loss_adj_g, loss_adj_bp)
+
+    def get_bipart_embeddings(self, batch, parent_graph):
+        masked = self.config.model.get('mask_bipart_attention', 'BiasedTransformer' in self.config.gt.layer_type)
+        if masked:
+            gnn_type = self.gnn_aug_bipart.type
+            global_type = getattr(self.gnn_aug_bipart.GNN_model, 'global_model_type', None)
+            if not ((gnn_type == 'GPSModel' and global_type == 'BiasedTransformer') or gnn_type == 'GRIT'):
+                raise ValueError('Community attention masking requires GraphGPS BiasedTransformer or GRIT')
+            batch.attn_bias = bipart_attention_mask(batch, parent_graph)
+        batch = self.gnn_aug_bipart(batch, G_parent=parent_graph, parent_features=['x'])
+        if masked:
+            del batch.attn_bias
+        return batch
 
     def generate(self, G_parent: Data2):
         """
@@ -253,6 +263,16 @@ class Conditional_Graph_Gen(nn.Module):
                         num_leafedges=G_parent.num_leafedges,
                     )
                     if g_aug.edge_index_aug.numel() == 0 and self.no_self_edge:
+                        if (self.dist_part == 'mix_multinomial'
+                                and self.link_pred_part.is_connected_graph
+                                and g_aug.all_weight == 0):
+                            # A zero-budget community is a singleton. Keeping it active
+                            # would retain hypothetical edges on a negative remaining budget.
+                            g_aug.edge_index = g_aug.edge_index_orig
+                            g_aug.edge_weight = g_aug.edge_weight_orig
+                            g_aug.is_completed = True
+                            del g_aug.edge_index_aug, g_aug.edge_weight_aug
+                            G_parent.child_part[part_id] = g_aug
                         continue
                     if 'mix_Bernouli' in self.dist_part:
                         # max_num_nodes_in_child_part is sampled each time, it is used to stop generation.
@@ -290,6 +310,16 @@ class Conditional_Graph_Gen(nn.Module):
                     part_.num_nodes = mask.sum().item()
                     part_.parent_node_id = part_.parent_node_id[mask]
                     part_.part_id_of_node = part_.part_id_of_node[mask]
+
+            if self.config.test.get('trace_sizes', False):
+                self.last_size_trace = [{
+                    'part_id': part_id,
+                    'internal_weight_budget': float(G_parent.adj(is_weighted=True)[part_id, part_id]),
+                    'realized_nodes': int(part.num_nodes),
+                    'realized_internal_weight': float(torch.tril(part.adj(is_weighted=True)).sum()),
+                    'is_completed': bool(part.get('is_completed', False)),
+                    'node_loop_limit': int(self.max_num_nodes),
+                } for part_id, part in enumerate(G_parent.child_part)]
 
             # BiPart generation
             G_parent.child_bipart = [None] * G_parent.num_edges
@@ -353,7 +383,7 @@ class Conditional_Graph_Gen(nn.Module):
                                                                   device=bipart_aug.edge_index_aug.device,
                                                                   dtype=bipart_aug.edge_index_aug.dtype)
 
-                    bipart_aug = self.gnn_aug_bipart(bipart_aug, G_parent=G_parent, parent_features=['x'])
+                    bipart_aug = self.get_bipart_embeddings(bipart_aug, G_parent)
                     if bipart_aug.num_aug_edges.sum() > 0:
                         bipart_aug = self.link_pred_bp.get_loss_gen_bipart(
                             bipart_aug,
@@ -405,7 +435,7 @@ class Conditional_Graph_Gen(nn.Module):
                         bipart_aug.edge_index_aug_batch = torch.zeros([bipart_aug.edge_index_aug.shape[1]],
                                                                       device=bipart_aug.edge_index_aug.device,
                                                                       dtype=bipart_aug.edge_index_aug.dtype)
-                        bipart_aug = self.gnn_aug_bipart(bipart_aug, G_parent=G_parent, parent_features=['x'])
+                        bipart_aug = self.get_bipart_embeddings(bipart_aug, G_parent)
                         if bipart_aug.num_aug_edges.sum() > 0:
                             bipart_aug = self.link_pred_bp.get_loss_gen_bipart(
                                 bipart_aug,
@@ -433,7 +463,9 @@ class Conditional_Graph_Gen(nn.Module):
         g_level.graph_name = f"O{0}_L{self.level}"
         g_level.sum_leafedges = G_parent.sum_leafedges
         g_level.num_leafedges = G_parent.num_leafedges
-        del (g_aug.edge_weight_aug, g_aug.edge_index_aug)
+        for key in ('edge_weight_aug', 'edge_index_aug'):
+            if key in g_aug:
+                del g_aug[key]
         return g_level
 
 
@@ -475,13 +507,35 @@ class Edge_Link_Prediction(nn.Module):
 
         _gen_completion = self.config.model.gen_completion.split('_')
         self.gen_completion_part = _gen_completion[0]
-        self.gen_completion_bipart = _gen_completion[1] if len(_gen_completion) > 1 else None
+        self.gen_completion_bipart = _gen_completion[1] if len(_gen_completion) > 1 else ''
         _gen_sampling = _gen_completion[2] if len(_gen_completion) > 2 else 'mode'
         self._probe_mode = 'mode' in _gen_sampling.lower()
         if self._probe_mode:
             self._n_sample_best = 100
         else:
             self._n_sample_best = 10 if '10' in _gen_sampling else 1
+
+        # --- paper-fidelity & extension switches; defaults reproduce the released behaviour ---
+        self.fix_parent_lookup = bool(config.model.get('fix_parent_lookup', False))
+        self.fix_loss_reduction = bool(config.model.get('fix_loss_reduction', False))
+        self.leaf_stop_inclusive = bool(config.model.get('leaf_stop_inclusive', False))
+        self.gen_sampler = str(config.model.get('gen_sampler', 'released')).lower()
+        if self.gen_sampler not in ('released', 'ancestral'):
+            raise ValueError(f"model.gen_sampler must be 'released' or 'ancestral', got {self.gen_sampler}")
+        if self.gen_sampler == 'ancestral':
+            # Algorithm 2 of the paper: plain draws instead of modes / best-of-N
+            self._probe_mode = False
+            self._n_sample_best = 1
+        self.multinomial_loss = str(config.model.get('multinomial_loss', 'released')).lower()
+        if self.multinomial_loss not in ('released', 'masked_logsumexp'):
+            raise ValueError(f"model.multinomial_loss must be 'released' or 'masked_logsumexp', got {self.multinomial_loss}")
+        self.leaf_without_replacement = config.model.get('leaf_without_replacement', False)
+        if self.leaf_without_replacement is True:
+            self.leaf_without_replacement = 'no_replace'
+        if self.leaf_without_replacement not in (False, 'no_replace', 'no_replace_cap'):
+            raise ValueError(
+                f"model.leaf_without_replacement must be false, 'no_replace', or 'no_replace_cap', got {self.leaf_without_replacement}"
+            )
 
         if self.dist == 'mix_Bernouli':
             ### BCE Loss functions for mix_Bernouli
@@ -516,6 +570,16 @@ class Edge_Link_Prediction(nn.Module):
         self.link_cntx_type = config.model.link_cntx_type
         self.link_cntx_type_bp = config.model.link_cntx_type_bp
 
+    def _select_component(self, prob_alpha):
+        """Mixture component index: argmax (released code) or a categorical draw (paper Algorithm 2)."""
+        if self.gen_sampler == 'ancestral':
+            return torch.multinomial(prob_alpha, 1).squeeze(0)
+        return prob_alpha.argmax()
+
+    def _budget_reached(self, used, budget):
+        """Leaf Bernoulli stopping test: released code continues at exact equality."""
+        return bool(used >= budget) if self.leaf_stop_inclusive else bool(used > budget)
+
     def get_nll_avg_level(self, nll_smpl_bch, g_batch, part_bipart, post_mixture=False):
         num_parts_inlevel = g_batch.num_parts_inlevel if part_bipart == 'part' else \
             g_batch.num_biparts_inlevel * .5
@@ -540,7 +604,13 @@ class Edge_Link_Prediction(nn.Module):
                 NLL_bch_avgbp = torch.zeros(self.batch_size_tr, device=nll_smpl_bch.device,
                                             dtype=nll_smpl_bch.dtype).scatter_add(
                     0, index=g_batch.bch_hg, src=nll_smpl_bch)
-                loss_adj_avg = NLL_bch_avgbp.sum() / (EPS + torch.count_nonzero(NLL_bch_avgbp))
+                if self.fix_loss_reduction:
+                    present = torch.zeros(self.batch_size_tr, device=nll_smpl_bch.device,
+                                          dtype=nll_smpl_bch.dtype).scatter_add(
+                        0, index=g_batch.bch_hg, src=torch.ones_like(nll_smpl_bch))
+                    loss_adj_avg = NLL_bch_avgbp.sum() / (present > 0).sum().clamp(min=1)
+                else:
+                    loss_adj_avg = NLL_bch_avgbp.sum() / (EPS + torch.count_nonzero(NLL_bch_avgbp))
 
         elif (self.NLL_avg == 'adv') and part_bipart == 'part':
             NLL_bch_smplsubg = nll_smpl_bch * g_batch.num_nodes_of_part * num_parts_inlevel / g_batch.num_leafedges
@@ -576,12 +646,20 @@ class Edge_Link_Prediction(nn.Module):
                 [self.batch_size_tr, num_parts_max], device=NLL_bch_smplsubg.device, dtype=NLL_bch_smplsubg.dtype
             ).scatter_add(1, index=part_id, src=NLL_bch_smplsubg) / (EPS + num_smpl_perpart)
 
-            ## Now we get average over all parts
-            NLL_bch_avgbp = NLL_bch_smplparts.sum(dim=1) / (EPS + torch.count_nonzero(NLL_bch_smplparts, dim=1))
-            ## Now we get average over batches
-            loss_adj_avg = NLL_bch_avgbp.sum() / (EPS + torch.count_nonzero(NLL_bch_avgbp))
+            if self.fix_loss_reduction:
+                part_present = num_smpl_perpart > 0
+                NLL_bch_avgbp = NLL_bch_smplparts.sum(dim=1) / part_present.sum(dim=1).clamp(min=1)
+                loss_adj_avg = NLL_bch_avgbp.sum() / part_present.any(dim=1).sum().clamp(min=1)
+            else:
+                ## Now we get average over all parts
+                NLL_bch_avgbp = NLL_bch_smplparts.sum(dim=1) / (EPS + torch.count_nonzero(NLL_bch_smplparts, dim=1))
+                ## Now we get average over batches
+                loss_adj_avg = NLL_bch_avgbp.sum() / (EPS + torch.count_nonzero(NLL_bch_avgbp))
 
-        loss_adj_avg = torch.nan_to_num(loss_adj_avg)
+        if getattr(self, 'multinomial_loss', 'released') == 'masked_logsumexp' and not torch.isfinite(loss_adj_avg).all():
+            raise FloatingPointError('Non-finite hierarchy loss before reduction sanitization')
+        if not self.fix_loss_reduction:
+            loss_adj_avg = torch.nan_to_num(loss_adj_avg)
         return loss_adj_avg
 
     def get_parent_context_of_node(self, g_batch, parent_graph):
@@ -594,7 +672,12 @@ class Edge_Link_Prediction(nn.Module):
              g_batch.all_weight[g_batch.edge_index_aug_batch]], dim=1)
         stat2_per_augEdge = torch.unsqueeze(g_batch.cutset_weight[g_batch.edge_index_aug_batch], dim=1)
 
-        h_parent_per_augGraph = parent_graph.x[g_batch.part_id, :]
+        if self.fix_parent_lookup:
+            # global (batch-offset) parent index of the first node of every augmented graph
+            parent_ids = g_batch.parent_node_id[g_batch.ptr[:-1]]
+        else:
+            parent_ids = g_batch.part_id
+        h_parent_per_augGraph = parent_graph.x[parent_ids, :]
         context_augGraph = torch.stack([g_batch.remaining_weight, g_batch.all_weight, g_batch.num_nodes_aug_graph],
                                        dim=1)
         h_parent_per_augGraph = torch.cat([h_parent_per_augGraph, context_augGraph], dim=1)
@@ -693,7 +776,8 @@ class Edge_Link_Prediction(nn.Module):
             torch.ones([g_batch.edge_index_aug_batch.shape[0]], device=theta_mn.device),
             split_lengths=split_lengths, value=.0
         ).t()
-        nll_multinomial = get_nll_multinomial(
+        mn_loss_fn = get_nll_multinomial_masked if self.multinomial_loss == 'masked_logsumexp' else get_nll_multinomial
+        nll_multinomial = mn_loss_fn(
             theta_mn.permute([1, 2, 0]),
             target=split_then_pad(g_batch.label, split_lengths=split_lengths, value=.0).t().type_as(g_batch.label),
             n_trials=g_batch.cutset_weight,
@@ -759,7 +843,7 @@ class Edge_Link_Prediction(nn.Module):
 
                     _log_alpha = log_alpha[i_g, :].view(-1, self.num_mix_component)
                     _prob_alpha = F.softmax(_log_alpha.mean(dim=0), -1)
-                    alpha = _prob_alpha.argmax()
+                    alpha = self._select_component(_prob_alpha)
                     _prob_edges = torch.sigmoid(_log_theta[:, alpha])
                     if 'Connected' in self.gen_completion_part:
                         # it makes sure that at least one edge is connected
@@ -793,7 +877,7 @@ class Edge_Link_Prediction(nn.Module):
                             Adj = Adj[:-1, :-1]
 
                     elif 'NumEdgesNumNodes2' in self.gen_completion_part:
-                        g_aug.is_completed = True if Adj_uper.sum() > g_aug.all_weight else False
+                        g_aug.is_completed = self._budget_reached(Adj_uper.sum(), g_aug.all_weight)
                         if g_aug.num_nodes >= g_aug.max_num_nodes:
                             g_aug.is_completed = True
                             if self._verbose >= 2:
@@ -802,7 +886,7 @@ class Edge_Link_Prediction(nn.Module):
                                       f"max pre_sampled num_nodes: {g_aug.max_num_nodes}")
 
                     elif 'NumEdgesNumNodes' in self.gen_completion_part:
-                        g_aug.is_completed = True if Adj_uper.sum() > g_aug.all_weight else False
+                        g_aug.is_completed = self._budget_reached(Adj_uper.sum(), g_aug.all_weight)
                         if g_aug.num_nodes >= self.config.model.stat_HG_pmf.max_num_nodes_part[self.level]:
                             g_aug.is_completed = True
                             if self._verbose >= 2:
@@ -811,7 +895,7 @@ class Edge_Link_Prediction(nn.Module):
                                       f"max pre_sampled num_nodes: {g_aug.max_num_nodes}")
 
                     elif 'NumEdges' in self.gen_completion_part:
-                        g_aug.is_completed = True if Adj_uper.sum() > g_aug.all_weight else False
+                        g_aug.is_completed = self._budget_reached(Adj_uper.sum(), g_aug.all_weight)
 
                     elif 'NumNodes' in self.gen_completion_part:
                         g_aug.is_completed = True if (g_aug.num_nodes >= g_aug.max_num_nodes) else False
@@ -863,13 +947,17 @@ class Edge_Link_Prediction(nn.Module):
                     # sample the mixture weight
                     _log_alpha = log_alpha[i_g, :]
                     _prob_alpha = F.softmax(_log_alpha, -1)
-                    alpha = _prob_alpha.argmax()
+                    alpha = self._select_component(_prob_alpha)
                     alpha_ls[i_g] = alpha
 
                     prob_cutself = theta_bn[i_g, alpha]
                     prob_cutself = torch.sigmoid(prob_cutself) if is_logit_bn == 'logit' else prob_cutself
-                    g_aug.cutself_weight = binomial_sampler(total_count=g_aug.remaining_weight, probs=prob_cutself,
-                                                            mode=self._probe_mode, n_sample=self._n_sample_best)
+                    raw_draw = binomial_sampler(total_count=g_aug.remaining_weight, probs=prob_cutself,
+                                                mode=self._probe_mode, n_sample=self._n_sample_best)
+                    if self.is_leaf_level and self.leaf_without_replacement == 'no_replace_cap':
+                        max_cand = max(0, int(g_aug.edge_index_aug.shape[1]) - int(self.is_connected_graph))
+                        raw_draw = torch.clamp(raw_draw, max=float(max_cand))
+                    g_aug.cutself_weight = raw_draw
                     g_batch.cutself_weight[i_g] = g_aug.cutself_weight
 
                 # to sample the self weight
@@ -926,11 +1014,20 @@ class Edge_Link_Prediction(nn.Module):
                     alpha = alpha_ls[i_g]
                     Adj_pred_sp = Adj_pred_sp_ls[i_g]
 
+                    actual_used = torch.tensor(0., device=self.config.device)
                     if g_aug.cutset_weight > 0.:
 
                         theta_mn_ = theta_mn.permute([1, 0, 2])[i_g, :, alpha]
                         _prob_edges = self.model_linkpred.get_edge_prob(theta_mn_, dim=0, is_logit_mn=is_logit_mn)
-                        if ('NumLeaf' in self.gen_completion_part) and self.is_leaf_level:
+                        if self.is_leaf_level and self.leaf_without_replacement:
+                            k = min(int(g_aug.cutset_weight.item()), len(_prob_edges))
+                            probs_safe = _prob_edges.clamp(min=1e-12)
+                            chosen = torch.multinomial(probs_safe, k, replacement=False) if k > 0 else torch.tensor(
+                                [], dtype=torch.long, device=_prob_edges.device)
+                            edge_val_pred = torch.zeros_like(_prob_edges)
+                            edge_val_pred[chosen] = 1.
+                            actual_used = edge_val_pred.sum()
+                        elif ('NumLeaf' in self.gen_completion_part) and self.is_leaf_level:
                             _, nonzero_ind = torch.topk(_prob_edges,
                                                         min(int(g_aug.cutset_weight.item()), len(_prob_edges)),
                                                         sorted=False)
@@ -957,7 +1054,14 @@ class Edge_Link_Prediction(nn.Module):
                     g_aug.edge_index = Adj_sp.indices().long()
                     g_aug.edge_weight = Adj_sp.values()
 
-                    g_aug.remaining_weight -= g_aug.cutself_weight
+                    if self.is_leaf_level and self.leaf_without_replacement == 'no_replace_cap':
+                        deduct = torch.clamp(
+                            actual_used - (self.is_connected_graph if g_aug.num_nodes_aug_graph.item() > 1 else 0),
+                            min=0.,
+                        )
+                        g_aug.remaining_weight -= deduct
+                    else:
+                        g_aug.remaining_weight -= g_aug.cutself_weight
                     g_aug.is_completed = False if g_aug.remaining_weight > 0 else True
                     g_aug.remaining_weight -= self.is_connected_graph
                     g_aug_set[i_g] = g_aug
@@ -1120,7 +1224,7 @@ class Edge_Link_Prediction(nn.Module):
                         prob_alpha = F.softmax(log_alpha[i_bp, :], -1)
                     else:
                         prob_alpha = F.softmax(log_alpha[0, :], -1)
-                    alpha = prob_alpha.argmax()
+                    alpha = self._select_component(prob_alpha)
 
                     prob_edges = torch.sigmoid(log_theta_bp[:, alpha])
                     if 'NumEdges' in self.gen_completion_bipart:
@@ -1168,7 +1272,8 @@ class Edge_Link_Prediction(nn.Module):
                 _split_lengths = list(bp_batch.num_aug_edges.cpu().numpy())
                 _mask = split_then_pad(torch.ones([bp_batch.edge_index_aug_batch.shape[0]], device=theta_mn.device),
                                        split_lengths=_split_lengths, value=.0).t()
-                NLL_sampled_biparts_allmix = get_nll_multinomial(
+                mn_loss_fn = get_nll_multinomial_masked if self.multinomial_loss == 'masked_logsumexp' else get_nll_multinomial
+                NLL_sampled_biparts_allmix = mn_loss_fn(
                     theta_mn,
                     target=split_then_pad(bp_batch.label, split_lengths=_split_lengths, value=.0).t().type_as(
                         bp_batch.label),
@@ -1220,7 +1325,7 @@ class Edge_Link_Prediction(nn.Module):
                         prob_alpha = F.softmax(log_alpha[i_bp, :], -1)
                     else:
                         prob_alpha = F.softmax(log_alpha[0, :], -1)
-                    alpha = prob_alpha.argmax()
+                    alpha = self._select_component(prob_alpha)
                     logit_ = theta_mn[i_bp, alpha, _mask[i_bp]]
                     prob_edges = self.model_linkpred.get_edge_prob(logit_, is_logit_mn=is_logit_mn)
 
@@ -1319,8 +1424,9 @@ class Link_Prediction_Model(nn.Module):
         if is_logit_mn == 'logit':
             return torch.softmax(theta_mn, dim=dim)
         elif is_logit_mn == 'logitsigm':
-            prob = torch.sigmoid(theta_mn)
-            return prob / prob.sum(dim=dim, keepdim=True)
+            # Softmax over log-sigmoids is equivalent to normalized sigmoid,
+            # but remains finite when all logits are very negative.
+            return torch.softmax(F.logsigmoid(theta_mn), dim=dim)
         else:
             raise ValueError('NOT A VALID CHOICE')
 

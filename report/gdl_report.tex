@@ -1,0 +1,404 @@
+\documentclass{gdl}
+
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{tikz}
+\newcommand{\ds}[1]{\textit{#1}}
+\hypersetup{hidelinks}
+
+\def\groupid{GDL-HiGen}
+\def\projectid{HiGen}
+
+\begin{document}
+
+\title{Reproducibility and Critical Extensions of HiGen: Hierarchical Graph Generative Networks}
+
+\author{%
+Andrii Zhuravlov, Michelangelo Bettini, Fatih Tekin\\
+\texttt{\{andrii.zhuravlov, michelangelo.bettini, mehmet.fatih.tekin\}@usi.ch}
+}
+
+\begin{abstract}
+HiGen is a hierarchical graph generative model. It first generates a coarse graph of communities and then fills in each community and the links between them. The authors report state-of-the-art sample quality and lower sensitivity to node ordering than flat autoregressive models. We study whether these results can be reproduced and which parts of the design matter. The mathematical model is correct, but the released code departs from the paper in several places, and the released evaluation selects checkpoints on data that overlaps the training set. Under a clean protocol, HiGen generates community graphs that are close to real data, but the published scores are not reached by any single validated model. We show that the difference lies within the sampling noise of the standard metrics. We then extend the study in three directions. Replacing the graph backbone does not improve quality. The claimed advantage in ordering sensitivity over GRAN is not reproduced. On other graph families, quality depends strongly on the graph type and on how the hierarchy is built. We end with recommendations for evaluating graph generators.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Graph generative models learn a distribution over graphs from examples and then sample new graphs from it. Applications range from molecule design to the simulation of social and biological networks~\citep{you2018graphrnn,liao2019gran,vignac2023digress}. Many real graphs have communities: groups of nodes with many links inside the group and few links between groups. Most generators ignore this structure. Autoregressive models add nodes one by one in a fixed order, so the result depends on that order, and one-shot or diffusion models must learn the community structure implicitly.
+
+HiGen~\citep{karami2024higen} uses the community structure directly. It builds the graph from coarse to fine. A parent graph describes communities and the number of edges inside and between them. HiGen then generates all communities in parallel and, in a second step, the edges between each pair of communities. The authors report state-of-the-art results on several benchmarks, lower sensitivity to node ordering than GRAN~\citep{liao2019gran}, and good scalability.
+
+Reproducing a graph generator is harder than running the released code. Its quality is measured with distances between distributions of graph statistics, estimated from a few dozen samples. These estimates are noisy, and the result depends on how checkpoints are selected~\citep{obray2022evaluation,thompson2022evaluation}. We therefore checked the code against the paper, re-ran the experiments under a clean protocol, and measured how much the scores change with random sampling alone. The study is organized around five research questions:
+\begin{itemize}
+    \item[RQ1] Can the published results of HiGen be reproduced?
+    \item[RQ2] Is the evaluation protocol reliable enough to compare methods?
+    \item[RQ3] Does the choice of graph backbone matter?
+    \item[RQ4] Is HiGen less sensitive to node ordering than GRAN?
+    \item[RQ5] Does HiGen work on graphs without clear communities, and how much does it depend on the partition?
+\end{itemize}
+
+Our verdict is that HiGen is \emph{partly reproducible}. Its model works as described and generates good community graphs, but the published scores are not reached under a clean protocol. Our contributions are as follows:
+\begin{itemize}
+    \item We find five places where the released code departs from the paper and show that the released evaluation uses validation graphs that are also training graphs. Fixing the generation code improves every metric on \ds{SBM}.
+    \item We show that the scores of one checkpoint vary strongly between sampling runs, with a coefficient of variation of up to 37\%. Choosing the best of many such scores reproduces the published numbers, which explains the gap between our results and the paper.
+    \item We replace the GraphGPS backbone with GRIT and with the attention-free GatedGCN+. Among all tested backbones, the attention models GraphGPS and GRIT perform best, with no clear difference between them.
+    \item We test the ordering claim against GRAN under matched node orders, and we test HiGen on graph families without clear communities. The ordering claim is not reproduced, and quality depends on the graph family and on the partition used to build the hierarchy.
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{Graph generation.} Autoregressive models build the adjacency matrix step by step. GraphRNN~\citep{you2018graphrnn} adds one node at a time, and GRAN~\citep{liao2019gran} adds blocks of nodes with an attention-based graph network and a mixture of Bernoulli distributions over edges. Both depend on the chosen node order. One-shot models such as SPECTRE~\citep{martinkus2022spectre} and diffusion models such as GDSS~\citep{jo2022gdss}, DiGress~\citep{vignac2023digress}, GraphARM~\citep{kong2023grapharm} and EDGE~\citep{chen2023edge} avoid a fixed order but need many denoising steps. HiGen keeps the autoregressive approach and reduces the role of the order by working inside communities. Our ordering study tests this idea directly.
+
+\textbf{Graph backbones.} HiGen uses GraphGPS~\citep{rampasek2022graphgps}, which combines local message passing with global attention. GRIT~\citep{ma2023grit} replaces positional encodings with learned random-walk features inside the attention. GatedGCN+~\citep{luo2024classic} shows that a well-tuned message-passing network without attention can match graph transformers. These two models are the alternatives in our backbone study.
+
+\textbf{Evaluation and reproducibility.} Graph generators are scored with the maximum mean discrepancy (MMD)~\citep{gretton2012kernel} between statistics of generated and test graphs. \citet{obray2022evaluation} showed that common MMD kernels are not positive definite and that the score depends on kernel and sample size. \citet{thompson2022evaluation} found that these metrics are sensitive to small changes in the samples. More broadly, \citet{pineau2021improving} recommend reporting variance and the full selection procedure. Our protocol follows these recommendations.
+
+\section{The HiGen Model}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  dot/.style={circle,fill=#1,inner sep=0pt,minimum size=3.2pt},
+  sup/.style={circle,draw=#1,fill=#1!15,thick,minimum size=15pt,inner sep=0pt,font=\scriptsize},
+  lab/.style={font=\scriptsize}]
+\def\cA{blue!70!black}\def\cB{orange!85!black}\def\cC{green!50!black}
+\newcommand{\comm}[3]{%
+  \begin{scope}[shift={(#1)}]
+    \draw[#2!60,dashed] (0,0) circle (0.36);
+    \coordinate (#3a) at (-0.15,0.13); \coordinate (#3b) at (0.15,0.13);
+    \coordinate (#3c) at (0.15,-0.13); \coordinate (#3d) at (-0.15,-0.13);
+    \draw[#2] (#3a)--(#3b)--(#3c)--(#3d)--(#3a)--(#3c);
+    \foreach \p in {a,b,c,d} \node[dot=#2] at (#3\p) {};
+  \end{scope}}
+% (a) parent graph
+\node[sup=\cA] (A) at (0,0.95) {5};
+\node[sup=\cB] (B) at (-0.65,0) {5};
+\node[sup=\cC] (C) at (0.65,0) {5};
+\draw[thick,gray] (A)--node[lab,left]{1}(B); \draw[thick,gray] (A)--node[lab,right]{2}(C); \draw[thick,gray] (B)--node[lab,below]{1}(C);
+\node[lab,align=center] at (0,-0.75) {(a) parent graph\\with edge budgets};
+\draw[->,thick,gray] (1.05,0.45)--(1.45,0.45);
+% (b) communities
+\comm{2.5,0.95}{\cA}{A}\comm{1.85,0}{\cB}{B}\comm{3.15,0}{\cC}{C}
+\node[lab,align=center] at (2.5,-0.75) {(b) all communities\\in parallel};
+\draw[->,thick,gray] (3.6,0.45)--(4.0,0.45);
+% (c) bipartite edges
+\comm{5.05,0.95}{\cA}{P}\comm{4.4,0}{\cB}{Q}\comm{5.7,0}{\cC}{R}
+\draw[red!70!black,thick] (Pd)--(Qb); \draw[red!70!black,thick] (Pc)--(Ra); \draw[red!70!black,thick] (Pb)--(Ra); \draw[red!70!black,thick] (Qc)--(Rd);
+\node[lab,align=center] at (5.05,-0.75) {(c) edges between\\communities};
+\end{tikzpicture}
+\caption{HiGen generation pipeline for one level of the hierarchy. (a) The parent graph gives the number of edges inside each community, shown in the nodes, and between communities, shown on the edges. (b) All communities are generated in parallel. (c) The edges between each pair of communities are added.}
+\label{fig:higen}
+\end{figure}
+
+A graph $\mathcal{G}$ is first partitioned recursively, for example with the Louvain method~\citep{blondel2008louvain} or spectral clustering~\citep{shi2000normalized}. This gives a hierarchy $\{\mathcal{G}^0, \dots, \mathcal{G}^L\}$ with $L=2$ in all experiments. Each community $\mathcal{C}_i^l$ at level $l$ becomes one node of the parent graph $\mathcal{G}^{l-1}$. The weight of its self-loop $w_{ii}^{l-1}$ is the number of edges inside the community. Each set of edges between two communities, the bipartite graph $\mathcal{B}_{ij}^l$, becomes one parent edge with weight $w_{ij}^{l-1}$. The weights are therefore edge budgets. Given the parent graph, HiGen factorizes the next level as
+\begin{equation}
+\begin{aligned}
+p(\mathcal{G}^l \mid \mathcal{G}^{l-1}) \approx &\prod_{i} p(\mathcal{C}_i^l \mid \mathcal{G}^{l-1}) \\
+&\times \prod_{(i,j)} p(\mathcal{B}_{ij}^l \mid \mathcal{G}^{l-1}, \{\mathcal{C}_k^l\}).
+\end{aligned}
+\label{eq:higen_factor}
+\end{equation}
+All communities are generated in parallel, and then all bipartite graphs, as shown in \autoref{fig:higen}.
+
+Inside a community, nodes are added one at a time. When node $t$ is added, the model divides the remaining budget $r_t$ among edges to the earlier nodes. The paper writes this as a mixture of $K$ components, each a Binomial distribution for the number of new edges $v_t$ followed by a Multinomial distribution that places them:
+\begin{equation}
+p(\mathbf{u}_t) = \sum_{k=1}^K \beta_k \, \mathrm{Bi}(v_t \mid r_t, \eta_{t,k}) \, \mathrm{Mu}(\mathbf{u}_t \mid v_t, \boldsymbol{\lambda}_{t,k}).
+\label{eq:comm_mix}
+\end{equation}
+Here $\mathbf{u}_t$ holds the edge weights from node $t$ to the earlier nodes, and $v_t = \mathbf{1}^\top \mathbf{u}_t$ is their sum. The weights $\beta_k$ select the mixture component. In component $k$, $\eta_{t,k}$ is the probability that a unit of the remaining budget becomes an edge of node $t$, and $\boldsymbol{\lambda}_{t,k}$ gives the probability of each earlier node to receive such an edge. Each new node receives at least one edge, so every community is connected. At the last level, the edges of the real graph are binary. The main model, HiGen, therefore uses a mixture of Bernoulli distributions at this level. The variant HiGen-m keeps the Multinomial distribution at all levels. A graph network computes all distribution parameters. In the paper this network is GraphGPS.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Datasets}
+
+We use four benchmarks from the paper. \ds{SBM} has 200 stochastic block model graphs with 2--5 communities of 20--40 nodes. \ds{ENZYMES} has 562 protein graphs with 10--125 nodes. The paper states 587 graphs, but the released archive has 562. \ds{Protein} has 918 graphs with 100--500 nodes, and \ds{Ego} has 757 citation ego-networks with 50--399 nodes.
+
+For the extensions we add graph families with different structure, each with 120 graphs split into 84 training, 12 validation and 24 test graphs. Watts--Strogatz (WS) graphs~\citep{watts1998collective} have 30 nodes. With rewiring probability $p=0$ they are ring lattices, with $p=0.1$ small-world graphs, and with $p=1$ close to random graphs. Barab\'asi--Albert (BA) graphs~\citep{barabasi1999emergence} have 30 nodes and a heavy-tailed degree distribution. \ds{IMDB-BINARY} contains social ego-networks with 12--62 nodes. For \ds{IMDB} we build two hierarchies, A and B, from the same graphs. They differ only in the random seed of spectral clustering.
+
+The released \ds{SBM} data contains only one node ordering, so we rebuilt the two-level Louvain hierarchies and the breadth-first ordering described in the paper. The rebuilt communities match the released ones for most graphs.
+
+\subsection{Evaluation Metrics}
+
+\textbf{MMD.} Following the paper, we compare generated and test graphs through four statistics. These are the \emph{degree} distribution, the distribution of \emph{clustering} coefficients, the counts of \emph{4-node orbits}~\citep{hocevar2014orca}, which describe small motifs, and the \emph{spectrum} of the normalized Laplacian, which describes global structure. For each statistic, MMD measures how far two sets of samples are from each other:
+\begin{equation}
+\mathrm{MMD}^2(P,Q) = \mathbb{E}\,k(x,x') + \mathbb{E}\,k(y,y') - 2\,\mathbb{E}\,k(x,y),
+\end{equation}
+where $x, x' \sim P$ are statistics of generated graphs, $y, y' \sim Q$ are statistics of test graphs, and $k$ is a kernel. Lower is better.
+
+We use the kernel each table of the paper uses, so that our numbers can be compared with it. For \ds{SBM}, \ds{Protein} and \ds{Ego}, this is a Gaussian kernel on the total variation distance, reported $\times 10^3$. For \ds{ENZYMES} and \ds{Ego} it is a Gaussian kernel on the earth mover's distance (EMD). Both kernels are not positive definite~\citep{obray2022evaluation}, and the released estimator includes the comparison of each graph with itself. With 40 graphs per set this adds about 50 to the clustering score of every model. In the WS, BA and \ds{IMDB} study, we use a positive-definite kernel and report MMD$^2$.
+
+\textbf{Real-vs-real reference.} MMD values have no natural scale. We therefore compute the MMD between the test set and random subsets of real training graphs of the same size, 200 times. A model whose score is inside this range is as close to the test set as other real graphs are.
+
+\textbf{Other measures.} The negative log-likelihood (NLL) measures how well the model predicts held-out graphs when it is given the true previous steps. We report it per graph and separately for the parent level and the leaf level. To detect memorization and loss of diversity, we count how many generated graphs are exact copies of training graphs and how many are distinct up to isomorphism.
+
+\subsection{Evaluation Protocol}
+
+We use the same protocol in all experiments unless stated otherwise. Training, validation and test graphs are disjoint and randomly assigned. During training, we evaluate the model regularly on validation and test graphs, but we never use the test graphs for any choice. We report two checkpoints. The \emph{selected} checkpoint has the best sum of ranks over the four validation MMDs, so one model is used for all metrics. The \emph{final} checkpoint is the last one. Each evaluation generates three sets of 40 graphs with different random seeds and reports the mean. For the noise study we use 20 sets. All values are compared with the real-vs-real reference.
+
+\subsection{Implementation and Hyperparameters}
+
+We started from the authors' code and added switches for each correction in \autoref{tab:audit}, a step-based trainer that gives all compared models the same sequence of training batches, and the GRIT and GatedGCN+ backbones.\footnote{Code: \url{https://github.com/BirdWithDreams/GDL-HiGen}}
+
+For the reproduction and the backbone study, we follow the paper: 8 GraphGPS layers, hidden size 128 for \ds{SBM} and \ds{ENZYMES} and 64 for \ds{Protein} and \ds{Ego}, $K=20$ mixture components, Laplacian and random-walk positional encodings, and Adam with learning rate $5\times10^{-4}$. The paper does not give the training length or batch size. We train \ds{SBM} for 96k updates with batch size 2 and use the authors' setting of 1,000 epochs with batch size 8 for \ds{ENZYMES}. GRIT has 8 layers and 9.9M parameters, close to the 10.6M of GraphGPS. GatedGCN+ has 8 layers and 8.5M parameters, or 12 layers and 10.8M parameters.
+
+The ordering study uses the same GraphGPS model with the Bernoulli leaf, trained for 1,000 epochs with three training seeds. GRAN uses 7 layers and hidden size 128, as reported for \ds{ENZYMES}. This study departs from the protocol above. It selects among epochs 400, 600, 800 and 1,000 by the mean validation MMD, generates three sets of 112 graphs, and scores them with the TV-based kernel without scaling. The WS, BA and \ds{IMDB} study was run on CPUs with small graphs. It uses a smaller model with hidden size 64 and $K=6$ and the Multinomial leaf, trained for 15k updates with three training seeds per condition. Its absolute numbers are therefore not comparable with the \ds{SBM} results.
+
+\subsection{Computational Requirements}
+
+The GPU experiments ran on partitions of an NVIDIA RTX PRO 6000 Blackwell GPU. Training three \ds{SBM} backbones for 96k updates took about 24 hours on a 24\,GB partition. Peak memory was 2.7\,GiB for GraphGPS, 4.3\,GiB for GRIT and 2.6\,GiB for GatedGCN+. \ds{Protein} and \ds{Ego} needed 15--18\,GiB and about five days each. The ordering study trained 76 models in about 205 CPU-hours, and the WS, BA and \ds{IMDB} study trained 18 models in about 120 CPU-hours.
+
+\begin{table*}[t]
+\small\sf\centering
+\caption{Differences between the HiGen paper and the released code, and their effect. Effects are measured on \ds{SBM}.}
+\label{tab:audit}
+\begin{tabular}{p{2.8cm} p{4.0cm} p{4.5cm} p{4.4cm}}
+\toprule
+Component & Paper & Released code & Effect of the correction \\
+\midrule
+Probabilistic model & Binomial--Multinomial split of edge budgets, mixture of 20 components & As in the paper & Verified numerically; all samples are connected \\
+\addlinespace[2pt]
+Parent context in a batch & Each community reads the features of its own parent graph & Every graph after the first in a batch reads the parent features of the first graph & Corrected: parent-level NLL drops by 21\% \\
+\addlinespace[2pt]
+Sampling & Random draws from the mixture, Binomial and Multinomial & Most likely component, most likely edge count, best of 50 draws & Corrected: better motif scores, see \autoref{tab:sbm} \\
+\addlinespace[2pt]
+Stopping a community & Stops when the edge budget is used & Stops only after the budget is exceeded & Corrected: fewer extra edges, see text \\
+\addlinespace[2pt]
+Second node & Same input shape as in training & Different input shape than in training & Corrected: degree MMD 22--36\% lower early in training \\
+\addlinespace[2pt]
+Loss averaging & Average over all sampled steps & Steps with a loss of exactly zero are dropped & Corrected; small effect \\
+\midrule
+Training settings & Breadth-first order, width 128, community mask in attention & Depth-first order, width 64, no mask, different learning rate & Restored the paper settings \\
+\addlinespace[2pt]
+Validation and selection & Random split with a held-out validation set & In \ds{SBM} and \ds{ENZYMES}, all validation graphs are copies of training graphs. The best checkpoint is chosen separately for each metric, out of about 500 & Disjoint random split and one checkpoint for all metrics \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproducing HiGen}
+\label{sec:repro}
+
+\subsection{Code and Paper}
+
+This section answers RQ1 with a code audit and the benchmark results, and RQ2 with a study of sampling noise. We first compared the paper with the released code. The formulas of the probabilistic model match the paper to numerical precision. However, the code differs from the paper in five places, summarized in \autoref{tab:audit}.
+
+Two differences change the model's behavior. During training, graphs are processed in batches, and the code looks up the parent graph by an index that is only correct for the first graph of the batch. All other graphs are therefore conditioned on the wrong parent. During generation, the code does not sample. It always takes the most likely mixture component and the most likely number of edges. In addition, a community stops growing only after it has exceeded its budget, which adds 7--12 extra edges per \ds{SBM} graph.
+
+The released evaluation also departs from a standard protocol. The validation graphs of \ds{SBM} and \ds{ENZYMES} are byte-for-byte copies of training graphs, so validation scores cannot detect overfitting. The best checkpoint is chosen separately for each metric, so one row of results can combine four different models.
+
+\begin{table}[t]
+\small\sf\centering
+\caption{Results on \ds{SBM}. Test MMD $\times 10^3$, lower is better. Mean over three sets of 40 generated graphs.}
+\label{tab:sbm}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+ & Deg. & Clus. & Orbit & Spec. \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Reference}} \\
+Paper, HiGen & 1.90 & 49.80 & 35.20 & 4.60 \\
+Paper, HiGen-m & 1.70 & 50.30 & 60.40 & 6.80 \\
+Real vs.\ real, mean & 3.95 & 49.84 & 42.23 & 6.38 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Released training code}} \\
+Per-metric selection & 2.24 & 49.39 & 65.51 & 8.24 \\
+Best on test set & 1.67 & 49.24 & 38.44 & 5.62 \\
+Selected checkpoint & 4.86 & 50.77 & 57.13 & 6.39 \\
+Final checkpoint & 3.48 & 51.72 & 40.88 & 5.99 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Corrected training, final checkpoint}} \\
+Released sampler & 4.24 & 52.77 & 70.32 & 7.72 \\
+Corrected sampler & \textbf{1.10} & 50.54 & 50.71 & 6.58 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{HiGen-m, selected checkpoint}} \\
+Released sampler & 36.91 & 70.85 & 171.41 & 22.74 \\
+Leaf repair & 10.04 & 60.16 & 86.84 & 14.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results on \ds{SBM}}
+
+\autoref{tab:sbm} shows our \ds{SBM} results. With the released code and our protocol, HiGen generates graphs close to real data. At the final checkpoint, the degree, clustering and spectral scores are inside the real-vs-real range. The selected checkpoint is somewhat worse, mostly on the 4-orbit score.
+
+No single validated model reaches the published row. The paper's degree, orbit and spectral values are even below the average real-vs-real value. However, the published numbers are not impossible. If we take, for each metric, the best value over all 420 evaluated checkpoint samples, we obtain numbers at the level of the paper. Selecting on test data is not a valid protocol, but this shows how optimistic per-metric selection can be. \autoref{sec:noise} explains why.
+
+Correcting the generation code improves the samples without retraining. On a model trained with the corrected parent lookup, the three generation fixes improve all four metrics at the final checkpoint and also at the selected one. The degree score falls from 4.24 to 1.10. With only three sampling sets, these gains are of the same size as the sampling noise described in \autoref{sec:noise}, but they appear at both checkpoints and for all four metrics. Correcting the training code alone gave a clear gain only early in training. Even after all fixes, generated \ds{SBM} graphs have 10--41\% fewer edges between communities than real graphs. This deficit is already present in the parent graph.
+
+\textbf{HiGen-m.} The Multinomial variant fails on \ds{SBM}, in contrast to the paper. The reason is visible in the samples. A Multinomial distribution can place several units of budget on the same pair of nodes. About 5\% of leaf edges receive weights between 2 and 9. These repeated units use up the community budget without adding distinct edges. Graphs end up 27--31 edges short of their community budgets, while the model keeps adding nodes. Graphs grow to 133--165 nodes instead of about 105 and become too sparse. To confirm this cause, we changed only the sampler at generation time so that it places each unit on a different pair of nodes. This removes the edge deficit and reduces degree MMD from 36.9 to 10.0. HiGen-m is still worse than HiGen, because the model was trained with the wrong distribution.
+
+\textbf{Likelihood and sample quality.} On the disjoint split the model overfits strongly. Training NLL falls to about 0.2 per graph, while validation NLL rises from 1.0 early in training to 3.8--7.6. Almost all of this gap comes from the leaf level. Still, generation scores keep improving while the validation NLL rises. We found no copies of training graphs among 12,432 samples. Weight decay or ten times more training data reduced the NLL gap but made degree MMD worse. NLL measures how exactly the model predicts each edge of a fixed graph, while sample quality depends on graph-level statistics. Validation NLL is therefore not a good criterion for choosing checkpoints for this model.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/noise.pdf}
+\caption{Sampling noise on \ds{SBM}. Each dot is the test MMD of one set of 40 graphs generated from the same checkpoint, with 20 sets per checkpoint. Bars show the mean. ``Sel.'' is the validation-selected checkpoint and ``final'' the last one; colors show the backbone. The grey band is the 95\% range of real-vs-real scores. The dash-dot line is the published HiGen value.}
+\label{fig:noise}
+\end{figure*}
+
+\subsection{Sampling Noise}
+\label{sec:noise}
+
+To understand why the published numbers are better than ours, we generated 20 sets of 40 graphs from each of four fixed checkpoints and scored each set separately. \autoref{fig:noise} shows the result. The same checkpoint gives very different scores. The coefficient of variation is 20--37\% for degree and 8--21\% for 4-orbit MMD. For one GraphGPS checkpoint, degree MMD ranges from 4.6 to 13.2 and 4-orbit MMD from 49 to 91. The real-vs-real range is also wide. This variation is as large as most differences between methods in the paper's tables.
+
+Noise of this size makes best-of-many selection optimistic. This is known as the winner's curse. When we selected a checkpoint with three sampling sets and then re-evaluated it with 20, its 4-orbit score rose from 59.0 to 67.3. The released evaluation picks the best of about 500 checkpoints for each metric separately, so its result is likely to be too optimistic. We therefore treat differences smaller than this noise as ties in the rest of the report.
+
+\subsection{Other Benchmarks}
+
+\begin{table}[t]
+\small\sf\centering
+\caption{Test results on the other benchmarks. \ds{ENZYMES} uses EMD-based MMD and \ds{Protein} and \ds{Ego} TV-based MMD $\times 10^3$, as in the paper. Lower is better.}
+\label{tab:other}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+ & Epoch & Deg. & Clus. & Orbit & Spec. \\
+\midrule
+\multicolumn{6}{@{}l}{\ds{ENZYMES}} \\
+Paper & -- & 0.012 & 0.038 & 0.001 & -- \\
+Real vs.\ real & -- & 0.006 & 0.011 & 0.005 & 0.020 \\
+Selected & 25 & 0.210 & 0.348 & 0.012 & 0.021 \\
+Final & 1,000 & 0.443 & 0.482 & 0.019 & 0.022 \\
+\midrule
+\multicolumn{6}{@{}l}{\ds{Protein}} \\
+Paper & -- & 1.20 & 43.50 & 23.40 & 2.50 \\
+Real vs.\ real & -- & 0.14 & 11.58 & 2.08 & 0.87 \\
+Selected & 225 & 2.66 & 81.37 & 13.46 & 3.63 \\
+Final & 1,600 & 9.01 & 135.87 & 31.35 & 7.43 \\
+\midrule
+\multicolumn{6}{@{}l}{\ds{Ego}} \\
+Paper & -- & 1.90 & 49.00 & 29.00 & 4.00 \\
+Selected & 400 & 2.58 & 48.70 & 27.97 & 9.14 \\
+Final & 2,025 & 6.73 & 58.93 & 46.38 & 15.06 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\autoref{tab:other} shows the other three benchmarks. They share one pattern: sample quality is best early in training and then degrades as validation NLL rises. The authors' settings train for 1,000--3,000 epochs, but on \ds{ENZYMES} the best checkpoints are at 25--75 epochs. \ds{ENZYMES} is not reproduced. Even the selected checkpoint is far from the paper and from the real-vs-real reference. Our real-vs-real values are 4--14 times higher than the training-set values in the paper, so the paper probably used a different kernel scale, and absolute values are hard to compare. On \ds{Protein}, the selected checkpoint is better than the paper on 4-orbit but worse on the other metrics. On \ds{Ego}, it matches the paper on clustering and orbit. With EMD-based MMD it is also better than the paper on degree, 0.023 against 0.047. Trained longer, both models become clearly worse, up to 3.4 times on degree MMD.
+
+\section{Extensions}
+
+\subsection{RQ3: Does the Backbone Matter?}
+\label{sec:backbone}
+
+HiGen uses GraphGPS to compute the parent and bipartite distributions. We asked whether a newer graph transformer, GRIT, or a strong network without attention, GatedGCN+, works better. All models were trained on \ds{SBM} with the same batches for 96k updates. As an extra control, we trained GraphGPS without the community mask in its attention, because GatedGCN+ has neither attention nor the mask.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/backbone.pdf}
+\caption{Test MMD $\times 10^3$ on \ds{SBM} during training for four backbones. Each point is the mean of three sets of 40 graphs, smoothed over three evaluations. The grey band is the 95\% real-vs-real range.}
+\label{fig:backbone}
+\end{figure*}
+
+\begin{table}[t]
+\footnotesize\sf\centering
+\caption{Backbones on \ds{SBM}. Test MMD $\times 10^3$, mean and standard deviation over the 16 evaluations between 48k and 96k updates. Lower is better.}
+\label{tab:backbone}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Backbone & Deg. & Clus. & Orbit & Spec. \\
+\midrule
+GraphGPS & 8.1$\pm$3.1 & 52.3$\pm$1.2 & 64.3$\pm$8.3 & 7.8$\pm$1.0 \\
+GRIT & 6.1$\pm$1.8 & 52.1$\pm$0.8 & 67.0$\pm$7.7 & 7.3$\pm$0.6 \\
+GatedGCN+, 8 layers & 11.3$\pm$3.3 & 55.1$\pm$0.9 & 99.5$\pm$10.8 & 11.0$\pm$0.6 \\
+GatedGCN+, 12 layers & 5.9$\pm$1.7 & 54.4$\pm$1.4 & 91.2$\pm$12.7 & 9.5$\pm$1.0 \\
+GraphGPS, no mask & 14.4$\pm$10.9 & 53.0$\pm$2.4 & 62.2$\pm$9.0 & 11.5$\pm$5.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\autoref{fig:backbone} and \autoref{tab:backbone} show the results. GRIT and GraphGPS reach the same quality: their scores differ by less than the noise, both on our split and on the authors' original split. Over 20 sampling sets, GRIT is better at the selected checkpoints and worse at the final ones, so neither model wins. GRIT needs 60\% more memory. One reason why the two models behave the same is that both learn the simplest possible rule for edges between communities. Their bipartite NLL equals that of spreading the edge budget uniformly over all node pairs. For \ds{SBM}, where links between communities are random, this rule is correct.
+
+Without attention, the depth of the network becomes important. With 8 layers, GatedGCN+ is clearly worse on degree, 4-orbit and spectral MMD, and its quality drops late in training. It overfits the edges between communities and generates too few of them. With 12 layers, which gives about the same number of parameters as GraphGPS, its degree score becomes the best of all models and training becomes stable. Its 4-orbit and spectral scores improve but remain worse than those of the attention models.
+
+The control model shows the role of the community mask. Without the mask, GraphGPS keeps its good 4-orbit score. However, in 3 of 30 evaluations it generates graphs of about 150 nodes, which explains its large standard deviation. The benefit of GraphGPS therefore comes from global attention, while the mask helps to control the number of nodes.
+
+In short, among all tested backbones, the attention models GraphGPS and GRIT perform best, with no clear difference between them. Global attention mainly helps with motifs and global structure, and a deeper message-passing network can replace it for degree statistics.
+
+\subsection{RQ4: Is HiGen Less Sensitive to Node Order?}
+\label{sec:ordering}
+
+The paper claims that the hierarchy makes HiGen less sensitive to node ordering than GRAN. We tested this on \ds{ENZYMES}. We first grouped isomorphic graphs before splitting, because three test graphs had the same structure as training graphs. Starting from HiGen's breadth-first order, we created new orders by shuffling nodes inside communities and shuffling the order of communities. Each model was trained on one fixed order per graph. We then measured how much the test MMD changed compared with the breadth-first model. HiGen and GRAN received the same node sequences, and we used three training seeds and three orderings.
+
+\begin{table}[t]
+\small\sf\centering
+\caption{Change in test MMD on \ds{ENZYMES} when the node order is shuffled, relative to the breadth-first order, with 7-layer GRAN. TV-based MMD, mean over nine pairs of training seed and ordering.}
+\label{tab:ordering}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Signed change} & \multicolumn{2}{c}{Absolute change}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Metric & HiGen & GRAN & HiGen & GRAN\\
+\midrule
+Degree     & $-0.0203$ & $+0.0023$ & $0.0221$ & $0.0024$\\
+Clustering & $-0.0082$ & $+0.0024$ & $0.0097$ & $0.0024$\\
+Orbit      & $-0.0124$ & $-0.0048$ & $0.0196$ & $0.0054$\\
+Spectral   & $-0.0047$ & $+0.0057$ & $0.0074$ & $0.0057$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results in \autoref{tab:ordering} do not reproduce the claim. Shuffling changed HiGen's scores more than GRAN's on all four metrics. Surprisingly, the average changes for HiGen were improvements, although in a separate test, shuffling only the order of communities made three of the four scores worse. However, HiGen's baseline was unstable. Its breadth-first degree MMD varied ten times more across training seeds than across sampling sets, and one weak breadth-first model caused most of the degree difference. GRAN's absolute scores were also much lower. A bootstrap over seeds supported lower sensitivity for GRAN only on the orbit metric, and only by a very small margin. Because the two models also differ in architecture and sampling, this study cannot isolate the effect of the hierarchy.
+
+Shuffled orders also have a cost. After shuffling, about 13\% of nodes have no earlier neighbor in their community, so we disabled the rule that keeps communities connected in all models of this study, including the breadth-first ones. Shuffling then raised the share of disconnected samples from 20\% to 54--63\% for HiGen and from 23\% to 56--61\% for GRAN, which also keeps isolated nodes that HiGen removes. A lower MMD can therefore come with worse connectivity.
+
+Finally, we tested whether training with random orders helps. We trained HiGen with a new random order inside each community at every epoch. This improved degree, clustering and spectral MMD in all three pairs of models. It also made the model much more robust to new orders inside communities. The change in the teacher-forced edge loss under such shuffles fell from 665 to 3.5. Shuffling the order of communities still changed the loss as much as before. The parent order was kept fixed during training, but we did not test whether this is the cause.\footnote{Ordering study records: \url{https://github.com/BirdWithDreams/GDL-HiGen/tree/01944a1/reports}}
+
+\subsection{RQ5: Does HiGen Work Beyond Community Graphs?}
+\label{sec:regimes}
+
+HiGen is designed for graphs with communities. We tested how it behaves on graph families where this structure is weak or absent, and how much it depends on the partition used to build the hierarchy. As baselines, we fitted two simple models to the training graphs: an Erd\H{o}s--R\'enyi random graph with the same edge density and a rewiring model that keeps the degree of every node.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/regimes.pdf}
+\caption{HiGen on graph families with weak community structure, after 15k updates. Bars show the mean over three training seeds, and dots show single seeds. (a, b)~Test MMD$^2$ with a positive-definite kernel, compared with two simple baselines fitted to the training graphs. (c)~Number of distinct graphs among 60 samples. (d)~\ds{IMDB}: clustering MMD$^2$ for two hierarchies of the same graphs; lines connect models with the same training seed.}
+\label{fig:regimes}
+\end{figure*}
+
+The graph type has a strong effect on quality. \autoref{fig:regimes}a--b shows that HiGen fits random graphs (WS, $p=1$) best and ring lattices (WS, $p=0$) worst. On ring lattices, generated graphs grow to 42 nodes instead of 30 and have almost no triangles. More importantly, the simple baselines are hard to beat. Both are better than HiGen on random and scale-free graphs. Only on small-world graphs does HiGen fit the clustering better than the baselines. The rewiring baseline keeps the degrees of real graphs, so its degree score is close to zero by construction.
+
+Small-world graphs show that good scores can hide a loss of diversity. On these graphs, HiGen matches the number of nodes almost exactly, and its MMD is moderate. However, the three models generate only 3, 6 and 14 distinct graphs out of 60 (\autoref{fig:regimes}c). MMD compares distributions of statistics, so it does not detect that the model repeats a few graphs. This study also confirms the HiGen-m problem from \autoref{sec:repro}. The generated graphs always use the full edge budget, but because several units fall on the same pair of nodes, they have 6--10 fewer distinct edges than requested.
+
+The partition used to build the hierarchy matters as well. On \ds{IMDB}, hierarchies A and B differ only in the random seed of spectral clustering, which changes 14 of the 84 coarse training graphs. Yet hierarchy B gave a lower clustering MMD for all three training seeds (\autoref{fig:regimes}d), and its graphs have almost twice as many triangles, closer to the real data. Hierarchy A had the lower validation NLL in all three pairs. The choice of partition is therefore an important and unreported part of the model.
+
+\section{Discussion}
+
+Our results answer the five research questions as follows:
+\begin{itemize}
+    \item[RQ1] Partly. The model is implemented as described, and with corrected generation it produces \ds{SBM} graphs close to real data. However, no single validated model reaches the published scores, and \ds{ENZYMES} is not reproduced.
+    \item[RQ2] Not fully. Overlapping validation data, per-metric selection and small sample sets make the published scores optimistic. The sampling noise is as large as many differences between methods.
+    \item[RQ3] Partly. Replacing GraphGPS does not improve quality: among the tested backbones, the attention models GraphGPS and GRIT perform best and equally well. Removing attention hurts unless the network is made deeper, and even then motifs and global structure remain worse.
+    \item[RQ4] No. The claimed advantage over GRAN is not reproduced. Training with random orders inside communities makes HiGen more robust to such orders.
+    \item[RQ5] Only partly. Quality depends strongly on the graph type and the partition. Simple baselines beat HiGen on random and scale-free graphs, and MMD can hide a loss of diversity.
+\end{itemize}
+
+The same lesson appears in each part of the study. Differences between methods are often smaller than the differences between two samples of the same model. In the backbone study, the winner depends on the checkpoint. In the ordering study, HiGen's variation between training seeds is about as large as the effect we want to measure. Without repeated sampling and seeds, such differences can easily be read as real effects.
+
+A second lesson is that likelihood and sample quality disagree for this model. HiGen overfits at the leaf level, yet its samples improve, and it does not copy training graphs. NLL is therefore not useful for choosing checkpoints. MMD in turn misses some failures, such as the loss of diversity on small-world graphs.
+
+\section{Limitations}
+
+Most \ds{SBM} and backbone results use one training seed, so they show sampling noise but not training noise. The fixes to the training code were tested in full only for the parent lookup. The ordering study uses one dataset, and the WS, BA and \ds{IMDB} study uses small graphs, few seeds and a smaller model with the Multinomial leaf. We rebuilt the \ds{SBM} hierarchies, and they do not match the released ones for every graph. We did not re-run the baselines of the paper, so we cannot say whether HiGen beats GRAN or DiGress under a fair protocol. We did not test the scalability claims, and our audit ignores node and edge attributes.
+
+\section{Conclusion}
+
+HiGen is a sound idea. Its hierarchical model is correct and generates good community graphs. Its published scores, however, are not reproduced under a clean protocol, and the gap is about as large as the sampling noise of the metrics. Newer backbones do not help, the claimed ordering advantage over GRAN is not reproduced, and quality depends strongly on the graph family and the partition. We recommend that future graph generation studies:
+\begin{enumerate}
+    \item use disjoint training, validation and test sets, removing isomorphic duplicates;
+    \item choose one checkpoint for all metrics on validation data and also report the final checkpoint;
+    \item report the real-vs-real reference and the spread over at least ten sampling sets and several training seeds;
+    \item use positive-definite kernels and check sample diversity and memorization.
+\end{enumerate}
+
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
+\clearpage
+
+\end{document}

@@ -1,0 +1,71 @@
+# RQ4 (Table 5): 7-layer GRAN on shuffled ENZYMES (matched node order). Use --seed {1234,1235,1236} --ordering_seed {5678,5679,5680}.
+exp_name: enzymes_gran_shuffled
+exp_dir: exp/rq4_ordering/enzymes_gran_shuffled
+use_gpu: true
+device: cuda:0
+gpus:
+- 0
+seed: 1234
+dataset:
+  name: enzyme
+  data_path: data/confirmatory_split
+  split_mode: topology_grouped
+  split_seed: 1234
+  source_node_order: BFSDC
+  ordering_mode: all_level
+  ordering_seed: 5678
+  node_order: supplied
+  num_subgraph_batch: 8
+  num_fwd_pass: 1
+  is_sample_subgraph: true
+  is_overwrite_precompute: false
+model:
+  name: GRANMixtureBernoulli
+  num_mix_component: 20
+  is_sym: true
+  block_size: 1
+  sample_stride: 1
+  hidden_dim: 128
+  embedding_dim: 128
+  num_GNN_layers: 7
+  num_GNN_prop: 1
+  num_canonical_order: 1
+  dimension_reduce: true
+  has_attention: true
+  edge_weight: 1.0
+  max_num_nodes: 125
+train:
+  mode: epoch
+  optimizer: Adam
+  lr: 0.0005
+  wd: 0.0
+  batch_size: 8
+  max_epoch: 1000
+  snapshot_epoch: 200
+  display_iter: 20
+  num_workers: 0
+  shuffle: true
+  is_resume: false
+test:
+  batch_size: 1
+  num_test_gen: 112
+  test_model_dir: exp/rq4_ordering/enzymes_gran_shuffled
+eval:
+  kernel: gaussian_tv
+  metrics:
+  - degree
+  - clustering
+  - 4orbits
+  - spectral
+  scale: 1.0
+  selection: mean_mmd
+  candidate_epochs:
+  - 400
+  - 600
+  - 800
+  - 1000
+  num_gen: 112
+  sampling_seeds:
+  - 1234
+  - 1235
+  - 1236

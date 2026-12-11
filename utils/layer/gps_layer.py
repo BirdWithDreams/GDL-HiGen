@@ -215,6 +215,11 @@ class GPSLayer(nn.Module):
                 if attn_bias is None:
                     h_attn = self._sa_block(h_dense, None, ~mask)[mask]
                 else:
+                    # Padding queries are discarded. Keep their softmax finite,
+                    # and prevent every query from attending to padding keys.
+                    blocked = True if attn_bias.dtype == torch.bool else float('-inf')
+                    attn_bias = attn_bias.masked_fill(~mask.unsqueeze(2), 0)
+                    attn_bias = attn_bias.masked_fill(~mask.unsqueeze(1), blocked)
                     h_attn = self._sa_block(h_dense, attn_bias, None)[mask]
             elif self.global_model_type == 'Performer':
                 h_attn = self.self_attn(h_dense, mask=mask)[mask]

@@ -320,6 +320,8 @@ class HG(list):
 
     @classmethod
     def make_root_graph(cls, num_leafnodes, sum_leafedges, n_levels, hg_name, *args, **kwargs):
+        if not torch.is_tensor(sum_leafedges):
+            sum_leafedges = torch.tensor(sum_leafedges, dtype=torch.long)
         x = torch.zeros([1, 32], dtype=torch.float)
         ## stats of the leaf graph are used as first 3 feature of root node
         x[0, 0:3] += torch.tensor([num_leafnodes, sum_leafedges, n_levels])
@@ -581,6 +583,9 @@ def save_load_graphs(graphs, tag, config, to_load=False):
         config.dataset.data_path, config.dataset.name,
         f'{config.model.name}_{tag}_{config.dataset.node_order}_precompute'
     )
+
+    if to_load and not config.dataset.is_overwrite_precompute and not os.path.isdir(save_path):
+        raise FileNotFoundError(f'Missing {tag} split cache at {save_path}; prepare the dataset first')
 
     if not to_load or not os.path.isdir(save_path) or config.dataset.is_overwrite_precompute:
         file_names = []

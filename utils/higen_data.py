@@ -25,6 +25,17 @@ def get_augmented_graph(adj_full_part, parent_graph, part_start, node_id_in_part
     is_connected_graph = int(hp.get('is_connected_graph', 1) )
     model_selfedge = False if no_self_edge else  hp['model_selfedge']
 
+    if (not to_train) and hp.get('fix_gen_prefix_block', False) and (
+            adj_full_part.dim() != 2 or adj_full_part.shape[0] < node_id_in_part
+            or adj_full_part.shape[1] < node_id_in_part):
+        # the already generated prefix must be a square (node_id_in_part x node_id_in_part) adjacency
+        _fixed = torch.zeros([node_id_in_part, node_id_in_part], dtype=torch.float, device=adj_full_part.device)
+        if adj_full_part.dim() == 2:
+            _r, _c = min(adj_full_part.shape[0], node_id_in_part), min(adj_full_part.shape[1], node_id_in_part)
+            if _r > 0 and _c > 0:
+                _fixed[:_r, :_c] = adj_full_part[:_r, :_c]
+        adj_full_part = _fixed
+
     if no_self_edge:
         adj_full_part -= torch.diag(torch.diag(adj_full_part)) if adj_full_part.numel() > 0 else adj_full_part
 
@@ -406,6 +417,18 @@ class HigenData(object):
 
         # Paths are read-only; a tuple also works with Windows spawn workers.
         self.file_names = tuple(file_names)
+        self.augmentation_seed = config.dataset.get('within_community_augmentation_seed', None)
+        self.augmentation_epoch = None
+        if self.augmentation_seed is not None:
+            from utils.within_community import augmentation_epoch_seed
+            augmentation_epoch_seed(self.augmentation_seed, 1)
+
+    def set_epoch(self, epoch):
+        """Set the one-based epoch before constructing the training iterator."""
+        if self.augmentation_seed is not None and self.tag == 'train':
+            from utils.within_community import augmentation_epoch_seed
+            augmentation_epoch_seed(self.augmentation_seed, epoch)
+            self.augmentation_epoch = epoch
 
     def __len__(self):
         return self.num_graphs
@@ -417,6 +440,14 @@ class HigenData(object):
 
         file_name = self.file_name_unpack(self.file_names[index])
         HG_ls = pickle.load(open(file_name, 'rb'))
+        if self.augmentation_seed is not None and self.tag == 'train':
+            from utils.within_community import augmentation_epoch_seed, permute_within_communities
+            if self.augmentation_epoch is None:
+                raise RuntimeError('Set augmentation epoch before reading training graphs')
+            if len(HG_ls) != 1:
+                raise ValueError('Within-community augmentation requires one canonical order')
+            epoch_seed = augmentation_epoch_seed(self.augmentation_seed, self.augmentation_epoch)
+            HG_ls = [permute_within_communities(HG_ls[0], epoch_seed)[0]]
 
         data_batch_levels = []
         # to loop over all levels

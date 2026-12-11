@@ -1,0 +1,203 @@
+# RQ1 (Table 2): SBM HiGen with all training and generation corrections (Algorithm 2 ancestral sampler).
+exp_name: sbm_higen_corrected_full
+exp_dir: exp/rq1_reproduction/sbm_higen_corrected_full
+use_gpu: true
+device: cuda:0
+gpus:
+- 0
+seed: 1234
+dataset:
+  loader_name: higen_data
+  name: SBM
+  num_levels: 2
+  coarsening_alg: Louvain
+  louvain_seed: 1234
+  level_startFromRoot: false
+  data_path: data/paper_split
+  node_order: BFSDC
+  train_ratio: 0.8
+  dev_ratio: 0.16
+  num_subgraph_batch: 50
+  num_bigraph_batch: 1
+  is_sample_subgraph: true
+  is_overwrite_precompute: false
+  auto_prepare: true
+  split_mode: holdout_val
+  shuffle_before_split: true
+  split_seed: 1234
+  max_num_nodes_all: 188
+  no_self_edge: last
+model:
+  name: model_higen
+  dist: mix_multinomial+PartBern
+  postMixBP: false
+  link_attr_type: diff
+  link_cntx_type: cat72
+  link_cntx_type_bp: cat3
+  LP_model: b10_m12_s1
+  model_selfedge: true
+  is_connected_graph: true
+  num_mix_component: 20
+  is_sym: true
+  max_num_nodes:
+  - 188
+  hidden_dim: 128
+  embedding_dim: 128
+  num_GNN_layers: 7
+  num_GNN_prop: 1
+  layer_type_gps: CustomGatedGCN+BiasedTransformer
+  layers_gps: 8
+  hidden_dim_gps: 128
+  dropout_gps: 0.0
+  num_canonical_order: 1
+  dimension_reduce: true
+  has_attention: true
+  edge_weight: 1.0
+  edge_feat_dim: 64
+  has_edge_weight: true
+  gen_completion: NumEdges
+  context_parent: GPSModel_indv
+  context_part: aug
+  node_feat_types: SignNet+RWSE+Cycles
+  use_gran_feat: only
+  gnn_aug_part: GATgran
+  shrd_premb_part: true
+  gnn_aug_bipart: GPSModel
+  mask_bipart_attention: true
+  NLL_avg: adv
+  to_joint_aug_bp: all
+  node_order: BFSDC
+  fix_parent_lookup: true
+  fix_loss_reduction: true
+  fix_gen_prefix_block: true
+  leaf_stop_inclusive: true
+  gen_sampler: ancestral
+posenc_SignNet:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    max_freqs: 8
+    eigvec_norm: L2
+    exclude_zero: true
+  model: DeepSet
+  dim_pe: 8
+  layers: 2
+  raw_norm_type: none
+  n_heads: 4
+  phi_out_dim: 4
+  phi_hidden_dim: 64
+  post_layers: 2
+  pass_as_var: false
+posenc_LapPE:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: DeepSet
+  dim_pe: 16
+  layers: 2
+  n_heads: 4
+  raw_norm_type: none
+  pass_as_var: false
+posenc_StableLapPE:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: none
+  raw_norm_type: none
+  pass_as_var: false
+posenc_RWSE:
+  enable: true
+  kernel:
+    times_func: range(1,9)
+  model: Linear
+  layers: 1
+  dim_pe: 8
+  raw_norm_type: BatchNorm
+  pass_as_var: false
+posenc_Cycles:
+  enable: true
+  kernel:
+    times_func: range(3,6)
+  model: Identity
+  layers: 0
+  dim_pe: 0
+  raw_norm_type: none
+  pass_as_var: false
+gt:
+  layer_type: CustomGatedGCN+BiasedTransformer
+  layers: 8
+  n_heads: 4
+  dim_hidden: 128
+  dim_inner: 128
+  dropout: 0.0
+  attn_dropout: 0.5
+  layer_norm: false
+  batch_norm: true
+  act: relu
+  posenc_EquivStableLapPE_enable: false
+  layers_pre_mp: 0
+pgnn:
+  layers: 8
+  dim_hidden: 16
+  dim_inner: 16
+  dim_out: 16
+  dropout: 0.1
+  norm: instance
+  act: gelu
+  layers_pre_mp: 0
+train:
+  mode: steps
+  optimizer: Adam
+  lr: 0.0005
+  wd: 0.0
+  momentum: 0.9
+  lr_decay: 0.5
+  lr_decay_epoch: []
+  schedule:
+    name: constant
+  num_workers: 0
+  max_updates: 96000
+  batch_size: 2
+  accumulation: 1
+  log_every_steps: 500
+  checkpoint_every_steps: 3000
+  display_iter: 10
+  shuffle: true
+  is_resume: false
+  resume_epoch: 0
+  resume_dir: null
+  resume_model: null
+test:
+  batch_size: 1
+  num_workers: 0
+  num_test_gen: 40
+  is_vis: false
+  is_single_plot: false
+  is_test_ER: false
+  num_vis: 20
+  vis_num_row: 5
+  better_vis: true
+  test_model_dir: exp/rq1_reproduction/sbm_higen_corrected_full
+  test_model_name: model_snapshot_0096000.pth
+eval:
+  kernel: gaussian_tv
+  metrics:
+  - degree
+  - clustering
+  - 4orbits
+  - spectral
+  scale: 1000.0
+  selection: rank_sum
+  num_gen: 40
+  num_gen_sets: 3
+  sampling_seeds:
+  - 1234
+  - 2345
+  - 3456
+  real_vs_real: true
+  real_vs_real_draws: 200
+  compute_diversity: true

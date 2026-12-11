@@ -1,0 +1,215 @@
+# RQ5 (Figure 4): IMDB-BINARY Hierarchy A (SC0 seed 2718). Seeds in report: --seed {51101,52202,53303}.
+exp_name: imdb_hierarchy_a
+exp_dir: exp/rq5_regimes/imdb_hierarchy_a
+use_gpu: false
+device: cpu
+gpus:
+- 0
+seed: 51101
+dataset:
+  loader_name: higen_data
+  num_levels: 2
+  level_startFromRoot: false
+  node_order: BFSDC
+  train_ratio: 0.7
+  dev_ratio: 0.1
+  num_subgraph_batch: 5
+  num_bigraph_batch: 1
+  is_sample_subgraph: true
+  is_overwrite_precompute: false
+  no_self_edge: last
+  coarsening_alg: SC0
+  split_mode: disjoint_ratios
+  split_seed: 2026
+  split_shuffle: true
+  name: imdb_binary120
+  data_path: data/imdb/cache
+  cache_root: data/imdb/cache
+  max_num_nodes_all: train_max
+  generator: imdb_binary
+  coarsening_seed: 2718
+  imdb:
+    root: data/imdb/tu
+    num_graphs: 120
+    selection_seed: 341000
+model:
+  name: model_higen
+  dist: mix_multinomial
+  postMixBP: false
+  link_attr_type: diff
+  link_cntx_type: cat72
+  link_cntx_type_bp: cat3
+  LP_model: b10_m12_s1
+  model_selfedge: true
+  is_connected_graph: true
+  num_mix_component: 6
+  is_sym: true
+  max_num_nodes:
+  - 62
+  hidden_dim: 64
+  embedding_dim: 64
+  num_GNN_layers: 2
+  num_GNN_prop: 1
+  layer_type_gps: CustomGatedGCN+Transformer
+  layers_gps: 8
+  hidden_dim_gps: 64
+  dropout_gps: 0.0
+  num_canonical_order: 1
+  dimension_reduce: true
+  has_attention: true
+  edge_weight: 1.0
+  edge_feat_dim: 64
+  has_edge_weight: true
+  gen_completion: NumEdges
+  context_parent: GPSModel_indv
+  context_part: aug
+  node_feat_types: SignNet+RWSE+Cycles
+  use_gran_feat: only
+  gnn_aug_part: GATgran
+  shrd_premb_part: true
+  gnn_aug_bipart: GPSModel
+  mask_bipart_attention: false
+  NLL_avg: adv
+  to_joint_aug_bp: all
+  node_order: BFSDC
+  fix_parent_lookup: false
+  fix_loss_reduction: false
+  fix_gen_prefix_block: false
+  leaf_stop_inclusive: false
+  gen_sampler: released
+  multinomial_loss: masked_logsumexp
+posenc_SignNet:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    max_freqs: 8
+    eigvec_norm: L2
+    exclude_zero: false
+  model: DeepSet
+  dim_pe: 8
+  layers: 2
+  raw_norm_type: none
+  n_heads: 4
+  phi_out_dim: 4
+  phi_hidden_dim: 64
+  post_layers: 2
+  pass_as_var: false
+posenc_LapPE:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: DeepSet
+  dim_pe: 16
+  layers: 2
+  n_heads: 4
+  raw_norm_type: none
+  pass_as_var: false
+posenc_StableLapPE:
+  enable: true
+  eigen:
+    laplacian_norm: none
+    eigvec_norm: L2
+    max_freqs: 8
+  model: none
+  raw_norm_type: none
+  pass_as_var: false
+posenc_RWSE:
+  enable: true
+  kernel:
+    times_func: range(1,9)
+  model: Linear
+  layers: 1
+  dim_pe: 8
+  raw_norm_type: BatchNorm
+  pass_as_var: false
+posenc_Cycles:
+  enable: true
+  kernel:
+    times_func: range(3,6)
+  model: Identity
+  layers: 0
+  dim_pe: 0
+  raw_norm_type: none
+  pass_as_var: false
+gt:
+  layer_type: CustomGatedGCN+Transformer
+  layers: 8
+  n_heads: 4
+  dim_hidden: 64
+  dim_inner: 64
+  dropout: 0.0
+  attn_dropout: 0.5
+  layer_norm: false
+  batch_norm: true
+  act: relu
+  posenc_EquivStableLapPE_enable: false
+  layers_pre_mp: 0
+pgnn:
+  layers: 8
+  dim_hidden: 16
+  dim_inner: 16
+  dim_out: 16
+  dropout: 0.1
+  norm: instance
+  act: gelu
+  layers_pre_mp: 0
+train:
+  mode: steps
+  optimizer: Adam
+  lr: 0.0001
+  wd: 0.0
+  momentum: 0.9
+  lr_decay: 0.5
+  lr_decay_epoch: []
+  schedule:
+    name: constant
+    horizon_updates: 30000
+  num_workers: 0
+  max_updates: 15000
+  batch_size: 2
+  accumulation: 1
+  log_every_steps: 250
+  checkpoint_every_steps: 0
+  display_iter: 10
+  shuffle: true
+  is_resume: false
+  resume_epoch: 0
+  resume_dir: null
+  resume_model: null
+  checkpoint_steps:
+  - 5000
+  - 10000
+  - 15000
+test:
+  batch_size: 1
+  num_workers: 0
+  num_test_gen: 60
+  is_vis: false
+  is_single_plot: false
+  is_test_ER: false
+  num_vis: 20
+  vis_num_row: 5
+  better_vis: true
+  test_model_dir: exp/rq5_regimes/imdb_hierarchy_a
+  test_model_name: model_snapshot_0015000.pth
+eval:
+  kernel: laplacian_tv_psd
+  bandwidth: 1.0
+  clustering_bins: 100
+  bn_recalibration: parent_gps_cumulative
+  calibration_seed: 9100001
+  selection: final
+  candidate_steps:
+  - 5000
+  - 10000
+  - 15000
+  num_gen: 60
+  sampling_seed_offset: 500000
+  baselines:
+  - er
+  - rewire
+  baseline_attempts_per_edge: 20
+  compute_diversity: true
+  real_vs_real: false

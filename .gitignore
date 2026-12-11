@@ -1,5 +1,48 @@
-.idea
+# Python & environments
 __pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# IDEs & OS
+.idea/
+.vscode/
+.DS_Store
+
+# Logs & experiment outputs
 exp/
+exp.zip
+*.log
+wandb/
+
+# Generated dataset caches (raw archives & source files remain tracked in data/)
+data/__MACOSX/
 data/smoke/
-smoke-run.log
+data/DEV_TEST/
+data/paper_split/
+data/paper-split-v1/SBM/
+data/confirmatory_split/
+data/ws/
+data/ba/
+data/imdb/
+data/SBM/
+data/enzyme/
+data/DD2/
+data/Ego2/
+
+# Compiled ORCA binaries
+utils/orca/orca
+utils/orca/orca.exe
+utils/orca/orca.obj
+utils/orca/tmp.txt
+
+# LaTeX build artifacts
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.synctex.gz
