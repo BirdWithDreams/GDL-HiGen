@@ -3,7 +3,6 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{microtype}
-\usepackage{tikz}
 \newcommand{\ds}[1]{\textit{#1}}
 \hypersetup{hidelinks}
 
@@ -43,43 +42,22 @@ We extend the original study in three directions: comparing alternative graph ba
 
 \textbf{Evaluation and reproducibility.} Graph generators are scored with the maximum mean discrepancy (MMD)~\citep{gretton2012kernel} between statistics of generated and test graphs. \citet{obray2022evaluation} showed that common MMD kernels are not positive definite and that the score depends on kernel and sample size. \citet{thompson2022evaluation} found that these metrics are sensitive to small changes in the samples. More broadly, \citet{pineau2021improving} recommend reporting variance and the full selection procedure. Our protocol follows these recommendations.
 
+\begin{figure*}[t]
+\centering
+\begin{tabular}{@{}c@{\hspace{0.5em}}c@{\hspace{0.5em}}c@{}}
+\includegraphics[height=3.85cm]{figures/HG_L2.png} &
+\includegraphics[height=3.85cm]{figures/Comm_gen.png} &
+\includegraphics[height=3.85cm]{figures/BP_gen.png} \\
+\footnotesize (a) Hierarchical graph ($L=2$) &
+\footnotesize (b) Parallel community generation &
+\footnotesize (c) Parallel bipartite edge generation
+\end{tabular}
+\caption{HiGen hierarchical graph representation and generation pipeline from \citet{karami2024higen}. (a) A two-level hierarchical graph where parent node weights encode internal community edge budgets and parent edge weights encode cross-community edge budgets. (b) Given the parent graph, all communities are generated in parallel. (c) Finally, the bipartite cross-edges between neighbouring communities are generated in parallel.}
+\label{fig:higen}
+\end{figure*}
+
 \section{The HiGen Model}
 \label{sec:method}
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,
-  dot/.style={circle,fill=#1,inner sep=0pt,minimum size=3.2pt},
-  sup/.style={circle,draw=#1,fill=#1!15,thick,minimum size=15pt,inner sep=0pt,font=\scriptsize},
-  lab/.style={font=\scriptsize}]
-\def\cA{blue!70!black}\def\cB{orange!85!black}\def\cC{green!50!black}
-\newcommand{\comm}[3]{%
-  \begin{scope}[shift={(#1)}]
-    \draw[#2!60,dashed] (0,0) circle (0.36);
-    \coordinate (#3a) at (-0.15,0.13); \coordinate (#3b) at (0.15,0.13);
-    \coordinate (#3c) at (0.15,-0.13); \coordinate (#3d) at (-0.15,-0.13);
-    \draw[#2] (#3a)--(#3b)--(#3c)--(#3d)--(#3a)--(#3c);
-    \foreach \p in {a,b,c,d} \node[dot=#2] at (#3\p) {};
-  \end{scope}}
-% (a) parent graph
-\node[sup=\cA] (A) at (0,0.95) {5};
-\node[sup=\cB] (B) at (-0.65,0) {5};
-\node[sup=\cC] (C) at (0.65,0) {5};
-\draw[thick,gray] (A)--node[lab,left]{1}(B); \draw[thick,gray] (A)--node[lab,right]{2}(C); \draw[thick,gray] (B)--node[lab,below]{1}(C);
-\node[lab,align=center] at (0,-0.75) {(a) parent graph\\with edge budgets};
-\draw[->,thick,gray] (1.05,0.45)--(1.45,0.45);
-% (b) communities
-\comm{2.5,0.95}{\cA}{A}\comm{1.85,0}{\cB}{B}\comm{3.15,0}{\cC}{C}
-\node[lab,align=center] at (2.5,-0.75) {(b) all communities\\in parallel};
-\draw[->,thick,gray] (3.6,0.45)--(4.0,0.45);
-% (c) bipartite edges
-\comm{5.05,0.95}{\cA}{P}\comm{4.4,0}{\cB}{Q}\comm{5.7,0}{\cC}{R}
-\draw[red!70!black,thick] (Pd)--(Qb); \draw[red!70!black,thick] (Pc)--(Ra); \draw[red!70!black,thick] (Pb)--(Ra); \draw[red!70!black,thick] (Qc)--(Rd);
-\node[lab,align=center] at (5.05,-0.75) {(c) edges between\\communities};
-\end{tikzpicture}
-\caption{HiGen generation pipeline for one level of the hierarchy. (a) The parent graph gives the number of edges inside each community, shown in the nodes, and between communities, shown on the edges. (b) All communities are generated in parallel. (c) The edges between each pair of communities are added.}
-\label{fig:higen}
-\end{figure}
 
 A graph $\mathcal{G}$ is first partitioned recursively, for example with the Louvain method~\citep{blondel2008louvain} or spectral clustering~\citep{shi2000normalized}. This gives a hierarchy $\{\mathcal{G}^0, \dots, \mathcal{G}^L\}$ with $L=2$ in all experiments. Each community $\mathcal{C}_i^l$ at level $l$ becomes one node of the parent graph $\mathcal{G}^{l-1}$. The weight of its self-loop $w_{ii}^{l-1}$ is the number of edges inside the community. Each set of edges between two communities, the bipartite graph $\mathcal{B}_{ij}^l$, becomes one parent edge with weight $w_{ij}^{l-1}$. The weights are therefore edge budgets. Given the parent graph, HiGen factorizes the next level as
 \begin{equation}
