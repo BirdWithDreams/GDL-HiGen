@@ -1,0 +1,927 @@
+% Compile from report/presentation with the sibling figures directory present.
+% Slides: pdflatex higen_presentation.tex (run twice for PDF navigation).
+% Cues: pdflatex -jobname=higen_speaker_notes "\def\HigenNotesOnly{}\input{higen_presentation.tex}"
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{ink}{HTML}{172638}
+\definecolor{muted}{HTML}{4B5F70}
+\definecolor{ruleline}{HTML}{D5DFE7}
+\definecolor{paper}{HTML}{F8FAFC}
+\definecolor{teal}{HTML}{006E65}
+\definecolor{tealfill}{HTML}{E6F4F1}
+\definecolor{rust}{HTML}{AD491D}
+\definecolor{rustfill}{HTML}{FBEEE6}
+\definecolor{gold}{HTML}{FFCC52}
+
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{frametitle}{fg=ink,bg=paper}
+\setbeamerfont{frametitle}{size=\fontsize{15.8}{18.2}\selectfont,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace*{3.8mm}\nointerlineskip
+  \strut\usebeamerfont{frametitle}\insertframetitle\par\vspace*{1mm}}
+\setbeamercolor{footline}{fg=muted,bg=paper}
+\setbeamertemplate{footline}{%
+  {\color{ruleline}\hrule height .45pt}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3mm,dp=2.5mm,leftskip=9mm,rightskip=9mm]{footline}
+    \scriptsize HiGen\hspace{.6em}\textbar\hspace{.6em}\insertsectionhead\hfill\insertframenumber
+  \end{beamercolorbox}}
+\setbeamertemplate{itemize items}[circle]
+\hypersetup{pdftitle={Reproducing HiGen},pdfauthor={Andrii Zhuravlov, Michelangelo Bettini, Fatih Tekin},
+  colorlinks=true,urlcolor=teal,linkcolor=teal}
+\renewcommand{\appendixname}{Appendix}
+
+\newcommand{\scope}[1]{{\small\bfseries\color{teal}#1\par}\vspace{2.4mm}}
+\newcommand{\captionline}[1]{\par\smallskip{\footnotesize\color{muted}#1\par}}
+\newcommand{\takeaway}[1]{\par\smallskip{\bfseries\color{teal}#1\par}}
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\cue}[2]{\par\smallskip\textbf{#1}\enspace #2\par}
+\newcommand{\cues}[3]{\note{\textbf{#1}\par\smallskip\hrule\smallskip
+  #2\par\medskip\textbf{Next}\enspace #3}}
+\ifdefined\HigenNotesOnly
+  \setbeameroption{show only notes}
+  \setbeamertemplate{note page}{%
+    \vspace*{5mm}\begin{minipage}{.96\textwidth}\raggedright
+      {\small\bfseries\color{teal} Slide \insertframenumber\par}\smallskip
+      {\Large\bfseries\color{ink}%
+        \ifnum\insertframenumber=1 Reproducing HiGen\else\insertframetitle\fi\par}\smallskip
+      {\normalsize\color{ink}\insertnote}
+    \end{minipage}}
+\else
+  \setbeameroption{hide notes}
+\fi
+
+\tikzset{
+  flow/.style={draw=ruleline,fill=white,rounded corners=2pt,inner sep=5pt,align=center,
+    minimum height=10mm,font=\small\bfseries},
+  flow accent/.style={flow,draw=teal,fill=tealfill,text=teal},
+  flow arrow/.style={-{Stealth[length=2mm]},semithick,draw=muted},
+  vertex/.style={circle,inner sep=0pt,minimum size=5.5pt,fill=teal,draw=paper,line width=.5pt},
+  vertex b/.style={vertex,fill=rust},
+  graph edge/.style={line width=.9pt,draw=muted!78},
+  between edge/.style={line width=1pt,draw=rust,dashed},
+  plot label/.style={font=\small,text=muted},
+}
+\pgfplotsset{slide plot/.style={
+  axis line style={draw=muted},tick style={draw=muted},
+  tick label style={font=\small,text=muted},
+  label style={font=\small,text=muted},
+  grid style={draw=ruleline},major tick length=2pt,
+  legend style={font=\footnotesize,draw=none,fill=none},
+  legend cell align=left}}
+
+
+\usepackage{booktabs}
+\newcommand{\hi}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{rust}{\textbf{#1}}}
+\newcommand{\bigval}[1]{{\fontsize{24}{26}\selectfont\bfseries\color{teal}#1\par}}
+\newcommand{\aside}[1]{\par\medskip{\small\color{muted}#1\par}}
+\newcommand{\pair}[2]{\begin{columns}[c,onlytextwidth]\column{.48\textwidth}#1\column{.48\textwidth}#2\end{columns}}
+\newcommand{\stage}[2]{\ifnum\value{section}=#1\hi{#2}\else#2\fi}
+\setbeamertemplate{footline}{%
+{\color{ruleline}\hrule height .55pt}
+\begin{beamercolorbox}[wd=\paperwidth,ht=3.5mm,dp=2.4mm,leftskip=9mm,rightskip=9mm]{footline}
+\scriptsize\ifnum\insertframenumber>25 HiGen\quad / \quad Backup\else
+\stage{1}{Introduction}\qquad\stage{2}{Method}\qquad\stage{3}{Reproduction}\qquad\stage{4}{Extensions}\qquad\stage{5}{Conclusions}\fi\hfill\insertframenumber
+\end{beamercolorbox}}
+\newcommand{\network}[2]{% scale, 0 unpartitioned, 1 complete, 2 separate
+\begin{tikzpicture}[scale=#1,baseline=(current bounding box.center)]
+\ifnum#2>0
+\fill[tealfill,rounded corners=7pt](-.35,-.35) rectangle(1.85,1.85);
+\fill[rustfill,rounded corners=7pt](2.85,-.35) rectangle(5.05,1.85);
+\fi
+\foreach \i/\x/\y in {a/0/.15,b/.42/1.5,c/1.48/1,d/1.1/0,e/3.2/.58,f/4.1/1.5,g/4.7/0}
+\coordinate (\i) at (\x,\y);
+\draw[graph edge,thick](a)--(b)--(c)--(d)--cycle (a)--(c) (e)--(f)--(g)--cycle;
+\ifnum#2<2\draw[thick,muted](c)--(e);\fi
+\foreach \i in {a,b,c,d}\node[vertex,minimum size=7pt] at (\i){};
+\ifnum#2=0 \colorlet{tempnode}{teal}\else\colorlet{tempnode}{rust}\fi \foreach \i in {e,f,g}\node[vertex,minimum size=7pt,fill=tempnode] at (\i){};
+\end{tikzpicture}}
+\newcommand{\parentgraph}{\begin{tikzpicture}[baseline=(current bounding box.center)]
+\node[circle,fill=teal,text=white,minimum size=9mm,font=\bfseries](a){5};
+\node[circle,fill=rust,text=white,minimum size=9mm,font=\bfseries](b)at(2.3,0){3};
+\draw[thick](a)--node[above]{1}(b);\end{tikzpicture}}
+\newcommand{\seq}[2]{\tikz[baseline=(current bounding box.center)]{
+\node[flow accent,minimum height=8mm,minimum width=23mm]at(0,0){#1};
+\node[flow,fill=rustfill,text=rust,draw=rust,minimum height=8mm,minimum width=19mm]at(2.25,0){#2};}}
+\newcommand{\entry}[2]{\hi{#1}\par\smallskip #2\par\medskip}
+\newcommand{\dropbar}[4]{\textbf{#1} & #2 & #3 & \tikz[baseline=-2pt]{\fill[ruleline](0,0)rectangle(4,.27);\fill[teal](0,0)rectangle(.04*#4,.27);} & \hi{#4\%}\\}
+\renewcommand{\arraystretch}{1.32}
+\newcommand{\res}[2]{\textcolor{muted}{#1}\textcolor{muted!55}{$\to$}\hi{#2}}
+\newcommand{\scorepair}[2]{\textcolor{muted}{#1}&\textcolor{muted!55}{$\to$}&\hi{#2}}
+\begin{document}
+\section{Introduction}
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\column{.62\textwidth}
+{\color{gold}\rule{22mm}{1.6mm}}\par\medskip
+\hi{Geometric Deep Learning \enspace/\enspace USI}\par\bigskip
+{\fontsize{26}{29}\selectfont\bfseries Reproducing HiGen\par}
+\medskip Hierarchical graph generation,\\reproducibility and robustness
+\column{.38\textwidth}\centering
+\parentgraph\par\smallskip$\downarrow$\par\smallskip\network{.94}{1}
+\end{columns}
+\vspace{9mm}
+\small Andrii Zhuravlov \enspace$\cdot$\enspace Michelangelo Bettini \enspace$\cdot$\enspace Fatih Tekin
+\cues{Andrii \hfill 0:00--0:20}{HiGen builds graphs from a hierarchy of communities. We asked two questions. How much of its reported performance can we reliably reproduce? And how robust are its advantages when we change the node order, the encoder or the graph family?}{Why might a hierarchy help?}
+\end{frame}
+
+\begin{frame}{Why generate graphs hierarchically?}
+\scope{Learn from example graphs and generate new ones with similar structure.}
+\pair{\centering\hi{Autoregressive generation}\par\bigskip
+\begin{tikzpicture}[scale=.81]
+\foreach \x/\k in {0/1,2.9/2,5.8/3}{
+\begin{scope}[xshift=\x cm]
+\draw[graph edge](0,0)node[vertex]{}--(.5,1.15)node[vertex]{};
+\ifnum\k>1\draw[graph edge](0,0)--(1.4,.9)node[vertex]{}--(.5,1.15);\fi
+\ifnum\k>2\draw[graph edge](0,0)--(1.1,-.15)node[vertex]{}--(1.4,.9);\fi
+\end{scope}}
+\draw[flow arrow](1,.55)--(2.4,.55);\draw[flow arrow](4.6,.55)--(5.45,.55);
+\end{tikzpicture}\par\bigskip
+\small Add one node at a time.\\Groups emerge from the sequence.}
+{\centering\hi{HiGen}\par\medskip\network{.85}{1}\par\medskip
+\small Plan the groups first.\\Build them in parallel.}
+\aside{Karami (ICLR 2024) reports competitive scores, less sensitivity to node order than GRAN and better scalability. We test the first two claims.}
+\cues{Andrii \hfill 0:20--1:15}{Think of a social network. We want dense groups and a few bridges between them. A sequential generator needs an ordering, although the graph itself has no canonical first node. HiGen makes the groups part of the model.}{How do we get the plan from a training graph?}
+\end{frame}
+
+\section{Method}
+\begin{frame}{Each community becomes a weighted parent node}
+\scope{Training \enspace/\enspace Recursively partition graphs with Louvain or spectral clustering.}
+\begin{center}
+\mbox{\network{.74}{0}\enspace$\longrightarrow$\enspace\network{.74}{1}\enspace$\longrightarrow$\enspace\parentgraph}
+\end{center}
+\bigskip
+\pair{\centering\Large $W=\begin{pmatrix}5&1\\1&3\end{pmatrix}$}
+{\hi{5 and 3} internal edges become self-loop weights.\par\medskip
+\hi{1} bridge becomes the weight between parent nodes.}
+\aside{These counts set the edge budgets for generation.}
+\cues{Andrii \hfill 1:15--2:00}{Trace the five edges on the left, the triangle on the right and the single bridge. The two off-diagonal entries encode the same undirected bridge. Louvain or spectral clustering supplies the partition. We use two levels.}{At generation time we reverse the direction.}
+\end{frame}
+
+\begin{frame}{HiGen generates communities, then connects them}
+\begin{center}
+\begin{tikzpicture}
+\node at (1.65,1.65){\hi{1. Sample parent}};
+\node at (6.2,1.65){\hi{2. Build groups}};
+\node at (11.3,1.65){\hi{3. Add bridges}};
+\node at (1.65,0){\parentgraph};
+\node at (6.2,0){\network{.72}{2}};
+\node at (11.3,0){\network{.72}{1}};
+\draw[flow arrow](3.4,0)--(4,0);\draw[flow arrow](8.35,0)--(9.05,0);
+\end{tikzpicture}
+\[
+p(G\mid P)\approx
+\underbrace{\prod_i p(C_i\mid P)}_{\text{communities in parallel}}
+\ \underbrace{\prod_{(i,j)}p(B_{ij}\mid P,\{C_k\})}_{\text{bridges in parallel}}
+\]
+\end{center}
+\aside{The parent $P$ sets the budgets. Within each community, nodes still arrive one at a time.}
+\cues{Andrii \hfill 2:00--2:40}{P is the weighted parent, each C is a community and each B contains the edges between two communities. Given that parent, separate communities can grow simultaneously. Each bipartite graph then depends on the generated communities. Point to the two products.}{Where does the parent come from?}
+\end{frame}
+
+\begin{frame}{Generation starts from a single root node}
+\scope{Sample graph size and edge counts from the training data to initialize the root.}
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}ccc@{}}
+\begin{tikzpicture}[baseline=0pt]
+\node[anchor=south west,inner sep=0pt]at(0,0){\includegraphics[height=3.48cm]{../figures/HG_L2.png}};
+\draw[teal,line width=1.2pt](1.55,3.06)circle(.37);
+
+\node[text=teal,font=\scriptsize\bfseries,fill=white,inner sep=.6pt] at (1.55,3.06){29};
+\end{tikzpicture} &
+\includegraphics[height=3.48cm]{../figures/Comm_gen.png} &
+\includegraphics[height=3.48cm]{../figures/BP_gen.png} \\[2mm]
+\small\hi{29 edge units} & \small\hi{Generate communities} & \small\hi{Connect communities}
+\end{tabular}
+\par\bigskip
+\captionline{Karami (ICLR 2024), \href{https://arxiv.org/abs/2305.19337}{\emph{HiGen: Hierarchical Graph Generative Networks}}}
+\cues{Andrii \hfill 2:40--3:15}{The code samples a joint record of graph statistics from the training set. In the paper's example the root holds 29 edge units. The model generates a weighted parent graph, then expands its nodes into communities and adds bridges. The partition of a test graph is never supplied.}{Zoom into one community and follow its budget.}
+\end{frame}
+
+\begin{frame}{How does a new node spend the edge budget?}
+\scope{Weighted edges use this rule. HiGen-m also uses it at the final level.}
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\foreach \x/\k/\lab in {0/0/3 edges placed,5/1/2 units left,10/2/0 units left}{
+\begin{scope}[xshift=\x cm]
+\draw[graph edge,thick](0,0)--(.6,1.5)--(2.35,1.2)--cycle;
+\ifnum\k=1\draw[muted,dashed](0,0)--(1.9,-.14)--(2.35,1.2) (1.9,-.14)--(.6,1.5);\fi
+\ifnum\k=2\draw[teal,ultra thick](0,0)--(1.9,-.14)--(2.35,1.2);\fi
+\foreach \a/\b/\i in {0/0/1,.6/1.5/2,2.35/1.2/3}\node[circle,fill=ink,text=white,font=\scriptsize,inner sep=2pt]at(\a,\b){\i};
+\ifnum\k>0\node[circle,fill=teal,text=white,font=\scriptsize,inner sep=2pt]at(1.9,-.14){4};\fi
+\node[font=\small\bfseries] at (1.2,-.8){\lab};
+\end{scope}}
+\draw[flow arrow](3,.65)--(4.3,.65);\draw[flow arrow](8,.65)--(9.3,.65);
+\end{tikzpicture}
+\end{center}
+\pair{\hi{How many?}\quad $v_t\sim\mathrm{Bin}(r_t,\eta_t)$\par\smallskip
+\small Each of the $r_t$ remaining units has probability $\eta_t$ of being spent now.}
+{\hi{Where?}\quad $\mathbf u_t\sim\mathrm{Mult}(v_t,\lambda_t)$\par\smallskip
+\small The probabilities $\lambda_t$ assign units to earlier nodes. Here 1 and 3 each get one.}
+\cues{Andrii \hfill 3:15--4:20}{The network predicts a mixture of possible distributions. These equations show one component, omitting the connectivity constraint for clarity. The original procedure ensures an earlier neighbor after the first node. In this draw we spend both units on distinct pairs.}{What predicts these probabilities, and what if the graph needs binary edges?}
+\end{frame}
+
+\begin{frame}{GraphGPS predicts the edge distributions}
+\begin{center}\begin{tikzpicture}
+\node[flow](a){Parent and\\partial graph};
+\node[flow accent,right=6mm of a](b){GraphGPS\\encoder};
+\node[flow,right=6mm of b](c){Prediction heads\\$\beta_k,\eta_{t,k},\lambda_{t,k}$};
+\node[flow,right=6mm of c](d){Sample\\edges};
+\foreach \i/\j in {a/b,b/c,c/d}\draw[flow arrow](\i)--(\j);
+\end{tikzpicture}\end{center}
+\small GraphGPS produces node embeddings. The heads predict mixture weights $\beta_k$ and the count and placement probabilities for each component.\par\medskip
+\centering
+\begin{tabular}{@{}lll@{}}\toprule
+&\hi{HiGen}&\hi{HiGen-m}\\\midrule
+Weighted parent & Multinomial & Multinomial\\
+Final graph & Bernoulli mixture & Multinomial mixture\\
+Same pair drawn twice? & No & Possible\\\bottomrule
+\end{tabular}
+\aside{In a simple graph, spending two units on one pair still creates only one edge.}
+\cues{Andrii \hfill 4:20--5:05}{GraphGPS supplies context for choosing a mixture component and its parameters. The main model uses binary decisions at the leaf. HiGen-m retains the weighted formulation, which can waste budget on repeated pairs. We later vary the encoder and test HiGen-m on other families.}{How does the model learn these decisions?}
+\end{frame}
+
+\begin{frame}{How does HiGen learn the next step?}
+\scope{Teacher forcing \enspace/\enspace Train on the true history of each community.}
+\pair{\entry{Training}{Reveal nodes 1--3. Score the actual edges from node 4 to nodes 1 and 3. Update the model weights.}}
+{\entry{Generation}{Use the nodes generated so far. Draw the next edges and feed them back into the graph. Keep weights fixed.}}
+\begin{center}
+\textbf{Community edge loss}\par
+\[
+\mathcal L_{\rm edge}=-\sum_t\log p_\theta
+(\underbrace{\mathbf u_t^*}_{\text{observed edges}}\mid
+\underbrace{G_{<t}^*}_{\text{true prefix}},\underbrace{P}_{\text{parent}})
+\]
+\end{center}
+\aside{Low negative log-likelihood (NLL) means the model gives observed steps high probability. How realistic are its own samples?}
+\cues{Andrii \hfill 5:05--6:00}{Use the same fourth node. During training we know which edges occurred and can evaluate their probability. This simplified term illustrates the community loss. The model also learns parent and cross-community decisions. At generation time each sampled decision changes what the next step sees.}{We need a separate measure of whole-graph quality.}
+\end{frame}
+
+\section{Reproduction}
+\begin{frame}{How do we judge a generated graph?}
+\scope{Maximum mean discrepancy (MMD) compares distributions. Lower is better.}
+\begin{center}\begin{tikzpicture}
+\foreach \x/\t in {0/Degree,3.55/Clustering,7.1/Four-node orbits,10.65/Spectrum}
+\node[font=\small\bfseries]at(\x,-.55){\t};
+\foreach \a in {20,100,180,260,325}{\draw[thick](0,.65)--++(\a:.8)node[vertex]{};}\node[vertex]at(0,.65){};
+\draw[thick](2.8,0)node[vertex]{}--(3.55,1.35)node[vertex]{}--(4.3,0)node[vertex]{}--cycle;
+\draw[thick](6.45,0)node[vertex]{}--(6.45,1.3)node[vertex]{}--(7.75,1.3)node[vertex]{}--(7.75,0)node[vertex]{}--cycle (6.45,0)--(7.75,1.3);
+\foreach \x/\h in {9.6/.1,10/.3,10.4/.6,10.8/.74,11.2/1.2,11.6/1.4}\draw[teal,very thick](\x,0)--(\x,\h)node[vertex]{};
+\end{tikzpicture}\end{center}
+\pair{\hi{Generated vs.\ real}\par\smallskip\small Compute one degree histogram per graph. Compare the generated and test sets of histograms with MMD.}
+{\hi{Real vs.\ real}\par\smallskip\small Replace generated graphs with the same number of training graphs. This shows how much real samples vary.}
+\bigskip\centering\hi{Train}\quad$\to$\quad Select one checkpoint on validation\quad$\to$\quad\hi{Test on new draws}
+\cues{Andrii \hfill 6:00--6:50}{Compare each generated set with the held-out test set. For the reference, replace generated samples with real training graphs. A real-vs-real mean gives context for finite samples and can be beaten by chance. The spectrum refers to the graph Laplacian.}{Before interpreting scores, check what the code actually does.}
+\end{frame}
+
+\begin{frame}{What do we need to check before comparing scores?}
+\scope{Does the code implement the method as described? How reliable are the reported scores?}
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\n/\h/\a/\b in {0/01/Training/Incorrect parent lookup/Different model settings,4.7/02/Generation/Biased draws/Extra edges,9.4/03/Evaluation/Overlapping splits/Per-metric selection}{
+\node[anchor=west,text=teal,font=\Large\bfseries] at (\x,1.6){\n};
+\draw[ruleline,thick](\x,1.12)--++(4.15,0);
+\node[anchor=west,font=\bfseries]at(\x,.65){\h};
+\node[anchor=west,font=\small]at(\x,-.12){\a};
+\node[anchor=west,font=\small]at(\x,-.73){\b};}
+\end{tikzpicture}
+\end{center}
+\aside{We tested the effects of training and sampling changes separately on SBM, a stochastic block model benchmark.}
+\cues{Andrii \hfill 6:50--7:20}{The core probability model matches the paper. We found differences in training and generation, as well as a separate issue with evaluation. On SBM and ENZYMES, the released validation graphs also appear in training. We cannot tell exactly which code produced the published results.}{First, look at two graphs in one batch.}
+\end{frame}
+
+\begin{frame}{A batch lookup can send the wrong parent features}
+\begin{center}
+\begin{tikzpicture}
+\foreach \x/\t in {0/Released lookup,7.1/Corrected lookup}{
+\node[font=\bfseries] at (\x+2.9,2.1){\t};
+\foreach \y/\id in {1/A,-.4/B}{
+\node[flow]at(\x+1,\y){Parent \id};
+\node[flow accent]at(\x+4.8,\y){Graph \id};}
+\draw[flow arrow](\x+2,1)--(\x+3.85,1);}
+\draw[flow arrow,rust,very thick](2,.9)--(3.85,-.4);
+\draw[flow arrow,teal,very thick](9.1,-.4)--(10.95,-.4);
+\end{tikzpicture}
+\end{center}
+\pair{\entry{Why it escaped detection}{With a batch of one, the index is always valid.}}
+{\entry{30\% lower parent NLL}{\small Validation NLL fell from 0.326 to 0.227 at the same final SBM checkpoint (R1).}}
+\cues{Andrii \hfill 7:20--7:55}{The second graph could read parent features from the first. We corrected the indexing and compared both lookups with the same weights. Validation loss fell at this checkpoint, although the correction gave no consistent gain at the end of longer runs.}{Does the sampler follow the probabilities the model learned?}
+\end{frame}
+
+\begin{frame}{The released sampler favors likely outcomes}
+\scope{We replaced repeated choices of the most likely outcome with draws from the learned distribution.}
+\begin{center}
+\begin{tikzpicture}[x=.61cm,y=1.65cm]
+\foreach \x/\name/\clr/\vals in {0/Learned probabilities/ink/{.1,.2,.4,.2,.1},8/Always take the mode/rust/{0,0,1,0,0},16/Random draws/teal/{.09,.22,.39,.21,.09}}{
+\node[font=\small\bfseries] at (\x+3,1.24){\name};
+\draw[muted](\x+.4,0)--(\x+5.6,0);
+\foreach \h [count=\i] in \vals{\fill[\clr](\x+\i-.33,0)rectangle(\x+\i+.33,\h);\node[below,font=\scriptsize]at(\x+\i,0){\i};}}
+\end{tikzpicture}
+\captionline{Illustrative edge counts. The released code also picks the most likely component and the best of 50 allocations.}
+\end{center}
+\pair{\hi{Stopping rule}\par\smallskip\small Stop at $E\geq B$ instead of $E>B$. The fifth edge finishes a budget of five.}
+{\hi{Second node}\par\smallskip\small We matched the input shape at generation time to the one used in training.}
+\cues{Andrii \hfill 7:55--8:35}{Always choosing the most likely outcome removes some of the variation the model learned. We restored random sampling, corrected the stopping rule and matched the second node input to training. Together, these fixes improved all four MMD scores on a fixed SBM checkpoint.}{That comparison used one checkpoint. For the benchmark, which checkpoint should we choose?}
+\end{frame}
+
+\begin{frame}{Does longer training produce better graphs?}
+\scope{HiGen with GraphGPS on SBM \enspace/\enspace Lower is better on all three measures.}
+\centering
+% 30 unsmoothed evaluations from exp/ablation_backbone/analysis-20261122/piz/graphgps/evaluations/step_*/metrics.json.
+% Fields: train/eval_nll, test/mmd_degree_x1000, test/mmd_4orbits_x1000.
+\begin{tikzpicture}
+\begin{scope}[xshift=0cm]
+\node[font=\small\bfseries]at(1.84,2.83){Training NLL};
+\fill[tealfill](0,0)rectangle(0.613,2.35);
+\draw[ruleline](0,0.000)--(3.68,0.000)node[pos=0,left,text=muted,font=\scriptsize]{0};
+\draw[ruleline](0,1.068)--(3.68,1.068)node[pos=0,left,text=muted,font=\scriptsize]{0.5};
+\draw[ruleline](0,2.136)--(3.68,2.136)node[pos=0,left,text=muted,font=\scriptsize]{1};
+\draw[muted,densely dashed](0.613,0)--(0.613,2.35);
+\draw[teal,line width=1.1pt,line join=round](0.123,2.178)--(0.245,2.039)--(0.368,1.790)--(0.491,1.494)--(0.613,1.233)--(0.736,0.977)--(0.859,0.801)--(0.981,0.747)--(1.104,0.648)--(1.227,0.594)--(1.349,0.602)--(1.472,0.563)--(1.595,0.530)--(1.717,0.520)--(1.840,0.489)--(1.963,0.477)--(2.085,0.496)--(2.208,0.472)--(2.331,0.464)--(2.453,0.461)--(2.576,0.469)--(2.699,0.503)--(2.821,0.459)--(2.944,0.445)--(3.067,0.443)--(3.189,0.454)--(3.312,0.444)--(3.435,0.429)--(3.557,0.429)--(3.680,0.423);
+\foreach \a/\lab in {0.613/16k,1.84/48k,3.68/96k}{\node[below,font=\scriptsize]at(\a,0){\lab};}
+\end{scope}
+\begin{scope}[xshift=4.72cm]
+\node[font=\small\bfseries]at(1.84,2.83){Degree MMD};
+\fill[tealfill](0,0)rectangle(0.613,2.35);
+\draw[ruleline](0,0.000)--(3.68,0.000)node[pos=0,left,text=muted,font=\scriptsize]{0};
+\draw[ruleline](0,1.102)--(3.68,1.102)node[pos=0,left,text=muted,font=\scriptsize]{15};
+\draw[ruleline](0,2.203)--(3.68,2.203)node[pos=0,left,text=muted,font=\scriptsize]{30};
+\draw[muted,densely dashed](0.613,0)--(0.613,2.35);
+\draw[ink,line width=1.1pt,line join=round](0.123,2.223)--(0.245,1.223)--(0.368,0.567)--(0.491,0.360)--(0.613,0.479)--(0.736,0.623)--(0.859,0.334)--(0.981,0.189)--(1.104,0.741)--(1.227,0.485)--(1.349,0.666)--(1.472,0.456)--(1.595,0.738)--(1.717,0.415)--(1.840,0.668)--(1.963,0.459)--(2.085,0.399)--(2.208,0.357)--(2.331,0.435)--(2.453,0.564)--(2.576,0.955)--(2.699,0.560)--(2.821,1.113)--(2.944,0.452)--(3.067,0.761)--(3.189,0.558)--(3.312,0.815)--(3.435,0.564)--(3.557,0.573)--(3.680,0.259);
+\foreach \a/\lab in {0.613/16k,1.84/48k,3.68/96k}{\node[below,font=\scriptsize]at(\a,0){\lab};}
+\end{scope}
+\begin{scope}[xshift=9.44cm]
+\node[font=\small\bfseries]at(1.84,2.83){Orbit MMD};
+\fill[tealfill](0,0)rectangle(0.613,2.35);
+\draw[ruleline](0,0.000)--(3.68,0.000)node[pos=0,left,text=muted,font=\scriptsize]{40};
+\draw[ruleline](0,1.007)--(3.68,1.007)node[pos=0,left,text=muted,font=\scriptsize]{70};
+\draw[ruleline](0,2.014)--(3.68,2.014)node[pos=0,left,text=muted,font=\scriptsize]{100};
+\draw[muted,densely dashed](0.613,0)--(0.613,2.35);
+\draw[ink,line width=1.1pt,line join=round](0.123,2.066)--(0.245,1.575)--(0.368,1.420)--(0.491,0.622)--(0.613,0.481)--(0.736,0.951)--(0.859,0.601)--(0.981,0.674)--(1.104,1.278)--(1.227,1.443)--(1.349,1.011)--(1.472,0.615)--(1.595,0.889)--(1.717,0.579)--(1.840,1.166)--(1.963,0.950)--(2.085,0.739)--(2.208,0.489)--(2.331,0.637)--(2.453,0.481)--(2.576,1.343)--(2.699,0.593)--(2.821,1.248)--(2.944,0.887)--(3.067,1.046)--(3.189,0.488)--(3.312,0.948)--(3.435,0.633)--(3.557,0.630)--(3.680,0.759);
+\foreach \a/\lab in {0.613/16k,1.84/48k,3.68/96k}{\node[below,font=\scriptsize]at(\a,0){\lab};}
+\end{scope}
+\end{tikzpicture}
+\captionline{Training updates. Shading marks the first 16k updates. Test MMD values are scaled by $10^3$.}
+\medskip
+\raggedright\small After 16k updates, training NLL falls from \hi{0.58 to 0.20}. Both MMD scores fluctuate with no clear trend.\par\smallskip
+\hi{When a score dips, how can we tell whether the model improved?}
+\cues{Andrii \hfill 8:35--9:30}{Most gains come early, especially for orbits. After the shaded region, training loss falls by two thirds, yet neither score improves consistently. With only 200 graphs, HiGen may overfit. Our metrics could miss improvements in the samples, or the model may have reached its capacity. We tried ten times as much data, but degree MMD worsened and longer runs were too costly. Now look at the dips in degree MMD.}{If we picked the lowest point, would we get a better model or just a lucky sample?}
+\end{frame}
+
+
+\begin{frame}{Is the best checkpoint actually better?}
+\scope{SBM \enspace/\enspace One fixed GraphGPS checkpoint, 20 independent sets of 40 graphs. Lower MMD is better.}
+\begin{columns}[c,onlytextwidth]
+\column{.51\textwidth}
+\centering\small Degree MMD $\times10^3$\par\medskip
+% Approximate point positions digitized from report Figure 2, selected GraphGPS checkpoint.
+\begin{tikzpicture}[x=.298cm,y=.238cm]
+\foreach \y in {4,8,12}{\draw[ruleline](.5,\y)--(20.5,\y);\node[left,font=\scriptsize]at(.5,\y){\y};}
+\foreach \y [count=\i] in {4.63,5.54,6.12,6.18,6.19,6.25,6.28,6.68,6.69,6.87,6.88,7.2,7.4,7.48,7.58,8.03,8.28,8.48,8.58,13.2}{\fill[teal](\i,\y)circle(2.45pt);}
+\draw[rust,dashed,thick](.5,7.23)--(20.5,7.23);
+\node[anchor=west,font=\small,text=rust]at(1,10){Mean $\approx 7.2$};
+\node[font=\footnotesize]at(10,1.9){Sample sets ranked by score};
+\end{tikzpicture}
+\column{.46\textwidth}
+\entry{Same weights, different samples}{\small Degree MMD ranged from \hi{4.6 to 13.2} across the 20 sets.}
+\hi{Orbit MMD $\times 10^3$}\par\smallskip
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+At selection (3 sets) & \textbf{59.0}\\
+Re-evaluation (20 sets) & \textbf{67.3}
+\end{tabular*}
+\end{columns}
+\cues{Andrii \hfill 9:30--10:15}{We held the weights fixed and generated 20 sets of graphs. Each dot is one set. Sampling alone moved degree MMD from 4.6 to 13.2. We also saw a selected checkpoint score 59 on orbits with three sets and 67.3 when we repeated the evaluation with twenty. Once the curves flatten, a lucky draw can make a checkpoint stand out.}{The release selects a checkpoint separately for each metric. How much can the selection rule change the result?}
+\end{frame}
+
+\begin{frame}{How much does checkpoint selection matter?}
+\scope{SBM \enspace/\enspace Test MMD $\times 10^3$, lower is better}
+\centering
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& Degree & Clustering & Orbits & Spectrum\\\midrule
+Published HiGen & 1.90 & 49.80 & 35.20 & 4.60\\\midrule
+\hi{One validation choice} & 4.86 & 50.77 & 57.13 & 6.39\\
+Final checkpoint & 3.48 & 51.72 & 40.88 & 5.99\\\midrule
+\hot{Best test score per metric} & 1.67 & 49.24 & 38.44 & 5.62\\\bottomrule
+\end{tabular}
+\captionline{The last row takes each minimum across 420 checkpoint samples. It uses test data for selection.}
+\medskip\raggedright\small
+\hi{Our protocol}\enspace Use disjoint splits. Select one checkpoint across all four validation metrics, then average test scores over three sets of 40 graphs.
+\cues{Andrii \hfill 10:15--11:10}{Compare the first and last rows. If we search all 420 checkpoint samples for the lowest test value in each column, we come close to several published scores. Those minima can come from different models and different draws. This deliberately optimistic exercise does not tell us how the authors obtained their numbers. The release uses per-metric selection, which is distinct from our test oracle. We instead ranked checkpoints on each validation metric and picked the lowest sum of ranks.}{How much of the benchmark can we reproduce with one checkpoint per dataset?}
+\end{frame}
+
+\begin{frame}{We reproduced only part of the benchmark results}
+\scope{\res{\mdseries Published}{Our validation-selected MMD} \textcolor{muted}{\enspace/\enspace\mdseries Released training and sampling}}
+\centering
+\small
+\begin{tabular}{@{}l*{4}{r@{\kern1pt}c@{\kern1pt}r}@{}}\toprule
+& \multicolumn{3}{c}{Degree} & \multicolumn{3}{c}{Clustering} & \multicolumn{3}{c}{Orbits} & \multicolumn{3}{c@{}}{Spectrum}\\\midrule
+SBM &\scorepair{1.90}{4.86}&\scorepair{49.80}{50.77}&\scorepair{35.20}{57.13}&\scorepair{4.60}{6.39}\\
+ENZYMES &\scorepair{.012}{.210}&\scorepair{.038}{.348}&\scorepair{.001}{.012}&\scorepair{n/a}{.021}\\
+Protein &\scorepair{1.20}{2.66}&\scorepair{43.50}{81.37}&\scorepair{23.40}{13.46}&\scorepair{2.50}{3.63}\\
+Ego &\scorepair{1.90}{2.58}&\scorepair{49.00}{48.70}&\scorepair{29.00}{27.97}&\scorepair{4.00}{9.14}\\\bottomrule
+\end{tabular}
+\captionline{ENZYMES uses EMD-based MMD. Other rows use TV-based MMD $\times10^3$.}
+\bigskip
+\raggedright Clustering scores were close on \hi{SBM} and \hi{Ego}. The largest gaps were on ENZYMES.
+\cues{Andrii \hfill 11:10--12:00}{For the reproduction itself, we kept the released training and sampling code and applied our evaluation protocol. On SBM and Ego, clustering came close. On Protein, orbit MMD improved. ENZYMES showed the largest gaps. Selection matters, but our experiment cannot explain the entire gap.}{How robust are the reported advantages of the hierarchy? Michelangelo will start by changing the order in which the model sees the nodes.}
+\end{frame}
+
+\section{Extensions}
+\begin{frame}{Does hierarchy reduce sensitivity to node order?}
+\scope{An equivariant GNN can still see different partial graphs when the order changes.}
+\begin{center}
+\begin{tabular}{@{}ll@{}}\textbf{Breadth-first order} & \seq{1 2 3 4}{5 6 7}\\[4mm]
+\textbf{Shuffle nodes and groups} & \tikz[baseline=(current bounding box.center)]{\node[flow,fill=rustfill,text=rust,draw=rust,minimum height=8mm,minimum width=19mm]at(0,0){6 7 5};\node[flow accent,minimum height=8mm,minimum width=23mm]at(2.25,0){3 1 4 2};}
+\end{tabular}
+\end{center}
+\small On ENZYMES, we retrained HiGen and GRAN on matching sequences. GRAN generates blocks of adjacency rows without an explicit community hierarchy.
+\[
+S=|\mathrm{MMD}_{\rm shuffled}-\mathrm{MMD}_{\rm BFS}|
+\]
+\centering\hi{A larger change means greater sensitivity, even if the score improves.}
+\cues{Michelangelo \hfill 12:00--12:55}{The paper reports lower sensitivity for HiGen. We tested whether that advantage holds across training seeds and node orders. Relabeling a fixed graph preserves its structure. Changing the first three nodes can change the structure the encoder sees. Our main shuffle changes both levels together. We also tested block-only shuffling. We grouped isomorphic graphs before splitting. Both models saw matched sequences and used the same connectivity policy.}{Which model changed less after retraining?}
+\end{frame}
+
+\begin{frame}{HiGen showed no consistent ordering advantage}
+\scope{ENZYMES \enspace/\enspace Absolute change in TV-MMD $\times10^3$ averaged over nine pairs}
+\begin{columns}[c,onlytextwidth]\column{.62\textwidth}
+\begin{tikzpicture}[x=.215cm,y=.94cm]
+\foreach \i/\n/\a/\b in {3/Degree/22.1/2.4,2/Clustering/9.7/2.4,1/Orbits/19.6/5.4,0/Spectrum/7.4/5.7}{
+\node[anchor=east,font=\small]at(0,\i){\n};
+\fill[teal](0,\i+.03)rectangle(\a,\i+.29);
+\fill[ink](0,\i-.29)rectangle(\b,\i-.03);
+\node[anchor=west,font=\footnotesize]at(\a,\i+.16){\a};
+\node[anchor=west,font=\footnotesize]at(\b,\i-.16){\b};}
+\node[anchor=west,font=\small]at(0,3.85){\hi{HiGen}\quad\textbf{GRAN}\qquad Smaller is better};
+\end{tikzpicture}
+\column{.36\textwidth}
+\hi{Disconnected samples}\par\smallskip
+{\Large\bfseries 20\% $\to$ 54--63\%}\par\medskip
+\small HiGen's average MMD improved after shuffling, even as more samples became disconnected.
+\end{columns}
+\aside{Some shuffles leave nodes without an earlier neighbor. We disabled the connectivity rule for both models in every condition.}
+\cues{Michelangelo \hfill 12:55--13:50}{The four bars are descriptive. Three training seeds crossed with three orders give nine pairs. A weak breadth-first run accounts for much of the degree gap. Only orbits marginally support lower sensitivity for GRAN. Around 13 percent of shuffled nodes lacked an earlier neighbor, so we disabled the rule even for BFS. Architectures and samplers differ too.}{Can we teach the model to tolerate shuffles?}
+\end{frame}
+
+\begin{frame}{Training with shuffles improves local robustness}
+\scope{ENZYMES \enspace/\enspace Reshuffle nodes within each community every training epoch.}
+\pair{\centering\seq{1 2 3 4}{5 6 7}\par\smallskip\seq{3 1 4 2}{6 7 5}\par\smallskip\seq{2 4 1 3}{7 5 6}\par\medskip\small Community order stays fixed.}
+{\small\hi{Mean absolute shift in edge loss}\par\medskip
+\begin{tabular}{@{}lrr@{}}\toprule
+Shuffle & Fixed & Augmented\\\midrule
+Within groups & 665.2 & \hi{3.5}\\
+Whole groups & 24.8 & 27.9\\\bottomrule
+\end{tabular}}
+\aside{For each graph, sum teacher-forced edge losses in each order. Take the absolute difference, then average over graphs, shuffles and training seeds.}
+\cues{Michelangelo \hfill 13:50--14:40}{Here we supply the true history and score the next edges. The columns compare training with fixed order against augmentation. This conditional loss excludes root, count and stopping terms. It measures how the same trained model responds to a new order. Augmentation also improved degree, clustering and spectral MMD in all three pairs. We did not test whether augmenting the parent order would help.}{Andrii will return to the architecture and change the encoder.}
+\end{frame}
+
+\begin{frame}{Deeper message passing still lags on motifs}
+\scope{SBM \enspace/\enspace Does the hierarchy provide enough context without global attention?}
+\centering
+\begin{tabular}{@{}lrrrr@{}}\toprule
+MMD $\times10^3$ $\downarrow$ & Degree & Clustering & Orbits & Spectrum\\\midrule
+GraphGPS & 8.1 & 52.3 & 64.3 & 7.8\\
+GRIT & 6.1 & \hi{52.1} & 67.0 & \hi{7.3}\\\addlinespace[2pt]
+GatedGCN+ (8 layers) & 11.3 & 55.1 & 99.5 & 11.0\\
+GatedGCN+ (12 layers) & \hi{5.9} & 54.4 & 91.2 & 9.5\\
+GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
+\end{tabular}
+\aside{At 12 layers, GatedGCN+ achieved the lowest degree MMD. GraphGPS and GRIT scored better on four-node orbits.}
+\captionline{Matched batches and update budgets. Each row averages 16 late evaluations from one training seed.}
+\cues{Andrii \hfill 14:40--15:35}{GraphGPS and GRIT use attention. GatedGCN+ relies on local message passing. At 12 layers it has a comparable parameter count to GraphGPS. Because individual draws fluctuate, we averaged 16 late evaluations per encoder. Highlighted values are column minima. They do not establish significant differences. The time series are in backup.}{Fatih will change the graphs themselves. When is a hierarchy useful?}
+\end{frame}
+
+\begin{frame}{What if communities are less pronounced?}
+\scope{Does HiGen-m still beat simple baselines when groups are harder to identify?}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}[xshift=0cm]
+\coordinate (n0) at (0:1.15);
+\coordinate (n1) at (25.714285714285715:1.15);
+\coordinate (n2) at (51.42857142857143:1.15);
+\coordinate (n3) at (77.14285714285714:1.15);
+\coordinate (n4) at (102.85714285714286:1.15);
+\coordinate (n5) at (128.57142857142858:1.15);
+\coordinate (n6) at (154.28571428571428:1.15);
+\coordinate (n7) at (180:1.15);
+\coordinate (n8) at (205.71428571428572:1.15);
+\coordinate (n9) at (231.42857142857142:1.15);
+\coordinate (n10) at (257.14285714285717:1.15);
+\coordinate (n11) at (282.85714285714283:1.15);
+\coordinate (n12) at (308.57142857142856:1.15);
+\coordinate (n13) at (334.2857142857143:1.15);
+\draw[muted!70] (n0)--(n1);
+\draw[muted!70] (n0)--(n2);
+\draw[muted!70] (n1)--(n2);
+\draw[muted!70] (n1)--(n3);
+\draw[muted!70] (n2)--(n3);
+\draw[muted!70] (n2)--(n4);
+\draw[muted!70] (n3)--(n4);
+\draw[muted!70] (n3)--(n5);
+\draw[muted!70] (n4)--(n5);
+\draw[muted!70] (n4)--(n6);
+\draw[muted!70] (n5)--(n6);
+\draw[muted!70] (n5)--(n7);
+\draw[muted!70] (n6)--(n7);
+\draw[muted!70] (n6)--(n8);
+\draw[muted!70] (n7)--(n8);
+\draw[muted!70] (n7)--(n9);
+\draw[muted!70] (n8)--(n9);
+\draw[muted!70] (n8)--(n10);
+\draw[muted!70] (n9)--(n10);
+\draw[muted!70] (n9)--(n11);
+\draw[muted!70] (n10)--(n11);
+\draw[muted!70] (n10)--(n12);
+\draw[muted!70] (n11)--(n12);
+\draw[muted!70] (n11)--(n13);
+\draw[muted!70] (n12)--(n13);
+\draw[muted!70] (n12)--(n0);
+\draw[muted!70] (n13)--(n0);
+\draw[muted!70] (n13)--(n1);
+\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Ring lattice};\end{scope}
+\begin{scope}[xshift=3.5cm]
+\coordinate (n0) at (0:1.15);
+\coordinate (n1) at (25.714285714285715:1.15);
+\coordinate (n2) at (51.42857142857143:1.15);
+\coordinate (n3) at (77.14285714285714:1.15);
+\coordinate (n4) at (102.85714285714286:1.15);
+\coordinate (n5) at (128.57142857142858:1.15);
+\coordinate (n6) at (154.28571428571428:1.15);
+\coordinate (n7) at (180:1.15);
+\coordinate (n8) at (205.71428571428572:1.15);
+\coordinate (n9) at (231.42857142857142:1.15);
+\coordinate (n10) at (257.14285714285717:1.15);
+\coordinate (n11) at (282.85714285714283:1.15);
+\coordinate (n12) at (308.57142857142856:1.15);
+\coordinate (n13) at (334.2857142857143:1.15);
+\draw[muted!70] (n0)--(n1);
+\draw[muted!70] (n0)--(n2);
+\draw[muted!70] (n1)--(n2);
+\draw[muted!70] (n1)--(n8);
+\draw[muted!70] (n2)--(n3);
+\draw[muted!70] (n2)--(n4);
+\draw[muted!70] (n3)--(n4);
+\draw[muted!70] (n3)--(n5);
+\draw[muted!70] (n4)--(n5);
+\draw[muted!70] (n4)--(n6);
+\draw[muted!70] (n5)--(n6);
+\draw[muted!70] (n5)--(n7);
+\draw[muted!70] (n6)--(n7);
+\draw[muted!70] (n6)--(n8);
+\draw[muted!70] (n7)--(n8);
+\draw[muted!70] (n7)--(n9);
+\draw[muted!70] (n8)--(n9);
+\draw[muted!70] (n8)--(n4);
+\draw[muted!70] (n9)--(n10);
+\draw[muted!70] (n9)--(n11);
+\draw[muted!70] (n10)--(n11);
+\draw[muted!70] (n10)--(n0);
+\draw[muted!70] (n11)--(n12);
+\draw[muted!70] (n11)--(n13);
+\draw[muted!70] (n12)--(n13);
+\draw[muted!70] (n12)--(n0);
+\draw[muted!70] (n13)--(n0);
+\draw[muted!70] (n13)--(n1);
+\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Small-world};\end{scope}
+\begin{scope}[xshift=7cm]
+\coordinate (n0) at (0:1.15);
+\coordinate (n1) at (25.714285714285715:1.15);
+\coordinate (n2) at (51.42857142857143:1.15);
+\coordinate (n3) at (77.14285714285714:1.15);
+\coordinate (n4) at (102.85714285714286:1.15);
+\coordinate (n5) at (128.57142857142858:1.15);
+\coordinate (n6) at (154.28571428571428:1.15);
+\coordinate (n7) at (180:1.15);
+\coordinate (n8) at (205.71428571428572:1.15);
+\coordinate (n9) at (231.42857142857142:1.15);
+\coordinate (n10) at (257.14285714285717:1.15);
+\coordinate (n11) at (282.85714285714283:1.15);
+\coordinate (n12) at (308.57142857142856:1.15);
+\coordinate (n13) at (334.2857142857143:1.15);
+\draw[muted!70] (n0)--(n2);
+\draw[muted!70] (n0)--(n5);
+\draw[muted!70] (n1)--(n5);
+\draw[muted!70] (n1)--(n4);
+\draw[muted!70] (n2)--(n3);
+\draw[muted!70] (n2)--(n6);
+\draw[muted!70] (n3)--(n7);
+\draw[muted!70] (n3)--(n6);
+\draw[muted!70] (n4)--(n6);
+\draw[muted!70] (n4)--(n9);
+\draw[muted!70] (n5)--(n11);
+\draw[muted!70] (n5)--(n7);
+\draw[muted!70] (n6)--(n8);
+\draw[muted!70] (n6)--(n11);
+\draw[muted!70] (n7)--(n11);
+\draw[muted!70] (n7)--(n10);
+\draw[muted!70] (n8)--(n9);
+\draw[muted!70] (n8)--(n12);
+\draw[muted!70] (n9)--(n13);
+\draw[muted!70] (n9)--(n12);
+\draw[muted!70] (n10)--(n12);
+\draw[muted!70] (n10)--(n1);
+\draw[muted!70] (n11)--(n3);
+\draw[muted!70] (n11)--(n13);
+\draw[muted!70] (n12)--(n0);
+\draw[muted!70] (n12)--(n3);
+\draw[muted!70] (n13)--(n3);
+\draw[muted!70] (n13)--(n2);
+\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Random};\end{scope}
+\begin{scope}[xshift=10.5cm]
+\coordinate (n0) at (0,0);
+\coordinate (n1) at (25.714285714285715:1.15);
+\coordinate (n2) at (51.42857142857143:1.15);
+\coordinate (n3) at (77.14285714285714:1.15);
+\coordinate (n4) at (102.85714285714286:1.15);
+\coordinate (n5) at (128.57142857142858:1.15);
+\coordinate (n6) at (154.28571428571428:1.15);
+\coordinate (n7) at (180:1.15);
+\coordinate (n8) at (205.71428571428572:1.15);
+\coordinate (n9) at (231.42857142857142:1.15);
+\coordinate (n10) at (257.14285714285717:1.15);
+\coordinate (n11) at (282.85714285714283:1.15);
+\coordinate (n12) at (308.57142857142856:1.15);
+\coordinate (n13) at (334.2857142857143:1.15);
+\draw[muted!70] (n0)--(n1);
+\draw[muted!70] (n0)--(n2);
+\draw[muted!70] (n0)--(n3);
+\draw[muted!70] (n0)--(n4);
+\draw[muted!70] (n0)--(n5);
+\draw[muted!70] (n0)--(n6);
+\draw[muted!70] (n0)--(n7);
+\draw[muted!70] (n0)--(n8);
+\draw[muted!70] (n0)--(n9);
+\draw[muted!70] (n0)--(n10);
+\draw[muted!70] (n0)--(n11);
+\draw[muted!70] (n0)--(n12);
+\draw[muted!70] (n0)--(n13);
+\draw[muted!70] (n1)--(n2);
+\draw[muted!70] (n1)--(n3);
+\draw[muted!70] (n1)--(n4);
+\draw[muted!70] (n1)--(n5);
+\draw[muted!70] (n1)--(n6);
+\draw[muted!70] (n1)--(n7);
+\draw[muted!70] (n1)--(n8);
+\draw[muted!70] (n8)--(n9);
+\draw[muted!70] (n8)--(n10);
+\draw[muted!70] (n8)--(n11);
+\draw[muted!70] (n8)--(n12);
+\draw[muted!70] (n8)--(n13);
+\draw[muted!70] (n3)--(n4);
+\draw[muted!70] (n6)--(n7);
+\draw[muted!70] (n11)--(n12);
+\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Scale-free};\end{scope}
+\end{tikzpicture}
+\end{center}
+\pair{\entry{Structural fidelity}{Compare clustering against density-matched random graphs and degree-preserving rewiring.}}
+{\entry{Topology diversity}{Count distinct graphs in 60 samples, treating node relabelings as identical.}}
+\captionline{Illustrations of the four families. We tested the multinomial variant with three training seeds per family.}
+\cues{Fatih \hfill 15:35--16:15}{The first three conditions are Watts--Strogatz graphs with rewiring probabilities 0, 0.1 and 1. The last is preferential attachment. The model here is HiGen-m with the released sampler and 15,000 updates. This extension tests only HiGen-m. We use squared MMD with a Laplacian kernel on total variation. Treat each family as a separate condition.}{Which condition beats both baselines?}
+\end{frame}
+
+\begin{frame}{Good clustering scores can hide repeated graphs}
+\begin{columns}[c,onlytextwidth]
+\column{.55\textwidth}\centering
+\hi{Clustering MMD$^2$ \enspace$\downarrow$}\par\medskip
+\begin{tikzpicture}[x=1.55cm,y=2.35cm]
+\foreach \v in {0,0.5,1.0}{\draw[ruleline](.5,\v)--(4.5,\v);\node[left,font=\footnotesize]at(.5,\v){\v};}
+\foreach \i/\n/\h/\r/\d in {1/Ring/1.17/.97/1.09,2/{Small-world}/.43/.54/.67,3/Random/.12/.05/.03,4/{Scale-free}/.32/.10/.02}{
+\fill[teal](\i-.17,0)rectangle(\i+.17,\h);
+\node[font=\bfseries]at(\i-.27,\r){$\times$};
+\node[text=rust]at(\i+.27,\d){$\blacklozenge$};
+\node[below,font=\scriptsize]at(\i,-.04){\n};}
+\end{tikzpicture}
+\captionline{\hi{Bars} HiGen-m \quad $\times$ Random \quad \textcolor{rust}{$\blacklozenge$} Rewired}
+\column{.42\textwidth}
+\hi{Small-world diversity}\par\medskip
+\small Distinct topologies per 60 draws\par\medskip
+\begin{tikzpicture}[x=.064cm,y=.75cm]
+\foreach \y/\n in {2/3,1/6,0/14}{
+\fill[ruleline](0,\y)rectangle(60,\y+.42);
+\fill[teal](0,\y)rectangle(\n,\y+.42);
+\node[anchor=west,font=\small\bfseries]at(61,\y+.21){\n/60};}
+\end{tikzpicture}
+\captionline{One row per training seed.}
+\end{columns}
+\aside{Only the small-world condition beat both baselines on average across three training seeds.}
+\cues{Fatih \hfill 16:15--17:20}{Values are rounded from Figure 4. Read the bars from ring lattice through small-world and random to scale-free. Focus on the second bar. Each of three independently trained models repeats graphs, even after accounting for relabelings. This is why we need a separate diversity measurement.}{On real graphs, do likelihood and sample quality favor the same partition?}
+\end{frame}
+
+\begin{frame}{Partition choice changes generation quality}
+\scope{IMDB-BINARY \enspace/\enspace Same actor collaboration graphs, different partition seeds}
+\begin{columns}[c,onlytextwidth]
+    \column{.62\textwidth}
+    \centering
+    \begin{tikzpicture}
+      % Paired values rounded from project report Figure 4(d).
+      \begin{axis}[slide plot,width=7.9cm,height=4.8cm,xmin=.65,xmax=2.35,
+        ymin=.34,ymax=.75,xtick={1,2},xticklabels={Partition A,Partition B},
+        ytick={.4,.5,.6,.7},ylabel={Clustering MMD$^2$},ymajorgrids,
+        axis x line=bottom,axis y line=left]
+        \addplot[teal,thick,mark=*] coordinates {(1,.706) (2,.384)};
+        \addplot[teal,thick,dashed,mark=square*] coordinates {(1,.389) (2,.375)};
+        \addplot[teal,thick,densely dotted,mark=triangle*] coordinates {(1,.644) (2,.430)};
+      \end{axis}
+    \end{tikzpicture}
+\column{.36\textwidth}
+\entry{Partition A}{Lower validation negative log-likelihood in all three pairs.}
+\entry{Partition B}{Lower clustering MMD$^2$ in all three pairs.}
+\end{columns}
+\aside{Changing the partition seed altered 14 of 84 coarse training graphs. Each line joins models with the same training seed.}
+\cues{Fatih \hfill 17:20--18:10}{We changed only the partition seed. Partition B produced almost twice as many triangles, closer to the real data. Likelihood and fidelity prefer different partitions. Two partitions show sensitivity but cannot tell us which partitioning method is generally best.}{Andrii will close with what we can reproduce and what remains uncertain.}
+\end{frame}
+
+\section{Conclusions}
+\newcommand{\conclusionblock}[2]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=3mm]{conclusionpanel}%
+    \begin{minipage}[t][20mm][t]{\dimexpr\linewidth-6mm\relax}
+      \raggedright\hi{#1}\par\smallskip
+      \small #2
+    \end{minipage}%
+  \end{beamercolorbox}}
+\setbeamercolor{conclusionpanel}{fg=ink,bg=tealfill}
+\begin{frame}{Conclusions}
+\begin{columns}[T,onlytextwidth]
+\column{.488\textwidth}
+\conclusionblock{Benchmark reproduction}{We reproduced some results. On SBM, sampling and checkpoint selection substantially changed the scores.}
+\vspace{3mm}
+\conclusionblock{Architecture and graph structure}{No encoder always won. Partitions affected clustering. Good scores hid repeated graphs in HiGen-m.}
+\column{.488\textwidth}
+\conclusionblock{Node ordering}{HiGen showed no consistent advantage over GRAN. Training with local shuffles reduced sensitivity to those shuffles.}
+\vspace{3mm}
+\conclusionblock{Evaluation}{Select one checkpoint on validation data. Repeat sampling and check connectivity and diversity alongside MMD.}
+\end{columns}
+\cues{Andrii \hfill 18:10--18:55}{We reproduced some benchmark results. On SBM, simply drawing new graphs from the same model changed the scores substantially. That is why we report repeated draws from one validation-selected checkpoint. The extensions also showed what a single score can miss. Shuffling improved some scores while hurting connectivity, and strong clustering scores hid repeated graphs.}{Thank the audience and invite questions.}
+\end{frame}
+
+
+\begin{frame}[plain]
+\ifdefined\HigenNotesOnly\frametitle{Thank you for your attention}\fi
+\centering
+\network{1.07}{1}\par\bigskip
+{\fontsize{23}{27}\selectfont\bfseries Thank you for your attention\par}
+\medskip
+{\large\hi{Questions?}\par}
+\bigskip
+{\color{gold}\rule{22mm}{1.5mm}}\par\medskip
+\cues{Andrii \hfill 18:55--19:00}{Thank the audience and invite questions.}{Keep this slide up during discussion. The backup slides start on slide 26.}
+\end{frame}
+
+\appendix
+\section{Backup}
+\begin{frame}{The multinomial mixture at one step}
+\[
+p(\mathbf u_t)=\sum_{k=1}^{K}\beta_k\,
+\mathrm{Bin}(v_t\mid r_t,\eta_{t,k})\,
+\mathrm{Mult}(\mathbf u_t\mid v_t,\lambda_{t,k})
+\]
+\entry{Choose a component}{The mixture weights $\beta_k$ sum to one.}
+\entry{Draw the count}{Each remaining unit has probability $\eta_{t,k}$ of being allocated now.}
+\entry{Place the units}{The probabilities $\lambda_{t,k}$ distribute $v_t$ units over earlier nodes.}
+\end{frame}
+\begin{frame}{Sampling variability across four checkpoints}
+\includegraphics[width=\linewidth]{../figures/noise.pdf}
+\aside{Each dot represents 40 generated SBM graphs. Each column contains 20 sets. The horizontal bars are means. Sel.\ denotes validation selection.}
+\end{frame}
+\begin{frame}{Backbone performance during training}
+\includegraphics[width=\linewidth]{../figures/backbone.pdf}
+\aside{Each point averages three sets of 40 SBM graphs, smoothed over three evaluations. Gray bands show the central 95\% of real-vs-real scores.}
+\end{frame}
+\begin{frame}{Which SBM scores can we compare?}
+\scope{Released training code \enspace/\enspace Test MMD $\times10^3$, lower is better}
+\centering
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& Degree & Clustering & Orbits & Spectrum\\\midrule
+Published HiGen & 1.90 & 49.80 & 35.20 & 4.60\\
+Real vs.\ real mean & 3.95 & 49.84 & 42.23 & 6.38\\\midrule
+\hi{One validation choice} & 4.86 & 50.77 & 57.13 & 6.39\\
+Final checkpoint & 3.48 & 51.72 & 40.88 & 5.99\\
+Per-metric selection & 2.24 & 49.39 & 65.51 & 8.24\\
+\hot{Test oracle} & 1.67 & 49.24 & 38.44 & 5.62\\\bottomrule
+\end{tabular}
+\aside{The oracle picks each metric's best test value among 420 checkpoint samples. It illustrates selection bias.}
+\end{frame}
+\begin{frame}{Which implementation changes did we test?}
+\scope{SBM \enspace/\enspace Configuration differences and code corrections}
+\small
+\begin{tabular}{@{}R{29mm}R{47mm}R{52mm}@{}}\toprule
+&\textbf{Released behavior}&\hi{Our change}\\\midrule
+Training settings & DFS, width 64, no mask & BFS, width 128, community mask\\
+Parent lookup & Indices relative to graph 1 & Use each graph's offset\\
+Loss averaging & Skip zero-loss steps & Include all sampled steps\\
+Edge sampling & Modes and best of 50 & Draw from the mixture\\
+Stopping & Budget exceeded & Budget reached\\
+Second node & Different input shape & Match training input\\\bottomrule
+\end{tabular}
+\aside{The sampler comparison changes only the last three rows. The ordering and graph-family studies retain the released sampler.}
+\end{frame}
+\begin{frame}{What did the experiments cost?}
+\scope{Approximate training costs from the project runs}
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Study & Workload & Resources\\\midrule
+Protein and Ego & About five days each & 15--18 GiB GPU memory\\
+Ordering & 76 models & 205 CPU-hours\\
+Graph families & 18 models & 120 CPU-hours\\\bottomrule
+\end{tabular}
+\end{center}
+\aside{On SBM the peak GPU memory was 2.7 GiB for GraphGPS, 4.3 GiB for GRIT and 2.6 GiB for GatedGCN+.}
+\end{frame}
+\begin{frame}{Two follow-up tests for the hierarchy}
+\entry{Node order}{Randomize the parent order during training while keeping local augmentation fixed. Measure edge loss under block shuffles and check connectivity.}
+\entry{Partition choice}{Compare more partition seeds at matched training seeds. Check whether improvements in clustering also preserve topology diversity.}
+\end{frame}
+
+
+\begin{frame}{Sampler fixes cut SBM degree MMD by 74\%}
+\scope{Corrected training \enspace/\enspace Same final checkpoint \enspace/\enspace Only generation changed}
+\begin{center}
+\begin{tabular}{@{}lrrlr@{}}\toprule
+MMD $\times10^3$ $\downarrow$ & Released & Corrected &\multicolumn{2}{c}{Relative reduction}\\\midrule
+\dropbar{Degree}{4.24}{1.10}{74}
+\dropbar{Clustering}{52.77}{50.54}{4}
+\dropbar{Four-node orbits}{70.32}{50.71}{28}
+\dropbar{Spectrum}{7.72}{6.58}{15}
+\bottomrule\end{tabular}
+\end{center}
+\aside{All four scores improved over three sets of 40 graphs per sampler. Generated graphs still had too few bridges between communities.}
+
+\end{frame}
+
+\begin{frame}{Replaying the sampler comparison}
+  \scope{Backup \enspace/\enspace Same corrected-training checkpoint}
+  {\small\ttfamily
+    uv sync -{}-locked\par\medskip
+    python main.py -c configs/higen\_smoke.yaml\par\medskip
+    {\footnotesize python main.py -c configs/rq1\_reproduction/sbm\_higen\_corrected\_full.yaml \textbackslash\par
+    \hspace{3mm}-{}-eval\_only -{}-checkpoint CORRECTED\_TRAINING.pth\par}}
+  \medskip
+  {\small For the comparison, evaluate the same checkpoint with
+  \texttt{sbm\_higen\_corrected\_train.yaml} to use the released sampler. Compile ORCA for the motif metric.}\par
+  \captionline{\href{https://github.com/BirdWithDreams/GDL-HiGen/blob/main/docs/EXPERIMENTS.md}{Experiment guide with setup, full commands, seeds and config mapping}}
+\end{frame}
+
+\begin{frame}{Checkpoint and sampling protocols by study}
+  \scope{Backup \enspace/\enspace Test protocols}
+  \begin{columns}[t,onlytextwidth]
+    \column{.48\textwidth}
+    \textbf{Original benchmarks and backbones}\par\smallskip
+    {\small Validation ranks select a checkpoint. Three draws of 40 graphs per evaluation.}\par\medskip
+    \textbf{Sampling noise probe}\par\smallskip
+    {\small Twenty draws of 40 per fixed checkpoint. Per-metric test selection is diagnostic.}
+    \column{.46\textwidth}
+    \textbf{Matched ordering study}\par\smallskip
+    {\small Mean validation MMD selects from four checkpoints. Three draws of 112 graphs.}\par\medskip
+    \textbf{Graph-family study}\par\smallskip
+    {\small Three fits per condition. Positive-definite Laplacian kernel on total variation.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Repeated edges can exhaust the budget}
+  \scope{Backup \enspace/\enspace HiGen-m on SBM}
+  \begin{columns}[c,onlytextwidth]
+    \column{.56\textwidth}
+    \textbf{Budget units can hit the same node pair.}\par\medskip
+    {\small A repeated assignment uses budget while adding no new simple edge. About 5\% of leaf edges carried multiple units.}
+    \column{.41\textwidth}
+    {\LARGE\bfseries\color{teal} 36.91\,\textrightarrow\,10.04\par}\medskip
+    {\small Degree MMD $\times10^3$ after assigning units to distinct pairs at generation time.}
+  \end{columns}
+  \captionline{Same selected checkpoint. Real-vs-real degree reference mean was 3.95.}
+\end{frame}
+
+\begin{frame}{Score variance comes from more than one stage}
+  \scope{Backup \enspace/\enspace Limits of the comparisons}
+  \begin{itemize}\setlength{\itemsep}{3mm}
+    \item \textbf{Sampling} \enspace New generated sets change the estimated test score with weights fixed.
+    \item \textbf{Training} \enspace Most SBM and backbone runs use one training seed. The matched ordering study uses three.
+    \item \textbf{Partitioning} \enspace Rebuilt SBM hierarchies match most of the released ones. IMDB-BINARY was tested with two spectral partitions.
+    \item \textbf{Metrics} \enspace Graph-statistic similarity, connectivity, topology diversity and teacher-forced likelihood capture different properties.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Sources and experiment records}
+  \scope{Backup \enspace/\enspace References}
+  \begin{itemize}\setlength{\itemsep}{3mm}
+    \item Karami. \emph{HiGen: Hierarchical Graph Generative Networks}. ICLR 2024.
+      \href{https://arxiv.org/abs/2305.19337}{Paper}
+    \item Liao et al. \emph{Efficient Graph Generation with Graph Recurrent Attention Networks}. NeurIPS 2019.
+    \item Zhuravlov, Bettini and Tekin. \emph{Reproducibility and Critical Extensions of HiGen}. USI GDL 2026.
+      \href{https://github.com/BirdWithDreams/GDL-HiGen/blob/main/report/gdl_report.pdf}{Report}
+    \item \href{https://github.com/BirdWithDreams/GDL-HiGen/blob/main/docs/higen-paper-vs-code.md}{Paper-to-code audit}
+      \qquad\href{https://github.com/BirdWithDreams/GDL-HiGen/blob/main/docs/EXPERIMENTS.md}{Experiment guide}
+  \end{itemize}
+\end{frame}
+
+\end{document}
