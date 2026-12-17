@@ -89,7 +89,7 @@
 \setbeamertemplate{footline}{%
 {\color{ruleline}\hrule height .55pt}
 \begin{beamercolorbox}[wd=\paperwidth,ht=3.5mm,dp=2.4mm,leftskip=9mm,rightskip=9mm]{footline}
-\scriptsize\ifnum\insertframenumber>25 HiGen\quad / \quad Backup\else
+\scriptsize\ifnum\value{section}>5 HiGen\quad / \quad Backup\else
 \stage{1}{Introduction}\qquad\stage{2}{Method}\qquad\stage{3}{Reproduction}\qquad\stage{4}{Extensions}\qquad\stage{5}{Conclusions}\fi\hfill\insertframenumber
 \end{beamercolorbox}}
 \newcommand{\network}[2]{% scale, 0 unpartitioned, 1 complete, 2 separate
@@ -531,247 +531,175 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \end{tabular}
 \aside{At 12 layers, GatedGCN+ achieved the lowest degree MMD. GraphGPS and GRIT scored better on four-node orbits.}
 \captionline{Matched batches and update budgets. Each row averages 16 late evaluations from one training seed.}
-\cues{Andrii \hfill 16:10--17:05}{GraphGPS and GRIT use attention. GatedGCN+ relies on local message passing. At 12 layers it has a comparable parameter count to GraphGPS. Because individual draws fluctuate, we averaged 16 late evaluations per encoder. Highlighted values are column minima. They do not establish significant differences. The time series are in backup.}{Fatih will change the graphs themselves. When is a hierarchy useful?}
+\cues{Andrii \hfill 16:10--17:05}{GraphGPS and GRIT use attention. GatedGCN+ relies on local message passing. At 12 layers it has a comparable parameter count to GraphGPS. Because individual draws fluctuate, we averaged 16 late evaluations per encoder. Highlighted values are column minima. They do not establish significant differences. The time series are in backup.}{Fatih will compare graph families, then test two hierarchies of the same IMDB graphs.}
 \end{frame}
 
-\begin{frame}{What if communities are less pronounced?}
-\scope{Does HiGen-m still beat simple baselines when groups are harder to identify?}
+\begin{frame}{What graphs did we use?}
+\scope{Two synthetic families and one actor-collaboration benchmark}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}\centering
+\hi{Watts--Strogatz}\par\smallskip
+\begin{tikzpicture}[scale=.86]
+\foreach \shift/\rewire in {0/0,2.65/1}{
+  \begin{scope}[xshift=\shift cm]
+  \foreach \i in {0,...,9}{\coordinate (v\i) at ({90-36*\i}:1.03);}
+  \foreach \i in {0,...,9}{
+    \pgfmathtruncatemacro{\j}{mod(\i+1,10)}
+    \pgfmathtruncatemacro{\k}{mod(\i+2,10)}
+    \ifnum\i=0
+      \ifnum\rewire=0 \draw[teal,very thick] (v0)--(v1);
+      \else \draw[rust,very thick] (v0)--(v5);\fi
+      \draw[teal,very thick] (v0)--(v2);
+    \else
+      \draw[graph edge] (v\i)--(v\j) (v\i)--(v\k);
+    \fi
+  }
+  \foreach \i in {0,...,9}{\node[vertex] at (v\i) {};}
+  \node[font=\scriptsize,above=1pt] at (v0) {0};
+  \node[font=\scriptsize,above right=-1pt and 0pt] at (v1) {1};
+  \node[font=\scriptsize,below=1pt] at (v5) {5};
+  \ifnum\rewire=0
+    \node[font=\scriptsize] at (0,-1.72) {Starting ring};
+  \else
+    \node[font=\scriptsize] at (0,-1.72) {0--1 moves to 0--5};
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\par\smallskip
+{\small $p=0,\ 0.1,\ 1$ controls rewiring.\par 30 nodes, 60 edges.}
+\column{.245\textwidth}\centering
+\hi{Barab\'asi--Albert}\par\smallskip
+\begin{tikzpicture}[scale=.86]
+\path[use as bounding box] (-1.35,-1.82) rectangle (1.35,1.36);
+\coordinate (a) at (0,.9);
+\coordinate (b) at (-.9,.05);
+\coordinate (c) at (.9,.05);
+\coordinate (d) at (0,-.95);
+\draw[graph edge] (b)--(a)--(c);
+\draw[rust,very thick] (a)--(d)--(b);
+\foreach \n/\label/\where in {a/A/above,b/B/left,c/C/right}{
+  \node[vertex] at (\n) {};
+  \node[font=\scriptsize,\where=2pt] at (\n) {\label};}
+\node[vertex b] at (d) {};
+\node[font=\scriptsize] at (0,-1.72) {New node D};
+\end{tikzpicture}
+\par\smallskip
+{\small D adds two edges.\par 30 nodes, 56 edges.}
+\column{.245\textwidth}\centering
+\hi{IMDB-BINARY}\par\smallskip
+\begin{tikzpicture}[scale=.86]
+\path[use as bounding box] (-1.35,-1.82) rectangle (1.35,1.36);
+\coordinate (a) at (0,.85);
+\coordinate (b) at (-.76,-.48);
+\coordinate (c) at (.76,-.48);
+\draw[graph edge] (a)--(b)--(c)--cycle;
+\node[vertex,label={[font=\scriptsize]above:Actor A}] at (a) {};
+\node[vertex,label={[font=\scriptsize]below:Actor B}] at (b) {};
+\node[vertex,label={[font=\scriptsize]below:Actor C}] at (c) {};
+\node[font=\scriptsize] at (0,-1.72) {Three co-stars};
+\end{tikzpicture}
+\par\smallskip
+{\small An edge means two actors appeared together.\par 12--60 nodes in our cohort.}
+\end{columns}
+\cues{Fatih \hfill 17:05--17:55}{Follow node zero. It starts with two neighbors on each side. This example keeps node zero as one endpoint and moves the other endpoint from one to five. We start a fresh ring for each graph. At zero every graph has the same topology. At 0.1 we get some shortcuts, and at one we attempt to rewire every original edge. In the BA sketch, D adds two edges. A already has more neighbors, so A is more likely to receive another edge. In IMDB, three actors appearing together form a triangle. We keep the collaboration topology and leave out the class labels.}{How did we train on these graphs?}
+\end{frame}
+
+\begin{frame}{How did we use these graphs?}
+\scope{120 source graphs per cohort}
 \begin{center}
-\begin{tikzpicture}
-\begin{scope}[xshift=0cm]
-\coordinate (n0) at (0:1.15);
-\coordinate (n1) at (25.714285714285715:1.15);
-\coordinate (n2) at (51.42857142857143:1.15);
-\coordinate (n3) at (77.14285714285714:1.15);
-\coordinate (n4) at (102.85714285714286:1.15);
-\coordinate (n5) at (128.57142857142858:1.15);
-\coordinate (n6) at (154.28571428571428:1.15);
-\coordinate (n7) at (180:1.15);
-\coordinate (n8) at (205.71428571428572:1.15);
-\coordinate (n9) at (231.42857142857142:1.15);
-\coordinate (n10) at (257.14285714285717:1.15);
-\coordinate (n11) at (282.85714285714283:1.15);
-\coordinate (n12) at (308.57142857142856:1.15);
-\coordinate (n13) at (334.2857142857143:1.15);
-\draw[muted!70] (n0)--(n1);
-\draw[muted!70] (n0)--(n2);
-\draw[muted!70] (n1)--(n2);
-\draw[muted!70] (n1)--(n3);
-\draw[muted!70] (n2)--(n3);
-\draw[muted!70] (n2)--(n4);
-\draw[muted!70] (n3)--(n4);
-\draw[muted!70] (n3)--(n5);
-\draw[muted!70] (n4)--(n5);
-\draw[muted!70] (n4)--(n6);
-\draw[muted!70] (n5)--(n6);
-\draw[muted!70] (n5)--(n7);
-\draw[muted!70] (n6)--(n7);
-\draw[muted!70] (n6)--(n8);
-\draw[muted!70] (n7)--(n8);
-\draw[muted!70] (n7)--(n9);
-\draw[muted!70] (n8)--(n9);
-\draw[muted!70] (n8)--(n10);
-\draw[muted!70] (n9)--(n10);
-\draw[muted!70] (n9)--(n11);
-\draw[muted!70] (n10)--(n11);
-\draw[muted!70] (n10)--(n12);
-\draw[muted!70] (n11)--(n12);
-\draw[muted!70] (n11)--(n13);
-\draw[muted!70] (n12)--(n13);
-\draw[muted!70] (n12)--(n0);
-\draw[muted!70] (n13)--(n0);
-\draw[muted!70] (n13)--(n1);
-\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Ring lattice};\end{scope}
-\begin{scope}[xshift=3.5cm]
-\coordinate (n0) at (0:1.15);
-\coordinate (n1) at (25.714285714285715:1.15);
-\coordinate (n2) at (51.42857142857143:1.15);
-\coordinate (n3) at (77.14285714285714:1.15);
-\coordinate (n4) at (102.85714285714286:1.15);
-\coordinate (n5) at (128.57142857142858:1.15);
-\coordinate (n6) at (154.28571428571428:1.15);
-\coordinate (n7) at (180:1.15);
-\coordinate (n8) at (205.71428571428572:1.15);
-\coordinate (n9) at (231.42857142857142:1.15);
-\coordinate (n10) at (257.14285714285717:1.15);
-\coordinate (n11) at (282.85714285714283:1.15);
-\coordinate (n12) at (308.57142857142856:1.15);
-\coordinate (n13) at (334.2857142857143:1.15);
-\draw[muted!70] (n0)--(n1);
-\draw[muted!70] (n0)--(n2);
-\draw[muted!70] (n1)--(n2);
-\draw[muted!70] (n1)--(n8);
-\draw[muted!70] (n2)--(n3);
-\draw[muted!70] (n2)--(n4);
-\draw[muted!70] (n3)--(n4);
-\draw[muted!70] (n3)--(n5);
-\draw[muted!70] (n4)--(n5);
-\draw[muted!70] (n4)--(n6);
-\draw[muted!70] (n5)--(n6);
-\draw[muted!70] (n5)--(n7);
-\draw[muted!70] (n6)--(n7);
-\draw[muted!70] (n6)--(n8);
-\draw[muted!70] (n7)--(n8);
-\draw[muted!70] (n7)--(n9);
-\draw[muted!70] (n8)--(n9);
-\draw[muted!70] (n8)--(n4);
-\draw[muted!70] (n9)--(n10);
-\draw[muted!70] (n9)--(n11);
-\draw[muted!70] (n10)--(n11);
-\draw[muted!70] (n10)--(n0);
-\draw[muted!70] (n11)--(n12);
-\draw[muted!70] (n11)--(n13);
-\draw[muted!70] (n12)--(n13);
-\draw[muted!70] (n12)--(n0);
-\draw[muted!70] (n13)--(n0);
-\draw[muted!70] (n13)--(n1);
-\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Small-world};\end{scope}
-\begin{scope}[xshift=7cm]
-\coordinate (n0) at (0:1.15);
-\coordinate (n1) at (25.714285714285715:1.15);
-\coordinate (n2) at (51.42857142857143:1.15);
-\coordinate (n3) at (77.14285714285714:1.15);
-\coordinate (n4) at (102.85714285714286:1.15);
-\coordinate (n5) at (128.57142857142858:1.15);
-\coordinate (n6) at (154.28571428571428:1.15);
-\coordinate (n7) at (180:1.15);
-\coordinate (n8) at (205.71428571428572:1.15);
-\coordinate (n9) at (231.42857142857142:1.15);
-\coordinate (n10) at (257.14285714285717:1.15);
-\coordinate (n11) at (282.85714285714283:1.15);
-\coordinate (n12) at (308.57142857142856:1.15);
-\coordinate (n13) at (334.2857142857143:1.15);
-\draw[muted!70] (n0)--(n2);
-\draw[muted!70] (n0)--(n5);
-\draw[muted!70] (n1)--(n5);
-\draw[muted!70] (n1)--(n4);
-\draw[muted!70] (n2)--(n3);
-\draw[muted!70] (n2)--(n6);
-\draw[muted!70] (n3)--(n7);
-\draw[muted!70] (n3)--(n6);
-\draw[muted!70] (n4)--(n6);
-\draw[muted!70] (n4)--(n9);
-\draw[muted!70] (n5)--(n11);
-\draw[muted!70] (n5)--(n7);
-\draw[muted!70] (n6)--(n8);
-\draw[muted!70] (n6)--(n11);
-\draw[muted!70] (n7)--(n11);
-\draw[muted!70] (n7)--(n10);
-\draw[muted!70] (n8)--(n9);
-\draw[muted!70] (n8)--(n12);
-\draw[muted!70] (n9)--(n13);
-\draw[muted!70] (n9)--(n12);
-\draw[muted!70] (n10)--(n12);
-\draw[muted!70] (n10)--(n1);
-\draw[muted!70] (n11)--(n3);
-\draw[muted!70] (n11)--(n13);
-\draw[muted!70] (n12)--(n0);
-\draw[muted!70] (n12)--(n3);
-\draw[muted!70] (n13)--(n3);
-\draw[muted!70] (n13)--(n2);
-\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Random};\end{scope}
-\begin{scope}[xshift=10.5cm]
-\coordinate (n0) at (0,0);
-\coordinate (n1) at (25.714285714285715:1.15);
-\coordinate (n2) at (51.42857142857143:1.15);
-\coordinate (n3) at (77.14285714285714:1.15);
-\coordinate (n4) at (102.85714285714286:1.15);
-\coordinate (n5) at (128.57142857142858:1.15);
-\coordinate (n6) at (154.28571428571428:1.15);
-\coordinate (n7) at (180:1.15);
-\coordinate (n8) at (205.71428571428572:1.15);
-\coordinate (n9) at (231.42857142857142:1.15);
-\coordinate (n10) at (257.14285714285717:1.15);
-\coordinate (n11) at (282.85714285714283:1.15);
-\coordinate (n12) at (308.57142857142856:1.15);
-\coordinate (n13) at (334.2857142857143:1.15);
-\draw[muted!70] (n0)--(n1);
-\draw[muted!70] (n0)--(n2);
-\draw[muted!70] (n0)--(n3);
-\draw[muted!70] (n0)--(n4);
-\draw[muted!70] (n0)--(n5);
-\draw[muted!70] (n0)--(n6);
-\draw[muted!70] (n0)--(n7);
-\draw[muted!70] (n0)--(n8);
-\draw[muted!70] (n0)--(n9);
-\draw[muted!70] (n0)--(n10);
-\draw[muted!70] (n0)--(n11);
-\draw[muted!70] (n0)--(n12);
-\draw[muted!70] (n0)--(n13);
-\draw[muted!70] (n1)--(n2);
-\draw[muted!70] (n1)--(n3);
-\draw[muted!70] (n1)--(n4);
-\draw[muted!70] (n1)--(n5);
-\draw[muted!70] (n1)--(n6);
-\draw[muted!70] (n1)--(n7);
-\draw[muted!70] (n1)--(n8);
-\draw[muted!70] (n8)--(n9);
-\draw[muted!70] (n8)--(n10);
-\draw[muted!70] (n8)--(n11);
-\draw[muted!70] (n8)--(n12);
-\draw[muted!70] (n8)--(n13);
-\draw[muted!70] (n3)--(n4);
-\draw[muted!70] (n6)--(n7);
-\draw[muted!70] (n11)--(n12);
-\foreach \i in {0,...,13}\node[vertex]at(n\i){};\node[font=\small\bfseries]at(0,-1.65){Scale-free};\end{scope}
+\begin{tikzpicture}[node distance=6mm]
+\node[flow accent,minimum width=41mm] (tr) {84 training};
+\node[flow,minimum width=41mm,right=of tr] (va) {12 validation};
+\node[flow,minimum width=41mm,right=of va] (te) {24 held-out test};
 \end{tikzpicture}
 \end{center}
-\pair{\entry{Structural fidelity}{Compare clustering against density-matched random graphs and degree-preserving rewiring.}}
-{\entry{Topology diversity}{Count distinct graphs in 60 samples, treating node relabelings as identical.}}
-\captionline{Illustrations of the four families. We tested the multinomial variant with three training seeds per family.}
-\cues{Fatih \hfill 17:05--17:45}{The first three conditions are Watts--Strogatz graphs with rewiring probabilities 0, 0.1 and 1. The last is preferential attachment. The model here is HiGen-m with the released sampler and 15,000 updates. This extension tests only HiGen-m. We use squared MMD with a Laplacian kernel on total variation. Treat each family as a separate condition.}{Which condition beats both baselines?}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\entry{WS and BA: vary the source graphs}{Train separately on each of the three WS settings and on BA. Compare each model's outputs with held-out graphs from its own condition.}
+\column{.47\textwidth}
+\entry{IMDB: vary the hierarchy}{Use the same graphs and split for A and B. Change the SC0 offset and match the training seeds.}
+\end{columns}
+\aside{Per condition: 3 HiGen-m models, 15,000 updates per model, 60 generated graphs per model.}
+\cues{Fatih \hfill 17:55--18:45}{We generated 120 source graphs for each WS probability and for BA. For IMDB we selected 120 existing graphs. In the synthetic study, each model trains on one condition, and we compare its outputs with held-out graphs from that same condition. In IMDB A and B, every original graph and the split stay the same. We change the SC0 offset from 2718 to 7001, which can change how SC0 groups the nodes. Each model has the same width and update budget. HiGen learns from the resulting hierarchies and samples new graphs from the coarse level down.}{How do we tell if the outputs match?}
 \end{frame}
 
-\begin{frame}{Good clustering scores can hide repeated graphs}
+\begin{frame}{How did we compare generated and held-out graphs?}
+\scope{Each model generates 60 graphs. We compare them with 24 held-out graphs.}
 \begin{columns}[c,onlytextwidth]
-\column{.55\textwidth}\centering
-\hi{Clustering MMD$^2$ \enspace$\downarrow$}\par\medskip
-\begin{tikzpicture}[x=1.55cm,y=2.35cm]
-\foreach \v in {0,0.5,1.0}{\draw[ruleline](.5,\v)--(4.5,\v);\node[left,font=\footnotesize]at(.5,\v){\v};}
-\foreach \i/\n/\h/\r/\d in {1/Ring/1.17/.97/1.09,2/{Small-world}/.43/.54/.67,3/Random/.12/.05/.03,4/{Scale-free}/.32/.10/.02}{
-\fill[teal](\i-.17,0)rectangle(\i+.17,\h);
-\node[font=\bfseries]at(\i-.27,\r){$\times$};
-\node[text=rust]at(\i+.27,\d){$\blacklozenge$};
-\node[below,font=\scriptsize]at(\i,-.04){\n};}
+\column{.38\textwidth}\centering
+\begin{tikzpicture}[scale=.85]
+\foreach \i in {0,...,5}{
+  \coordinate (v\i) at ({90+60*\i}:1.05);
+}
+\draw[graph edge] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+\foreach \i in {0,...,5}{\node[vertex] at (v\i) {};}
+\foreach \x in {2.20,3.55}{
+  \begin{scope}[xshift=\x cm]
+  \draw[graph edge] (0,.6)--(-.46,-.42)--(.46,-.42)--cycle;
+  \node[vertex] at (0,.6) {};
+  \node[vertex] at (-.46,-.42) {};
+  \node[vertex] at (.46,-.42) {};
+  \end{scope}
+}
 \end{tikzpicture}
-\captionline{\hi{Bars} HiGen-m \quad $\times$ Random \quad \textcolor{rust}{$\blacklozenge$} Rewired}
-\column{.42\textwidth}
-\hi{Small-world diversity}\par\medskip
-\small Distinct topologies per 60 draws\par\medskip
-\begin{tikzpicture}[x=.064cm,y=.75cm]
-\foreach \y/\n in {2/3,1/6,0/14}{
-\fill[ruleline](0,\y)rectangle(60,\y+.42);
-\fill[teal](0,\y)rectangle(\n,\y+.42);
-\node[anchor=west,font=\small\bfseries]at(61,\y+.21){\n/60};}
-\end{tikzpicture}
-\captionline{One row per training seed.}
+\captionline{Every node has two neighbors. Only the triangles have neighbors that link to each other.}
+\column{.57\textwidth}
+\entry{Degree MMD$^2$}{Do nodes have similar numbers of neighbors?}
+\entry{Clustering MMD$^2$}{Do those neighbors link to each other at similar rates?}
+\entry{Size and diversity}{How far apart are the node counts? How many different graph shapes did the model generate?}
 \end{columns}
-\aside{Only the small-world condition beat both baselines on average across three training seeds.}
-\cues{Fatih \hfill 17:45--18:50}{Values are rounded from Figure 4. Read the bars from ring lattice through small-world and random to scale-free. Focus on the second bar. Each of three independently trained models repeats graphs, even after accounting for relabelings. This is why we need a separate diversity measurement.}{On real graphs, do likelihood and sample quality favor the same partition?}
+\aside{MMD$^2$ compares graph summaries across the two sets. Lower means a closer match on that property.}
+\cues{Fatih \hfill 18:45--19:30}{Compare the ring on the left with the two triangles. Every node has two neighbors in both examples, so their degree distributions match. Only in the triangles are those two neighbors connected to each other. Clustering sees that difference. MMD compares per-graph histograms across the generated and held-out sets without pairing graphs. We use normalized histograms and a Laplacian kernel. Separately, Wasserstein measures size discrepancies in nodes, and we count distinct topologies up to node relabeling.}{We measured degree and clustering the same way for each synthetic condition. Here are the two scores side by side.}
 \end{frame}
 
-\begin{frame}{Partition choice changes generation quality}
-\scope{IMDB-BINARY \enspace/\enspace Same actor collaboration graphs, different partition seeds}
-\begin{columns}[c,onlytextwidth]
-    \column{.62\textwidth}
-    \centering
-    \begin{tikzpicture}
-      % Paired values rounded from project report Figure 4(d).
-      \begin{axis}[slide plot,width=7.9cm,height=4.8cm,xmin=.65,xmax=2.35,
-        ymin=.34,ymax=.75,xtick={1,2},xticklabels={Partition A,Partition B},
-        ytick={.4,.5,.6,.7},ylabel={Clustering MMD$^2$},ymajorgrids,
-        axis x line=bottom,axis y line=left]
-        \addplot[teal,thick,mark=*] coordinates {(1,.706) (2,.384)};
-        \addplot[teal,thick,dashed,mark=square*] coordinates {(1,.389) (2,.375)};
-        \addplot[teal,thick,densely dotted,mark=triangle*] coordinates {(1,.644) (2,.430)};
-      \end{axis}
-    \end{tikzpicture}
-\column{.36\textwidth}
-\entry{Partition A}{Lower validation negative log-likelihood in all three pairs.}
-\entry{Partition B}{Lower clustering MMD$^2$ in all three pairs.}
+\begin{frame}{Which graph structures did HiGen match best?}
+\scope{Synthetic graphs compared with held-out graphs from the same condition}
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Test MMD$^2$ $\downarrow$}} \\
+\textbf{Condition} & \textbf{Degree} & \textbf{Clustering} \\
+\midrule
+WS $p=0$   & 1.110 & 1.166 \\
+WS $p=0.1$ & 0.520 & 0.431 \\
+WS $p=1$   & \hi{0.215} & \hi{0.124} \\
+BA         & 0.331 & 0.315 \\
+\bottomrule
+\end{tabular}
+\captionline{Mean across three HiGen models per condition.}
+\column{.40\textwidth}
+\entry{A closer look at WS $p=0.1$}{\textbf{30.7 nodes on average}, close to the source size of 30.}
+\small The three models produced \textbf{3, 6, and 14 distinct graphs} in 60 draws each.
 \end{columns}
-\aside{Changing the partition seed altered 14 of 84 coarse training graphs. Each line joins models with the same training seed.}
-\cues{Fatih \hfill 18:50--19:40}{We changed only the partition seed. Partition B produced almost twice as many triangles, closer to the real data. Likelihood and fidelity prefer different partitions. Two partitions show sensitivity but cannot tell us which partitioning method is generally best.}{Andrii will close with what we can reproduce and what remains uncertain.}
+\aside{A near-correct average size can hide repeated connection patterns.}
+\cues{Fatih \hfill 19:30--20:45}{Degree is on the left and clustering is on the right. Read down each column. The regular ring is the hardest match, and fully rewired WS is the closest of these four conditions. Now look at the partially rewired condition. The average graph has 30.7 nodes, close to the real 30. But if we sort each model's 60 draws into piles by their connection patterns, we get only three, six, and fourteen piles respectively. The size average misses those repeats.\par\smallskip
+\textbf{If asked}\quad Both baselines scored lower than HiGen on both metrics for fully rewired WS. The backup slides give the full comparison and define the diversity count.}{Now keep the source graphs fixed and change the hierarchy.}
+\end{frame}
+
+\begin{frame}{Same IMDB graphs, different hierarchies}
+\scope{A and B use the same source graphs and split, with different SC0 partitions}
+\centering
+\begin{tabular}{@{}lrrcr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Test clustering MMD$^2$ $\downarrow$}} \\
+\textbf{Matched training seed} && \textbf{Hierarchy A} && \textbf{Hierarchy B} \\
+\midrule
+51101 && 0.706 & $\rightarrow$ & \hi{0.384} \\
+52202 && 0.389 & $\rightarrow$ & \hi{0.375} \\
+53303 && 0.644 & $\rightarrow$ & \hi{0.430} \\
+\midrule
+Mean && 0.579 & $\rightarrow$ & \hi{0.396} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\captionline{Each row compares two models trained with the same seed. Lower means a closer match.}
+\aside{Hierarchy B matched held-out clustering more closely in all three pairs.}
+\cues{Fatih \hfill 20:45--22:05}{On WS and BA we changed the source graphs. Here we kept them fixed and changed the SC0 offset from 2718 to 7001. Read each row from A to B. The clustering score improves in all three pairs, though the middle change is small. How we build the hierarchy can affect what HiGen generates.\par\smallskip
+\textbf{If asked}\quad A had lower validation loss in all three pairs on the shared A validation hierarchies. That loss scores prediction on real prefixes. The table scores fully generated samples. Mean triangles rose from 47 to 89, versus 552 on the test graphs. For 14 of 84 training graphs, the weighted coarse structures differed even after allowing community relabeling. Other model inputs could still differ. This comparison leaves the specific mechanism open.}{Andrii will close with what we can reproduce and what remains uncertain.}
 \end{frame}
 
 \section{Conclusions}
@@ -794,7 +722,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \vspace{3mm}
 \conclusionblock{Evaluation}{Select one checkpoint on validation data. Repeat sampling and check connectivity and diversity alongside MMD.}
 \end{columns}
-\cues{Andrii \hfill 19:40--20:25}{We reproduced some benchmark results. On SBM, simply drawing new graphs from the same model changed the scores substantially. That is why we report repeated draws from one validation-selected checkpoint. The extensions also showed what a single score can miss. Shuffling improved some scores while hurting connectivity, and strong clustering scores hid repeated graphs.}{Thank the audience and invite questions.}
+\cues{Andrii \hfill 22:05--22:50}{We reproduced some benchmark results. On SBM, simply drawing new graphs from the same model changed the scores substantially. That is why we report repeated draws from one validation-selected checkpoint. The extensions also showed what a single score can miss. Shuffling improved some scores while hurting connectivity, and strong clustering scores hid repeated graphs.}{Thank the audience and invite questions.}
 \end{frame}
 
 
@@ -807,7 +735,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 {\large\hi{Questions?}\par}
 \bigskip
 {\color{gold}\rule{22mm}{1.5mm}}\par\medskip
-\cues{Andrii \hfill 20:25--20:30}{Thank the audience and invite questions.}{Keep this slide up during discussion. The backup slides start on slide 28.}
+\cues{Andrii \hfill 22:50--22:55}{Thank the audience and invite questions.}{Keep this slide up during discussion. The backup slides start on slide 30.}
 \end{frame}
 
 \appendix
@@ -941,6 +869,38 @@ MMD $\times10^3$ $\downarrow$ & Released & Corrected &\multicolumn{2}{c}{Relativ
     \item \textbf{Partitioning} \enspace Rebuilt SBM hierarchies match most of the released ones. IMDB-BINARY was tested with two spectral partitions.
     \item \textbf{Metrics} \enspace Graph-statistic similarity, connectivity, topology diversity and teacher-forced likelihood capture different properties.
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Synthetic results with both baselines}
+\scope{Each row uses the same held-out graphs for all three methods}
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Degree MMD$^2$ $\downarrow$}} & \multicolumn{3}{c}{\textbf{Clustering MMD$^2$ $\downarrow$}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Condition} & HiGen & Random & Swaps & HiGen & Random & Swaps \\
+\midrule
+WS $p=0$   & 1.110 & 0.843 & \hi{0.000} & 1.166 & \hi{0.971} & 1.092 \\
+WS $p=0.1$ & 0.520 & 0.447 & \hi{0.010} & \hi{0.431} & 0.539 & 0.675 \\
+WS $p=1$   & 0.215 & 0.072 & \hi{0.011} & 0.124 & 0.049 & \hi{0.026} \\
+BA        & 0.331 & 0.270 & \hi{0.010} & 0.315 & 0.104 & \hi{0.021} \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{.96\linewidth}\raggedright\small
+\hi{Random} uses training sizes and densities to place edges independently.\par\smallskip
+\hi{Swaps} rewire training graphs and preserve each node's degree.
+\end{minipage}
+\captionline{Means across three runs per method and condition. Green marks the lowest score for each metric within a row.}
+\end{frame}
+
+\begin{frame}{Why did we check diversity separately?}
+\scope{WS $p=0.1$ \enspace / \enspace 60 outputs per trained model}
+\pair{\entry{Graph size}{The generated graphs averaged \textbf{30.7 nodes}. Every real graph had \textbf{30 nodes}.}}
+{\entry{Graph variety}{The three models produced \textbf{3, 6, and 14} distinct connection patterns out of 60 draws each.}}
+\aside{To count distinct graphs, put outputs in the same group if renaming their nodes makes their connections identical.}
+\captionline{The count describes repetition in each saved batch. A fixed regular ring at $p=0$ has one target topology, so the interpretation depends on the source condition.}
 \end{frame}
 
 \begin{frame}{Sources and experiment records}
