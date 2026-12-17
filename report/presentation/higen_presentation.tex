@@ -449,11 +449,11 @@ Ego &\scorepair{1.90}{2.58}&\scorepair{49.00}{48.70}&\scorepair{29.00}{27.97}&\s
 S=|\mathrm{MMD}_{\rm shuffled}-\mathrm{MMD}_{\rm BFS}|
 \]
 \centering\hi{A larger change means greater sensitivity, even if the score improves.}
-\cues{Michelangelo \hfill 12:00--12:55}{The paper reports lower sensitivity for HiGen. We tested whether that advantage holds across training seeds and node orders. Relabeling a fixed graph preserves its structure. Changing the first three nodes can change the structure the encoder sees. Our main shuffle changes both levels together. We also tested block-only shuffling. We grouped isomorphic graphs before splitting. Both models saw matched sequences and used the same connectivity policy.}{Which model changed less after retraining?}
+\cues{Michelangelo \hfill 12:00--12:50}{Look at the first three nodes in each row. The full graph is the same, but the generator now sees a different partial graph. Does HiGen's hierarchy make that change easier to handle? I trained HiGen and seven-layer GRAN on the same ENZYMES sequences. I started with breadth-first order, then shuffled both the communities and the nodes inside them. For each model, I measured how far the test MMD moved after retraining.}{Which model's scores changed less?}
 \end{frame}
 
-\begin{frame}{HiGen showed no consistent ordering advantage}
-\scope{ENZYMES \enspace/\enspace Absolute change in TV-MMD $\times10^3$ averaged over nine pairs}
+\begin{frame}{HiGen's scores changed more on all four metrics}
+\scope{ENZYMES \enspace/\enspace Mean absolute change in TV-MMD $\times 10^3$ across nine comparisons}
 \begin{columns}[c,onlytextwidth]\column{.62\textwidth}
 \begin{tikzpicture}[x=.215cm,y=.94cm]
 \foreach \i/\n/\a/\b in {3/Degree/22.1/2.4,2/Clustering/9.7/2.4,1/Orbits/19.6/5.4,0/Spectrum/7.4/5.7}{
@@ -462,15 +462,47 @@ S=|\mathrm{MMD}_{\rm shuffled}-\mathrm{MMD}_{\rm BFS}|
 \fill[ink](0,\i-.29)rectangle(\b,\i-.03);
 \node[anchor=west,font=\footnotesize]at(\a,\i+.16){\a};
 \node[anchor=west,font=\footnotesize]at(\b,\i-.16){\b};}
-\node[anchor=west,font=\small]at(0,3.85){\hi{HiGen}\quad\textbf{GRAN}\qquad Smaller is better};
+\node[anchor=west,font=\small]at(0,3.85){\hi{HiGen}\quad\textbf{GRAN}\qquad Absolute change};
 \end{tikzpicture}
 \column{.36\textwidth}
-\hi{Disconnected samples}\par\smallskip
-{\Large\bfseries 20\% $\to$ 54--63\%}\par\medskip
-\small HiGen's average MMD improved after shuffling, even as more samples became disconnected.
+\hi{Largest gap in degree}\par\medskip
+\small HiGen's degree MMD changed about nine times as much as GRAN's.
 \end{columns}
-\aside{Some shuffles leave nodes without an earlier neighbor. We disabled the connectivity rule for both models in every condition.}
-\cues{Michelangelo \hfill 12:55--13:50}{The four bars are descriptive. Three training seeds crossed with three orders give nine pairs. A weak breadth-first run accounts for much of the degree gap. Only orbits marginally support lower sensitivity for GRAN. Around 13 percent of shuffled nodes lacked an earlier neighbor, so we disabled the rule even for BFS. Architectures and samplers differ too.}{Can we teach the model to tolerate shuffles?}
+\aside{We tested three shuffled orders per training seed. All three shared the same breadth-first baseline for that seed.}
+\cues{Michelangelo \hfill 12:50--13:40}{The teal bars show HiGen. Look at degree first. The average change was 22.1 for HiGen and 2.4 for GRAN on this scale. The gap narrows for the spectrum, but HiGen still moves more on average. Remember that a large improvement also counts as a large change. Each of the three training seeds contributes three comparisons, and those comparisons share a baseline.}{How much did that baseline matter?}
+\end{frame}
+
+% Per-seed estimates and standard deviations from HiGen-GDL, slide 9.
+\begin{frame}{One training run drove most of the degree gap}
+\scope{ENZYMES \enspace/\enspace Degree MMD by training seed}
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}rrr@{}}\toprule
+Training seed & HiGen baseline (BFS) & Sensitivity gap ($S_{\rm HiGen}-S_{\rm GRAN}$)\\\midrule
+\hi{1234} & \hi{0.08154} & \hi{+0.04877}\\
+1235 & 0.03882 & +0.00732\\
+1236 & 0.03185 & +0.00295\\\bottomrule
+\end{tabular}
+\end{center}
+\small Each row compares the models' mean absolute changes across three shuffles.
+\takeaway{HiGen's baseline varied about 10 times more across training runs than across samples from the same run.}
+\cues{Michelangelo \hfill 13:40--14:30}{Look at seed 1234. Before I shuffled anything, HiGen's degree error was already more than twice as high as in either of the other runs. That one baseline enters three comparisons. The right column shows how much more HiGen moved than GRAN. Most of the gap comes from the first row. When I resampled training seeds, only the orbit metric gave even marginal evidence that GRAN was less sensitive.}{What happened to the graphs themselves?}
+\end{frame}
+
+\begin{frame}{Shuffling left more graphs disconnected}
+\scope{Every ENZYMES test graph was connected}
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lrr@{}}\toprule
+\multicolumn{3}{@{}l}{\textbf{Share of generated graphs with multiple components}}\\
+Model & Breadth-first order & Range across shuffles\\\midrule
+HiGen & 20\% & \hi{54--63\%}\\
+GRAN & 23\% & \hi{56--61\%}\\\bottomrule
+\end{tabular}
+\end{center}
+\small After shuffling, about 13\% of nodes had no earlier neighbor in their community. We disabled the connectivity rule for both models in every condition.
+\takeaway{HiGen's average MMD improved even as connectivity worsened.}
+\cues{Michelangelo \hfill 14:30--15:20}{In breadth-first order, a new node can usually connect to a node that came before it. A shuffle can put all its neighbors later in the sequence. To keep the comparison fair, I switched off the connectivity rule even for the baseline. For HiGen, the disconnected share went from one in five to more than half. GRAN showed a similar pattern. The four MMD scores alone missed this problem.}{Could training with fresh shuffles make HiGen more robust?}
 \end{frame}
 
 \begin{frame}{Training with shuffles improves local robustness}
@@ -482,8 +514,8 @@ Shuffle & Fixed & Augmented\\\midrule
 Within groups & 665.2 & \hi{3.5}\\
 Whole groups & 24.8 & 27.9\\\bottomrule
 \end{tabular}}
-\aside{For each graph, sum teacher-forced edge losses in each order. Take the absolute difference, then average over graphs, shuffles and training seeds.}
-\cues{Michelangelo \hfill 13:50--14:40}{Here we supply the true history and score the next edges. The columns compare training with fixed order against augmentation. This conditional loss excludes root, count and stopping terms. It measures how the same trained model responds to a new order. Augmentation also improved degree, clustering and spectral MMD in all three pairs. We did not test whether augmenting the parent order would help.}{Andrii will return to the architecture and change the encoder.}
+\aside{We gave HiGen the true graph history in each order and measured how much its total edge loss changed. Smaller shifts mean more stable predictions.}
+\cues{Michelangelo \hfill 15:20--16:10}{This time I kept the communities in the same order and reshuffled their nodes every epoch. Then I tested each trained model on new orders of the same graph. Look at the first row. With augmentation, the average shift in edge loss fell from 665 to 3.5. Moving whole communities still changed the loss about as much as before. Degree, clustering and spectral MMD also improved in all three paired runs.}{Andrii will now show what happens when we change the encoder.}
 \end{frame}
 
 \begin{frame}{Deeper message passing still lags on motifs}
@@ -499,7 +531,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \end{tabular}
 \aside{At 12 layers, GatedGCN+ achieved the lowest degree MMD. GraphGPS and GRIT scored better on four-node orbits.}
 \captionline{Matched batches and update budgets. Each row averages 16 late evaluations from one training seed.}
-\cues{Andrii \hfill 14:40--15:35}{GraphGPS and GRIT use attention. GatedGCN+ relies on local message passing. At 12 layers it has a comparable parameter count to GraphGPS. Because individual draws fluctuate, we averaged 16 late evaluations per encoder. Highlighted values are column minima. They do not establish significant differences. The time series are in backup.}{Fatih will change the graphs themselves. When is a hierarchy useful?}
+\cues{Andrii \hfill 16:10--17:05}{GraphGPS and GRIT use attention. GatedGCN+ relies on local message passing. At 12 layers it has a comparable parameter count to GraphGPS. Because individual draws fluctuate, we averaged 16 late evaluations per encoder. Highlighted values are column minima. They do not establish significant differences. The time series are in backup.}{Fatih will change the graphs themselves. When is a hierarchy useful?}
 \end{frame}
 
 \begin{frame}{What if communities are less pronounced?}
@@ -687,7 +719,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \pair{\entry{Structural fidelity}{Compare clustering against density-matched random graphs and degree-preserving rewiring.}}
 {\entry{Topology diversity}{Count distinct graphs in 60 samples, treating node relabelings as identical.}}
 \captionline{Illustrations of the four families. We tested the multinomial variant with three training seeds per family.}
-\cues{Fatih \hfill 15:35--16:15}{The first three conditions are Watts--Strogatz graphs with rewiring probabilities 0, 0.1 and 1. The last is preferential attachment. The model here is HiGen-m with the released sampler and 15,000 updates. This extension tests only HiGen-m. We use squared MMD with a Laplacian kernel on total variation. Treat each family as a separate condition.}{Which condition beats both baselines?}
+\cues{Fatih \hfill 17:05--17:45}{The first three conditions are Watts--Strogatz graphs with rewiring probabilities 0, 0.1 and 1. The last is preferential attachment. The model here is HiGen-m with the released sampler and 15,000 updates. This extension tests only HiGen-m. We use squared MMD with a Laplacian kernel on total variation. Treat each family as a separate condition.}{Which condition beats both baselines?}
 \end{frame}
 
 \begin{frame}{Good clustering scores can hide repeated graphs}
@@ -715,7 +747,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \captionline{One row per training seed.}
 \end{columns}
 \aside{Only the small-world condition beat both baselines on average across three training seeds.}
-\cues{Fatih \hfill 16:15--17:20}{Values are rounded from Figure 4. Read the bars from ring lattice through small-world and random to scale-free. Focus on the second bar. Each of three independently trained models repeats graphs, even after accounting for relabelings. This is why we need a separate diversity measurement.}{On real graphs, do likelihood and sample quality favor the same partition?}
+\cues{Fatih \hfill 17:45--18:50}{Values are rounded from Figure 4. Read the bars from ring lattice through small-world and random to scale-free. Focus on the second bar. Each of three independently trained models repeats graphs, even after accounting for relabelings. This is why we need a separate diversity measurement.}{On real graphs, do likelihood and sample quality favor the same partition?}
 \end{frame}
 
 \begin{frame}{Partition choice changes generation quality}
@@ -739,7 +771,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \entry{Partition B}{Lower clustering MMD$^2$ in all three pairs.}
 \end{columns}
 \aside{Changing the partition seed altered 14 of 84 coarse training graphs. Each line joins models with the same training seed.}
-\cues{Fatih \hfill 17:20--18:10}{We changed only the partition seed. Partition B produced almost twice as many triangles, closer to the real data. Likelihood and fidelity prefer different partitions. Two partitions show sensitivity but cannot tell us which partitioning method is generally best.}{Andrii will close with what we can reproduce and what remains uncertain.}
+\cues{Fatih \hfill 18:50--19:40}{We changed only the partition seed. Partition B produced almost twice as many triangles, closer to the real data. Likelihood and fidelity prefer different partitions. Two partitions show sensitivity but cannot tell us which partitioning method is generally best.}{Andrii will close with what we can reproduce and what remains uncertain.}
 \end{frame}
 
 \section{Conclusions}
@@ -762,7 +794,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 \vspace{3mm}
 \conclusionblock{Evaluation}{Select one checkpoint on validation data. Repeat sampling and check connectivity and diversity alongside MMD.}
 \end{columns}
-\cues{Andrii \hfill 18:10--18:55}{We reproduced some benchmark results. On SBM, simply drawing new graphs from the same model changed the scores substantially. That is why we report repeated draws from one validation-selected checkpoint. The extensions also showed what a single score can miss. Shuffling improved some scores while hurting connectivity, and strong clustering scores hid repeated graphs.}{Thank the audience and invite questions.}
+\cues{Andrii \hfill 19:40--20:25}{We reproduced some benchmark results. On SBM, simply drawing new graphs from the same model changed the scores substantially. That is why we report repeated draws from one validation-selected checkpoint. The extensions also showed what a single score can miss. Shuffling improved some scores while hurting connectivity, and strong clustering scores hid repeated graphs.}{Thank the audience and invite questions.}
 \end{frame}
 
 
@@ -775,7 +807,7 @@ GraphGPS without mask & 14.4 & 53.0 & \hi{62.2} & 11.5\\\bottomrule
 {\large\hi{Questions?}\par}
 \bigskip
 {\color{gold}\rule{22mm}{1.5mm}}\par\medskip
-\cues{Andrii \hfill 18:55--19:00}{Thank the audience and invite questions.}{Keep this slide up during discussion. The backup slides start on slide 26.}
+\cues{Andrii \hfill 20:25--20:30}{Thank the audience and invite questions.}{Keep this slide up during discussion. The backup slides start on slide 28.}
 \end{frame}
 
 \appendix
